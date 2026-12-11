@@ -7,6 +7,7 @@
 // (yalnızca herkese açık ad ve adresler) derlemede sayfaya gömülür.
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { HATIRLATMALAR } from "../scripts/ekip";
+import { FIRMA_SABLONU_ADRESI } from "../scripts/api";
 import { getTakipKayitlari } from "../lib/content";
 
 const siteKayitlari = await getTakipKayitlari("tr");
@@ -68,6 +69,9 @@ const siteKayitlariJson = JSON.stringify(siteKayitlari).replace(/</g, "\\u003c")
         <input class="f-ara" type="search" placeholder="Firma, faaliyet, şehir, e-posta ara…" aria-label="Ara" />
         <button type="button" class="csv">CSV indir</button>
         <button type="button" class="yeni-ac">+ Firma ekle</button>
+        <button type="button" class="excel-ac">Excel yükle</button>
+        <input type="file" class="excel-dosya" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden />
+        <a class="sablon" href={FIRMA_SABLONU_ADRESI}>Şablon indir</a>
       </div>
 
       <form class="yeni" hidden>
@@ -82,6 +86,16 @@ const siteKayitlariJson = JSON.stringify(siteKayitlari).replace(/</g, "\\u003c")
         <input name="sehir" placeholder="Şehir" aria-label="Şehir" />
         <button type="submit">Ekle</button>
       </form>
+
+      {/* Excel toplu yükleme: önce önizleme (hiçbir şey kaydedilmez), onaylanınca yükleme */}
+      <section class="yukleme" hidden aria-live="polite">
+        <p class="yukleme-ozet"></p>
+        <details class="yukleme-ayrinti"><summary>Ayrıntı</summary><div class="yukleme-liste"></div></details>
+        <div class="yukleme-dugmeler">
+          <button type="button" class="yukleme-onayla">Onayla ve yükle</button>
+          <button type="button" class="yukleme-vazgec">Vazgeç</button>
+        </div>
+      </section>
 
       <p class="sayac" aria-live="polite"></p>
       <div class="tablo-kap">
@@ -120,6 +134,31 @@ const siteKayitlariJson = JSON.stringify(siteKayitlari).replace(/</g, "\\u003c")
         <div class="genis etiket-onerileri"></div>
         <div class="kaydet"><button type="submit">Kaydet</button><span class="kaydedildi" aria-live="polite"></span></div>
       </form>
+      <details class="bilgi-kutusu">
+        <summary>Firma bilgilerini düzenle</summary>
+        <form class="bilgi-formu">
+          <label class="genis">Firma adı <input name="ad" required /></label>
+          <label>Liste
+            <select name="liste">
+              <option value="sanayi">Sanayi Kuruluşları</option>
+              <option value="cop31">COP31'e katılanlar</option>
+              <option value="truezero">TrueZero'ya katılanlar</option>
+            </select>
+          </label>
+          <label>Şehir <input name="sehir" /></label>
+          <label>Faaliyet <input name="faaliyet" /></label>
+          <label>Çözüm alanı <input name="cozum_alani" /></label>
+          <label>E-posta <input name="eposta" /></label>
+          <label>Kişi <input name="kisi" /></label>
+          <label class="genis">Web <input name="web" /></label>
+          <label class="genis">Ek bilgi <textarea name="ek_bilgi" rows="2"></textarea></label>
+          <div class="kaydet genis">
+            <button type="submit">Bilgileri kaydet</button>
+            <span class="bilgi-kaydedildi" aria-live="polite"></span>
+            <button type="button" class="firma-sil">Firmayı sil</button>
+          </div>
+        </form>
+      </details>
       <ol class="not-listesi"></ol>
       <form class="not-ekle">
         <label for="not-metin">Yeni not</label>
@@ -205,6 +244,7 @@ const siteKayitlariJson = JSON.stringify(siteKayitlari).replace(/</g, "\\u003c")
     }
 
     const hata = (e: unknown) => alert(`İşlem başarısız: ${e instanceof Error ? e.message : e}`);
+    const BILGI_ALANLARI = ["ad", "liste", "faaliyet", "cozum_alani", "eposta", "kisi", "sehir", "web", "ek_bilgi"] as const;
 
     function suzulmus() {
       const liste = $<HTMLSelectElement>(".f-liste").value;
@@ -337,6 +377,12 @@ const siteKayitlariJson = JSON.stringify(siteKayitlari).replace(/</g, "\\u003c")
       $<HTMLInputElement>(".sonraki-formu [name=sonraki_tarih]").value = f.sonraki_tarih ?? "";
       $<HTMLInputElement>(".sonraki-formu [name=etiketler]").value = (f.etiketler ?? []).join(", ");
       etiketOnerileriniCiz();
+      const bilgiFormu = $<HTMLFormElement>(".bilgi-formu");
+      for (const alan of BILGI_ALANLARI) {
+        const girdi = bilgiFormu.elements.namedItem(alan) as HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
+        girdi.value = f[alan] ?? "";
+      }
+      $<HTMLDetailsElement>(".bilgi-kutusu").open = false;
       await notlariCiz();
       $<HTMLDialogElement>(".not-paneli").showModal();
     }
@@ -464,6 +510,73 @@ const siteKayitlariJson = JSON.stringify(siteKayitlari).replace(/</g, "\\u003c")
       alan.value = [...etiketleriAyir(alan.value), b.dataset.etiket!].join(", ");
       etiketOnerileriniCiz();
     });
+
+    // Firma bilgileri ve silme
+    $(".bilgi-formu").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (acikFirma == null) return;
+      const veri = new FormData(e.target as HTMLFormElement);
+      const bilgi = Object.fromEntries(BILGI_ALANLARI.map((a) => [a, String(veri.get(a) ?? "").trim()])) as api.FirmaBilgisi;
+      await guncelle(acikFirma, bilgi);
+      const f = firmalar.find((x) => x.id === acikFirma);
+      if (f) $(".not-firma").textContent = f.ad;
+      $(".bilgi-kaydedildi").textContent = "Kaydedildi.";
+      setTimeout(() => ($(".bilgi-kaydedildi").textContent = ""), 2000);
+    });
+    $(".firma-sil").addEventListener("click", async () => {
+      const f = firmalar.find((x) => x.id === acikFirma);
+      if (!f || !confirm(`"${f.ad}" (${LISTELER[f.liste]}) ve notları silinsin mi? Bu geri alınamaz.`)) return;
+      try {
+        await api.firmaSil(f.id);
+      } catch (err) {
+        return hata(err);
+      }
+      $<HTMLDialogElement>(".not-paneli").close();
+      await yukle();
+    });
+
+    // Excel toplu yükleme: dosya seçilince önizleme, onaylanınca yükleme
+    let yuklenecek: File | null = null;
+    const yuklemeyiKapat = () => {
+      yuklenecek = null;
+      $<HTMLInputElement>(".excel-dosya").value = "";
+      goster(".yukleme", false);
+    };
+    const ozetiYaz = (o: api.YuklemeOzeti, deneme: boolean) => {
+      const sayilar = `${o.eklenen.length} yeni firma, ${o.guncellenen.length} firmada güncelleme, ${o.ayni} firma aynı`;
+      $(".yukleme-ozet").textContent = deneme
+        ? `"${yuklenecek?.name}": ${o.toplam} firma okundu → ${sayilar}. Henüz hiçbir şey kaydedilmedi.`
+        : `Yüklendi: ${sayilar}.`;
+      const liste = (baslik: string, adlar: string[]) =>
+        adlar.length ? `<p><b>${baslik}</b> ${adlar.slice(0, 50).map(kacis).join(", ")}${adlar.length > 50 ? ` … (+${adlar.length - 50})` : ""}</p>` : "";
+      $(".yukleme-liste").innerHTML = liste("Eklenecek:", o.eklenen) + liste("Güncellenecek:", o.guncellenen) || "<p>Değişiklik yok.</p>";
+      goster(".yukleme-onayla", deneme && o.eklenen.length + o.guncellenen.length > 0);
+      $(".yukleme-vazgec").textContent = deneme ? "Vazgeç" : "Kapat";
+      goster(".yukleme", true);
+    };
+    $(".excel-ac").addEventListener("click", () => $<HTMLInputElement>(".excel-dosya").click());
+    $(".excel-dosya").addEventListener("change", async (e) => {
+      const dosya = (e.target as HTMLInputElement).files?.[0];
+      if (!dosya) return;
+      yuklenecek = dosya;
+      try {
+        ozetiYaz(await api.firmaExcelYukle(dosya, true), true);
+      } catch (err) {
+        yuklemeyiKapat();
+        hata(err);
+      }
+    });
+    $(".yukleme-onayla").addEventListener("click", async () => {
+      if (!yuklenecek) return;
+      try {
+        ozetiYaz(await api.firmaExcelYukle(yuklenecek, false), false);
+        yuklenecek = null;
+        await yukle(true);
+      } catch (err) {
+        hata(err);
+      }
+    });
+    $(".yukleme-vazgec").addEventListener("click", yuklemeyiKapat);
 
     // Notlar
     $(".not-ekle").addEventListener("submit", async (e) => {
@@ -612,6 +725,20 @@ const siteKayitlariJson = JSON.stringify(siteKayitlari).replace(/</g, "\\u003c")
   .takip .etiket-onerileri:empty { display: none; }
   .takip .etiket-onerileri button { padding: 1px 8px; font: 500 11px var(--f-mono); border-radius: var(--r-pill); }
   .takip .sonraki-formu .genis { grid-column: 1 / -1; }
+  .takip .sablon { align-self: center; font: 500 12px var(--f-mono); color: var(--accent); }
+  .takip .yukleme { display: grid; gap: 8px; padding: 12px 14px; border: 1px dashed var(--accent); border-radius: var(--r-md); background: var(--soft); }
+  .takip .yukleme p { margin: 0; }
+  .takip .yukleme-liste p { margin: 4px 0; font-size: 13px; }
+  .takip .yukleme-dugmeler { display: flex; gap: 8px; }
+  .takip .yukleme-onayla { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .takip .bilgi-kutusu { padding: 8px 20px 12px; border-bottom: 1px solid var(--line); }
+  .takip .bilgi-kutusu summary { cursor: pointer; font: 500 12px var(--f-mono); color: var(--accent); }
+  .takip .bilgi-formu { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+  .takip .bilgi-formu label { display: grid; gap: 4px; font: 500 11px var(--f-mono); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+  .takip .bilgi-formu :is(input, select, textarea) { font: 14px var(--f-body); text-transform: none; letter-spacing: 0; }
+  .takip .bilgi-formu .genis { grid-column: 1 / -1; }
+  .takip .bilgi-formu .kaydet { display: flex; align-items: center; gap: 10px; color: var(--ok); font-size: 13px; }
+  .takip .firma-sil { margin-left: auto; color: var(--warn); border-color: var(--warn); }
   .takip .kaynak { font: 500 11px var(--f-mono); color: var(--accent); }
 
   .takip .not-paneli { width: min(640px, 94vw); max-height: 90vh; padding: 0; border: 1px solid var(--line); border-radius: var(--r-xl); background: var(--surface); color: var(--ink); }

@@ -197,15 +197,84 @@ def firma_guncelle(firma_id: int, degisiklik: dict, kim: str) -> Firma:
 FIRMA_BILGILERI = ("liste", "ad", "faaliyet", "cozum_alani", "eposta", "kisi", "sehir", "web", "ek_bilgi")
 
 
-def firma_olustur(veri: dict, kim: str) -> Firma:
-    bilgi = {a: _metin_ya_da_bos(veri.get(a)) for a in FIRMA_BILGILERI}
-    if bilgi["liste"] not in Liste.values:
+def firma_bilgileri(veri: dict) -> dict:
+    """Firmanın Excel'den gelen bilgilerinden (ad, e-posta…) gönderilenleri doğrular."""
+    bilgi = {a: _metin_ya_da_bos(veri[a]) for a in FIRMA_BILGILERI if a in veri}
+    if "liste" in bilgi and bilgi["liste"] not in Liste.values:
         raise GecersizVeri("Geçersiz liste.")
-    if not bilgi["ad"]:
+    if "ad" in bilgi and not bilgi["ad"]:
         raise GecersizVeri("Firma adı gerekli.")
-    if Firma.objects.filter(liste=bilgi["liste"], ad=bilgi["ad"]).exists():
+    return bilgi
+
+
+def _ayni_ad_var(liste: str, ad: str, haric: int | None = None) -> bool:
+    return Firma.objects.filter(liste=liste, ad=ad).exclude(pk=haric).exists()
+
+
+def firma_olustur(veri: dict, kim: str) -> Firma:
+    bilgi = {a: None for a in FIRMA_BILGILERI} | firma_bilgileri(veri)
+    if not bilgi["liste"] or not bilgi["ad"]:
+        raise GecersizVeri("Liste ve firma adı gerekli.")
+    if _ayni_ad_var(bilgi["liste"], bilgi["ad"]):
         raise GecersizVeri("Bu listede aynı adla bir firma zaten var.")
     return Firma.objects.create(**bilgi, guncelleyen=kim)
+
+
+@transaction.atomic
+def firma_bilgisi_guncelle(firma_id: int, bilgi: dict, kim: str) -> Firma:
+    """Ad, e-posta, şehir… (takip alanları değil; onlar firma_guncelle'de)."""
+    f = Firma.objects.select_for_update().get(pk=firma_id)
+    liste, ad = bilgi.get("liste", f.liste), bilgi.get("ad", f.ad)
+    if (liste, ad) != (f.liste, f.ad) and _ayni_ad_var(liste, ad, haric=f.pk):
+        raise GecersizVeri("Bu listede aynı adla bir firma zaten var.")
+    for alan, deger in bilgi.items():
+        setattr(f, alan, deger)
+    f.guncelleyen = kim
+    f.save()
+    return f
+
+
+@transaction.atomic
+def firma_sil(firma_id: int, kim: str) -> None:
+    """Firmayı notlarıyla siler; kimin sildiği geçmişte kalır. Bağlı site kaydının takibi silinmez."""
+    f = Firma.objects.select_for_update().get(pk=firma_id)
+    Gecmis.objects.create(kayit=f"firma:{f.pk}", alan="silindi", eski=f"{f.ad} ({f.get_liste_display()})", kim=kim)
+    f.delete()
+
+
+def firmalari_ice_aktar(satirlar: list[dict], kim: str, deneme: bool = False) -> dict:
+    """
+    Excel'den okunan firmaları yükler (excel.firmalari_oku çıktısı). Yeni firmalar eklenir; var olanların
+    yalnızca dolu gelen bilgileri güncellenir ve yeni etiketleri eklenir. Ekibin girdiği durum, sorumlu,
+    sonraki adım ve notlara dokunulmaz. deneme=True: hiçbir şey kaydedilmez, yalnızca özet döner.
+    """
+    ozet = {"toplam": len(satirlar), "eklenen": [], "guncellenen": [], "ayni": 0}
+    with transaction.atomic():
+        for s in satirlar:
+            bilgi = firma_bilgileri({a: s.get(a) for a in FIRMA_BILGILERI})
+            if bilgi.get("liste") is None or not bilgi.get("ad"):
+                raise GecersizVeri(f"Liste ya da ad eksik: {s.get('ad') or '?'}")
+            etiketler = _etiketler(s.get("etiketler") or [])
+            f = Firma.objects.filter(liste=bilgi["liste"], ad=bilgi["ad"]).first()
+            if f is None:
+                durum = s.get("durum") if s.get("durum") in Durum.values else Durum.GECILECEK
+                Firma.objects.create(**({a: None for a in FIRMA_BILGILERI} | bilgi), durum=durum, etiketler=etiketler, guncelleyen=kim)
+                ozet["eklenen"].append(bilgi["ad"])
+                continue
+            degisen = {a: d for a, d in bilgi.items() if d is not None and getattr(f, a) != d}
+            yeni_etiketler = sorted(set(f.etiketler) | set(etiketler))
+            if degisen:
+                firma_bilgisi_guncelle(f.pk, degisen, kim)
+            if yeni_etiketler != sorted(f.etiketler):
+                # Etiket ortak alandır: bağlı site kaydına da yansısın, geçmişe yazılsın
+                firma_guncelle(f.pk, {"etiketler": yeni_etiketler}, kim)
+            if degisen or yeni_etiketler != sorted(f.etiketler):
+                ozet["guncellenen"].append(bilgi["ad"])
+            else:
+                ozet["ayni"] += 1
+        if deneme:
+            transaction.set_rollback(True)
+    return ozet
 
 
 # --- Notlar ------------------------------------------------------------------

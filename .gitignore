@@ -11,7 +11,7 @@ node_modules/
 npm-debug.log*
 
 # takip terminali içe aktarma çıktısı: e-posta adresleri içerir
-takip-veri*.sql
+takip-veri*
 
 # ortam değişkenleri
 .env

@@ -92,6 +92,15 @@ export interface FirmaListesi {
   /** firma kimliği → not sayısı */
   notSayilari: Record<string, number>;
 }
+/** Excel toplu yüklemesinin özeti (deneme=true iken hiçbir şey kaydedilmemiştir) */
+export interface YuklemeOzeti {
+  toplam: number;
+  eklenen: string[];
+  guncellenen: string[];
+  ayni: number;
+}
+/** Firmanın Excel'den gelen, ekipçe düzenlenebilen bilgileri */
+export type FirmaBilgisi = Partial<Pick<Firma, "liste" | "ad" | "faaliyet" | "cozum_alani" | "eposta" | "kisi" | "sehir" | "web" | "ek_bilgi">>;
 export interface FirmaAkisi {
   notlar: FirmaNotu[];
   kayitNotlari: KayitNotu[];
@@ -123,13 +132,14 @@ async function csrfAnahtari(): Promise<string> {
 async function istek<T>(yontem: "GET" | "POST" | "PUT" | "PATCH" | "DELETE", yol: string, govde?: unknown): Promise<T> {
   const basliklar: Record<string, string> = { Accept: "application/json" };
   if (yontem !== "GET") {
-    basliklar["Content-Type"] = "application/json";
     basliklar["X-CSRFToken"] = await csrfAnahtari();
+    // Dosya yüklemede (FormData) tarayıcı kendi multipart başlığını koyar
+    if (!(govde instanceof FormData)) basliklar["Content-Type"] = "application/json";
   }
   const yanit = await fetch(API + yol, {
     method: yontem,
     headers: basliklar,
-    body: govde === undefined ? undefined : JSON.stringify(govde),
+    body: govde === undefined ? undefined : govde instanceof FormData ? govde : JSON.stringify(govde),
     credentials: "same-origin",
   });
   if (!yanit.ok) {
@@ -180,9 +190,19 @@ export const kayitNotuSil = (id: number) => istek<void>("DELETE", `/kayit-notlar
 
 export const firmaListesi = (etag?: string) => yokla<FirmaListesi>("/firmalar/", etag);
 export const firmaEkle = (veri: Partial<Firma>) => istek<Firma>("POST", "/firmalar/", veri);
-/** Takip alanları ve eşleştirme (kayit; null = ayır) */
-export const firmaGuncelle = (id: number, degisiklik: TakipDegisikligi & { kayit?: string | null }) =>
+/** Takip alanları, eşleştirme (kayit; null = ayır) ve/veya firma bilgileri */
+export const firmaGuncelle = (id: number, degisiklik: TakipDegisikligi & FirmaBilgisi & { kayit?: string | null }) =>
   istek<Firma>("PATCH", `/firmalar/${id}/`, degisiklik);
+/** Firmayı notlarıyla siler; kimin sildiği geçmişte kalır */
+export const firmaSil = (id: number) => istek<void>("DELETE", `/firmalar/${id}/`);
+/** Excel'den toplu yükleme. deneme=true: yalnızca ne olacağını söyler, kaydetmez. */
+export function firmaExcelYukle(dosya: File, deneme: boolean) {
+  const form = new FormData();
+  form.append("dosya", dosya);
+  return istek<YuklemeOzeti>("POST", `/firmalar/yukle/${deneme ? "?deneme=1" : ""}`, form);
+}
+/** Boş yükleme şablonu (.xlsx); giriş gerektirir, bağlantı olarak kullanılır */
+export const FIRMA_SABLONU_ADRESI = `${API}/firmalar/sablon/`;
 export const firmaAkisi = (id: number) => istek<FirmaAkisi>("GET", `/firmalar/${id}/akis/`);
 export const firmaNotuEkle = (id: number, metin: string) => istek<FirmaNotu>("POST", `/firmalar/${id}/notlar/`, { metin });
 export const firmaNotuSil = (id: number) => istek<void>("DELETE", `/firma-notlari/${id}/`);

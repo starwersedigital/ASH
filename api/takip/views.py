@@ -10,12 +10,13 @@ import json
 from functools import wraps
 
 from django.contrib.auth import get_user_model, login, logout
+from django.db import transaction
 from django.db.models import Count
 from django.http import HttpResponse, JsonResponse
 from django.views.decorators.csrf import ensure_csrf_cookie
 from django.views.decorators.http import require_http_methods
 
-from . import giris, services
+from . import excel, giris, services
 from .models import Firma, FirmaNotu, Gecmis, KayitNotu, KayitTakip
 from .services import GecersizVeri
 
@@ -246,13 +247,47 @@ def firmalar(request):
 
 
 @ekip_gerekli
-@require_http_methods(["PATCH"])
+@require_http_methods(["PATCH", "DELETE"])
 def firma_guncelle(request, firma_id):
+    """PATCH: takip alanları, eşleştirme (kayit) ve/veya firma bilgileri (ad, e-posta…). DELETE: sil."""
+    if request.method == "DELETE":
+        services.firma_sil(firma_id, _ben(request))
+        return HttpResponse(status=204)
     veri = _govde(request)
+    bilgi = services.firma_bilgileri(veri)
     degisiklik = services.takip_degisikligi(veri)
     if "kayit" in veri:
         degisiklik["kayit"] = services.kayit_kimligi(veri["kayit"]) if veri["kayit"] else None
-    return JsonResponse(firma_json(services.firma_guncelle(firma_id, degisiklik, _ben(request))))
+    with transaction.atomic():
+        if bilgi:
+            services.firma_bilgisi_guncelle(firma_id, bilgi, _ben(request))
+        f = services.firma_guncelle(firma_id, degisiklik, _ben(request)) if degisiklik else Firma.objects.get(pk=firma_id)
+    return JsonResponse(firma_json(f))
+
+
+EXCEL_SINIRI = 10 * 1024 * 1024
+
+
+@ekip_gerekli
+@require_http_methods(["POST"])
+def firma_excel_yukle(request):
+    """Toplu yükleme: multipart "dosya" (.xlsx). ?deneme=1 ile yalnızca özet döner, kaydetmez."""
+    dosya = request.FILES.get("dosya")
+    if dosya is None:
+        raise GecersizVeri("Excel dosyası seçin.")
+    if dosya.size > EXCEL_SINIRI:
+        raise GecersizVeri("Dosya en çok 10 MB olabilir.")
+    satirlar = excel.firmalari_oku(dosya.read())
+    ozet = services.firmalari_ice_aktar(satirlar, _ben(request), deneme=request.GET.get("deneme") == "1")
+    return JsonResponse(ozet)
+
+
+@ekip_gerekli
+@require_http_methods(["GET"])
+def firma_sablonu(request):
+    yanit = HttpResponse(excel.sablon_uret(), content_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
+    yanit["Content-Disposition"] = 'attachment; filename="firma-yukleme-sablonu.xlsx"'
+    return yanit
 
 
 @ekip_gerekli

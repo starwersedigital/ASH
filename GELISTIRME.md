@@ -215,27 +215,36 @@ Yayın:
    ulaşır. Ekibin tamamı giriş yapacaksa **Authentication → SMTP Settings**'e kurumsal SMTP yazılır
    (alan adının e-postası Google Workspace'te: `smtp.gmail.com`, uygulama şifresiyle).
 
-## 9. Takip terminali
+## 9. Takip terminali ve ekip araçları
 
-`/takip` ekip içi bir araçtır: iletişim listesindeki firmalar (Sanayi Kuruluşları, COP31, TrueZero) ortak bir listede işaretlenir ve not alınır. Haritadan ayrıdır; sitenin geri kalanı statik kalır.
+`/takip` ekip içi bir araçtır: iletişim listesindeki firmalar (Sanayi Kuruluşları, COP31, TrueZero) ortak bir listede işaretlenir ve not alınır. Liste sayfaları, kurum sayfaları ve harita da giriş yapan ekip üyesine takip panelini gösterir. Sitenin herkese açık kısmı statik kalır.
 
-- **Veri statik siteye girmez.** Sayfa boş derlenir. Firma, e-posta ve notlar yalnızca giriş yapan ekip üyelerine Supabase'den gelir. Erişim kuralları `supabase/takip-sema.sql`'deki RLS politikalarındadır: yalnızca `ekip` tablosundaki e-postalar okuyup yazabilir.
-- **Giriş:** e-postaya gelen tek kullanımlık bağlantı (Supabase magic link). Parola yoktur.
-- **Ortak çalışma:** durum, sorumlu ve not değişiklikleri Supabase Realtime ile açık olan diğer ekranlara anında yansır. Her güncellemede `guncelleyen` ve `guncellendi` tetikleyiciyle yazılır.
-- **Durumlar:** İletişime geçilecek → Mail atıldı → Dönüş oldu → Görüşüldü, ya da İlgilenmiyor. Excel'deki "Mail Atıldı Mı / Dönüş Oldu Mu" sütunları ilk aktarımda bu durumlara çevrilir.
-- **Liste sayfalarında takip:** Kurumlar, kategori sayfaları ve Akademisyenler'de giriş yapmış ekip üyesi her satırda durumu değiştirir, kaydı üstlenir ve not alır; listenin üstündeki "Takip" çipleriyle duruma göre süzer. Veri `kayit_takip` ve `kayit_notlari` tablolarında, kaydın kalıcı kimliğiyle (`aktor:<id>`, `akademisyen:<id>`) tutulur. Ziyaretçi bu paneli görmez ve Supabase kodunu indirmez: `EkipPaneli.astro` yalnızca küçük bir yükleyici (`scripts/ekip-yukle.ts`) içerir, paneli (`scripts/ekip-panel.ts`) tarayıcıda oturum varsa yükler. Giriş `/takip` sayfasından yapılır, oturum diğer sayfalarda da geçerlidir. Yeni bir listeye eklemek için satıra `data-ekip-kayit` (kimlik `content.ts`'teki `takipKimligi()` ile), `data-ekip-ad` ve boş bir `[data-ekip-alan]`, sayfaya `<EkipPaneli />` konur. Ortak veri (yükleme, canlı güncelleme, notlar ve geçmişin birleştirilmesi) `scripts/ekip-veri.ts`'tedir.
-- **Sonraki adım ve hatırlatma:** Her kayda "ne yapılacak, ne zaman" yazılır. Tarihi geçen, bugün olan ve 7 gün içindeki işler "Hatırlatma" çipleriyle süzülür (görüşülen ve ilgilenmeyenler hatırlatılmaz). Hesap `scripts/ekip.ts`'teki `hatirlatma()`'dadır.
-- **Etiketler:** Ekip her kayda ve firmaya serbest etiket ekler (`cop31`, `truezero`, `yatirimci`…). Etiketler küçük harf ve boşluksuz tutulur (`etiketDuzelt`). Yeni etiket için kod ya da şema değişmez: süzme çipleri kullanılan etiketlerden tarayıcıda üretilir.
-- **Excel ↔ site eşleştirmesi:** `/takip`'te bir firma sitedeki kayda bağlanır (`firmalar.kayit`). Ad benzerliğinden öneri çıkar (`lib/ad-eslestirme.ts`), ekip tıklayarak onaylar ya da arayıp seçer. Bağlı firma ile site kaydı durum, sorumlu, sonraki adım ve etiketleri ortak tutar; bu eşitlemeyi veritabanındaki tetikleyiciler yapar (`firmadan_kayda`, `kayittan_firmaya`). Notlar ayrı tablolarda kalır, iki ekranda da birlikte gösterilir.
-- **Geçmiş:** Durum, sorumlu, sonraki adım, etiket ve eşleşme değişiklikleri `takip_gecmisi`'ne tetikleyiciyle yazılır (kim, ne zaman, eski → yeni). Ayrıntı penceresinde ve kurum sayfasında notlarla tek akışta görünür.
-- **Kurum sayfası ve harita:** Kurum sayfasında ekip üyesi satır panelini ve notlarla geçmişin tamamını görür. Haritada "Takip görünümü" açılınca düğümler kategori yerine iletişim durumunun rengini alır (`scripts/ekip-harita.ts`).
-- **CSV:** Liste sayfalarında "Görünenleri CSV indir", o anki süzmeyle (şehir, kategori, durum, etiket…) görünen kayıtları notlarıyla indirir.
-- **Şehir seçimi:** Listelerdeki Ankara / İstanbul / Türkiye çipleri (`SehirCipleri`) ve haritadaki şehir sekmeleri seçimi tarayıcıda hatırlar; diğer liste sayfaları da aynı şehirle açılır. Kategori, alan, üniversite ve tür çipleri şehre bağlıdır, sayıları seçili şehre göre değişir.
+**Mimari:** Django API (`api/`, 1. bölümdeki plan). Önyüz yalnızca `src/scripts/api.ts` üzerinden konuşur; uç noktalar `api/takip/urls.py`, iş kuralları `api/takip/services.py`'dedir. Veri sunucudaki PostgreSQL'dedir.
 
-### Kurulum (bir kez)
+- **Veri statik siteye girmez.** Sayfalar boş derlenir; firma, e-posta ve notlar yalnızca giriş yapmış ekip üyesine API'den gelir. Her uç nokta oturum ister (`ekip_gerekli`), yazan istekler CSRF korumalıdır.
+- **Ekip:** etkin Django kullanıcıları. Ekleme ve çıkarma: `python manage.py ekip_ekle ad@ornek.com --ad "Ad Soyad"` (çıkarmak için `--cikar`; geçmiş korunur). `--yonetici` yönetim paneline (`/api/admin/`) erişim verir.
+- **Giriş:** e-postaya gelen bağlantı (parola yok; 30 dakika geçerli, tek kullanımlık; `api/takip/giris.py`). Bağlantı `/takip/?giris=…` sayfasını açar, giriş oradan tamamlanır: e-posta servislerinin güvenlik taraması bağlantıyı önceden açsa da anahtar harcanmaz. Ekipte olmayan e-postaya da aynı yanıt verilir. Oturum 30 gün açık kalır; Django tarayıcıya `harita_ekip` ipucu çerezi bırakır, ziyaretçi ekip kodunu hiç indirmez (`scripts/ekip-yukle.ts`).
+- **Ortak çalışma:** açık ekranlar 15 saniyede bir sorar; veri değişmediyse sunucu boş 304 döner (ETag). Kaydedince hemen yenilenir.
+- **Durumlar:** İletişime geçilecek → Mail atıldı → Dönüş oldu → Görüşüldü, ya da İlgilenmiyor. Excel'deki "Mail Atıldı Mı / Dönüş Oldu Mu" sütunları ilk yüklemede bu durumlara çevrilir.
+- **Liste sayfalarında takip:** Kurumlar, kategori sayfaları ve Akademisyenler'de ekip üyesi her satırda durumu değiştirir, kaydı üstlenir, not alır ve "Takip / Sorumlu / Hatırlatma / Etiket" çipleriyle süzer. Veri kaydın kalıcı kimliğiyle (`aktor:<id>`, `akademisyen:<id>`) tutulur. Yeni bir listeye eklemek için satıra `data-ekip-kayit` (kimlik `content.ts`'teki `takipKimligi()` ile), `data-ekip-ad` ve boş bir `[data-ekip-alan]`, sayfaya `<EkipPaneli />` konur. Ortak veri `scripts/ekip-veri.ts`'tedir.
+- **Sonraki adım ve hatırlatma:** Her kayda "ne yapılacak, ne zaman" yazılır. Tarihi geçen, bugün olan ve 7 gün içindeki işler süzülür (görüşülen ve ilgilenmeyenler hatırlatılmaz; `scripts/ekip.ts` → `hatirlatma()`).
+- **Etiketler:** serbest (`cop31`, `truezero`, `yatirimci`…), küçük harf ve boşluksuz. Yeni etiket için kod ya da şema değişmez: süzme çipleri kullanılan etiketlerden üretilir.
+- **Excel ↔ site eşleştirmesi:** `/takip`'te bir firma sitedeki kayda bağlanır (`Firma.kayit`). Ad benzerliğinden öneri çıkar (`lib/ad-eslestirme.ts`), ekip onaylar ya da arayıp seçer. Bağlı firma ile site kaydı durum, sorumlu, sonraki adım ve etiketleri ortak tutar (eşitleme `services.py`'de, tek transaction). Notlar ayrı kalır, iki ekranda birlikte görünür.
+- **Geçmiş:** durum, sorumlu, sonraki adım, etiket, eşleşme değişiklikleri ve silinen firmalar `Gecmis`'e yazılır (kim, ne zaman, eski → yeni); ayrıntı penceresinde ve kurum sayfasında notlarla tek akışta görünür.
+- **Veri girişi:** `/takip`'te firma tek tek eklenir, ayrıntı penceresinde bilgileri (ad, liste, e-posta, kişi, şehir…) düzenlenir ya da silinir (onaylı; notlarıyla birlikte silinir, kimin sildiği geçmişte kalır).
+- **Excel'den toplu yükleme:** `/takip` → "Excel yükle". Önce önizleme gösterilir (kaç firma eklenecek / güncellenecek), onaylanınca kaydedilir. Tanınan biçimler (`api/takip/excel.py`): "Şablon indir" ile alınan tek sayfalık şablon ve 3 sayfalı iletişim Excel'i (Sanayi / COP31 / TrueZero). Yeniden yüklemek güvenlidir: yeni firmalar eklenir, var olanların yalnızca dolu gelen bilgileri güncellenir ve yeni etiketleri eklenir; ekibin girdiği durum, sorumlu, sonraki adım ve notlara dokunulmaz. Aynı iş sunucuda komutla da yapılır: `python manage.py firmalari_yukle iletisim.xlsx --deneme`.
+- **Kurum sayfası ve harita:** kurum sayfasında satır paneli ve notlarla geçmişin tamamı; haritada "Takip görünümü" düğümleri iletişim durumunun rengine boyar (`scripts/ekip-harita.ts`).
+- **CSV:** liste sayfalarında "Görünenleri CSV indir" ve `/takip`'te "CSV indir", o anki süzmeyle görünenleri indirir.
+- **Şehir seçimi:** listelerdeki şehir çipleri (`SehirCipleri`, liste `lib/bolgeler.ts`) ve haritadaki şehir sekmeleri seçimi tarayıcıda hatırlar; diğer liste sayfaları da aynı şehirle açılır.
 
-1. Supabase'de proje açın. **SQL Editor**'da `supabase/takip-sema.sql`'i çalıştırın. Dosya yeniden çalıştırılabilir; şemaya yeni tablo eklendiğinde (ör. `kayit_takip`) tamamını tekrar çalıştırmak yeterlidir, var olan veri korunur.
-2. Aynı yerde ekip e-postalarını ekleyin: `insert into public.ekip (eposta, ad) values ('ad.soyad@ornek.com', 'Ad Soyad');`
-3. **Authentication → URL Configuration**'da Site URL'yi ve Redirect URL'lere sitenin `/takip/` adresini (yerelde `http://localhost:4321/takip/`) ekleyin.
-4. Excel'i aktarın: `node scripts/takip-ice-aktar.mjs "<Excel yolu>" ~/takip-veri.sql`. Çıkan dosyayı SQL Editor'da çalıştırın, sonra silin (e-posta içerir; proje içinde `takip-veri*.sql` git'e girmez). Yeniden aktarmak güvenlidir: ekibin girdiği durum, sorumlu ve notlar korunur.
-5. **Project Settings → API**'deki Project URL ve `anon` anahtarını yerelde `.env`'e (`.env.example`'a bakın). Altun VDS'e gönderilen `dist/` yerelde bu `.env` ile derlenir (8. bölüm). `service_role` anahtarı hiçbir yere yazılmaz.
+### Yerelde çalıştırma
+
+```sh
+cd api && python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+.venv/bin/python manage.py migrate
+.venv/bin/python manage.py ekip_ekle siz@ornek.com --ad "Ad Soyad"
+.venv/bin/python manage.py runserver          # 127.0.0.1:8000
+.venv/bin/python manage.py test takip         # testler
+```
+
+Başka bir terminalde `npm run dev`: Astro `/api/` isteklerini Django'ya iletir. Yerelde e-postalar gönderilmez, giriş bağlantısı Django'nun konsoluna yazılır.

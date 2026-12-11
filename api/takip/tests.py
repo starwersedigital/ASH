@@ -208,3 +208,125 @@ class TakipTesti(TestCase):
         self.assertEqual(veri["firmalar"], [{"id": f.pk, "liste": "sanayi", "ad": "ABC Enerji", "kayit": "aktor:abc"}])
         self.assertEqual(len(veri["firmaNotlari"]), 1)
         self.assertEqual([u["eposta"] for u in veri["uyeler"]], ["arkadas@ornek.com", "ben@ornek.com"])
+
+
+def _excel(sayfalar: dict[str, list[list]]) -> bytes:
+    """Test için .xlsx: {"Sayfa adı": [[hücreler], …]}"""
+    import io
+
+    from openpyxl import Workbook
+
+    kitap = Workbook()
+    kitap.remove(kitap.active)
+    for ad, satirlar in sayfalar.items():
+        sayfa = kitap.create_sheet(ad)
+        for s in satirlar:
+            sayfa.append(s)
+    cikti = io.BytesIO()
+    kitap.save(cikti)
+    return cikti.getvalue()
+
+
+class VeriGirisiTesti(TestCase):
+    def setUp(self):
+        self.ben = get_user_model().objects.create(username="ben@ornek.com")
+        self.client.force_login(self.ben)
+
+    def _yukle(self, icerik: bytes, deneme=False):
+        from django.core.files.uploadedfile import SimpleUploadedFile
+
+        dosya = SimpleUploadedFile("liste.xlsx", icerik)
+        return self.client.post("/api/firmalar/yukle/" + ("?deneme=1" if deneme else ""), {"dosya": dosya})
+
+    def _uc_sayfali(self):
+        return _excel(
+            {
+                "Sanayi Kuruluşları": [
+                    ["No", "Firma", "Faaliyet", "E-posta", "Mail", "Dönüş", "Ek"],
+                    [1, "ABC Enerji", "Güneş", "info@abc.com (web sitesi)", True, False, "not"],
+                ],
+                "COP31'e katılanlar": [
+                    ["No", "Firma", "Faaliyet", "", "", "Mail", "Dönüş", "Bilgi"],
+                    [1, "Yeşil Ltd", "Atık", "", "", True, True, "Çözüm alanı: Döngüsel | Web: yesil.com"],
+                ],
+                "TrueZero": [
+                    ["Firma", "Açıklama", "İletişim", "", "Mail", "Dönüş", "Bilgi"],
+                    ["Karbon AŞ", "Ölçüm", "ali@karbon.com (Ali Veli, CEO)", "", False, False, "Başvuru durumu: Kabul | İzmir, Turkey | Web: karbon.io"],
+                ],
+            }
+        )
+
+    def test_uc_sayfali_excel_onizleme_ve_yukleme(self):
+        onizleme = self._yukle(self._uc_sayfali(), deneme=True).json()
+        self.assertEqual((onizleme["toplam"], len(onizleme["eklenen"])), (3, 3))
+        self.assertFalse(Firma.objects.exists())  # deneme kaydetmez
+        self.assertEqual(self._yukle(self._uc_sayfali()).status_code, 200)
+        abc = Firma.objects.get(ad="ABC Enerji")
+        self.assertEqual((abc.liste, abc.eposta, abc.durum, abc.ek_bilgi), ("sanayi", "info@abc.com", "mail_atildi", "not · Kaynak: web sitesi"))
+        yesil = Firma.objects.get(ad="Yeşil Ltd")
+        self.assertEqual((yesil.durum, yesil.cozum_alani, yesil.web), ("donus_oldu", "Döngüsel", "yesil.com"))
+        karbon = Firma.objects.get(ad="Karbon AŞ")
+        self.assertEqual((karbon.kisi, karbon.sehir, karbon.web), ("Ali Veli, CEO", "İzmir", "karbon.io"))
+
+    def test_tekrar_yukleme_ekibin_girdigini_korur(self):
+        self._yukle(self._uc_sayfali())
+        abc = Firma.objects.get(ad="ABC Enerji")
+        json_istek(self.client, "patch", f"/api/firmalar/{abc.pk}/", {"durum": "gorusuldu", "sorumlu": "ben@ornek.com"})
+        ozet = self._yukle(self._uc_sayfali()).json()
+        self.assertEqual((len(ozet["eklenen"]), len(ozet["guncellenen"]), ozet["ayni"]), (0, 0, 3))
+        abc.refresh_from_db()
+        self.assertEqual((abc.durum, abc.sorumlu), ("gorusuldu", "ben@ornek.com"))
+
+    def test_sablon_indir_ve_sablonla_yukle(self):
+        yanit = self.client.get("/api/firmalar/sablon/")
+        self.assertEqual(yanit.status_code, 200)
+        self.assertIn("firma-yukleme-sablonu.xlsx", yanit["Content-Disposition"])
+        icerik = _excel(
+            {
+                "Firmalar": [
+                    ["Liste", "Firma", "Faaliyet", "Çözüm alanı", "E-posta", "Kişi", "Şehir", "Web", "Ek bilgi", "Etiketler"],
+                    ["COP31'e katılanlar", "Yeni Firma", "Hidrojen", "", "a@b.com", "", "Ankara", "", "", "yatirimci, cop32"],
+                    ["sanayi", "Diğer", "", "", "", "", "", "", "", ""],
+                ]
+            }
+        )
+        ozet = self._yukle(icerik).json()
+        self.assertEqual(len(ozet["eklenen"]), 2)
+        self.assertEqual(Firma.objects.get(ad="Yeni Firma").etiketler, ["cop32", "yatirimci"])
+
+    def test_sablonda_yeni_etiket_bagli_kayda_yansir(self):
+        f = Firma.objects.create(liste="cop31", ad="Yeni Firma")
+        json_istek(self.client, "patch", f"/api/firmalar/{f.pk}/", {"kayit": "aktor:yeni"})
+        icerik = _excel({"Firmalar": [["Liste", "Firma", "Etiketler"], ["cop31", "Yeni Firma", "truezero"]]})
+        self.assertEqual(self._yukle(icerik).json()["guncellenen"], ["Yeni Firma"])
+        self.assertEqual(KayitTakip.objects.get(pk="aktor:yeni").etiketler, ["truezero"])
+
+    def test_tanınmayan_dosya(self):
+        self.assertEqual(self._yukle(b"excel degil").status_code, 400)
+        bos = self._yukle(_excel({"Başka": [["x"]]}))
+        self.assertEqual(bos.status_code, 400)
+        self.assertIn("firma bulunamadı", bos.json()["hata"])
+        hatali = self._yukle(_excel({"Firmalar": [["Liste", "Firma"], ["bilinmeyen", "X"]]}))
+        self.assertIn("tanınmadı", hatali.json()["hata"])
+
+    def test_bilgi_duzenleme_ve_ayni_ad(self):
+        a = Firma.objects.create(liste="sanayi", ad="A")
+        Firma.objects.create(liste="sanayi", ad="B")
+        yanit = json_istek(self.client, "patch", f"/api/firmalar/{a.pk}/", {"eposta": " yeni@a.com ", "sehir": "", "durum": "mail_atildi"})
+        self.assertEqual((yanit.json()["eposta"], yanit.json()["sehir"], yanit.json()["durum"]), ("yeni@a.com", None, "mail_atildi"))
+        self.assertEqual(json_istek(self.client, "patch", f"/api/firmalar/{a.pk}/", {"ad": "B"}).status_code, 400)
+        self.assertEqual(json_istek(self.client, "patch", f"/api/firmalar/{a.pk}/", {"ad": " "}).status_code, 400)
+
+    def test_silme_gecmise_yazilir(self):
+        f = Firma.objects.create(liste="cop31", ad="Silinecek")
+        FirmaNotu.objects.create(firma=f, yazar="ben@ornek.com", metin="x")
+        self.assertEqual(self.client.delete(f"/api/firmalar/{f.pk}/").status_code, 204)
+        self.assertFalse(Firma.objects.exists())
+        self.assertFalse(FirmaNotu.objects.exists())
+        g = Gecmis.objects.get(kayit=f"firma:{f.pk}")
+        self.assertEqual((g.alan, g.kim), ("silindi", "ben@ornek.com"))
+        self.assertEqual(self.client.delete(f"/api/firmalar/{f.pk}/").status_code, 404)
+
+    def test_giris_yoksa_yuklenemez(self):
+        self.assertEqual(Client().post("/api/firmalar/yukle/").status_code, 401)
+        self.assertEqual(Client().get("/api/firmalar/sablon/").status_code, 401)
