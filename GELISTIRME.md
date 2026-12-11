@@ -28,7 +28,7 @@ Kod yazan herkes (Claude Code dahil) bu kurallara uyar. Bir kurala uyulamıyorsa
 - **Django yalnızca API'dir.** Kullanıcıya özel ya da veri yazan her iş Django'ya gider. Django HTML sayfa üretmez.
 - **Tek alan adı.** API aynı alan adının altında (`/api/`) çalışır. Böylece CORS sorunu çıkmaz ve oturum çerezi doğrudan çalışır.
 
-Geçici önizleme şimdilik GitHub Pages'te (`.github/workflows/pages.yml`). Asıl yayın Django ile birlikte Altun Hosting'e taşınır.
+Site Altun Hosting'de yayınlanır (`harita.netzerotekmer.com.tr`, bkz. 8. bölüm). GitHub deposu ([starwersedigital/ASH](https://github.com/starwersedigital/ASH)) yalnızca kodun kaydıdır; GitHub Pages önizlemesi kaldırıldı. Django geldiğinde aynı hostinge eklenir.
 
 ---
 
@@ -173,7 +173,7 @@ PR açmadan önce:
 | Favoriler | Yok | Django modeli `Favori(kullanici, aktor_slug)` | `api.ts` + favori butonu bileşeni |
 | Giriş / çıkış | Yok | Django oturumu (çerez + CSRF) | `api.ts` + menüde küçük bir bileşen |
 | Mail ve mail kayıtları | Yok | Django gönderir ve kaydeder | `api.ts` + form bileşeni |
-| Yayın | GitHub Pages (geçici) | Altun Hosting: `dist/` + Django uygulaması | `pages.yml` silinir, Altun için deploy eklenir |
+| Yayın | Altun Hosting: `dist/` (`npm run paket`) | Altun Hosting: `dist/` + Django uygulaması | Django için deploy eklenir |
 
 Veritabanına ilk yükleme `veri.json`'dan yapılır (`npm run build` → `veri-cikti/`): tabloları ve alan adları Django
 modellerine birebir karşılık gelecek şekilde tasarlandı (`src/lib/veri-paketi.ts`).
@@ -195,7 +195,7 @@ Kurallara henüz tam uymayan yerler. Bu dosyalara dokunulurken düzeltilir.
 Site statiktir: `dist/` klasörü olduğu gibi yüklenir, sunucuda Node ya da veritabanı gerekmez.
 
 1. `.env`'de `PUBLIC_SUPABASE_URL`, `PUBLIC_SUPABASE_ANON_KEY` ve alan adı belli olunca `SITE_URL=https://…` dolu olmalı.
-2. `npm run paket` → kontrol + derleme + `altun-yukleme.zip`.
+2. `npm run paket` → kontrol + derleme + `altun-yukleme.zip`. İç veri çıktıları (`dist/veri/`: sorun raporu, veri.json/md/xlsx) pakete girmez (WP-01 kararı); sitedeki genel Excel `dist/indir/` altındadır ve yayınlanır.
 3. cPanel → **Dosya Yöneticisi** → `public_html/` → zip'i yükleyip **Extract** edin. Gizli dosyalar (`.htaccess`) da açılmalıdır. Güncellemede eski dosyaların üzerine yazılır.
 4. SSL kurulunca `public/.htaccess`'teki HTTPS yönlendirmesini açıp paketi yeniden yükleyin.
 5. Supabase → **Authentication → URL Configuration**: **Site URL** = yayın adresi, **Redirect URLs**'e `https://<alan adı>/takip/` eklenir.

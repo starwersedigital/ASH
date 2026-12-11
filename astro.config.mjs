@@ -3,9 +3,8 @@ import { defineConfig } from "astro/config";
 import { loadEnv } from "vite";
 
 // Statik çıktı (Astro varsayılanı): dist/ klasörü Altun Hosting'e olduğu gibi yüklenir.
-// Geçici önizleme GitHub Pages'te alt klasörde yayınlanır; yol ve adres
-// .github/workflows/pages.yml'den ortam değişkeni olarak gelir. Yerelde ve
-// Altun Hosting'de ikisi de boş kalır, site kökte çalışır.
+// Site alt klasörde yayınlanacaksa BASE_PATH ortam değişkeniyle verilir. Yerelde ve
+// Altun Hosting'de boş kalır, site kökte çalışır.
 const base = process.env.BASE_PATH || "/";
 // Yayın adresi: ortam değişkeni ya da .env'deki SITE_URL (Altun için .env'e yazılır, bkz. GELISTIRME.md)
 const env = loadEnv(process.env.NODE_ENV ?? "production", process.cwd(), "");
