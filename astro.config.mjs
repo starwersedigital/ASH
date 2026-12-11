@@ -34,10 +34,17 @@ export default defineConfig({
   base,
   trailingSlash: "ignore",
   build: {
-    // /tekmerler/ → /tekmerler/index.html; paylaşımlı hostingde en sorunsuz biçim
+    // /tekmerler/ → /tekmerler/index.html; nginx try_files ile doğrudan sunar
     format: "directory",
   },
   markdown: {
     rehypePlugins: [kokBaglantilariniTasi(base)],
+  },
+  vite: {
+    server: {
+      // Yerelde ekip araçları: /api/ istekleri Django'ya (cd api && .venv/bin/python manage.py runserver).
+      // Yayında aynı işi nginx yapar (deploy/nginx/).
+      proxy: { "/api": { target: "http://127.0.0.1:8000", changeOrigin: false } },
+    },
   },
 });

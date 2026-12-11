@@ -1,20 +1,20 @@
 ---
 // Takip terminali: ekip, iletişim listesindeki firmaları ortak bir listede işaretler ve not alır.
 // Sayfa statik olarak boş gelir; firma ve e-posta verisi yalnızca giriş yapan ekip üyelerine
-// Supabase'den yüklenir (şema ve erişim kuralları: supabase/takip-sema.sql).
+// Django API'den yüklenir (src/scripts/api.ts → api/takip/). Giriş e-postayla gelen bağlantıyladır;
+// bağlantı bu sayfayı ?giris=<anahtar> ile açar, giriş buradan tamamlanır (api/takip/giris.py).
 // Firmalar sitedeki kayıtlarla eşleştirilebilir; eşleşenler durumu ortak tutar. Eşleştirme listesi
 // (yalnızca herkese açık ad ve adresler) derlemede sayfaya gömülür.
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { HATIRLATMALAR } from "../scripts/ekip";
 import { getTakipKayitlari } from "../lib/content";
 
-const ayarliMi = Boolean(import.meta.env.PUBLIC_SUPABASE_URL && import.meta.env.PUBLIC_SUPABASE_ANON_KEY);
 const siteKayitlari = await getTakipKayitlari("tr");
 const siteKayitlariJson = JSON.stringify(siteKayitlari).replace(/</g, "\\u003c");
 ---
 
 <BaseLayout title="Takip terminali" description="Ekip içi iletişim takibi." tekDil noindex>
-  <section class="takip" data-ayarli={ayarliMi ? "1" : "0"}>
+  <section class="takip">
     <header class="ust">
       <div>
         <p class="ust-etiket">EKİP İÇİ</p>
@@ -26,14 +26,7 @@ const siteKayitlariJson = JSON.stringify(siteKayitlari).replace(/</g, "\\u003c")
       </div>
     </header>
 
-    {
-      !ayarliMi && (
-        <p class="uyari">
-          Supabase bağlantısı tanımlı değil. <code>PUBLIC_SUPABASE_URL</code> ve <code>PUBLIC_SUPABASE_ANON_KEY</code> ortam
-          değişkenlerini tanımlayıp siteyi yeniden derleyin (bkz. GELISTIRME.md → Takip terminali).
-        </p>
-      )
-    }
+    <p class="baglanti-yok uyari" hidden>Sunucuya ulaşılamadı. Biraz sonra sayfayı yenileyin.</p>
 
     <form class="giris" hidden>
       <label for="giris-eposta">Ekip e-postanız</label>
@@ -43,8 +36,6 @@ const siteKayitlariJson = JSON.stringify(siteKayitlari).replace(/</g, "\\u003c")
       </div>
       <p class="durum-mesaji" aria-live="polite"></p>
     </form>
-
-    <p class="erisim-yok uyari" hidden>Bu e-posta ekip listesinde değil. Yöneticinizden eklenmesini isteyin.</p>
 
     <div class="pano" hidden>
       <div class="ozet" role="group" aria-label="Duruma göre filtrele"></div>
@@ -141,7 +132,8 @@ const siteKayitlariJson = JSON.stringify(siteKayitlari).replace(/</g, "\\u003c")
 </BaseLayout>
 
 <script>
-  import type { Session } from "@supabase/supabase-js";
+  import * as api from "../scripts/api";
+  import type { Firma } from "../scripts/api";
   import {
     alanAdi,
     alanDegeri,
@@ -153,57 +145,11 @@ const siteKayitlariJson = JSON.stringify(siteKayitlari).replace(/</g, "\\u003c")
     hatirlatma,
     kacis,
     kisaAd,
-    supabaseIstemcisi,
     tarih,
     type Durum,
   } from "../scripts/ekip";
   import { adaylariHazirla, eslesmeOner } from "../lib/ad-eslestirme";
   import type { TakipKaydi } from "../lib/content";
-
-  interface Firma {
-    id: number;
-    liste: "sanayi" | "cop31" | "truezero";
-    ad: string;
-    faaliyet: string | null;
-    cozum_alani: string | null;
-    eposta: string | null;
-    kisi: string | null;
-    sehir: string | null;
-    web: string | null;
-    ek_bilgi: string | null;
-    durum: Durum;
-    sorumlu: string | null;
-    sonraki_adim: string | null;
-    sonraki_tarih: string | null;
-    etiketler: string[];
-    /** Eşleştiği site kaydı ("aktor:<id>") */
-    kayit: string | null;
-    guncelleyen: string | null;
-    guncellendi: string;
-  }
-  interface Not {
-    id: number;
-    firma_id: number;
-    yazar: string;
-    metin: string;
-    olusturuldu: string;
-  }
-  interface KayitNotu {
-    id: number;
-    kayit: string;
-    yazar: string;
-    metin: string;
-    olusturuldu: string;
-  }
-  interface GecmisKaydi {
-    id: number;
-    kayit: string;
-    alan: string;
-    eski: string | null;
-    yeni: string | null;
-    kim: string | null;
-    zaman: string;
-  }
 
   const LISTELER: Record<Firma["liste"], string> = { sanayi: "Sanayi", cop31: "COP31", truezero: "TrueZero" };
 
@@ -224,10 +170,7 @@ const siteKayitlariJson = JSON.stringify(siteKayitlari).replace(/</g, "\\u003c")
     return oneriler.get(f.ad);
   };
 
-  const istemci = supabaseIstemcisi();
-
-  if (istemci) {
-    const sb = istemci;
+  {
     let firmalar: Firma[] = [];
     let notSayilari = new Map<number, number>();
     let benimEpostam = "";
@@ -235,39 +178,33 @@ const siteKayitlariJson = JSON.stringify(siteKayitlari).replace(/</g, "\\u003c")
     let acikFirma: number | null = null;
     /** "Ara…" ile eşleştirme kutusu açık olan firma */
     let eslestirilen: number | null = null;
+    let etag: string | undefined;
 
     const goster = (sec: string, acik: boolean) => ($(sec).hidden = !acik);
 
-    async function oturumuIsle(oturum: Session | null) {
-      benimEpostam = oturum?.user.email?.toLowerCase() ?? "";
-      goster(".giris", !oturum);
-      goster(".oturum", Boolean(oturum));
+    /** Giriş yoksa ya da ekipte değilse `ben` boş/ekipte=false: giriş formu görünür */
+    async function oturumuIsle(ben: api.Ben | undefined) {
+      const ekipte = Boolean(ben?.ekipte);
+      benimEpostam = ekipte ? (ben?.eposta ?? "") : "";
+      goster(".giris", !ekipte);
+      goster(".oturum", ekipte);
+      goster(".pano", ekipte);
       $(".kim").textContent = benimEpostam;
-      if (!oturum) {
-        goster(".pano", false);
-        goster(".erisim-yok", false);
-        return;
-      }
-      const { data: ekipte } = await sb.rpc("ekipte");
-      goster(".erisim-yok", !ekipte);
-      goster(".pano", Boolean(ekipte));
-      if (ekipte) await yukle();
+      if (ekipte) await yukle(true);
     }
 
-    async function notSayilariniYukle() {
-      const { data } = await sb.from("notlar").select("firma_id");
-      notSayilari = new Map();
-      for (const { firma_id } of (data ?? []) as Pick<Not, "firma_id">[]) notSayilari.set(firma_id, (notSayilari.get(firma_id) ?? 0) + 1);
-    }
-
-    async function yukle() {
-      const [f] = await Promise.all([sb.from("firmalar").select("*").order("liste").order("ad"), notSayilariniYukle()]);
-      if (f.error) return hata(f.error.message);
-      firmalar = f.data as Firma[];
+    /** Sunucudan son hali alır (değişmediyse veri gelmez); değiştiyse çizer ve true döner. */
+    async function yukle(zorla = false): Promise<boolean> {
+      const { veri, etag: yeniEtag } = await api.firmaListesi(zorla ? undefined : etag);
+      etag = yeniEtag;
+      if (!veri) return false;
+      firmalar = veri.firmalar;
+      notSayilari = new Map(Object.entries(veri.notSayilari).map(([id, n]) => [Number(id), n]));
       ciz();
+      return true;
     }
 
-    const hata = (m: string) => alert(`İşlem başarısız: ${m}`);
+    const hata = (e: unknown) => alert(`İşlem başarısız: ${e instanceof Error ? e.message : e}`);
 
     function suzulmus() {
       const liste = $<HTMLSelectElement>(".f-liste").value;
@@ -373,14 +310,17 @@ const siteKayitlariJson = JSON.stringify(siteKayitlari).replace(/</g, "\\u003c")
         .join("");
     }
 
-    async function guncelle(id: number, degisiklik: Partial<Firma>) {
-      const { data, error } = await sb.from("firmalar").update(degisiklik).eq("id", id).select().single();
-      if (error) return hata(error.message);
-      firmalar = firmalar.map((f) => (f.id === id ? (data as Firma) : f));
-      // Eşleştirme durumu site kaydından almış olabilir: aynı kayda bağlı diğer firmalar da değişir
-      if ("kayit" in degisiklik) await yukle();
-      else ciz();
-      if (acikFirma === id) await notlariCiz();
+    async function guncelle(id: number, degisiklik: Parameters<typeof api.firmaGuncelle>[1]) {
+      try {
+        const yeni = await api.firmaGuncelle(id, degisiklik);
+        firmalar = firmalar.map((f) => (f.id === id ? yeni : f));
+        ciz();
+        // Eşitleme aynı kayda bağlı diğer firmaları da değiştirmiş olabilir; geçmiş de yazıldı
+        await yukle();
+        if (acikFirma === id) await notlariCiz();
+      } catch (e) {
+        hata(e);
+      }
     }
 
     // --- Ayrıntı penceresi: sonraki adım, notlar ve geçmiş ---------------------
@@ -406,32 +346,31 @@ const siteKayitlariJson = JSON.stringify(siteKayitlari).replace(/</g, "\\u003c")
       if (acikFirma == null) return;
       const f = firmalar.find((x) => x.id === acikFirma);
       if (!f) return;
-      const anahtarlar = [`firma:${f.id}`, ...(f.kayit ? [f.kayit] : [])];
-      const [n, kn, g] = await Promise.all([
-        sb.from("notlar").select("*").eq("firma_id", f.id),
-        f.kayit ? sb.from("kayit_notlari").select("*").eq("kayit", f.kayit) : Promise.resolve({ data: [] as KayitNotu[], error: null }),
-        sb.from("takip_gecmisi").select("*").in("kayit", anahtarlar),
-      ]);
-      if (n.error) return hata(n.error.message);
+      let akis: api.FirmaAkisi;
+      try {
+        akis = await api.firmaAkisi(f.id);
+      } catch (e) {
+        return hata(e);
+      }
       type Oge = { zaman: string; html: string };
       const ogeler: Oge[] = [
-        ...((n.data ?? []) as Not[]).map((x) => ({
+        ...akis.notlar.map((x) => ({
           zaman: x.olusturuldu,
           html: `<li><p>${kacis(x.metin).replace(/\n/g, "<br>")}</p>
             <span class="alt">${kacis(x.yazar)} · ${tarih(x.olusturuldu)}${x.yazar === benimEpostam ? ` · <button type="button" class="not-sil" data-id="${x.id}">Sil</button>` : ""}</span></li>`,
         })),
-        ...((kn.data ?? []) as KayitNotu[]).map((x) => ({
+        ...akis.kayitNotlari.map((x) => ({
           zaman: x.olusturuldu,
           html: `<li><p>${kacis(x.metin).replace(/\n/g, "<br>")}</p>
             <span class="alt">${kacis(x.yazar)} · ${tarih(x.olusturuldu)} · <span class="kaynak">Site listesinden</span></span></li>`,
         })),
-        ...((g.data ?? []) as GecmisKaydi[]).map((x) => ({
+        ...akis.gecmis.map((x) => ({
           zaman: x.zaman,
           html: `<li class="degisiklik"><span class="alt">${kacis(x.kim ? kisaAd(x.kim) : "?")} · ${tarih(x.zaman)}${x.kayit === f.kayit ? ` · <span class="kaynak">Site listesinden</span>` : ""}</span>
             <b>${alanAdi(x.alan)}:</b> ${kacis(x.alan === "kayit" ? (siteKaydi.get(x.eski ?? "")?.ad ?? alanDegeri(x.alan, x.eski)) : alanDegeri(x.alan, x.eski))} →
             ${kacis(x.alan === "kayit" ? (siteKaydi.get(x.yeni ?? "")?.ad ?? alanDegeri(x.alan, x.yeni)) : alanDegeri(x.alan, x.yeni))}</li>`,
         })),
-      ].sort((a, b) => b.zaman.localeCompare(a.zaman));
+      ].sort((a, b) => Date.parse(b.zaman) - Date.parse(a.zaman));
       $(".not-listesi").innerHTML = ogeler.length ? ogeler.map((o) => o.html).join("") : `<li class="bos">Henüz not ya da değişiklik yok.</li>`;
     }
 
@@ -441,11 +380,18 @@ const siteKayitlariJson = JSON.stringify(siteKayitlari).replace(/</g, "\\u003c")
       const eposta = $<HTMLInputElement>("#giris-eposta").value.trim().toLowerCase();
       const mesaj = $(".durum-mesaji");
       mesaj.textContent = "Gönderiliyor…";
-      const { error } = await sb.auth.signInWithOtp({ email: eposta, options: { emailRedirectTo: location.href.split("#")[0] } });
-      mesaj.textContent = error ? `Gönderilemedi: ${error.message}` : "E-postanıza giriş bağlantısı gönderildi. Bağlantıya bu tarayıcıda tıklayın.";
+      try {
+        await api.girisBaglantisiIste(eposta);
+        mesaj.textContent =
+          "Bu e-posta ekip listesindeyse giriş bağlantısı gönderildi (30 dakika geçerli). Gelmezse yöneticinize ekipte olup olmadığınızı sorun.";
+      } catch (e) {
+        mesaj.textContent = `Gönderilemedi: ${e instanceof Error ? e.message : e}`;
+      }
     });
-    $(".cikis").addEventListener("click", () => sb.auth.signOut());
-    sb.auth.onAuthStateChange((_olay, oturum) => void oturumuIsle(oturum));
+    $(".cikis").addEventListener("click", async () => {
+      await api.cikis().catch(() => undefined);
+      await oturumuIsle(undefined);
+    });
 
     // Filtreler
     $(".ozet").addEventListener("click", (e) => {
@@ -524,21 +470,25 @@ const siteKayitlariJson = JSON.stringify(siteKayitlari).replace(/</g, "\\u003c")
       e.preventDefault();
       const alan = $<HTMLTextAreaElement>("#not-metin");
       if (acikFirma == null || !alan.value.trim()) return;
-      const { error } = await sb.from("notlar").insert({ firma_id: acikFirma, metin: alan.value.trim() });
-      if (error) return hata(error.message);
+      try {
+        await api.firmaNotuEkle(acikFirma, alan.value.trim());
+      } catch (err) {
+        return hata(err);
+      }
       alan.value = "";
-      notSayilari.set(acikFirma, (notSayilari.get(acikFirma) ?? 0) + 1);
       await notlariCiz();
-      ciz();
+      await yukle();
     });
     $(".not-listesi").addEventListener("click", async (e) => {
       const b = (e.target as Element).closest<HTMLButtonElement>(".not-sil");
       if (!b || acikFirma == null || !confirm("Not silinsin mi?")) return;
-      const { error } = await sb.from("notlar").delete().eq("id", Number(b.dataset.id));
-      if (error) return hata(error.message);
-      notSayilari.set(acikFirma, Math.max(0, (notSayilari.get(acikFirma) ?? 1) - 1));
+      try {
+        await api.firmaNotuSil(Number(b.dataset.id));
+      } catch (err) {
+        return hata(err);
+      }
       await notlariCiz();
-      ciz();
+      await yukle();
     });
     $(".not-paneli").addEventListener("close", () => (acikFirma = null));
 
@@ -548,8 +498,11 @@ const siteKayitlariJson = JSON.stringify(siteKayitlari).replace(/</g, "\\u003c")
       e.preventDefault();
       const form = e.target as HTMLFormElement;
       const v = Object.fromEntries([...new FormData(form)].map(([k, d]) => [k, String(d).trim() || null]));
-      const { error } = await sb.from("firmalar").insert(v);
-      if (error) return hata(error.message.includes("duplicate") ? "Bu listede aynı adla bir firma zaten var." : error.message);
+      try {
+        await api.firmaEkle(v);
+      } catch (err) {
+        return hata(err);
+      }
       form.reset();
       goster(".yeni", false);
       await yukle();
@@ -577,25 +530,33 @@ const siteKayitlariJson = JSON.stringify(siteKayitlari).replace(/</g, "\\u003c")
       );
     });
 
-    // Canlı güncelleme: ekipten biri değiştirince bu ekran da yenilenir
-    const acikseYenile = () => (acikFirma != null ? notlariCiz() : undefined);
-    sb.channel("takip")
-      .on("postgres_changes", { event: "*", schema: "public", table: "firmalar" }, (p) => {
-        if (p.eventType === "DELETE") firmalar = firmalar.filter((f) => f.id !== (p.old as Firma).id);
-        else {
-          const yeni = p.new as Firma;
-          firmalar = firmalar.some((f) => f.id === yeni.id) ? firmalar.map((f) => (f.id === yeni.id ? yeni : f)) : [...firmalar, yeni];
+    // Canlı güncelleme: ekipten biri değiştirince bu ekran da yenilenir (değişiklik yoksa sunucu veri göndermez)
+    api.yoklamaBaslat(async () => {
+      if ($(".pano").hidden) return;
+      if ((await yukle()) && acikFirma != null) await notlariCiz();
+    });
+
+    // Açılış: e-postadaki bağlantıyla gelindiyse girişi tamamla, değilse oturumu sor
+    (async () => {
+      const adres = new URL(location.href);
+      const anahtar = adres.searchParams.get("giris");
+      try {
+        if (anahtar) {
+          adres.searchParams.delete("giris");
+          history.replaceState(history.state, "", adres);
+          try {
+            return await oturumuIsle(await api.girisiDogrula(anahtar));
+          } catch (e) {
+            await oturumuIsle(undefined);
+            $(".durum-mesaji").textContent = e instanceof Error ? e.message : String(e);
+            return;
+          }
         }
-        if (!$(".pano").hidden) ciz();
-      })
-      .on("postgres_changes", { event: "*", schema: "public", table: "notlar" }, async () => {
-        await notSayilariniYukle();
-        if (!$(".pano").hidden) ciz();
-        await acikseYenile();
-      })
-      .on("postgres_changes", { event: "*", schema: "public", table: "kayit_notlari" }, acikseYenile)
-      .on("postgres_changes", { event: "INSERT", schema: "public", table: "takip_gecmisi" }, acikseYenile)
-      .subscribe();
+        await oturumuIsle(await api.ben());
+      } catch {
+        goster(".baglanti-yok", true);
+      }
+    })();
   }
 </script>
 

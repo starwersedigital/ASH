@@ -1,10 +1,7 @@
 /*
-  Ekip araçlarının ortak parçası: Supabase istemcisi ve takip durumları.
-  /takip sayfası ve liste sayfalarındaki ekip paneli (ekip-panel.ts) kullanır.
-  Bu modül supabase-js'i yükler; herkese açık sayfalarda yalnızca oturum varken
-  dinamik olarak içe aktarılır (ekip-yukle.ts).
+  Ekip araçlarının ortak parçası: takip durumları ve gösterim yardımcıları (saf, sunucuyla konuşmaz;
+  o iş api.ts'te). /takip sayfası, ekip paneli ve harita kullanır; EkipPaneli.astro da derlemede okur.
 */
-import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 
 export type Durum = "gecilecek" | "mail_atildi" | "donus_oldu" | "gorusuldu" | "ilgilenmiyor";
 
@@ -15,16 +12,6 @@ export const DURUMLAR: Record<Durum, string> = {
   gorusuldu: "Görüşüldü",
   ilgilenmiyor: "İlgilenmiyor",
 };
-
-let istemci: SupabaseClient | undefined;
-
-/** Ortam değişkenleri tanımlı değilse undefined döner. */
-export function supabaseIstemcisi(): SupabaseClient | undefined {
-  const url = import.meta.env.PUBLIC_SUPABASE_URL as string | undefined;
-  const anahtar = import.meta.env.PUBLIC_SUPABASE_ANON_KEY as string | undefined;
-  if (!url || !anahtar) return undefined;
-  return (istemci ??= createClient(url, anahtar));
-}
 
 export const kacis = (s: unknown) =>
   String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
