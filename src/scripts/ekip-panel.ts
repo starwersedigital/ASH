@@ -8,6 +8,7 @@
         [data-ekip-grup]                 (isteğe bağlı) CSV'deki kategori / üniversite
         [data-ekip-yol]                  (isteğe bağlı) kaydın site adresi (CSV)
       [data-ekip-alan]                   öğe içindeki boş alan; satır paneli buraya çizilir
+      [data-ekip-ozet]                   (isteğe bağlı) kapalı satırdaki özet: durum noktası, ekip etiketleri, geciken iş
       [data-ekip-akis]                   (isteğe bağlı) notlar ve geçmiş burada açık gösterilir (kurum sayfası)
     [data-ekip-filtre]                   süzme çipleri ve CSV düğmesi (EkipPaneli.astro), ekipteyse açılır
     [data-ekip-pencere]                  ayrıntı penceresi <dialog> (EkipPaneli.astro)
@@ -31,6 +32,7 @@ import {
   type Durum,
 } from "./ekip";
 import { EkipVerisi, LISTE_ADLARI, type AkisOgesi } from "./ekip-veri";
+import { searchKey } from "../lib/text";
 
 const ogeler = [...document.querySelectorAll<HTMLElement>("[data-ekip-kayit]")];
 const filtre = document.querySelector<HTMLElement>("[data-ekip-filtre]");
@@ -51,6 +53,23 @@ function facetleriYaz(oge: HTMLElement) {
   // "7 gün içinde" bugünü de kapsar
   oge.dataset.facetHatirlatma = h === "bugun" ? "bugun hafta" : (h ?? "");
   oge.dataset.facetEtiket = v.etiketler(kayit).join(" ");
+  // Ekip etiketleri aramada da bulunsun ("cop31" yazınca o etiketliler): sayfadaki arama metnine eklenir
+  oge.dataset.searchTemel ??= oge.dataset.search ?? "";
+  oge.dataset.search = searchKey(oge.dataset.searchTemel, v.etiketler(kayit), DURUMLAR[v.durum(kayit)]);
+}
+
+/** Kapalı satırdaki tek satırlık özet: durum noktası, ekip etiketleri, geciken/bugünkü iş */
+function ozetiCiz(oge: HTMLElement) {
+  const ozet = oge.querySelector<HTMLElement>("[data-ekip-ozet]");
+  if (!ozet) return;
+  const kayit = kayitOf(oge);
+  const t = v.takipBilgisi(kayit);
+  const durum = v.durum(kayit);
+  const h = hatirlatma(t?.sonraki_tarih, durum);
+  ozet.hidden = false;
+  ozet.innerHTML = `<i class="ekip-nokta" data-durum="${durum}" title="${kacis(DURUMLAR[durum])}"></i>${etiketlerHtml(v.etiketler(kayit))}${
+    h === "geciken" || h === "bugun" ? `<span class="ekip-sonraki h-${h}">${h === "geciken" ? "Gecikti" : "Bugün"}</span>` : ""
+  }`;
 }
 
 /** Etiket çip grubunu kullanılan etiketlere göre kurar: "Tümü" çipi kopyalanır (aynı stil ve yapı). */
@@ -89,6 +108,7 @@ function sonrakiHtml(kayit: string) {
 function ogeyiCiz(oge: HTMLElement) {
   const kayit = kayitOf(oge);
   facetleriYaz(oge);
+  ozetiCiz(oge);
   const alan = oge.querySelector<HTMLElement>("[data-ekip-alan]");
   if (alan) {
     const t = v.takipBilgisi(kayit);

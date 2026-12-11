@@ -50,6 +50,7 @@ export const tr = {
 
   filtre: {
     sehirFiltresi: "Şehir filtresi",
+    dahaFazla: "Daha fazla filtre",
     sehir: "Şehir",
     kategoriFiltresi: "Kategori filtresi",
     kategori: "Kategori",

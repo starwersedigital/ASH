@@ -401,7 +401,7 @@ export function kisaOzet(metin: string | undefined, uzunluk = 160): string | und
 }
 
 /**
- * Ekip takibindeki kalıcı kimlik ("aktor:<id>", "akademisyen:<id>"). Supabase'deki kayit_takip.kayit
+ * Ekip takibindeki kalıcı kimlik ("aktor:<id>", "akademisyen:<id>"). API'deki KayitTakip.kayit
  * ve firmalar.kayit bu değeri tutar; haritadaki düğüm kimliğiyle de aynıdır.
  */
 export const takipKimligi = (tur: "aktor" | "akademisyen", id: string) => `${tur}:${id}`;

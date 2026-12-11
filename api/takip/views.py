@@ -70,7 +70,7 @@ def _etag_ile(request, veri_fn):
     return yanit
 
 
-# --- JSON biçimleri (Supabase tablolarıyla aynı anahtarlar) -------------------
+# --- JSON biçimleri (önyüzdeki api.ts türleriyle aynı anahtarlar) -------------
 
 
 def _iso(d):

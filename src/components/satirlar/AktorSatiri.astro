@@ -1,5 +1,8 @@
 ---
 // Kategori listesindeki bir aktör satırı. Bir [data-filter-root] içindeki <ul> içinde kullanılır.
+// Kapalıyken tek satır: ad ve etiketler (daha çok kurum aynı anda görünsün). Tıklayınca açıklama, konum,
+// kişiler, alanlar, kaynak, kurum sayfası bağlantısı ve (ekip üyesinde) takip paneli açılır.
+// [data-ekip-ozet]: ekip üyesinde durum noktası ve ekip etiketleri tek satırda (scripts/ekip-panel.ts).
 import { render } from "astro:content";
 import { aktorAlanlari, aktorAramaMetni, aktorYolu, birincilAlanId, kategoriBasligi, takipKimligi, type Aktor, type Kategori } from "../../lib/content";
 import AlanBaglantilari from "../AlanBaglantilari.astro";
@@ -18,6 +21,7 @@ const dil = sayfaDili(Astro.url);
 const t = metinler(dil);
 const { Content } = await render(aktor);
 const alanlar = await aktorAlanlari(aktor, dil);
+const sayfaYolu = aktorYolu(kategori, aktor, dil);
 ---
 
 <li
@@ -30,44 +34,69 @@ const alanlar = await aktorAlanlari(aktor, dil);
   data-ekip-kayit={takipKimligi("aktor", aktor.id)}
   data-ekip-ad={d.ad}
   data-ekip-grup={kategoriBasligi(kategori)}
-  data-ekip-yol={aktorYolu(kategori, aktor, dil)}
+  data-ekip-yol={sayfaYolu}
 >
-  <div class="kimlik">
-    <a href={aktorYolu(kategori, aktor, dil)}>{d.ad}</a>
-    <span>{d.konum}</span>
-  </div>
-  <div class="icerik">
-    <div class="aciklama"><Content /></div>
-    {d.kisiler && <p class="ek"><b>{t.aktor.kisi}</b> {d.kisiler}</p>}
-    {d.surdurulebilirlik && <p class="ek"><b>{t.aktor.surdurulebilirlikSatir}</b> {d.surdurulebilirlik}</p>}
-    <div class="alt">
-      <AlanBaglantilari aktor={aktor} />
-      <Tags etiketler={d.etiketler} />
-      {d.kaynak && <ExternalLink href={d.kaynak} />}
+  <details>
+    <summary>
+      <span class="ad">{d.ad}</span>
+      <span class="ekip-ozet" data-ekip-ozet hidden></span>
+      <span class="etiketler"><Tags etiketler={d.etiketler} /></span>
+    </summary>
+    <div class="icerik">
+      <p class="konum">{d.konum}</p>
+      <div class="aciklama"><Content /></div>
+      {d.kisiler && <p class="ek"><b>{t.aktor.kisi}</b> {d.kisiler}</p>}
+      {d.surdurulebilirlik && <p class="ek"><b>{t.aktor.surdurulebilirlikSatir}</b> {d.surdurulebilirlik}</p>}
+      <div class="alt">
+        <AlanBaglantilari aktor={aktor} />
+        {d.kaynak && <ExternalLink href={d.kaynak} />}
+        <a class="sayfa" href={sayfaYolu}>{t.ortak.tumAyrintilar}</a>
+      </div>
+      <div data-ekip-alan hidden></div>
     </div>
-    <div data-ekip-alan hidden></div>
-  </div>
+  </details>
 </li>
 
 <style>
-  .aktor {
-    display: grid;
-    grid-template-columns: minmax(0, 240px) minmax(0, 1fr);
-    gap: 14px;
-    padding: 12px 0;
-    border-bottom: 1px solid var(--line);
-  }
+  .aktor { border-bottom: 1px solid var(--line); }
   .aktor:last-child { border-bottom: none; }
-  @media (max-width: 640px) { .aktor { grid-template-columns: 1fr; gap: 4px; } }
 
-  .kimlik a { font-size: 15px; font-weight: 700; display: block; line-height: 1.25; color: var(--ink); text-decoration: none; }
-  .kimlik a:hover { color: var(--accent); text-decoration: underline; }
-  .kimlik span { font-size: 13px; color: var(--muted); display: block; margin-top: 3px; }
+  summary {
+    display: flex;
+    align-items: center;
+    gap: 6px 12px;
+    padding: 9px 4px;
+    cursor: pointer;
+    list-style: none;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::before {
+    content: "";
+    flex: none;
+    width: 6px;
+    height: 6px;
+    border-right: 1.5px solid var(--muted);
+    border-bottom: 1.5px solid var(--muted);
+    transform: rotate(-45deg);
+    transition: transform .15s;
+  }
+  details[open] > summary::before { transform: rotate(45deg); }
+  summary:hover .ad { color: var(--accent); }
+  .ad { font-size: 15px; font-weight: 700; line-height: 1.25; color: var(--ink); }
+  .etiketler { margin-left: auto; }
+  .etiketler :global(.tags) { flex-wrap: nowrap; justify-content: flex-end; }
+  @media (max-width: 640px) {
+    summary { flex-wrap: wrap; }
+    .etiketler { margin-left: 18px; }
+    .etiketler :global(.tags) { flex-wrap: wrap; justify-content: flex-start; }
+  }
 
-  .icerik { font-size: 14px; line-height: 1.55; }
+  .icerik { padding: 0 4px 14px 22px; font-size: 14px; line-height: 1.55; }
+  .konum { margin: 0 0 6px; font-size: 13px; color: var(--muted); }
   .aciklama :global(p) { margin: 0; }
   .aciklama :global(p + p) { margin-top: 6px; }
   .ek { font-size: 13px; color: var(--muted); margin: 4px 0 0; }
   .ek b { color: var(--ink); }
-  .alt { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 6px; font-size: 12.5px; }
+  .alt { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 8px; font-size: 12.5px; }
+  .sayfa { font-weight: 600; }
 </style>

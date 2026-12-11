@@ -1,5 +1,6 @@
 ---
 // Tüm kurumlar tek listede: kategori çipleri ve arama. Kategorilerin kendi sayfaları [kategori]/'da.
+import DahaFazlaFiltre from "../../components/DahaFazlaFiltre.astro";
 import EkipPaneli from "../../components/EkipPaneli.astro";
 import FiltreCipleri from "../../components/FiltreCipleri.astro";
 import SehirCipleri from "../../components/SehirCipleri.astro";
@@ -51,14 +52,16 @@ const { baslik, ozet } = sayfa.data;
       }))}
     />
     {alanlar.length > 0 && (
-      <FiltreCipleri
-        etiket={t.filtre.alanFiltresi}
-        baslik={t.filtre.alan}
-        parametre="alan"
-        bagli="kategori"
-        tumuSayi={toplam}
-        secenekler={alanlar.map(({ alan, sayi }) => ({ deger: alan.id, ad: alan.data.ad, sayi }))}
-      />
+      <DahaFazlaFiltre>
+        <FiltreCipleri
+          etiket={t.filtre.alanFiltresi}
+          baslik={t.filtre.alan}
+          parametre="alan"
+          bagli="kategori"
+          tumuSayi={toplam}
+          secenekler={alanlar.map(({ alan, sayi }) => ({ deger: alan.id, ad: alan.data.ad, sayi }))}
+        />
+      </DahaFazlaFiltre>
     )}
 
     <EkipPaneli sayi={toplam} />

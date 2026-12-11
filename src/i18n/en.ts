@@ -50,6 +50,7 @@ export const en: Metinler = {
   },
 
   filtre: {
+    dahaFazla: "More filters",
     sehirFiltresi: "City filter",
     sehir: "City",
     kategoriFiltresi: "Category filter",

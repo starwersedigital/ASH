@@ -1,0 +1,26 @@
+---
+// Seyrek kullanılan çip gruplarını katlar: sayfanın üstü sadeleşir, "Daha fazla filtre" ile açılır.
+// İçindeki bir grupta seçim varsa (ör. adresten ?alan=hidrojen) list-filter.ts kutuyu açık getirir.
+import { metinler } from "../i18n";
+import { sayfaDili } from "../lib/yol";
+
+interface Props {
+  /** Varsayılan: "Daha fazla filtre" */
+  etiket?: string;
+}
+const { etiket = metinler(sayfaDili(Astro.url)).filtre.dahaFazla } = Astro.props;
+---
+
+<details class="daha-fazla">
+  <summary>{etiket}</summary>
+  <div class="icerik"><slot /></div>
+</details>
+
+<style>
+  .daha-fazla { margin: -6px 0 14px; }
+  summary { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; font: 500 12px var(--f-mono); color: var(--accent); list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::before { content: "+"; font-weight: 700; }
+  .daha-fazla[open] > summary::before { content: "−"; }
+  .icerik { margin-top: 10px; }
+</style>

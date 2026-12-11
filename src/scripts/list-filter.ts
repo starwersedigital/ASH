@@ -162,6 +162,8 @@ function setup(root: HTMLElement) {
   // Adresteki ya da geri tuşuyla korunmuş durumu uygula
   for (const g of cipGruplari) sec(g, adres.get(g.param) ?? (g.hatirla ? oku(g.param) : ""));
   apply();
+  // Seçimi olan grup katlanmış bir kutudaysa (DahaFazlaFiltre) kutuyu aç: seçim gözden kaçmasın
+  for (const g of cipGruplari) if (g.secili) g.facet.closest("details")?.setAttribute("open", "");
 }
 
 document.querySelectorAll<HTMLElement>("[data-filter-root]").forEach(setup);

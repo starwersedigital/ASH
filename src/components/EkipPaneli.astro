@@ -5,6 +5,7 @@
   yalnızca giriş yapmış ekip üyesinde açılır ve [data-ekip-kayit] öğeleri doldurulur (scripts/ekip-panel.ts).
   Ekip araçları yalnızca Türkçedir (bkz. /takip).
 */
+import DahaFazlaFiltre from "./DahaFazlaFiltre.astro";
 import FiltreCipleri from "./FiltreCipleri.astro";
 import { DURUMLAR, HATIRLATMALAR, type Durum, type Hatirlatma } from "../scripts/ekip";
 import { yol } from "../lib/yol";
@@ -29,22 +30,24 @@ const SORUMLU_SECENEKLERI = { ben: "Bana atananlar", yok: "Sorumlusu yok", diger
         tumuSayi={sayi}
         secenekler={(Object.keys(DURUMLAR) as Durum[]).map((d) => ({ deger: d, ad: DURUMLAR[d], sayi: 0 }))}
       />
-      <FiltreCipleri
-        etiket="Sorumluya göre"
-        baslik="Sorumlu"
-        parametre="sorumlu"
-        tumuSayi={sayi}
-        secenekler={Object.entries(SORUMLU_SECENEKLERI).map(([deger, ad]) => ({ deger, ad, sayi: 0 }))}
-      />
-      <FiltreCipleri
-        etiket="Sonraki adım tarihine göre"
-        baslik="Hatırlatma"
-        parametre="hatirlatma"
-        tumuSayi={sayi}
-        secenekler={(Object.keys(HATIRLATMALAR) as Hatirlatma[]).map((h) => ({ deger: h, ad: HATIRLATMALAR[h], sayi: 0 }))}
-      />
       {/* Etiket çipleri kullanılan etiketlerden tarayıcıda üretilir (scripts/ekip-panel.ts) */}
       <FiltreCipleri etiket="Etikete göre" baslik="Etiket" parametre="etiket" tumuSayi={sayi} secenekler={[]} />
+      <DahaFazlaFiltre>
+        <FiltreCipleri
+          etiket="Sorumluya göre"
+          baslik="Sorumlu"
+          parametre="sorumlu"
+          tumuSayi={sayi}
+          secenekler={Object.entries(SORUMLU_SECENEKLERI).map(([deger, ad]) => ({ deger, ad, sayi: 0 }))}
+        />
+        <FiltreCipleri
+          etiket="Sonraki adım tarihine göre"
+          baslik="Hatırlatma"
+          parametre="hatirlatma"
+          tumuSayi={sayi}
+          secenekler={(Object.keys(HATIRLATMALAR) as Hatirlatma[]).map((h) => ({ deger: h, ad: HATIRLATMALAR[h], sayi: 0 }))}
+        />
+      </DahaFazlaFiltre>
       <div class="ekip-araclar">
         <button type="button" data-ekip-csv>Görünenleri CSV indir</button>
         <a href={yol("/takip/", "tr")}>Takip terminali →</a>
@@ -134,6 +137,13 @@ const SORUMLU_SECENEKLERI = { ben: "Bana atananlar", yok: "Sorumlusu yok", diger
   :global(.ekip-excel) { font: 500 11px var(--f-mono); padding: 1px 6px; border-radius: var(--r-pill); border: 1px solid var(--line); }
   :global(.ekip-son-not) { flex-basis: 100%; margin: 0; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   :global(.ekip-son-not b) { color: var(--ink); }
+  /* Kapalı satırdaki özet (AktorSatiri → [data-ekip-ozet]) */
+  :global(.ekip-ozet) { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 12px; }
+  :global(.ekip-nokta) { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--line); }
+  :global(.ekip-nokta[data-durum="mail_atildi"]) { background: var(--warn); }
+  :global(.ekip-nokta[data-durum="donus_oldu"]) { background: var(--accent); }
+  :global(.ekip-nokta[data-durum="gorusuldu"]) { background: var(--ok); }
+  :global(.ekip-nokta[data-durum="ilgilenmiyor"]) { background: var(--muted); opacity: .4; }
   :global(.ekip-etiket) { font: 500 11px var(--f-mono); color: var(--accent); }
   :global(.ekip-kaynak) { font: 500 11px var(--f-mono); color: var(--accent); }
 
