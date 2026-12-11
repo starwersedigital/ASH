@@ -39,40 +39,41 @@ const siteKayitlariJson = JSON.stringify(siteKayitlari).replace(/</g, "\\u003c")
     </form>
 
     <div class="pano" hidden>
-      <div class="ozet" role="group" aria-label="Duruma göre filtrele"></div>
-
-      <div class="filtreler">
-        <select class="f-liste" aria-label="Liste">
-          <option value="">Tüm listeler</option>
-          <option value="sanayi">Sanayi Kuruluşları</option>
-          <option value="cop31">COP31'e katılanlar</option>
-          <option value="truezero">TrueZero'ya katılanlar</option>
-        </select>
-        <select class="f-sorumlu" aria-label="Sorumlu">
-          <option value="">Tüm sorumlular</option>
-          <option value="__ben">Bana atananlar</option>
-          <option value="__yok">Sorumlusu olmayanlar</option>
-        </select>
-        <select class="f-hatirlatma" aria-label="Sonraki adım">
-          <option value="">Tüm tarihler</option>
-          {Object.entries(HATIRLATMALAR).map(([deger, ad]) => <option value={deger}>{ad}</option>)}
-        </select>
-        <select class="f-etiket" aria-label="Etiket">
-          <option value="">Tüm etiketler</option>
-        </select>
-        <select class="f-eslesme" aria-label="Sitedeki kayıtla eşleşme">
-          <option value="">Eşleşme: hepsi</option>
-          <option value="var">Sitede eşleşenler</option>
-          <option value="oneri">Eşleşme önerisi olanlar</option>
-          <option value="yok">Eşleşmeyenler</option>
-        </select>
-        <input class="f-ara" type="search" placeholder="Firma, faaliyet, şehir, e-posta ara…" aria-label="Ara" />
-        <button type="button" class="csv">CSV indir</button>
-        <button type="button" class="yeni-ac">+ Firma ekle</button>
-        <button type="button" class="excel-ac">Excel yükle</button>
-        <input type="file" class="excel-dosya" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden />
-        <a class="sablon" href={FIRMA_SABLONU_ADRESI}>Şablon indir</a>
+      <div class="arac-satiri">
+        <input class="f-ara" type="search" placeholder="Firma ya da etiket ara: cop31, güneş, İzmir…" aria-label="Ara" />
+        <div class="islemler">
+          <button type="button" class="yeni-ac">+ Firma ekle</button>
+          <button type="button" class="excel-ac">Excel yükle</button>
+          <input type="file" class="excel-dosya" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden />
+          <a class="sablon" href={FIRMA_SABLONU_ADRESI}>Şablon</a>
+          <button type="button" class="csv">CSV indir</button>
+        </div>
       </div>
+
+      {/* Etiketler (ticker): liste adları (sanayi, cop31, truezero) ve ekibin eklediği etiketler; biri seçilince yalnızca onlar */}
+      <div class="cipler etiket-cipleri" role="group" aria-label="Etikete göre"></div>
+      <div class="cipler ozet" role="group" aria-label="Duruma göre"></div>
+
+      <details class="daha-fazla">
+        <summary>Daha fazla filtre</summary>
+        <div class="filtreler">
+          <select class="f-sorumlu" aria-label="Sorumlu">
+            <option value="">Tüm sorumlular</option>
+            <option value="__ben">Bana atananlar</option>
+            <option value="__yok">Sorumlusu olmayanlar</option>
+          </select>
+          <select class="f-hatirlatma" aria-label="Sonraki adım">
+            <option value="">Tüm tarihler</option>
+            {Object.entries(HATIRLATMALAR).map(([deger, ad]) => <option value={deger}>{ad}</option>)}
+          </select>
+          <select class="f-eslesme" aria-label="Sitedeki kayıtla eşleşme">
+            <option value="">Eşleşme: hepsi</option>
+            <option value="var">Sitede eşleşenler</option>
+            <option value="oneri">Eşleşme önerisi olanlar</option>
+            <option value="yok">Eşleşmeyenler</option>
+          </select>
+        </div>
+      </details>
 
       <form class="yeni" hidden>
         <select name="liste" required aria-label="Liste">
@@ -98,22 +99,8 @@ const siteKayitlariJson = JSON.stringify(siteKayitlari).replace(/</g, "\\u003c")
       </section>
 
       <p class="sayac" aria-live="polite"></p>
-      <div class="tablo-kap">
-        <table>
-          <thead>
-            <tr>
-              <th>Firma</th>
-              <th>Liste · şehir</th>
-              <th>İletişim</th>
-              <th>Durum · sonraki adım</th>
-              <th>Sorumlu</th>
-              <th>Sitede</th>
-              <th>Ayrıntı</th>
-            </tr>
-          </thead>
-          <tbody></tbody>
-        </table>
-      </div>
+      {/* Tek satır: durum, ad, etiketler; tıklayınca ayrıntı penceresi */}
+      <ul class="firma-listesi"></ul>
     </div>
 
     <datalist id="site-kayit-listesi"></datalist>
@@ -123,10 +110,26 @@ const siteKayitlariJson = JSON.stringify(siteKayitlari).replace(/</g, "\\u003c")
         <div>
           <p class="ust-etiket not-liste"></p>
           <h2 class="not-firma"></h2>
-          <p class="not-bilgi"></p>
         </div>
         <button aria-label="Kapat">✕</button>
       </form>
+      <div class="p-ozet">
+        <p class="p-bilgi"></p>
+        <p class="p-iletisim"></p>
+        <div class="p-satir">
+          <label>Durum
+            <select class="p-durum">
+              <option value="gecilecek">İletişime geçilecek</option>
+              <option value="mail_atildi">Mail atıldı</option>
+              <option value="donus_oldu">Dönüş oldu</option>
+              <option value="gorusuldu">Görüşüldü</option>
+              <option value="ilgilenmiyor">İlgilenmiyor</option>
+            </select>
+          </label>
+          <div class="p-sorumlu"></div>
+        </div>
+        <div class="p-sitede"></div>
+      </div>
       <form class="sonraki-formu">
         <label class="genis">Sonraki adım <input name="sonraki_adim" placeholder="Ör. tekrar ara, teklif gönder" /></label>
         <label>Tarih <input name="sonraki_tarih" type="date" /></label>
@@ -214,9 +217,11 @@ const siteKayitlariJson = JSON.stringify(siteKayitlari).replace(/</g, "\\u003c")
     let notSayilari = new Map<number, number>();
     let benimEpostam = "";
     let durumFiltresi: Durum | "" = "";
+    /** Seçili etiket (ticker): liste adı (cop31…) ya da ekip etiketi; "" = hepsi */
+    let etiketFiltresi = "";
     let acikFirma: number | null = null;
-    /** "Ara…" ile eşleştirme kutusu açık olan firma */
-    let eslestirilen: number | null = null;
+    /** Pencerede "Eşleştir…" arama kutusu açık mı */
+    let eslestirmeAcik = false;
     let etag: string | undefined;
 
     const goster = (sec: string, acik: boolean) => ($(sec).hidden = !acik);
@@ -246,47 +251,58 @@ const siteKayitlariJson = JSON.stringify(siteKayitlari).replace(/</g, "\\u003c")
     const hata = (e: unknown) => alert(`İşlem başarısız: ${e instanceof Error ? e.message : e}`);
     const BILGI_ALANLARI = ["ad", "liste", "faaliyet", "cozum_alani", "eposta", "kisi", "sehir", "web", "ek_bilgi"] as const;
 
-    function suzulmus() {
-      const liste = $<HTMLSelectElement>(".f-liste").value;
+    /** Firmanın etiketleri: liste adı (sanayi, cop31, truezero) da bir etiket gibi */
+    const firmaEtiketleri = (f: Firma) => [f.liste, ...(f.etiketler ?? []).filter((e) => e !== f.liste)];
+
+    function suzulmus(etiketsiz = false) {
       const sorumlu = $<HTMLSelectElement>(".f-sorumlu").value;
       const hatir = $<HTMLSelectElement>(".f-hatirlatma").value;
       const eslesme = $<HTMLSelectElement>(".f-eslesme").value;
-      const etiket = $<HTMLSelectElement>(".f-etiket").value;
       const ara = kucuk($<HTMLInputElement>(".f-ara").value.trim());
       return firmalar.filter((f) => {
         const h = hatirlatma(f.sonraki_tarih, f.durum);
         return (
-          (!liste || f.liste === liste) &&
+          (etiketsiz || !etiketFiltresi || firmaEtiketleri(f).includes(etiketFiltresi)) &&
           (!durumFiltresi || f.durum === durumFiltresi) &&
           (!sorumlu || (sorumlu === "__ben" ? f.sorumlu === benimEpostam : sorumlu === "__yok" ? !f.sorumlu : f.sorumlu === sorumlu)) &&
           (!hatir || h === hatir || (hatir === "hafta" && h === "bugun")) &&
-          (!etiket || (f.etiketler ?? []).includes(etiket)) &&
           (!eslesme || (eslesme === "var" ? !!f.kayit : eslesme === "oneri" ? !f.kayit && !!oneri(f) : !f.kayit)) &&
-          (!ara || kucuk([f.ad, f.faaliyet, f.cozum_alani, f.sehir, f.eposta, f.kisi, f.ek_bilgi, f.sonraki_adim, ...(f.etiketler ?? [])].join(" ")).includes(ara))
+          (!ara || kucuk([f.ad, f.faaliyet, f.cozum_alani, f.sehir, f.eposta, f.kisi, f.ek_bilgi, f.sonraki_adim, LISTELER[f.liste], ...firmaEtiketleri(f)].join(" ")).includes(ara))
         );
       });
     }
 
     function sitedeHucresi(f: Firma) {
-      if (eslestirilen === f.id)
+      if (eslestirmeAcik)
         return `<input class="esle-giris" list="site-kayit-listesi" placeholder="Kurum ya da akademisyen ara…" aria-label="Sitedeki kayıt" />
           <button type="button" class="esle-vazgec">Vazgeç</button>`;
       if (f.kayit) {
         const k = siteKaydi.get(f.kayit);
-        return `${k ? `<a href="${kacis(k.yol)}" target="_blank" rel="noopener">${kacis(k.ad)}</a><span class="alt">${kacis(k.grup)}</span>` : `<span>${kacis(f.kayit)}</span><span class="alt">Sitede bulunamadı</span>`}
+        return `<b>Sitede:</b> ${k ? `<a href="${kacis(k.yol)}" target="_blank" rel="noopener">${kacis(k.ad)}</a> <span class="alt">${kacis(k.grup)}</span>` : `<span>${kacis(f.kayit)}</span> <span class="alt">Sitede bulunamadı</span>`}
           <button type="button" class="esle-kaldir" title="Eşleşmeyi kaldır">Eşleşmeyi kaldır</button>`;
       }
       const o = oneri(f);
-      return `${o ? `<button type="button" class="esle-oner" data-kayit="${kacis(o.kayit)}" title="${kacis(o.grup)}">Eşleştir: ${kacis(o.ad)}?</button>` : ""}
+      return `<b>Sitede:</b> eşleşmedi ${o ? `<button type="button" class="esle-oner" data-kayit="${kacis(o.kayit)}" title="${kacis(o.grup)}">Eşleştir: ${kacis(o.ad)}?</button>` : ""}
         <button type="button" class="esle-ac">${o ? "Başka…" : "Eşleştir…"}</button>`;
     }
 
     function ciz() {
-      // Durum özeti (liste filtresine göre); tıklanınca o duruma süzer
-      const liste = $<HTMLSelectElement>(".f-liste").value;
-      const kapsam = firmalar.filter((f) => !liste || f.liste === liste);
-      $(".ozet").innerHTML = [["", "Tümü", kapsam.length] as const, ...(Object.keys(DURUMLAR) as Durum[]).map((d) => [d, DURUMLAR[d], kapsam.filter((f) => f.durum === d).length] as const)]
-        .map(([d, ad, n]) => `<button type="button" data-durum="${d}" aria-pressed="${durumFiltresi === d}" class="d-${d || "tumu"}">${ad} <b>${n}</b></button>`)
+      // Etiket (ticker) çipleri: sayılar diğer filtrelere göre; seçilince yalnızca o etiketliler
+      const etiketKapsami = suzulmus(true);
+      const tickerlar = [...new Set([...(["sanayi", "cop31", "truezero"] as const).filter((l) => firmalar.some((f) => f.liste === l)), ...tumEtiketler()])];
+      $(".etiket-cipleri").innerHTML =
+        `<button type="button" data-etiket="" aria-pressed="${!etiketFiltresi}">Tüm etiketler <b>${etiketKapsami.length}</b></button>` +
+        tickerlar
+          .map((e) => {
+            const n = etiketKapsami.filter((f) => firmaEtiketleri(f).includes(e)).length;
+            return `<button type="button" data-etiket="${kacis(e)}" aria-pressed="${etiketFiltresi === e}">#${kacis(e)} <b>${n}</b></button>`;
+          })
+          .join("");
+
+      // Durum çipleri (seçili etikete göre sayılır); tıklanınca o duruma süzer
+      const kapsam = firmalar.filter((f) => !etiketFiltresi || firmaEtiketleri(f).includes(etiketFiltresi));
+      $(".ozet").innerHTML = [["", "Tüm durumlar", kapsam.length] as const, ...(Object.keys(DURUMLAR) as Durum[]).map((d) => [d, DURUMLAR[d], kapsam.filter((f) => f.durum === d).length] as const)]
+        .map(([d, ad, n]) => `<button type="button" data-durum="${d}" aria-pressed="${durumFiltresi === d}"><i class="nokta" data-durum="${d}"></i>${ad} <b>${n}</b></button>`)
         .join("");
 
       // Sorumlu seçenekleri: listede geçen herkes
@@ -295,48 +311,55 @@ const siteKayitlariJson = JSON.stringify(siteKayitlari).replace(/</g, "\\u003c")
       const kisiler = [...new Set(firmalar.map((f) => f.sorumlu).filter(Boolean))].sort() as string[];
       sorumluSec.innerHTML =
         `<option value="">Tüm sorumlular</option><option value="__ben">Bana atananlar</option><option value="__yok">Sorumlusu olmayanlar</option>` +
-        kisiler.map((k) => `<option value="${kacis(k)}">${kacis(k)}</option>`).join("");
+        kisiler.map((k) => `<option value="${kacis(k)}">${kacis(kisaAd(k))}</option>`).join("");
       sorumluSec.value = secili;
-
-      // Etiket seçenekleri: kullanılan bütün etiketler
-      const etiketSec = $<HTMLSelectElement>(".f-etiket");
-      const seciliEtiket = etiketSec.value;
-      etiketSec.innerHTML =
-        `<option value="">Tüm etiketler</option>` +
-        tumEtiketler().map((e) => `<option value="${kacis(e)}">#${kacis(e)} (${firmalar.filter((f) => f.etiketler?.includes(e)).length})</option>`).join("");
-      etiketSec.value = seciliEtiket;
 
       const satirlar = suzulmus();
       $(".sayac").textContent = `${satirlar.length} / ${firmalar.length} firma · ${firmalar.filter((f) => f.kayit).length} tanesi sitede eşleşmiş`;
-      $("tbody").innerHTML = satirlar
-        .map((f) => {
-          const h = hatirlatma(f.sonraki_tarih, f.durum);
-          const sonraki =
-            f.sonraki_adim || f.sonraki_tarih
-              ? `<span class="sonraki${h ? ` h-${h}` : ""}">→ ${f.sonraki_tarih ? `${gun(f.sonraki_tarih)} · ` : ""}${kacis(f.sonraki_adim ?? "")}</span>`
-              : "";
-          const n = notSayilari.get(f.id);
-          return `<tr data-id="${f.id}" class="d-${f.durum}">
-            <td><strong>${kacis(f.ad)}</strong><span class="alt">${kacis(f.faaliyet)}${f.cozum_alani ? ` · ${kacis(f.cozum_alani)}` : ""}</span>
-              ${f.ek_bilgi ? `<span class="alt ek">${kacis(f.ek_bilgi)}</span>` : ""}
-              ${f.etiketler?.length ? `<span class="etiketler">${etiketlerHtml(f.etiketler)}</span>` : ""}</td>
-            <td><span class="rozet l-${f.liste}">${LISTELER[f.liste]}</span><span class="alt">${kacis(f.sehir) || "—"}</span></td>
-            <td>${f.eposta ? `<a href="mailto:${kacis(f.eposta)}">${kacis(f.eposta)}</a>` : "—"}
-              ${f.kisi ? `<span class="alt">${kacis(f.kisi)}</span>` : ""}
-              ${f.web ? `<a class="alt" href="${kacis(/^https?:/.test(f.web) ? f.web : `https://${f.web}`)}" target="_blank" rel="noopener">${kacis(f.web.replace(/^https?:\/\//, ""))}</a>` : ""}</td>
-            <td><select class="durum-sec" aria-label="Durum">${(Object.keys(DURUMLAR) as Durum[])
-              .map((d) => `<option value="${d}"${d === f.durum ? " selected" : ""}>${DURUMLAR[d]}</option>`)
-              .join("")}</select>
-              ${sonraki}
-              <span class="alt">${f.guncelleyen ? `${kacis(kisaAd(f.guncelleyen))} · ` : ""}${tarih(f.guncellendi)}</span></td>
-            <td>${f.sorumlu ? `<span class="sorumlu">${kacis(kisaAd(f.sorumlu))}</span>` : ""}
-              <button type="button" class="ustlen">${f.sorumlu === benimEpostam ? "Bırak" : "Üstlen"}</button></td>
-            <td class="sitede">${sitedeHucresi(f)}</td>
-            <td><button type="button" class="notlar-ac">Ayrıntı${n ? ` · ${n} not` : ""}</button></td>
-          </tr>`;
-        })
-        .join("");
-      if (eslestirilen != null) kok.querySelector<HTMLInputElement>(".esle-giris")?.focus();
+      $(".firma-listesi").innerHTML = satirlar.length
+        ? satirlar
+            .map((f) => {
+              const h = hatirlatma(f.sonraki_tarih, f.durum);
+              const n = notSayilari.get(f.id);
+              const isaretler = [
+                h === "geciken" || h === "bugun" ? `<span class="sonraki h-${h}">${h === "geciken" ? "Gecikti" : "Bugün"}</span>` : "",
+                f.kayit ? `<span class="isaret" title="Sitedeki kayıtla eşleşmiş">sitede ✓</span>` : "",
+                f.sorumlu ? `<span class="isaret" title="Sorumlu">${kacis(kisaAd(f.sorumlu))}</span>` : "",
+                n ? `<span class="isaret" title="Not sayısı">${n} not</span>` : "",
+              ].join("");
+              return `<li class="d-${f.durum}"><button type="button" class="satir" data-id="${f.id}">
+                <i class="nokta" data-durum="${f.durum}" title="${DURUMLAR[f.durum]}"></i>
+                <span class="ad">${kacis(f.ad)}</span>
+                <span class="etiketler">${etiketlerHtml(firmaEtiketleri(f))}</span>
+                <span class="isaretler">${isaretler}</span>
+              </button></li>`;
+            })
+            .join("")
+        : `<li class="bos">Bu filtreyle eşleşen firma yok.</li>`;
+    }
+
+    /** Ayrıntı penceresinin üstü: bilgiler, iletişim, durum, sorumlu, sitede eşleşme */
+    function pencereUstunuCiz() {
+      const f = firmalar.find((x) => x.id === acikFirma);
+      if (!f) return;
+      $(".not-liste").textContent = `${LISTELER[f.liste]}${f.sehir ? ` · ${f.sehir}` : ""}`;
+      $(".not-firma").textContent = f.ad;
+      $(".p-bilgi").innerHTML = [f.faaliyet, f.cozum_alani, f.ek_bilgi].filter(Boolean).map((x) => kacis(x)).join(" · ") || `<span class="alt">Faaliyet bilgisi yok.</span>`;
+      const web = f.web ? (/^https?:/.test(f.web) ? f.web : `https://${f.web}`) : "";
+      $(".p-iletisim").innerHTML =
+        [
+          f.eposta && `<a href="mailto:${kacis(f.eposta)}">${kacis(f.eposta)}</a>`,
+          f.kisi && kacis(f.kisi),
+          web && `<a href="${kacis(web)}" target="_blank" rel="noopener">${kacis(f.web!.replace(/^https?:\/\//, ""))}</a>`,
+        ]
+          .filter(Boolean)
+          .join(" · ") || `<span class="alt">İletişim bilgisi yok.</span>`;
+      $<HTMLSelectElement>(".p-durum").value = f.durum;
+      $(".p-sorumlu").innerHTML = `<b>Sorumlu:</b> ${f.sorumlu ? kacis(kisaAd(f.sorumlu)) : "yok"}
+        <button type="button" class="p-ustlen">${f.sorumlu === benimEpostam ? "Bırak" : "Üstlen"}</button>
+        <span class="alt">${f.guncelleyen ? `Son: ${kacis(kisaAd(f.guncelleyen))} · ` : ""}${tarih(f.guncellendi)}</span>`;
+      $(".p-sitede").innerHTML = sitedeHucresi(f);
+      if (eslestirmeAcik) kok.querySelector<HTMLInputElement>(".esle-giris")?.focus();
     }
 
     const tumEtiketler = () =>
@@ -357,7 +380,10 @@ const siteKayitlariJson = JSON.stringify(siteKayitlari).replace(/</g, "\\u003c")
         ciz();
         // Eşitleme aynı kayda bağlı diğer firmaları da değiştirmiş olabilir; geçmiş de yazıldı
         await yukle();
-        if (acikFirma === id) await notlariCiz();
+        if (acikFirma === id) {
+          pencereUstunuCiz();
+          await notlariCiz();
+        }
       } catch (e) {
         hata(e);
       }
@@ -369,10 +395,8 @@ const siteKayitlariJson = JSON.stringify(siteKayitlari).replace(/</g, "\\u003c")
       const f = firmalar.find((x) => x.id === id);
       if (!f) return;
       acikFirma = id;
-      $(".not-liste").textContent = LISTELER[f.liste];
-      $(".not-firma").textContent = f.ad;
-      const k = f.kayit ? siteKaydi.get(f.kayit) : undefined;
-      $(".not-bilgi").textContent = [f.faaliyet, f.sehir, f.eposta, k && `Sitede: ${k.ad}`].filter(Boolean).join(" · ");
+      eslestirmeAcik = false;
+      pencereUstunuCiz();
       $<HTMLInputElement>(".sonraki-formu [name=sonraki_adim]").value = f.sonraki_adim ?? "";
       $<HTMLInputElement>(".sonraki-formu [name=sonraki_tarih]").value = f.sonraki_tarih ?? "";
       $<HTMLInputElement>(".sonraki-formu [name=etiketler]").value = (f.etiketler ?? []).join(", ");
@@ -446,44 +470,55 @@ const siteKayitlariJson = JSON.stringify(siteKayitlari).replace(/</g, "\\u003c")
       durumFiltresi = (b.dataset.durum as Durum | "") ?? "";
       ciz();
     });
-    for (const s of [".f-liste", ".f-sorumlu", ".f-hatirlatma", ".f-etiket", ".f-eslesme"]) $(s).addEventListener("change", ciz);
+    $(".etiket-cipleri").addEventListener("click", (e) => {
+      const b = (e.target as Element).closest<HTMLButtonElement>("button[data-etiket]");
+      if (!b) return;
+      etiketFiltresi = b.dataset.etiket ?? "";
+      ciz();
+    });
+    for (const s of [".f-sorumlu", ".f-hatirlatma", ".f-eslesme"]) $(s).addEventListener("change", ciz);
     $(".f-ara").addEventListener("input", ciz);
 
-    // Satır işlemleri
-    $("tbody").addEventListener("change", (e) => {
+    // Satıra tıklayınca ayrıntı penceresi
+    $(".firma-listesi").addEventListener("click", (e) => {
+      const b = (e.target as Element).closest<HTMLElement>(".satir[data-id]");
+      if (b) void notlariAc(Number(b.dataset.id));
+    });
+
+    // Penceredeki işlemler: durum, üstlenme, sitede eşleştirme
+    const pencere = $<HTMLDialogElement>(".not-paneli");
+    pencere.addEventListener("change", (e) => {
       const hedef = e.target as HTMLElement;
-      const id = Number(hedef.closest("tr")?.dataset.id);
-      if (hedef.matches(".durum-sec")) void guncelle(id, { durum: (hedef as HTMLSelectElement).value as Durum });
+      if (acikFirma == null) return;
+      if (hedef.matches(".p-durum")) void guncelle(acikFirma, { durum: (hedef as HTMLSelectElement).value as Durum });
       else if (hedef.matches(".esle-giris")) {
         const kayit = secenektenKayit.get((hedef as HTMLInputElement).value);
         if (!kayit) return;
-        eslestirilen = null;
-        void guncelle(id, { kayit });
+        eslestirmeAcik = false;
+        void guncelle(acikFirma, { kayit });
       }
     });
-    $("tbody").addEventListener("keydown", (e) => {
+    pencere.addEventListener("keydown", (e) => {
       if ((e.target as Element).matches(".esle-giris") && e.key === "Escape") {
-        eslestirilen = null;
-        ciz();
+        e.preventDefault(); // pencere kapanmasın, yalnızca arama kapansın
+        eslestirmeAcik = false;
+        pencereUstunuCiz();
       }
     });
-    $("tbody").addEventListener("click", (e) => {
+    pencere.addEventListener("click", (e) => {
       const hedef = e.target as Element;
-      const tr = hedef.closest("tr");
-      if (!tr) return;
-      const id = Number(tr.dataset.id);
-      const f = firmalar.find((x) => x.id === id)!;
-      if (hedef.matches(".ustlen")) void guncelle(id, { sorumlu: f.sorumlu === benimEpostam ? null : benimEpostam });
-      else if (hedef.matches(".notlar-ac")) void notlariAc(id);
-      else if (hedef.matches(".esle-oner")) void guncelle(id, { kayit: (hedef as HTMLElement).dataset.kayit });
+      const f = firmalar.find((x) => x.id === acikFirma);
+      if (!f) return;
+      if (hedef.matches(".p-ustlen")) void guncelle(f.id, { sorumlu: f.sorumlu === benimEpostam ? null : benimEpostam });
+      else if (hedef.matches(".esle-oner")) void guncelle(f.id, { kayit: (hedef as HTMLElement).dataset.kayit });
       else if (hedef.matches(".esle-ac")) {
-        eslestirilen = id;
-        ciz();
+        eslestirmeAcik = true;
+        pencereUstunuCiz();
       } else if (hedef.matches(".esle-vazgec")) {
-        eslestirilen = null;
-        ciz();
+        eslestirmeAcik = false;
+        pencereUstunuCiz();
       } else if (hedef.matches(".esle-kaldir") && confirm(`"${f.ad}" sitedeki kayıttan ayrılsın mı? Durum ve notlar silinmez.`)) {
-        void guncelle(id, { kayit: null });
+        void guncelle(f.id, { kayit: null });
       }
     });
 
@@ -646,7 +681,10 @@ const siteKayitlariJson = JSON.stringify(siteKayitlari).replace(/</g, "\\u003c")
     // Canlı güncelleme: ekipten biri değiştirince bu ekran da yenilenir (değişiklik yoksa sunucu veri göndermez)
     api.yoklamaBaslat(async () => {
       if ($(".pano").hidden) return;
-      if ((await yukle()) && acikFirma != null) await notlariCiz();
+      if ((await yukle()) && acikFirma != null) {
+        pencereUstunuCiz();
+        await notlariCiz();
+      }
     });
 
     // Açılış: e-postadaki bağlantıyla gelindiyse girişi tamamla, değilse oturumu sor
@@ -691,35 +729,60 @@ const siteKayitlariJson = JSON.stringify(siteKayitlari).replace(/</g, "\\u003c")
   .takip .giris input { flex: 1 1 240px; }
   .takip .durum-mesaji { margin: 0; color: var(--muted); font-size: 14px; }
   .takip .pano { display: grid; gap: 12px; }
-  .takip .ozet { display: flex; gap: 6px; flex-wrap: wrap; }
-  .takip .ozet button { border-radius: var(--r-pill); font-size: 13px; }
-  .takip .ozet button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-  .takip .ozet b { font: 500 12px var(--f-mono); margin-left: 4px; }
+  /* Üst: arama + işlemler, etiket ve durum çipleri, katlanan filtreler */
+  .takip .arac-satiri { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .takip .f-ara { flex: 1 1 280px; }
+  .takip .islemler { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .takip .cipler { display: flex; gap: 6px; flex-wrap: wrap; }
+  .takip .cipler button { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: var(--r-pill); font-size: 13px; }
+  .takip .cipler button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .takip .cipler b { font: 500 12px var(--f-mono); }
+  .takip .etiket-cipleri button { font-family: var(--f-mono); font-size: 12px; }
+  .takip .daha-fazla summary { cursor: pointer; font: 500 12px var(--f-mono); color: var(--accent); list-style: none; }
+  .takip .daha-fazla summary::-webkit-details-marker { display: none; }
+  .takip .daha-fazla summary::before { content: "+ "; }
+  .takip .daha-fazla[open] summary::before { content: "− "; }
+  .takip .daha-fazla .filtreler { margin-top: 8px; }
   .takip :is(.filtreler, .yeni) { display: flex; gap: 8px; flex-wrap: wrap; }
-  .takip .f-ara { flex: 1 1 260px; }
   .takip .sayac { margin: 0; color: var(--muted); font: 500 12px var(--f-mono); }
-  .takip .tablo-kap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
-  .takip table { width: 100%; border-collapse: collapse; font-size: 14px; }
-  .takip th { position: sticky; top: 0; background: var(--soft); text-align: left; font: 500 11px var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
-  .takip :is(th, td) { padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
-  .takip tbody tr:last-child td { border-bottom: 0; }
-  .takip td .alt { display: block; margin-top: 3px; color: var(--muted); font-size: 12.5px; }
-  .takip td .ek { font-style: italic; }
-  .takip td a { color: var(--accent); word-break: break-word; }
-  .takip tr.d-mail_atildi td:first-child { box-shadow: inset 3px 0 0 var(--warn); }
-  .takip :is(tr.d-donus_oldu, tr.d-gorusuldu) td:first-child { box-shadow: inset 3px 0 0 var(--ok); }
-  .takip tr.d-ilgilenmiyor { opacity: .6; }
-  .takip .rozet { display: inline-block; padding: 2px 8px; border-radius: var(--r-pill); font: 500 11px var(--f-mono); background: var(--soft); border: 1px solid var(--line); }
-  .takip .sorumlu { display: block; margin-bottom: 4px; font-weight: 600; }
-  .takip td button { padding: 4px 9px; font-size: 13px; }
-  .takip .sonraki { display: block; margin-top: 6px; font-size: 12.5px; }
-  .takip .sonraki.h-geciken { color: var(--warn); font-weight: 600; }
-  .takip .sonraki.h-bugun { color: var(--accent); font-weight: 600; }
-  .takip td.sitede { min-width: 170px; }
-  .takip td.sitede button { display: block; margin-top: 4px; text-align: left; }
+
+  /* Durum noktası (satırda, çiplerde) */
+  .takip .nokta { display: inline-block; flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--line); }
+  .takip .nokta[data-durum=""] { display: none; }
+  .takip .nokta[data-durum="mail_atildi"] { background: var(--warn); }
+  .takip .nokta[data-durum="donus_oldu"] { background: var(--accent); }
+  .takip .nokta[data-durum="gorusuldu"] { background: var(--ok); }
+  .takip .nokta[data-durum="ilgilenmiyor"] { background: var(--muted); opacity: .4; }
+
+  /* Tek satırlık firma listesi */
+  .takip .firma-listesi { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+  .takip .firma-listesi li + li { border-top: 1px solid var(--line); }
+  .takip .firma-listesi li.bos { padding: 14px; color: var(--muted); }
+  .takip .firma-listesi li.d-ilgilenmiyor { opacity: .55; }
+  .takip .satir { display: flex; align-items: center; gap: 6px 12px; width: 100%; padding: 9px 14px; border: 0; border-radius: 0; background: none; text-align: left; }
+  .takip .satir:hover { background: var(--soft); }
+  .takip .satir .ad { font-weight: 600; }
+  .takip .satir .etiketler { display: flex; flex-wrap: wrap; gap: 2px 8px; }
+  .takip .satir .isaretler { display: flex; gap: 6px; margin-left: auto; flex-wrap: wrap; justify-content: flex-end; }
+  .takip .isaret { font: 500 11px var(--f-mono); color: var(--muted); padding: 1px 6px; border: 1px solid var(--line); border-radius: var(--r-pill); }
+  @media (max-width: 640px) { .takip .satir { flex-wrap: wrap; } .takip .satir .isaretler { margin-left: 21px; justify-content: flex-start; } }
+  .takip .sonraki { font: 600 11px var(--f-mono); padding: 1px 6px; border-radius: var(--r-pill); border: 1px solid currentColor; }
+  .takip .sonraki.h-geciken { color: var(--warn); }
+  .takip .sonraki.h-bugun { color: var(--accent); }
+
+  /* Ayrıntı penceresinin üstü */
+  .takip .p-ozet { display: grid; gap: 8px; padding: 4px 20px 14px; border-bottom: 1px solid var(--line); font-size: 14px; }
+  .takip .p-ozet p { margin: 0; }
+  .takip .p-ozet a { color: var(--accent); word-break: break-word; }
+  .takip .p-ozet .alt { color: var(--muted); font-size: 12.5px; }
+  .takip .p-satir { display: flex; flex-wrap: wrap; align-items: end; gap: 10px 18px; }
+  .takip .p-satir label { display: grid; gap: 4px; font: 500 11px var(--f-mono); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+  .takip .p-satir select { font: 14px var(--f-body); }
+  .takip .p-sorumlu { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .takip .p-sitede { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+  .takip .p-ozet button { padding: 3px 9px; font-size: 13px; }
   .takip .esle-oner { border-style: dashed; }
-  .takip .esle-giris { width: 100%; min-width: 220px; }
-  .takip .etiketler { display: flex; flex-wrap: wrap; gap: 2px 8px; margin-top: 4px; }
+  .takip .esle-giris { flex: 1 1 260px; }
   .takip .ekip-etiket { font: 500 11px var(--f-mono); color: var(--accent); }
   .takip .etiket-onerileri { display: flex; flex-wrap: wrap; gap: 4px; margin-top: -4px; }
   .takip .etiket-onerileri:empty { display: none; }
@@ -745,7 +808,6 @@ const siteKayitlariJson = JSON.stringify(siteKayitlari).replace(/</g, "\\u003c")
   .takip .not-paneli::backdrop { background: #0006; }
   .takip .not-ust { display: flex; justify-content: space-between; gap: 12px; padding: 18px 20px 6px; }
   .takip .not-ust h2 { margin: 2px 0; font: 700 22px var(--f-display); }
-  .takip .not-bilgi { margin: 0; color: var(--muted); font-size: 13px; }
   .takip .sonraki-formu { display: grid; grid-template-columns: 2fr 1fr; gap: 10px; padding: 8px 20px 14px; border-bottom: 1px solid var(--line); }
   .takip .sonraki-formu label { display: grid; gap: 4px; font: 500 11px var(--f-mono); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
   .takip .sonraki-formu input { font: 14px var(--f-body); text-transform: none; letter-spacing: 0; }
