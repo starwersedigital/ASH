@@ -2,7 +2,7 @@
 ad: Kuzey İzmir TEKMER
 kategori: tekmer
 konum: "Şemikler, Karşıyaka, İzmir"
-kapsamlar: [turkiye]
+kapsamlar: [izmir]
 alanlar: [genel]
 etiketler:
   - KOSGEB TEKMER

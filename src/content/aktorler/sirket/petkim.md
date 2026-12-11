@@ -2,7 +2,7 @@
 ad: "Petkim"
 kategori: sirket
 konum: "Aliağa, İzmir"
-kapsamlar: [turkiye]
+kapsamlar: [izmir]
 alanlar: [sanayi, yenilenebilir-enerji]
 etiketler:
   - "petrokimya"

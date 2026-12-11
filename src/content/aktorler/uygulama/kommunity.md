@@ -2,7 +2,7 @@
 ad: Kommunity
 kategori: uygulama
 konum: Çevrim içi
-kapsamlar: [ankara, istanbul, turkiye]
+kapsamlar: [ankara, istanbul, izmir, turkiye]
 alanlar: [bilisim]
 etiketler:
   - etkinlik platformu

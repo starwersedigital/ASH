@@ -2,7 +2,7 @@
 ad: Ege Teknopark
 kategori: teknopark
 konum: "Ege Üniversitesi Kampüsü, Bornova, İzmir"
-kapsamlar: [turkiye]
+kapsamlar: [izmir]
 alanlar: [genel]
 etiketler:
   - teknoloji geliştirme bölgesi

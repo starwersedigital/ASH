@@ -7,7 +7,8 @@
 */
 import { metinler } from "../i18n";
 import { getMenuKategorileri, kategoriYolu } from "../lib/content";
-import { sayfaDili, yol } from "../lib/yol";
+import { BOLGELER } from "../lib/bolgeler";
+import { bolgeYolu, sayfaDili, yol } from "../lib/yol";
 
 interface Baglanti {
   ad: string;
@@ -17,8 +18,8 @@ interface Baglanti {
 const dil = sayfaDili(Astro.url);
 const t = metinler(dil).menu;
 const ANA_YOL = yol("/", dil);
-const ISTANBUL_YOLU = yol("/istanbul/", dil);
-const TURKIYE_YOLU = yol("/turkiye/", dil);
+/** Harita bölümü: bütün şehir haritaları (Ankara ana sayfa, diğerleri /istanbul/, /izmir/, /turkiye/) */
+const HARITA_YOLLARI = BOLGELER.map((b) => bolgeYolu(b, dil));
 const KURUMLAR_YOLU = yol("/kurumlar/", dil);
 
 const kurumKategorileri: Baglanti[] = (await getMenuKategorileri(dil)).map((k) => ({
@@ -44,7 +45,7 @@ const anaAktif = (b: Baglanti) =>
   b.yol === KURUMLAR_YOLU
     ? kurumlardaMi
     : b.yol === ANA_YOL
-      ? simdiki === ANA_YOL || simdiki === ISTANBUL_YOLU || simdiki === TURKIYE_YOLU
+      ? HARITA_YOLLARI.includes(simdiki)
       : altinda(b.yol);
 const altBaglantilar: Baglanti[] = [{ ad: t.tumu, yol: KURUMLAR_YOLU }, ...kurumKategorileri];
 const altAktif = (b: Baglanti) => (b.yol === KURUMLAR_YOLU ? simdiki === KURUMLAR_YOLU : altinda(b.yol));

@@ -9,7 +9,7 @@ const cogul = (tekil: string, cok: string) => (n: number) => (n === 1 ? tekil : 
 export const en: Metinler = {
   siteAdi: "Sustainability Ecosystem Map",
   siteAciklamasi:
-    "Sustainability ecosystems in Ankara and Istanbul: institutions, research centres, startups and support programmes.",
+    "Sustainability ecosystems in Ankara, Istanbul and Izmir: institutions, research centres, startups and support programmes.",
   anaSayfaUst: "City ecosystems",
 
   tema: { dugme: "Change theme", etiket: "Theme", acik: "Light theme", koyu: "Dark theme" },
@@ -130,14 +130,18 @@ export const en: Metinler = {
   harita: {
     ankara: "Ankara",
     istanbul: "Istanbul",
+    izmir: "Izmir",
     turkiye: "Türkiye",
     merkezAnkara: "ANKARA",
     merkezIstanbul: "ISTANBUL",
+    merkezIzmir: "IZMIR",
     merkezTurkiye: "TÜRKIYE",
     istanbulBaslik: "Istanbul Sustainability Ecosystem Map",
     istanbulAciklama: "Institutions, research centres and ecosystem actors working on sustainability and green transition in Istanbul.",
+    izmirBaslik: "Izmir Sustainability Ecosystem Map",
+    izmirAciklama: "Technoparks, TEKMERs, universities, public institutions and ecosystem actors working on sustainability and green transition in Izmir.",
     turkiyeBaslik: "Türkiye Sustainability Ecosystem Map",
-    turkiyeAciklama: "Technology development zones (technoparks), TEKMERs and ecosystem actors in provinces outside Ankara and Istanbul.",
+    turkiyeAciklama: "Technology development zones (technoparks), TEKMERs and ecosystem actors in provinces outside Ankara, Istanbul and Izmir.",
     bolgeSecici: "City scope",
     ara: "Search the map",
     araOrnek: "Search the map: hydrogen, ODTÜ, waste…",

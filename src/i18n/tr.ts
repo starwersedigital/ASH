@@ -8,7 +8,7 @@
 export const tr = {
   siteAdi: "Sürdürülebilirlik Ekosistemi Haritası",
   siteAciklamasi:
-    "Ankara ve İstanbul'un sürdürülebilirlik ekosistemleri: kurumlar, araştırma merkezleri, girişimler ve destekler.",
+    "Ankara, İstanbul ve İzmir'in sürdürülebilirlik ekosistemleri: kurumlar, araştırma merkezleri, girişimler ve destekler.",
   anaSayfaUst: "Şehir ekosistemleri",
 
   tema: { dugme: "Temayı değiştir", etiket: "Tema", acik: "Açık tema", koyu: "Koyu tema" },
@@ -129,14 +129,18 @@ export const tr = {
   harita: {
     ankara: "Ankara",
     istanbul: "İstanbul",
+    izmir: "İzmir",
     turkiye: "Türkiye",
     merkezAnkara: "ANKARA",
     merkezIstanbul: "İSTANBUL",
+    merkezIzmir: "İZMİR",
     merkezTurkiye: "TÜRKİYE",
     istanbulBaslik: "İstanbul Sürdürülebilirlik Ekosistemi Haritası",
     istanbulAciklama: "İstanbul'da sürdürülebilirlik ve yeşil dönüşüm alanında çalışan kurumlar, araştırma merkezleri ve ekosistem aktörleri.",
+    izmirBaslik: "İzmir Sürdürülebilirlik Ekosistemi Haritası",
+    izmirAciklama: "İzmir'de sürdürülebilirlik ve yeşil dönüşüm alanında çalışan teknoparklar, TEKMER'ler, üniversiteler, kamu kurumları ve ekosistem aktörleri.",
     turkiyeBaslik: "Türkiye Sürdürülebilirlik Ekosistemi Haritası",
-    turkiyeAciklama: "Ankara ve İstanbul dışındaki illerde teknoloji geliştirme bölgeleri (teknoparklar), TEKMER'ler ve ekosistem aktörleri.",
+    turkiyeAciklama: "Ankara, İstanbul ve İzmir dışındaki illerde teknoloji geliştirme bölgeleri (teknoparklar), TEKMER'ler ve ekosistem aktörleri.",
     bolgeSecici: "Şehir kapsamı",
     ara: "Haritada ara",
     araOrnek: "Haritada ara: hidrojen, ODTÜ, atık…",

@@ -2,7 +2,7 @@
 ad: Teknopark İzmir
 kategori: teknopark
 konum: "Urla, İzmir"
-kapsamlar: [turkiye]
+kapsamlar: [izmir]
 alanlar: [genel]
 etiketler:
   - teknoloji geliştirme bölgesi

@@ -2,7 +2,7 @@
 ad: DEPARK (Dokuz Eylül TGB)
 kategori: teknopark
 konum: "Balçova, İzmir"
-kapsamlar: [turkiye]
+kapsamlar: [izmir]
 alanlar: [genel]
 etiketler:
   - teknoloji geliştirme bölgesi

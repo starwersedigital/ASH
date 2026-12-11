@@ -2,7 +2,7 @@
 ad: "İzmir Kalkınma Ajansı (İZKA)"
 kategori: kamu
 konum: "İzmir"
-kapsamlar: [turkiye]
+kapsamlar: [izmir]
 alanlar: [sanayi, karbon-iklim]
 etiketler:
   - "yeşil dönüşüm"

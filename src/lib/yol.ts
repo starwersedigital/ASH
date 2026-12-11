@@ -5,6 +5,7 @@
   Kökte yayında (Altun Hosting) yol olduğu gibi kalır. Türkçe dışındaki dillerde
   dil öneki de eklenir ("/en/kurumlar/").
 */
+import type { Bolge } from "./bolgeler";
 import { adrestenDil, baskaDildeAdres, dilOneki, VARSAYILAN_DIL, type Dil } from "./dil";
 
 const KOK = import.meta.env.BASE_URL.replace(/\/?$/, "/");
@@ -17,3 +18,6 @@ export const sayfaDili = (url: URL): Dil => adrestenDil(url.pathname, KOK);
 
 /** Bulunulan sayfanın başka dildeki adresi (dil seçici ve hreflang için). */
 export const baskaDilde = (url: URL, hedef: Dil) => baskaDildeAdres(url.pathname, KOK, hedef);
+
+/** Bölgenin harita sayfası: Ankara ana sayfadır, diğerleri /<bölge>/ */
+export const bolgeYolu = (bolge: Bolge, dil: Dil) => yol(bolge === "ankara" ? "/" : `/${bolge}/`, dil);

@@ -183,7 +183,7 @@ function kur(root: HTMLElement) {
 
 document.querySelectorAll<HTMLElement>("[data-harita]").forEach(kur);
 
-// Haritada seçilen şehir (Ankara / İstanbul / Türkiye) hatırlanır; liste sayfaları o şehirle açılır.
+// Haritada seçilen şehir (Ankara / İstanbul / İzmir / Türkiye) hatırlanır; liste sayfaları o şehirle açılır.
 document.querySelectorAll<HTMLAnchorElement>("[data-sehir-sec]").forEach((a) =>
   a.addEventListener("click", () => sehirSeciminiYaz(a.dataset.sehirSec ?? "")),
 );

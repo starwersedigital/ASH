@@ -2,7 +2,7 @@
 ad: "İYTE Enerji Sistemleri Mühendisliği"
 kategori: arastirma
 konum: "Urla, İzmir"
-kapsamlar: [turkiye]
+kapsamlar: [izmir]
 alanlar: [yenilenebilir-enerji, enerji-verimliligi]
 etiketler:
   - "jeotermal"

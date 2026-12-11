@@ -2,7 +2,7 @@
 ad: Kuzey İzmir Sağlık ve Yaşam Bilimleri TEKMER
 kategori: tekmer
 konum: "Örnekköy, Karşıyaka, İzmir"
-kapsamlar: [turkiye]
+kapsamlar: [izmir]
 alanlar: [saglik]
 etiketler:
   - KOSGEB TEKMER

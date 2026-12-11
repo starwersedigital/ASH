@@ -2,7 +2,7 @@
 ad: "Ege Üniversitesi Güneş Enerjisi Enstitüsü"
 kategori: arastirma
 konum: "Bornova, İzmir"
-kapsamlar: [turkiye]
+kapsamlar: [izmir]
 alanlar: [yenilenebilir-enerji]
 etiketler:
   - "güneş enerjisi"

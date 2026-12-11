@@ -2,7 +2,7 @@
 ad: anbean Kampüs
 kategori: uygulama
 konum: Çevrim içi
-kapsamlar: [ankara, istanbul, turkiye]
+kapsamlar: [ankara, istanbul, izmir, turkiye]
 alanlar: [egitim]
 etiketler:
   - öğrenci kulüpleri

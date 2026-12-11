@@ -27,6 +27,7 @@ import {
   yatirimAramaMetni,
   type Kategori,
 } from "../../lib/content";
+import type { Bolge } from "../../lib/bolgeler";
 import type { Dil } from "../../lib/dil";
 import { yol } from "../../lib/yol";
 import AkademisyenDetay from "../detay/AkademisyenDetay.astro";
@@ -49,7 +50,8 @@ export interface HaritaDugumu {
   detay: { Bilesen: AstroComponentFactory; props: Record<string, unknown> };
 }
 
-export type HaritaBolgesi = "ankara" | "istanbul" | "turkiye";
+/** Şehir kapsamı; liste lib/bolgeler.ts'te */
+export type HaritaBolgesi = Bolge;
 
 type HaritaKaynagi = (dil: Dil) => Promise<HaritaDugumu[]>;
 

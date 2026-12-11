@@ -2,7 +2,7 @@
 ad: "ErgOps"
 kategori: girisim
 konum: "İzmir"
-kapsamlar: [turkiye]
+kapsamlar: [izmir]
 alanlar: [karbon-iklim, bilisim]
 etiketler:
   - "TrueZero"

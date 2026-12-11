@@ -22,7 +22,8 @@ import { DURUMLAR, type Durum } from "../../scripts/ekip";
 import { haritaYerlesimi, HARITA_VIEWBOX, type DilimGirdisi, type HalkaAyari, type Yerlesim } from "../../lib/harita-yerlesim";
 import { haritaDugumleri, type HaritaBolgesi, type HaritaDugumu } from "./kaynaklar";
 import { metinler } from "../../i18n";
-import { sayfaDili, yol } from "../../lib/yol";
+import { BOLGELER } from "../../lib/bolgeler";
+import { bolgeYolu, sayfaDili } from "../../lib/yol";
 
 interface Props {
   bolge?: HaritaBolgesi;
@@ -32,10 +33,14 @@ const { bolge = "ankara" } = Astro.props;
 const dil = sayfaDili(Astro.url);
 const t = metinler(dil);
 const [kategoriler, dugumler] = await Promise.all([getKategoriler(dil), haritaDugumleri(dil, bolge)]);
-const bolgeAdi =
-  bolge === "ankara" ? t.harita.ankara : bolge === "istanbul" ? t.harita.istanbul : t.harita.turkiye;
-const merkezYazi =
-  bolge === "ankara" ? t.harita.merkezAnkara : bolge === "istanbul" ? t.harita.merkezIstanbul : t.harita.merkezTurkiye;
+const bolgeAdi = t.harita[bolge];
+const MERKEZ_YAZILARI: Record<HaritaBolgesi, string> = {
+  ankara: t.harita.merkezAnkara,
+  istanbul: t.harita.merkezIstanbul,
+  izmir: t.harita.merkezIzmir,
+  turkiye: t.harita.merkezTurkiye,
+};
+const merkezYazi = MERKEZ_YAZILARI[bolge];
 const aktifKategoriler = kategoriler.filter((k) => dugumler.some((n) => n.kategori === k.id));
 
 const yerlesim = haritaYerlesimi(
@@ -133,9 +138,9 @@ const SATIR_ARALIGI = 16;
 <div class="harita" data-harita data-gorunum="genel" data-varsayilan={varsayilan} data-merkez-x={merkez.x}>
   <div class="araclar">
     <nav class="bolge-secici" aria-label={t.harita.bolgeSecici}>
-      <a href={yol("/", dil)} data-sehir-sec="ankara" aria-current={bolge === "ankara" ? "page" : undefined}>{t.harita.ankara}</a>
-      <a href={yol("/istanbul/", dil)} data-sehir-sec="istanbul" aria-current={bolge === "istanbul" ? "page" : undefined}>{t.harita.istanbul}</a>
-      <a href={yol("/turkiye/", dil)} data-sehir-sec="turkiye" aria-current={bolge === "turkiye" ? "page" : undefined}>{t.harita.turkiye}</a>
+      {BOLGELER.map((b) => (
+        <a href={bolgeYolu(b, dil)} data-sehir-sec={b} aria-current={bolge === b ? "page" : undefined}>{t.harita[b]}</a>
+      ))}
     </nav>
     <FiltreCipleri
       etiket={t.filtre.kategoriFiltresi}

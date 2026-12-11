@@ -2,7 +2,7 @@
 ad: "ESHOT"
 kategori: kamu
 konum: "İzmir"
-kapsamlar: [turkiye]
+kapsamlar: [izmir]
 alanlar: [e-mobilite, yenilenebilir-enerji]
 etiketler:
   - "elektrikli otobüs"

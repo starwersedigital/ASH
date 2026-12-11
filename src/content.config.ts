@@ -15,6 +15,7 @@ import { defineCollection } from "astro:content";
 import { file, glob, type Loader } from "astro/loaders";
 import { z } from "astro/zod";
 import YAML from "yaml";
+import { BOLGELER } from "./lib/bolgeler";
 
 const SOZLUKLER = {
   kategoriler: "src/content/kategoriler.yaml",
@@ -88,7 +89,7 @@ const universiteler = defineCollection({
   schema: z.object({
     ad: z.string(),
     sira: z.number().int(),
-    kapsamlar: z.array(z.enum(["ankara", "istanbul", "turkiye"])).min(1).default(["ankara"]),
+    kapsamlar: z.array(z.enum(BOLGELER)).min(1).default(["ankara"]),
   }),
 });
 
@@ -184,8 +185,8 @@ const aktorler = defineCollection({
     ad: z.string(),
     kategori: idIn("kategoriler"),
     konum: z.string(),
-    // "turkiye": Ankara ve İstanbul dışındaki iller (Türkiye haritası).
-    kapsamlar: z.array(z.enum(["ankara", "istanbul", "turkiye"])).min(1).default(["ankara"]),
+    // Şehir kapsamları: lib/bolgeler.ts ("turkiye" = listedeki şehirler dışındaki iller).
+    kapsamlar: z.array(z.enum(BOLGELER)).min(1).default(["ankara"]),
     // Faaliyet alanları (alanlar.yaml); ilki birincil alan. Etiketlerden farkı: kontrollü liste, filtre olur.
     alanlar: z
       .array(idIn("alanlar"))
@@ -233,7 +234,7 @@ const takvim = defineCollection({
       ad: z.string(),
       tur: z.enum(["etkinlik", "destek"]),
       duzenleyen: z.string(),
-      kapsamlar: z.array(z.enum(["ankara", "istanbul", "turkiye"])).min(1).default(["ankara"]),
+      kapsamlar: z.array(z.enum(BOLGELER)).min(1).default(["ankara"]),
       baslangic: z.coerce.date(),
       bitis: z.coerce.date(),
       yillik: z.boolean().default(false),
@@ -255,7 +256,7 @@ const yatirimlar = defineCollection({
     tutar: z.string(),
     yatirimci: z.string(),
     aciklama: z.string(),
-    kapsamlar: z.array(z.enum(["ankara", "istanbul", "turkiye"])).min(1).default(["ankara"]),
+    kapsamlar: z.array(z.enum(BOLGELER)).min(1).default(["ankara"]),
     kaynak: z.url().optional(),
     // Yatırımı alan kurum(lar); yatırımcılar değil
     aktorler: ilgiliAktorler(),

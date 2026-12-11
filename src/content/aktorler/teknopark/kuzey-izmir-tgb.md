@@ -2,7 +2,7 @@
 ad: Kuzey İzmir TGB (İKÇÜ)
 kategori: teknopark
 konum: "Çiğli, İzmir"
-kapsamlar: [turkiye]
+kapsamlar: [izmir]
 alanlar: [genel]
 etiketler:
   - teknoloji geliştirme bölgesi

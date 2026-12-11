@@ -18,9 +18,10 @@ npm run preview  # dist/ çıktısını yerelde sun
 Her kayıt ayrı bir dosyadır; yeni kayıt için kod değiştirmek gerekmez. Alanlar ve kurallar
 `src/content.config.ts` dosyasında tanımlıdır. Hatalı alan build sırasında dosya adıyla bildirilir.
 
-Harita kapsamları ayrı sayfalardır: Ankara `/`, İstanbul `/istanbul/` (İngilizce: `/en/istanbul/`).
-Kurumlarda `kapsamlar` listesi `ankara`, `istanbul` ve ileride kullanılmak üzere `turkiye`
-değerlerini alabilir. Bir kurum birden fazla görünümde yer alabilir; alan yazılmazsa Ankara kabul edilir.
+Harita kapsamları ayrı sayfalardır: Ankara `/`, İstanbul `/istanbul/`, İzmir `/izmir/`, Türkiye `/turkiye/`
+(İngilizce: `/en/izmir/` vb.). Kayıtlarda `kapsamlar` listesi `ankara`, `istanbul`, `izmir` ve `turkiye`
+değerlerini alır; `turkiye` bu üç şehir dışındaki illerdir. Liste `src/lib/bolgeler.ts`'tedir. Bir kayıt birden
+fazla görünümde yer alabilir (ör. ülke çapındaki uygulamalar hepsinde); alan yazılmazsa Ankara kabul edilir.
 
 | Ne eklenecek | Nereye | Biçim |
 |---|---|---|

@@ -2,7 +2,7 @@
 ad: "İzmir Büyükşehir Belediyesi"
 kategori: kamu
 konum: "İzmir"
-kapsamlar: [turkiye]
+kapsamlar: [izmir]
 alanlar: [karbon-iklim]
 etiketler:
   - "SECAP"

@@ -2,7 +2,7 @@
 ad: Youthall
 kategori: uygulama
 konum: Çevrim içi
-kapsamlar: [ankara, istanbul, turkiye]
+kapsamlar: [ankara, istanbul, izmir, turkiye]
 alanlar: [egitim]
 etiketler:
   - kariyer platformu

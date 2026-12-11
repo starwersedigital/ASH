@@ -2,7 +2,7 @@
 ad: İzmir Bilim ve Teknoloji Parkı
 kategori: teknopark
 konum: "İTOB OSB, Menderes, İzmir"
-kapsamlar: [turkiye]
+kapsamlar: [izmir]
 alanlar: [genel]
 etiketler:
   - teknoloji geliştirme bölgesi

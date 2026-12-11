@@ -2,7 +2,7 @@
 ad: İzmir Tarım Teknoloji Geliştirme Merkezi (İTTM)
 kategori: tekmer
 konum: "Menemen, İzmir"
-kapsamlar: [turkiye]
+kapsamlar: [izmir]
 alanlar: [tarim-gida]
 etiketler:
   - KOSGEB TEKMER
