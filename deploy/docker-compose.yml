@@ -1,0 +1,35 @@
+# Harita API: PostgreSQL + Django. Sunucuda /opt/harita/deploy/ içinde: docker compose up -d --build
+# Ayarlar deploy/.env'de (örnek: .env.example). Hiçbir port dışarı açılmaz: API yalnızca sunucunun kendisinden
+# (127.0.0.1:8010) erişilir, nginx /api/'yi oraya iletir. Veritabanı yalnızca bu iki konteynerin ağında.
+name: harita
+
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - veritabani:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build: ../api
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      POSTGRES_HOST: db
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${API_PORTU:-8010}:8000"
+
+volumes:
+  veritabani:

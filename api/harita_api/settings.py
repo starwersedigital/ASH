@@ -130,6 +130,10 @@ else:
     EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
 DEFAULT_FROM_EMAIL = ortam("DEFAULT_FROM_EMAIL", "Sürdürülebilirlik Ekosistemi Haritası <info@netzerotekmer.com.tr>")
 
+# Önbellek: giriş isteği sınırı gibi sayaçlar. Yayında gunicorn işçileri arasında ortak olsun diye dosyada.
+if not DEBUG:
+    CACHES = {"default": {"BACKEND": "django.core.cache.backends.filebased.FileBasedCache", "LOCATION": "/tmp/harita-onbellek"}}
+
 # Giriş bağlantısının geçerlilik süresi (saniye)
 GIRIS_BAGLANTISI_SURESI = 30 * 60
 

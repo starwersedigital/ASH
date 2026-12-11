@@ -192,28 +192,42 @@ Kurallara henüz tam uymayan yerler. Bu dosyalara dokunulurken düzeltilir.
 
 ## 8. Altun VDS'e yayın
 
-Site statiktir: `dist/` klasörü bir web sunucusundan olduğu gibi sunulur. Docker, veritabanı ya da uygulama
-sunucusu gerekmez; takip verisi Supabase'te (bulut) durur, tarayıcı doğrudan oraya bağlanır.
+İki parça var: **site** (Astro'nun statik çıktısı, `dist/`) ve **API** (Django + PostgreSQL, Docker). İkisi de aynı
+alan adında: nginx sayfaları klasörden sunar, `/api/` isteklerini Django konteynerine iletir.
 
 - **Sunucu:** Altun VDS (TR VDS - Paket 2), `89.144.20.77`, nginx. Aynı sunucuda KAV, SparkLabs True Zero ve
-  NetZero TEKMER da yayında; harita yalnızca kendi nginx dosyasıyla eklenir, diğerlerine dokunulmaz.
+  NetZero TEKMER da yayında; harita yalnızca kendi klasörleri ve kendi nginx dosyasıyla eklenir, diğerlerine dokunulmaz.
 - **Alan adı:** `harita.netzerotekmer.com.tr`. DNS Metunic'te: `harita` için **A → 89.144.20.77** (TTL 300).
   Aynı addaki TXT kaydı Google Workspace doğrulamasıdır, silinmez.
-- **nginx:** `deploy/nginx/harita.netzerotekmer.com.tr.conf` (kurulum komutları dosyanın başında). Önbellek
-  kuralları, gizli dosyaların ve iç veri klasörünün (`/veri/`) kapatılması burada. SSL: `certbot --nginx`.
+- **Klasörler (sunucu):** site `/var/www/harita/`, API `/opt/harita/api/`, Docker ayarları `/opt/harita/deploy/`
+  (gizli değerler `deploy/.env`'de, yalnızca sunucuda), yedekler `/opt/harita/yedekler/`.
+- **nginx:** `deploy/nginx/harita.netzerotekmer.com.tr.conf` (kurulum komutları dosyanın başında). SSL: `certbot --nginx`.
+- **Docker:** `deploy/docker-compose.yml`: `db` (PostgreSQL 17) ve `api` (gunicorn). Hiçbir port dışarı açık
+  değil; API yalnızca `127.0.0.1:8010`'da. Açılışta bekleyen migration'lar kendiliğinden uygulanır.
+- **Yedek:** `deploy/yedek.sh` her gece (cron) veritabanını `/opt/harita/yedekler/`'e yazar, 30 gün tutar.
 
-Yayın:
+### İlk kurulum (sunucuda, bir kez)
 
-1. `.env`'de `PUBLIC_SUPABASE_URL`, `PUBLIC_SUPABASE_ANON_KEY` ve `SITE_URL=https://harita.netzerotekmer.com.tr` dolu olmalı.
-2. SSH erişimi olan: `HARITA_SUNUCU=kullanici@89.144.20.77 npm run yayinla` → derler ve `rsync` ile
-   `/var/www/harita/`'ya gönderir. Olmayan: `npm run paket` → `altun-yukleme.zip`, sunucuya erişimi olan kişiye iletilir.
-   İki yolda da iç veri çıktıları (`dist/veri/`: sorun raporu, veri.json/md/xlsx) gönderilmez (WP-01 kararı);
-   sitedeki herkese açık Excel `dist/indir/` altındadır.
-3. Supabase → **Authentication → URL Configuration**: **Site URL** = `https://harita.netzerotekmer.com.tr`,
-   **Redirect URLs**'e `https://harita.netzerotekmer.com.tr/takip/`.
-4. Supabase'in kendi e-posta servisi saatte çok az e-posta gönderir ve yalnızca Supabase organizasyonu üyelerine
-   ulaşır. Ekibin tamamı giriş yapacaksa **Authentication → SMTP Settings**'e kurumsal SMTP yazılır
-   (alan adının e-postası Google Workspace'te: `smtp.gmail.com`, uygulama şifresiyle).
+1. `sudo mkdir -p /var/www/harita /opt/harita && sudo chown $USER /var/www/harita /opt/harita`
+2. Yerelden `npm run yayinla` (aşağıda) dosyaları gönderir; ilk seferde `docker compose` `.env` olmadığı için durur.
+3. `cp /opt/harita/deploy/.env.example /opt/harita/deploy/.env` ve değerleri doldurun (gizli anahtar, veritabanı
+   parolası, Google Workspace uygulama şifresi). Sonra `cd /opt/harita/deploy && docker compose up -d --build`.
+4. nginx dosyasını ekleyin, `nginx -t`, `reload`, `certbot --nginx -d harita.netzerotekmer.com.tr`.
+5. Ekip: `docker compose exec api python manage.py ekip_ekle ad@ornek.com --ad "Ad Soyad"` (yönetici için `--yonetici`,
+   panel parolası için `changepassword`).
+6. Yedek: `crontab -e` → `30 3 * * * /opt/harita/deploy/yedek.sh`
+
+### Güncelleme
+
+`.env`'de (proje kökü, git'e girmez) `HARITA_SUNUCU=kullanici@89.144.20.77` olsun, sonra:
+
+```sh
+npm run yayinla                  # site + API (API konteyneri yeniden derlenir)
+npm run yayinla -- --sadece-site # yalnızca içerik/arayüz değiştiyse
+```
+
+İç veri çıktıları (`dist/veri/`: sorun raporu, veri.json/md/xlsx) gönderilmez (WP-01 kararı); sitedeki herkese açık
+Excel `dist/indir/` altındadır. SSH erişimi olmayan biri için `npm run paket` → `altun-yukleme.zip` (yalnızca site).
 
 ## 9. Takip terminali ve ekip araçları
 

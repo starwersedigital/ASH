@@ -1,22 +1,34 @@
 #!/bin/sh
-# Siteyi derleyip Altun VDS'teki klasöre gönderir (nginx ayarı: deploy/nginx/).
+# Siteyi ve API'yi Altun VDS'e gönderir (kurulum ve ayrıntılar: GELISTIRME.md 8).
 #
-#   HARITA_SUNUCU=kullanici@89.144.20.77 npm run yayinla
+#   npm run yayinla                 # site + API
+#   npm run yayinla -- --sadece-site
 #
-# İsteğe bağlı: HARITA_KLASOR (varsayılan /var/www/harita). --delete yalnızca bu klasörün içinde,
-# sitede artık olmayan dosyaları siler; aynı sunucudaki diğer sitelere dokunmaz.
-# İç veri çıktıları (dist/veri/) gönderilmez.
+# Sunucu bilgisi .env'den ya da ortamdan: HARITA_SUNUCU=kullanici@89.144.20.77 (isteğe bağlı HARITA_SSH_PORT).
+# Site /var/www/harita/'ya, API /opt/harita/'ya gider; API konteyneri yeniden derlenip başlatılır
+# (bekleyen veritabanı değişiklikleri açılışta uygulanır). Aynı sunucudaki diğer sitelere dokunulmaz:
+# --delete yalnızca bu iki klasörün içinde çalışır. İç veri çıktıları (dist/veri/) gönderilmez.
 set -eu
+cd "$(dirname "$0")/.."
 
-: "${HARITA_SUNUCU:?Sunucuyu verin: HARITA_SUNUCU=kullanici@89.144.20.77 npm run yayinla}"
-HEDEF="${HARITA_KLASOR:-/var/www/harita}"
-
-# Yanlış klasöre --delete ile gönderip başka bir siteyi silmemek için: hedef "harita" ile bitmeli
-case "$HEDEF" in
-  */harita) ;;
-  *) echo "Hedef klasör '$HEDEF' harita ile bitmiyor; güvenlik için durduruldu." >&2; exit 1 ;;
-esac
+ayar() { grep -E "^$1=" .env 2>/dev/null | tail -1 | cut -d= -f2- || true; }
+HARITA_SUNUCU="${HARITA_SUNUCU:-$(ayar HARITA_SUNUCU)}"
+HARITA_SSH_PORT="${HARITA_SSH_PORT:-$(ayar HARITA_SSH_PORT)}"
+: "${HARITA_SUNUCU:?Sunucu tanımlı değil: .env dosyasına HARITA_SUNUCU=kullanici@89.144.20.77 satırını yazın}"
+SSH="ssh -p ${HARITA_SSH_PORT:-22}"
+SITE=/var/www/harita
+API=/opt/harita
 
 npm run build
-rsync -avz --delete --exclude 'veri/' --exclude '.DS_Store' dist/ "$HARITA_SUNUCU:$HEDEF/"
+echo "→ site: $HARITA_SUNUCU:$SITE"
+rsync -az --delete -e "$SSH" --exclude 'veri/' --exclude '.DS_Store' dist/ "$HARITA_SUNUCU:$SITE/"
+
+if [ "${1:-}" != "--sadece-site" ]; then
+  echo "→ API: $HARITA_SUNUCU:$API"
+  rsync -az --delete -e "$SSH" --exclude '.venv/' --exclude 'db.sqlite3' --exclude 'staticfiles/' --exclude '__pycache__/' \
+    api/ "$HARITA_SUNUCU:$API/api/"
+  # deploy/.env sunucuda kalır (gizli değerler), buradan gönderilmez ve silinmez
+  rsync -az -e "$SSH" --exclude '.env' deploy/ "$HARITA_SUNUCU:$API/deploy/"
+  $SSH "$HARITA_SUNUCU" "cd $API/deploy && docker compose up -d --build && docker compose ps"
+fi
 echo "Gönderildi: https://harita.netzerotekmer.com.tr/"
