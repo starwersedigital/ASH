@@ -30,3 +30,9 @@ altun-yukleme.zip
 # Kişisel editör/araç ayarları
 xcuserdata/
 .claude/settings.local.json
+
+# Django API: yerel sanal ortam, yerel veritabanı, toplanan statik dosyalar
+api/.venv/
+api/db.sqlite3
+api/staticfiles/
+__pycache__/

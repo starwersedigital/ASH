@@ -1,0 +1,5 @@
+# Harita API (Django). Sürümler sabit: sunucudaki Docker imajı yerelde test edilenle aynı kurulur.
+Django==6.0.11
+psycopg[binary]==3.3.10
+gunicorn==27.0.1
+whitenoise==6.12.0
