@@ -196,7 +196,7 @@ Site statiktir: `dist/` klasörü olduğu gibi yüklenir, sunucuda Node ya da ve
 
 1. `.env`'de `PUBLIC_SUPABASE_URL`, `PUBLIC_SUPABASE_ANON_KEY` ve alan adı belli olunca `SITE_URL=https://…` dolu olmalı.
 2. `npm run paket` → kontrol + derleme + `altun-yukleme.zip`. İç veri çıktıları (`dist/veri/`: sorun raporu, veri.json/md/xlsx) pakete girmez (WP-01 kararı); sitedeki genel Excel `dist/indir/` altındadır ve yayınlanır.
-3. cPanel → **Dosya Yöneticisi** → `public_html/` → zip'i yükleyip **Extract** edin. Gizli dosyalar (`.htaccess`) da açılmalıdır. Güncellemede eski dosyaların üzerine yazılır.
+3. cPanel → **Dosya Yöneticisi** → `harita` alt alan adının belge kök dizini (Document Root) → zip'i yükleyip **Extract** edin. Gizli dosyalar (`.htaccess`) da açılmalıdır. Güncellemede eski dosyaların üzerine yazılır. **Aynı hesapta başka statik siteler de var:** zip `public_html/` köküne ya da başka bir sitenin klasörüne açılmamalı.
 4. SSL kurulunca `public/.htaccess`'teki HTTPS yönlendirmesini açıp paketi yeniden yükleyin.
 5. Supabase → **Authentication → URL Configuration**: **Site URL** = yayın adresi, **Redirect URLs**'e `https://<alan adı>/takip/` eklenir.
 6. Supabase'in kendi e-posta servisi saatte çok az e-posta gönderir ve yalnızca Supabase organizasyonu üyelerine ulaşır. Ekibin tamamı giriş yapacaksa **Authentication → SMTP Settings**'e kurumsal bir e-posta hesabının SMTP bilgileri yazılır (ör. Altun'daki bir posta kutusu).

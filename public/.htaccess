@@ -4,9 +4,13 @@
 # Klasör içeriği listelenmesin
 Options -Indexes
 
+# Aynı hesapta başka siteler de var. Bu klasör public_html altındaysa üst klasörün yönlendirme kuralları
+# (ör. ana sitenin www yönlendirmesi) buraya da işlerdi. Burada RewriteEngine açmak onları bu klasör için
+# devre dışı bırakır; diğer siteler etkilenmez.
+RewriteEngine On
+
 # HTTPS'e yönlendir: alan adına SSL sertifikası (cPanel → SSL/TLS, çoğunlukla ücretsiz AutoSSL) kurulduktan sonra açın.
 # Sertifika yokken açılırsa site açılmaz.
-# RewriteEngine On
 # RewriteCond %{HTTPS} !=on
 # RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
