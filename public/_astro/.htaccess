@@ -1,0 +1,5 @@
+# dist/_astro/: Astro'nun ürettiği, adı içeriğine göre değişen dosyalar (ör. harita.Bx12ab.js).
+# İçerik değişince ad da değiştiği için tarayıcıda bir yıl önbellekte kalabilir.
+<IfModule mod_headers.c>
+  Header set Cache-Control "public, max-age=31536000, immutable"
+</IfModule>

@@ -1,0 +1,157 @@
+/*
+  Haritanın veri kaynakları. Her kaynak bir içerik türünü ortak `HaritaDugumu`
+  biçimine çevirir ve detay panelinde hangi bileşenin gösterileceğini söyler.
+  Harita bileşeni yalnızca bu arayüzü tanır; düğümün aktör mü akademisyen mi
+  olduğunu bilmez.
+
+  Haritaya yeni bir içerik türü eklemek: bir kaynak fonksiyonu yazıp
+  HARITA_KAYNAKLARI listesine eklemek. Harita kodu değişmez.
+*/
+import type { AstroComponentFactory } from "astro/runtime/server/index.js";
+import {
+  akademisyenAramaMetni,
+  aktorAlanlari,
+  birincilAlanId,
+  aktorAramaMetni,
+  aktorYolu,
+  getAkademisyenler,
+  getAktorGruplari,
+  getKategoriler,
+  getTakvim,
+  getUniversiteler,
+  getYatirimlar,
+  getYatirimTurleri,
+  idSozlugu,
+  kayitYolu,
+  takvimAramaMetni,
+  yatirimAramaMetni,
+  type Kategori,
+} from "../../lib/content";
+import type { Dil } from "../../lib/dil";
+import { yol } from "../../lib/yol";
+import AkademisyenDetay from "../detay/AkademisyenDetay.astro";
+import AktorDetay from "../detay/AktorDetay.astro";
+import TakvimDetay from "../detay/TakvimDetay.astro";
+import YatirimDetay from "../detay/YatirimDetay.astro";
+
+export interface HaritaDugumu {
+  /** Haritada benzersiz: "<kaynak>:<kayıt id>" */
+  id: string;
+  bolgeler: HaritaBolgesi[];
+  /** kategoriler.yaml anahtarı: dilimi ve rengi belirler */
+  kategori: string;
+  ad: string;
+  aramaMetni: string;
+  /** Sayfa açıldığında seçili gelecek düğüm adayı */
+  oneCikan?: boolean;
+  /** Kategori görünümünde girdiği dilim. Yoksa kategorinin tamamı tek dilimdir. */
+  altGrup?: { id: string; etiket: string; sira: number };
+  detay: { Bilesen: AstroComponentFactory; props: Record<string, unknown> };
+}
+
+export type HaritaBolgesi = "ankara" | "istanbul" | "turkiye";
+
+type HaritaKaynagi = (dil: Dil) => Promise<HaritaDugumu[]>;
+
+export const aktorDugumId = (aktorId: string) => `aktor:${aktorId}`;
+/** Haritayı verilen düğüm seçili olarak açan adres. */
+export const haritadaGosterYolu = (dugumId: string, dil: Dil) => yol(`/?secim=${encodeURIComponent(dugumId)}`, dil);
+
+async function kategoriBul(id: string, dil: Dil): Promise<Kategori> {
+  const kategori = (await getKategoriler(dil)).find((k) => k.id === id);
+  if (!kategori) throw new Error(`Harita: "${id}" kategorisi kategoriler.yaml'da yok.`);
+  return kategori;
+}
+
+const aktorler: HaritaKaynagi = async (dil) =>
+  Promise.all(
+    (await getAktorGruplari(dil)).flatMap(({ kategori, aktorler }) =>
+      aktorler.map(async (aktor) => {
+        const alanlar = await aktorAlanlari(aktor, dil);
+        const birincil = alanlar.find((a) => a.id === birincilAlanId(aktor))!;
+        return {
+          id: aktorDugumId(aktor.id),
+          bolgeler: aktor.data.kapsamlar,
+          kategori: kategori.id,
+          ad: aktor.data.ad,
+          aramaMetni: aktorAramaMetni(aktor, alanlar),
+          oneCikan: aktor.data.oneCikan,
+          altGrup: { id: birincil.id, etiket: birincil.data.ad, sira: birincil.data.sira },
+          detay: { Bilesen: AktorDetay, props: { aktor, kategori, sayfaYolu: aktorYolu(kategori, aktor, dil), ozet: true } },
+        };
+      }),
+    ),
+  );
+
+const akademisyenler: HaritaKaynagi = async (dil) => {
+  const [liste, universiteler, kategori] = await Promise.all([
+    getAkademisyenler(dil),
+    getUniversiteler().then(idSozlugu),
+    kategoriBul("akademisyen", dil),
+  ]);
+  return liste.map((akademisyen) => {
+    const universite = universiteler.get(akademisyen.data.universite)!;
+    return {
+      id: `akademisyen:${akademisyen.id}`,
+      bolgeler: universite.data.kapsamlar,
+      kategori: kategori.id,
+      ad: akademisyen.data.ad,
+      aramaMetni: akademisyenAramaMetni(akademisyen, universite),
+      altGrup: { id: universite.id, etiket: universite.data.ad, sira: universite.data.sira },
+      detay: {
+        Bilesen: AkademisyenDetay,
+        props: { akademisyen, universite, kategori, sayfaYolu: kayitYolu(kategori, akademisyen.id, dil) },
+      },
+    };
+  });
+};
+
+const takvim: HaritaKaynagi = async (dil) => {
+  const [liste, kategoriler] = await Promise.all([getTakvim(dil), getKategoriler(dil).then(idSozlugu)]);
+  return liste.map((kayit) => {
+    const kategori = kategoriler.get(kayit.data.tur);
+    if (!kategori) throw new Error(`Harita: takvim türü "${kayit.data.tur}" kategoriler.yaml'da yok.`);
+    return {
+      id: `takvim:${kayit.id}`,
+      bolgeler: kayit.data.kapsamlar,
+      kategori: kategori.id,
+      ad: kayit.data.ad,
+      aramaMetni: takvimAramaMetni(kayit),
+      detay: {
+        Bilesen: TakvimDetay,
+        props: { kayit, kategori, sayfaYolu: kayitYolu(kategori, kayit.id, dil) },
+      },
+    };
+  });
+};
+
+const yatirimlar: HaritaKaynagi = async (dil) => {
+  const [liste, turler, kategori] = await Promise.all([
+    getYatirimlar(dil),
+    getYatirimTurleri(dil).then(idSozlugu),
+    kategoriBul("yatirim", dil),
+  ]);
+  return liste.map((yatirim) => {
+    const tur = turler.get(yatirim.data.tur)!;
+    return {
+      id: `yatirim:${yatirim.id}`,
+      bolgeler: yatirim.data.kapsamlar,
+      kategori: kategori.id,
+      ad: yatirim.data.ad,
+      aramaMetni: yatirimAramaMetni(yatirim, tur),
+      altGrup: { id: tur.id, etiket: tur.data.ad, sira: tur.data.sira },
+      detay: {
+        Bilesen: YatirimDetay,
+        props: { yatirim, tur, kategori, sayfaYolu: kayitYolu(kategori, yatirim.id, dil) },
+      },
+    };
+  });
+};
+
+const HARITA_KAYNAKLARI: HaritaKaynagi[] = [aktorler, akademisyenler, takvim, yatirimlar];
+
+export async function haritaDugumleri(dil: Dil, bolge: HaritaBolgesi): Promise<HaritaDugumu[]> {
+  return (await Promise.all(HARITA_KAYNAKLARI.map((kaynak) => kaynak(dil))))
+    .flat()
+    .filter((dugum) => dugum.bolgeler.includes(bolge));
+}

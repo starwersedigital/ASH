@@ -1,0 +1,67 @@
+---
+// Her aktörün kendi sayfası (/tekmerler/netzero-tekmer).
+import type { GetStaticPaths } from "astro";
+import AktorDetay from "../../../components/detay/AktorDetay.astro";
+import EkipPaneli from "../../../components/EkipPaneli.astro";
+import IliskiliBolumler from "../../../components/iliskiler/IliskiliBolumler.astro";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import { aktorYolu, getAktorGruplari, kategoriBasligi, kategoriYolu, kisaOzet, takipKimligi, type Aktor, type Kategori } from "../../../lib/content";
+import { dilParametresi, DILLER } from "../../../lib/dil";
+import { sayfaDili } from "../../../lib/yol";
+
+export const getStaticPaths = (async () => {
+  const yollar = await Promise.all(
+    DILLER.map(async (dil) =>
+      (await getAktorGruplari(dil)).flatMap(({ kategori, aktorler }) =>
+        aktorler.map((aktor) => ({
+          params: { dil: dilParametresi(dil), kategori: kategori.data.yol, aktor: aktor.id },
+          props: { aktor, kategori },
+        })),
+      ),
+    ),
+  );
+  return yollar.flat();
+}) satisfies GetStaticPaths;
+
+interface Props {
+  aktor: Aktor;
+  kategori: Kategori;
+}
+const { aktor, kategori } = Astro.props;
+const dil = sayfaDili(Astro.url);
+---
+
+<BaseLayout title={aktor.data.ad} description={kisaOzet(aktor.body) ?? kategori.data.aciklama}>
+  <nav class="geri" aria-label="Konum">
+    <a href={kategoriYolu(kategori, dil)}>← {kategoriBasligi(kategori)}</a>
+  </nav>
+  <div class="kutu">
+    <AktorDetay aktor={aktor} kategori={kategori} />
+    {/* Ekip takibi: yalnızca giriş yapmış ekip üyesinde doldurulur (EkipPaneli) */}
+    <div
+      data-ekip-kayit={takipKimligi("aktor", aktor.id)}
+      data-ekip-ad={aktor.data.ad}
+      data-ekip-grup={kategoriBasligi(kategori)}
+      data-ekip-yol={aktorYolu(kategori, aktor, dil)}
+    >
+      <div data-ekip-alan hidden></div>
+      <div data-ekip-akis hidden></div>
+    </div>
+  </div>
+  <EkipPaneli sayi={1} filtre={false} />
+  <IliskiliBolumler aktorId={aktor.id} />
+</BaseLayout>
+
+<style>
+  .geri { font-size: 14px; margin-bottom: 14px; }
+  .geri a { text-decoration: none; }
+  .geri a:hover { text-decoration: underline; }
+  .kutu {
+    max-width: 760px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    padding: 24px;
+  }
+  @media (max-width: 520px) { .kutu { padding: 18px 16px; } }
+</style>

@@ -1,0 +1,332 @@
+# Akademisyenlerin İngilizce çevirileri. Anahtar = src/content/akademisyenler/**/<kimlik>.md dosyasının adı.
+# govde: çalışma alanları (Markdown). Unvan ve birim sözlükten (sozluk.yaml) çevrilir; birim burada da yazılabilir.
+# Kişi ve üniversite adları çevrilmez.
+
+belgin-cakmak:
+  govde: Agricultural irrigation management, water efficiency, water footprint assessment, sustainable water use and Türkiye's irrigation networks.
+goksen-capar:
+  govde: Water and wastewater treatment, membrane processes, water quality management and resource recovery from wastewater. Member of the IWA Resource Recovery Cluster Steering Committee.
+latif-kurt:
+  govde: Plant ecology, phytoremediation, bioremediation of environmental pollution, bioclimatology and the effects of climate change.
+yesim-ahi:
+  govde: Integrated water management, agricultural water efficiency, the effects of climate change on water resources and the use of treated wastewater in agriculture. Water footprint assessment methodologies.
+asli-akay:
+  govde: Urban and environmental problems, disaster management, local government and environmental impact assessment. Research on urbanisation and environmental policy for a more liveable world.
+bulent-kent:
+  govde: "Energy law and electricity market regulation, administrative law and IT law. Key publication: 'Regulation of the Electricity Market in Turkish and German Law'."
+izzet-ari:
+  govde: Sustainable energy policy, climate change negotiations and development, the SDGs. Active in UN climate negotiations since 2007; editor of the book 'Climate Change and Development'.
+levent-aydin:
+  govde: Economic and policy analysis of the interaction between energy economics and climate change; energy markets, investment and environmental economics. Author of the book 'Energy Economics and Policies'.
+muhammet-dastan:
+  govde: Macroeconomics, energy economics and policy, environmental economics, sustainable development and applied econometrics. Work on energy transition and sustainability.
+ufuk-poyraz:
+  govde: Urban regeneration, housing, local government, urban politics and public policy. Doctoral research on the relationship between capital accumulation and urban regeneration in Türkiye; postdoctoral research at Complutense University of Madrid.
+yilser-devrim:
+  govde: Long-life, low-cost membrane and catalyst structures for high-temperature PEM fuel cells; founder of Hidrojen Enerjisi ve Yakıt Pilleri Araştırma Grubu (Hydrogen Energy and Fuel Cells Research Group).
+abdullah-yildiz:
+  govde: Thin-film photovoltaic devices, dye-sensitised solar cells (DSSC), UV photodetectors and 2D nanomaterial optoelectronics. Editor of the journal 'Applied Solar Energy'.
+selahattin-celik:
+  govde: Hydrogen and fuel cell technologies; coordinator of the Türkiye Hidrojen Zirvesi 2026 at AYBÜ.
+ayse-selin-kocaman:
+  govde: Optimisation of energy infrastructure systems, integration of renewable energy sources and sustainable development models.
+emrah-ozensoy:
+  govde: Heterogeneous catalysis and photocatalysis, environmental catalysis, and nanomaterials for energy storage and conversion.
+engin-durgun:
+  govde: Hydrogen storage, 2D material systems, solar thermal fuel production and computational materials approaches.
+ferdi-karadas:
+  govde: |-
+    Low-cost, durable catalytic systems for water splitting; charge transfer in iron-sensitised water oxidation photoanodes (collaboration with Germany). Humboldt Georg Forster Research Award.
+
+    Hydrogen storage (porous solid materials), water oxidation catalysis and molecular catalytic systems.
+hilmi-volkan-demir:
+  govde: Nanocrystal-based energy-efficient LED lighting, quantum dot optoelectronics, nanocrystal converters in solar cells and photocatalysis for environmental clean-up. Spin-offs InnovNano / InnovCoat.
+ekin-ozgirgin-yapici:
+  govde: Thermodynamics, heat transfer and renewable energy systems; parabolic trough solar collector design and solar-powered turbine systems. Teaches a graduate course on solar energy applications.
+gulsu-ulukavak-harputlugil:
+  govde: Passive design strategies, energy efficiency in buildings, condensation risk under climate change scenarios and emission reduction in the building sector. Roles in energy efficiency projects funded by the UN, the World Bank and the EU.
+adnan-sozen:
+  govde: Renewable energy systems, PVT systems, nanofluids, energy poverty and solar and wind analysis. 209+ SCI articles.
+ahmet-aktas:
+  govde: TÜBİTAK projects on PV generation and multilevel inverters, hybrid energy storage (battery-ultracapacitor), smart grids, offshore wind and ocean current energy. Author of the Elsevier book 'Solar Hybrid Systems'.
+gokhan-surucu:
+  govde: Thin-film solar cells, hydrogen storage, MXene and perovskite materials, photocatalysis and computational materials science (DFT).
+haci-mehmet-sahin:
+  govde: Hydrogen production with nuclear energy and fusion reactor neutronics; worked on the installation of the 264 kW research solar plant at Gazi Teknopark in 2015.
+hikmet-dogan:
+  govde: Solar energy systems and collectors, heat pump technology, HVAC and energy economics.
+idil-aycam:
+  govde: Green buildings, building energy performance simulation, climate-adaptive architecture and ecological design.
+mustafa-ilbas:
+  govde: Combustion analysis of hydrogen-methane blends, ammonia combustion performance and emissions, and fuel cell technologies.
+aytac-perihan-akan:
+  govde: Life cycle assessment (LCA) of polymeric membrane-based CO₂ capture systems; a synthesis of 21 studies.
+gulen-gullu:
+  govde: Air quality management, indoor air quality, PM2.5/PM10 particulate matter, and mapping of bioaerosols and noise pollution. Has supervised 38 theses.
+hatice-sengul:
+  govde: Life cycle assessment (LCA), environmental engineering and environmental impact assessment; LCA studies of semiconductor quantum dots.
+hulya-yavuz-ersan:
+  govde: CO₂ absorption with amines, ionic liquids and CO₂-binding organic liquids, enzymatic support with carbonic anhydrase, ultrasound-assisted desorption and modelling of catalytic CO₂ hydrogenation; biodegradation under composting conditions.
+merih-aydinalp-koksal:
+  govde: Air pollution control, alternative energy sources, environmental chemistry and automotive emissions.
+murat-koksal:
+  govde: |-
+    Gas-solid multiphase flow; co-investigator on a concentrated solar receiver project, with a publication on spouted bed solar receivers (2026).
+
+    Spouted bed receiver systems for concentrated solar power; active TÜBİTAK project (2022–ongoing).
+ozge-yuksel-orhan:
+  govde: |-
+    A low-energy CO₂ capture system using catalytic desorption and mechanisms for retrofitting existing plants; TÜBİTAK–NSFC bilateral project with the Beijing Institute of Technology. 2024 Hacettepe Bilim Teşvik Ödülü (Science Encouragement Award).
+
+    CO₂ capture (biphasic solvents, ionic liquids), catalytic hydrogen production and energy-efficient CO₂ desorption. 2024 HÜ Bilim Teşvik Ödülü.
+tanilay-ozdemir:
+  govde: Open-circuit voltage of lithium-ion batteries at different temperatures (2026 conference paper).
+aysegul-aksoy:
+  govde: Water quality modelling, river basin management, integrated waste management and environmental remote sensing; projects on Lake Eymir and the Uluabat and Porsuk basins, and a Newton Fund-supported project.
+bahar-ipek-torun:
+  govde: Zeolite/MOF composite-based hydrogen storage (TÜBİTAK 2025–2028), methane production through CO₂ hydrogenation and functional zeolite synthesis.
+baris-salihoglu:
+  govde: Physical oceanography of the Eastern Mediterranean and the effects of climate change on Türkiye's seas; the Marmara Denizi Bütünleşik Model Sistemi (Sea of Marmara Integrated Model System) and oceanographic early warning projects for marine mucilage.
+bilge-senturk:
+  govde: The social, economic and environmental dimensions of solar energy; a project on the adoption of sustainable agricultural practices.
+ebru-voyvoda:
+  govde: Applied general equilibrium and energy-environment-economy modelling; income inequality and household carbon footprints; economic impacts of climate policy at ZEW.
+ender-peker:
+  govde: Climate-sensitive urban design and climate adaptation governance, thermal comfort in buildings, water management and participatory planning.
+gaye-teksoz:
+  govde: Education for sustainable development, environmental attitudes and systems thinking; a project on zero-waste and recycling behaviour on the ODTÜ campus.
+gorkem-gunbas:
+  govde: Materials development for perovskite and organic solar cells; interface passivation in perovskite cells. Researcher in the TRIUMPH project.
+gulizar-ozyurt-tarakcioglu:
+  govde: Coastal vulnerability and risk perception in the face of sea-level rise, and coastal management.
+ipek-gursel-dino:
+  govde: "ODTÜ principal investigator of the Horizon Europe UP2030 project: AI-based building energy performance, consumption modelling under climate change, rooftop solar potential and solar-powered micromobility charging. Pilot in Kadıköy, Istanbul."
+ismail-hakki-tuncer:
+  govde: Wind farm CFD simulations coupled with the WRF weather model (TÜBİTAK 1001).
+meltem-senol-balaban:
+  govde: Disaster risk reduction, flood management, resilient cities and nature-based solutions; supervises theses on green campus energy efficiency.
+murat-gol:
+  govde: Power electronics, grid and system integration technologies.
+mustafa-yucel:
+  govde: Seafloor biogeochemistry linked to oxygen depletion in the Black Sea and the Baltic, and ocean observation systems.
+oguz-uzol:
+  govde: RÜZGEM Büyük Ölçekli Çok Amaçlı Rüzgâr Tüneli (Large-Scale Multi-Purpose Wind Tunnel); wind turbine aerodynamics.
+onur-taylan:
+  govde: Concentrated solar thermal energy; the Horizon SOLARIZE (EU-SOLARIS) and HYBRIDPlus (hybrid solar plant with PCM storage) projects, and positive energy districts (PED-ACT).
+ozan-keysan:
+  govde: Direct-drive wind turbine generators, linear superconducting generators for wave energy and offshore wind integration (WINDFLAG). TÜBİTAK 1001 project on generator reliability.
+pinar-derin-gure:
+  govde: Climate, development and inequality; the economic and political effects of the spread of solar PV in Türkiye; gender diversity in photovoltaics.
+rasit-turan:
+  govde: Founded GÜNAM in 2009; silicon photovoltaic cell and module technologies. Led the Türkiye Fotovoltaik Teknolojileri Platformu (Photovoltaic Technologies Platform).
+selcuk-yerci:
+  govde: "Emerging photovoltaic technologies. Coordinator of the EU Horizon TRIUMPH project: three-junction, low-cost solar modules with a low environmental footprint that combine perovskite and silicon (2023–2026)."
+talat-ozden:
+  govde: Photovoltaic module technologies.
+tuba-hande-erguder-bayramoglu:
+  govde: Anaerobic biotechnology, biogas production, renewable energy and bio-based products from waste; industrial and agricultural waste management.
+ulku-yetis:
+  govde: Wastewater treatment, removal of micropollutants, membrane technologies (nanofiltration/UF), textile industry wastewater and LCA.
+yasemin-dilsad-yilmazel-tokel:
+  govde: |-
+    Microbial electrochemical systems, biohydrogen and nutrient recovery from wastewater; thermophilic bioelectrochemical systems that convert CO₂ into valuable organic compounds.
+
+    Microbial electrochemical processes, biohydrogen production, environmental microbiology and biotechnology, and wastewater engineering.
+zeliha-sahin-cagli:
+  govde: Use of solar, wind and bioenergy in buildings, hydrogen energy, renewable energy integration in industrial facilities and optimisation of building energy efficiency. Ecology and sustainability in architecture.
+mehmet-sankir:
+  govde: Functional membranes and nanostructures; fuel cells, photoelectrochemical hydrogen production and supercapacitors. Leads the team that developed Türkiye's first domestically made fuel cell at TOBB ETÜ Enerji Araştırma Laboratuvarı. President of Yeşil Hidrojen Derneği (Green Hydrogen Association).
+nurdan-demirci-sankir:
+  govde: Solar hydrogen production, thin-film solar cells, photo-supercapacitors and nanostructured photoelectrochemical systems. Zinc-iodide hybrid supercapacitor project funded by TÜBİTAK 1001.
+pinar-ipek:
+  govde: International energy policy and security, Türkiye's energy diplomacy and international political economy. More than 626 citations; numerous publications on energy security and Eurasian energy relations.
+omer-lutfi-sen:
+  birim: Avrasya Yer Bilimleri Enstitüsü (Eurasia Institute of Earth Sciences) · Climate and Marine Sciences
+  etiketler: [climate change, climate modelling, water resources]
+  govde: Works on human-induced climate change in the Eastern Mediterranean–Black Sea region, land surface–atmosphere interaction and the effects of climate on water resources; took part in the first climate change modelling studies in Türkiye.
+selmiye-alkan-gursel:
+  birim: Materials Science and Nano Engineering · SUNUM
+  etiketler: [fuel cells, green hydrogen, lithium-ion batteries, graphene]
+  govde: Works on proton exchange membranes for fuel cells, graphene-based electrodes and catalyst supports, and lithium-ion battery electrodes; recent work also covers green hydrogen.
+alper-uzun:
+  birim: Chemical and Biological Engineering · Co-director, KUTEM
+  etiketler: [catalysis, CO₂-to-fuels, gas storage, hydrogen]
+  govde: Works on catalysis for energy and on materials for gas storage and separation; leads projects on converting waste CO₂ into fuels and producing hydrogen from ammonia.
+gurkan-kumbaroglu:
+  birim: Department of Industrial Engineering · Enerji Politikaları Araştırma Merkezi (Energy Policy Research Center)
+  etiketler: [energy economics, energy modelling, e-mobility, climate change]
+  govde: Works on energy management, e-mobility, climate change and energy efficiency. President of the International Association for Energy Economics (IAEE) in 2016; developed the BUEMS Türkiye Energy Modelling System.
+suha-yazici:
+  govde: "Hydrogen production by water electrolysis, PEM fuel cells, electrochemical CO₂ reduction, NH₃ production and H₂S electrolysis."
+  birim: "Energy Institute · Department of Renewable Energy"
+nilgun-karatepe-yavuz:
+  govde: "Faculty member in the Department of Renewable Energy, İTÜ Energy Institute."
+  birim: "Energy Institute · Department of Renewable Energy"
+tuba-okutucu-ozyurt:
+  govde: "Faculty member in the Department of Renewable Energy, İTÜ Energy Institute."
+  birim: "Energy Institute · Department of Renewable Energy"
+hatice-sozer:
+  govde: "Energy-efficient buildings, positive energy districts, smart cities and digital twins."
+  birim: "Energy Institute"
+ozgur-kayalica:
+  govde: "Energy economics, energy market management and climate change."
+  birim: "Energy Institute"
+neslihan-yuca-dogdu:
+  govde: "Lithium-ion batteries: silicon-based anodes, high-voltage cathodes, solid electrolytes, recycling, and carbon materials such as carbon nanotubes and graphene."
+  birim: "Energy Institute · Department of Energy Planning and Management"
+sermin-onaygil:
+  govde: "Faculty member in the Department of Energy Planning and Management, İTÜ Energy Institute."
+  birim: "Energy Institute · Department of Energy Planning and Management"
+elcin-tan:
+  govde: "Director of the İTÜ Climate Change Research and Application Centre."
+  birim: "Meteorological Engineering · Director, İTÜ Climate Change Research and Application Centre"
+fatma-ozturk:
+  govde: "Runs the Air Pollution Laboratory; analytical detection of particulate matter (aerosols) and gas-phase organic and inorganic pollutants."
+  birim: "Institute of Environmental Sciences"
+nadim-copty:
+  govde: "Pollutant transport, air pollution and its control."
+  birim: "Institute of Environmental Sciences"
+nilgun-ciliz:
+  govde: "Cleaner production, renewable energy and sustainable development."
+  birim: "Institute of Environmental Sciences"
+irem-daloglu-cetinkaya:
+  govde: "Modelling climate change impacts on freshwater ecosystems and the role of decision-makers in food and water security; co-led the LOCALNET project assessing the climate performance of 12 Turkish cities."
+  birim: "Institute of Environmental Sciences"
+ali-kerem-saysel:
+  govde: "Co-author of the first global assessment report of IPBES, the UN science-policy platform on biodiversity."
+  birim: "Institute of Environmental Sciences"
+burak-demirel:
+  govde: "Director of the Boğaziçi University Institute of Environmental Sciences."
+  birim: "Institute of Environmental Sciences"
+rasit-bilgin:
+  govde: "Deputy Director of the Institute and Head of the Department of Environmental Sciences."
+  birim: "Institute of Environmental Sciences"
+ferhan-cecen:
+  govde: "Faculty member at the Institute of Environmental Sciences."
+  birim: "Institute of Environmental Sciences"
+aysen-erdincler:
+  govde: "Faculty member at the Institute of Environmental Sciences."
+  birim: "Institute of Environmental Sciences"
+basak-guven:
+  govde: "Faculty member at the Institute of Environmental Sciences."
+  birim: "Institute of Environmental Sciences"
+turgut-onay:
+  govde: "Faculty member and former director of the Institute of Environmental Sciences."
+  birim: "Institute of Environmental Sciences"
+bahar-ince:
+  govde: "Faculty member at the Institute of Environmental Sciences."
+  birim: "Institute of Environmental Sciences"
+melek-turker-sacan:
+  govde: "Faculty member at the Institute of Environmental Sciences."
+  birim: "Institute of Environmental Sciences"
+andrzej-furman:
+  govde: "Faculty member at the Institute of Environmental Sciences."
+  birim: "Institute of Environmental Sciences"
+ulas-tezel:
+  govde: "Faculty member at the Institute of Environmental Sciences."
+  birim: "Institute of Environmental Sciences"
+berat-haznedaroglu:
+  govde: "Faculty member at the Institute of Environmental Sciences."
+  birim: "Institute of Environmental Sciences"
+pinar-ertor-akyazi:
+  govde: "Faculty member at the Institute of Environmental Sciences."
+  birim: "Institute of Environmental Sciences"
+cem-iskender-aydin:
+  govde: "Faculty member at the Institute of Environmental Sciences."
+  birim: "Institute of Environmental Sciences"
+melike-kiraz-safari:
+  govde: "Faculty member at the Institute of Environmental Sciences."
+  birim: "Institute of Environmental Sciences"
+can-erkey:
+  govde: "Fuel cells and green hydrogen production; founding director of KUTEM. Received the 2023 TTGV Dr. Akın Çakmakçı Award."
+  birim: "Chemical and Biological Engineering · Founding Director, KUTEM"
+sarp-kaya:
+  govde: "Leads the Sustainable Energy Conversion Research Group, studying interfaces under electric fields at the atomic level, central to electrocatalysis. Researcher at KUTEM and KUHyTech."
+  birim: "Department of Chemistry"
+onder-metin:
+  govde: "Nanomaterials, catalysis and photocatalysis; solar-driven chemical conversion, hydrogen production and storage, energy storage systems. Principal Member of TÜBA."
+  birim: "Department of Chemistry"
+burcu-saner-okan:
+  govde: "Sustainable nanoengineering and circular thermoplastic composites; waste-derived graphene. Co-founder and CTO of Euronova."
+  birim: "Materials Science and Nano Engineering"
+emre-erdem:
+  govde: "Energy storage and renewable energy materials; taught renewable energy sources at the EFSUN-SUNUM summer school."
+  birim: "Dean, Faculty of Engineering and Natural Sciences (FENS)"
+volkan-ediger:
+  govde: "Energy systems and energy resources; director of the Kadir Has University Centre for Energy and Sustainable Development."
+  birim: "Energy and Sustainable Development · Director, CESD"
+ahmet-deniz-yucekaya:
+  govde: "Electricity market systems."
+  birim: "Energy and Sustainable Development · Head of Department"
+meltem-ucal:
+  govde: "Faculty member in the Energy and Sustainable Development master's programme."
+  birim: "Energy and Sustainable Development"
+afsin-yusuf-cetinkaya:
+  govde: "Prepared the UDENE, LAUDS Factories and ADT4Blue European projects, from air quality to the blue economy; develops training modules on greenhouse gas analysis and carbon footprint calculation."
+  birim: "Department of Environmental Engineering"
+arslan-saral:
+  govde: "Air pollution and its control, air quality modelling, global warming and climate change, and the environmental effects of energy production."
+  birim: "Department of Environmental Engineering"
+eyup-debik:
+  govde: "Member of the TÜBA Environment, Biodiversity and Climate Change Working Group."
+  birim: "Department of Environmental Engineering"
+guleda-engin:
+  govde: "Member of the TÜBA Environment, Biodiversity and Climate Change Working Group."
+  birim: "Department of Environmental Engineering"
+ceylan-zafer:
+  govde: "Director of the Ege University Solar Energy Institute."
+  birim: "Director, Solar Energy Institute"
+burak-gultekin:
+  govde: "Deputy Director of the Solar Energy Institute."
+  birim: "Solar Energy Institute"
+mustafa-gunes:
+  govde: "Faculty member at the Solar Energy Institute."
+  birim: "Solar Energy Institute"
+sule-erten-ela:
+  govde: "Faculty member at the Solar Energy Institute."
+  birim: "Solar Energy Institute"
+onder-ozgener:
+  govde: "Faculty member at the Solar Energy Institute."
+  birim: "Solar Energy Institute"
+engin-karatepe:
+  govde: "Faculty member at the Solar Energy Institute."
+  birim: "Solar Energy Institute"
+soner-celiktas:
+  govde: "Faculty member at the Solar Energy Institute."
+  birim: "Solar Energy Institute"
+numan-sabit-cetin:
+  govde: "Faculty member at the Solar Energy Institute."
+  birim: "Solar Energy Institute"
+koray-ulgen:
+  govde: "Faculty member at the Solar Energy Institute."
+  birim: "Solar Energy Institute"
+mete-cubukcu:
+  govde: "Faculty member at the Solar Energy Institute; spoke at the İzmir Chamber of Commerce Clean Energy Committee."
+  birim: "Solar Energy Institute"
+hasan-sarptas:
+  govde: "Faculty member at the Solar Energy Institute; spoke at the İzmir Chamber of Commerce Clean Energy Committee."
+  birim: "Solar Energy Institute"
+gunnur-kocar:
+  govde: "Biomass and biogas; director of the Solar Energy Institute from 2010 to 2016."
+  birim: "Solar Energy Institute"
+gulden-gokcen-akkurt:
+  govde: "Geothermal energy systems and building energy efficiency; Head of the Department of Energy Systems Engineering."
+  birim: "Department of Energy Systems Engineering"
+mousa-mohammadpourfard:
+  govde: "Multiphase flows, heat and mass transfer, and energy and exergy analysis."
+  birim: "Department of Energy Systems Engineering"
+akin-tascikaraoglu:
+  govde: "Faculty member in the Department of Energy Systems Engineering (electrical engineering)."
+  birim: "Department of Energy Systems Engineering"
+basar-caglar:
+  govde: "Reaction engineering, catalysis, surface science, spectroscopy and electrochemistry."
+  birim: "Department of Energy Systems Engineering"
+ziya-haktan-karadeniz:
+  govde: "Faculty member in the Department of Energy Systems Engineering."
+  birim: "Department of Energy Systems Engineering"
+ferhat-bingol:
+  govde: "Wind energy."
+  birim: "Department of Energy Systems Engineering"
+tugberk-hakan-cetin:
+  govde: "Cryogenics and thermal energy storage."
+  birim: "Department of Energy Systems Engineering"

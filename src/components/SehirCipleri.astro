@@ -1,0 +1,25 @@
+---
+// Liste sayfalarında şehir (Ankara / İstanbul / Türkiye) çipleri. Öğeler data-facet-sehir taşır;
+// seçim hatırlanır, haritada seçilen şehir de listelerde aynı şehirle açılır (scripts/list-filter.ts).
+import FiltreCipleri from "./FiltreCipleri.astro";
+import type { HaritaBolgesi } from "./harita/kaynaklar";
+import { metinler } from "../i18n";
+import { sayfaDili } from "../lib/yol";
+
+interface Props {
+  /** Listelenen her öğenin kapsamları */
+  kapsamlar: HaritaBolgesi[][];
+}
+const { kapsamlar } = Astro.props;
+const t = metinler(sayfaDili(Astro.url));
+const BOLGELER: HaritaBolgesi[] = ["ankara", "istanbul", "turkiye"];
+const secenekler = BOLGELER.map((b) => ({ deger: b, ad: t.harita[b], sayi: kapsamlar.filter((k) => k.includes(b)).length })).filter(
+  (s) => s.sayi > 0,
+);
+---
+
+{
+  secenekler.length > 1 && (
+    <FiltreCipleri etiket={t.filtre.sehirFiltresi} baslik={t.filtre.sehir} parametre="sehir" hatirla tumuSayi={kapsamlar.length} secenekler={secenekler} />
+  )
+}

@@ -1,0 +1,72 @@
+# Üniversiteler. Anahtar, akademisyen dosyalarındaki `universite:` alanında kullanılır.
+# `sira`: rehberdeki ve haritadaki sıra.
+
+odtu:
+  ad: ODTÜ
+  sira: 1
+bilkent:
+  ad: Bilkent Üniversitesi
+  sira: 2
+hacettepe:
+  ad: Hacettepe Üniversitesi
+  sira: 3
+gazi:
+  ad: Gazi Üniversitesi
+  sira: 4
+atilim:
+  ad: Atılım Üniversitesi
+  sira: 5
+aybu:
+  ad: Ankara Yıldırım Beyazıt Üniversitesi
+  sira: 6
+asbu:
+  ad: Ankara Sosyal Bilimler Üniversitesi
+  sira: 7
+tobb:
+  ad: TOBB ETÜ
+  sira: 8
+ankara:
+  ad: Ankara Üniversitesi
+  sira: 9
+cankaya:
+  ad: Çankaya Üniversitesi
+  sira: 10
+ostimtu:
+  ad: OSTİM Teknik Üniversitesi
+  sira: 11
+bogazici:
+  ad: Boğaziçi Üniversitesi
+  sira: 12
+  kapsamlar: [istanbul]
+iuc:
+  ad: İstanbul Üniversitesi-Cerrahpaşa
+  sira: 13
+  kapsamlar: [istanbul]
+itu:
+  ad: İstanbul Teknik Üniversitesi
+  sira: 14
+  kapsamlar: [istanbul]
+sabanci:
+  ad: Sabancı Üniversitesi
+  sira: 15
+  kapsamlar: [istanbul]
+koc:
+  ad: Koç Üniversitesi
+  sira: 16
+  kapsamlar: [istanbul]
+khas:
+  ad: Kadir Has Üniversitesi
+  sira: 17
+  kapsamlar: [istanbul]
+ytu:
+  ad: Yıldız Teknik Üniversitesi
+  sira: 18
+  kapsamlar: [istanbul]
+ege:
+  ad: Ege Üniversitesi
+  sira: 19
+  kapsamlar: [turkiye]
+iyte:
+  ad: İzmir Yüksek Teknoloji Enstitüsü
+  sira: 20
+  kapsamlar: [turkiye]

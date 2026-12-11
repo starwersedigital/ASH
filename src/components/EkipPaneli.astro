@@ -1,0 +1,148 @@
+---
+/*
+  Ekip takibinin iskeleti: süzme çipleri, CSV düğmesi ve ayrıntı penceresi. Liste sayfalarında bir
+  [data-filter-root] içine, kurum sayfasında süzmesiz (filtre={false}) konur. Statik HTML'de gizlidir;
+  yalnızca giriş yapmış ekip üyesinde açılır ve [data-ekip-kayit] öğeleri doldurulur (scripts/ekip-panel.ts).
+  Ekip araçları yalnızca Türkçedir (bkz. /takip).
+*/
+import FiltreCipleri from "./FiltreCipleri.astro";
+import { DURUMLAR, HATIRLATMALAR, type Durum, type Hatirlatma } from "../scripts/ekip";
+import { yol } from "../lib/yol";
+
+interface Props {
+  /** Takip edilen öğe sayısı ("Tümü" çipleri için) */
+  sayi: number;
+  /** Süzme çipleri ve CSV düğmesi gösterilsin mi (kurum sayfasında gerekmez) */
+  filtre?: boolean;
+}
+const { sayi, filtre = true } = Astro.props;
+const SORUMLU_SECENEKLERI = { ben: "Bana atananlar", yok: "Sorumlusu yok", diger: "Başkasına atanan" };
+---
+
+{
+  filtre && (
+    <div class="ekip-filtre" data-ekip-filtre hidden>
+      <FiltreCipleri
+        etiket="Ekip takip durumu"
+        baslik="Takip"
+        parametre="takip"
+        tumuSayi={sayi}
+        secenekler={(Object.keys(DURUMLAR) as Durum[]).map((d) => ({ deger: d, ad: DURUMLAR[d], sayi: 0 }))}
+      />
+      <FiltreCipleri
+        etiket="Sorumluya göre"
+        baslik="Sorumlu"
+        parametre="sorumlu"
+        tumuSayi={sayi}
+        secenekler={Object.entries(SORUMLU_SECENEKLERI).map(([deger, ad]) => ({ deger, ad, sayi: 0 }))}
+      />
+      <FiltreCipleri
+        etiket="Sonraki adım tarihine göre"
+        baslik="Hatırlatma"
+        parametre="hatirlatma"
+        tumuSayi={sayi}
+        secenekler={(Object.keys(HATIRLATMALAR) as Hatirlatma[]).map((h) => ({ deger: h, ad: HATIRLATMALAR[h], sayi: 0 }))}
+      />
+      {/* Etiket çipleri kullanılan etiketlerden tarayıcıda üretilir (scripts/ekip-panel.ts) */}
+      <FiltreCipleri etiket="Etikete göre" baslik="Etiket" parametre="etiket" tumuSayi={sayi} secenekler={[]} />
+      <div class="ekip-araclar">
+        <button type="button" data-ekip-csv>Görünenleri CSV indir</button>
+        <a href={yol("/takip/", "tr")}>Takip terminali →</a>
+      </div>
+    </div>
+  )
+}
+
+<dialog class="ekip-pencere" data-ekip-pencere>
+  <form method="dialog" class="ust">
+    <div>
+      <p class="etiket">EKİP TAKİBİ</p>
+      <h2 data-ekip-pencere-baslik></h2>
+      <p class="excel" data-ekip-pencere-excel></p>
+    </div>
+    <button aria-label="Kapat">✕</button>
+  </form>
+
+  <form class="takip-formu" data-ekip-takip-formu>
+    <label>Durum
+      <select name="durum">{(Object.keys(DURUMLAR) as Durum[]).map((d) => <option value={d}>{DURUMLAR[d]}</option>)}</select>
+    </label>
+    <label>Sorumlu <select name="sorumlu"></select></label>
+    <label class="genis">Sonraki adım <input name="sonraki_adim" placeholder="Ör. tekrar ara, teklif gönder" /></label>
+    <label>Tarih <input name="sonraki_tarih" type="date" /></label>
+    <label class="genis">Etiketler <input name="etiketler" placeholder="cop31, truezero, yatirimci…" autocomplete="off" /></label>
+    <div class="genis etiket-onerileri" data-ekip-etiket-onerileri></div>
+    <div class="kaydet">
+      <button type="submit">Kaydet</button>
+      <span data-ekip-kaydedildi aria-live="polite"></span>
+    </div>
+  </form>
+
+  <ol class="akis" data-ekip-akis-listesi></ol>
+
+  <form class="not-ekle" data-ekip-not-formu>
+    <label for="ekip-not-metin">Yeni not</label>
+    <textarea id="ekip-not-metin" rows="3" required placeholder="Görüşme özeti, sonraki adım…"></textarea>
+    <button type="submit">Notu kaydet</button>
+  </form>
+</dialog>
+
+<script>
+  import "../scripts/ekip-yukle";
+</script>
+
+<style>
+  .ekip-filtre { padding: 10px 12px 0; margin-bottom: 14px; border: 1px dashed var(--accent); border-radius: var(--r-md); }
+  .ekip-filtre :global(.chips) { margin-bottom: 8px; }
+  .ekip-araclar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 10px; font: 500 12px var(--f-mono); }
+  .ekip-araclar a { color: var(--accent); }
+
+  .ekip-pencere { width: min(680px, 94vw); max-height: 90vh; padding: 0; border: 1px solid var(--line); border-radius: var(--r-xl); background: var(--surface); color: var(--ink); }
+  .ekip-pencere::backdrop { background: #0006; }
+  .ust { display: flex; justify-content: space-between; gap: 12px; padding: 18px 20px 6px; }
+  .etiket { margin: 0; color: var(--accent); font: 500 12px var(--f-mono); letter-spacing: .08em; }
+  h2 { margin: 2px 0; font: 700 22px var(--f-display); }
+  .excel { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+  .excel:empty { display: none; }
+  .takip-formu { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 8px 20px 14px; border-bottom: 1px solid var(--line); }
+  .takip-formu label { display: grid; gap: 4px; font: 500 11px var(--f-mono); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+  .takip-formu .genis { grid-column: 1 / -1; }
+  .etiket-onerileri { display: flex; flex-wrap: wrap; gap: 4px; margin-top: -4px; }
+  .etiket-onerileri:empty { display: none; }
+  .etiket-onerileri :global(button) { padding: 1px 8px; font: 500 11px var(--f-mono); border-radius: var(--r-pill); }
+  .kaydet { display: flex; align-items: center; gap: 10px; color: var(--ok); font-size: 13px; }
+  .akis { list-style: none; margin: 0; padding: 12px 20px 0; display: grid; gap: 8px; max-height: 38vh; overflow-y: auto; }
+  .not-ekle { display: grid; gap: 8px; padding: 14px 20px 20px; }
+  button, textarea, select, input { font: inherit; color: var(--ink); }
+  button { padding: 5px 12px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); cursor: pointer; }
+  button:hover { border-color: var(--ink); }
+  textarea, select, input { padding: 7px 10px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); text-transform: none; letter-spacing: 0; font-family: var(--f-body); font-size: 14px; }
+  button[type="submit"] { justify-self: start; background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+
+  /* Tarayıcıda üretilen içerik (satır paneli, akış): global */
+  :global([data-ekip-alan]) { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-top: 8px; padding: 6px 8px; border-left: 3px solid var(--line); background: var(--soft); border-radius: 0 var(--r-md) var(--r-md) 0; font-size: 12.5px; }
+  :global([data-ekip-alan][data-durum="mail_atildi"]) { border-left-color: var(--warn); }
+  :global([data-ekip-alan][data-durum="donus_oldu"]), :global([data-ekip-alan][data-durum="gorusuldu"]) { border-left-color: var(--ok); }
+  :global([data-ekip-alan][data-durum="ilgilenmiyor"]) { opacity: .65; }
+  :global([data-ekip-alan] select), :global([data-ekip-alan] button), :global([data-ekip-akis] button) { font: inherit; color: var(--ink); padding: 3px 8px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); cursor: pointer; }
+  :global([data-ekip-alan] button:hover) { border-color: var(--ink); }
+  :global(.ekip-sorumlu) { font-weight: 600; }
+  :global(.ekip-iz) { color: var(--muted); font: 500 11px var(--f-mono); }
+  :global(.ekip-sonraki) { padding: 1px 8px; border-radius: var(--r-pill); background: var(--surface); border: 1px solid var(--line); }
+  :global(.ekip-sonraki.h-geciken) { border-color: var(--warn); color: var(--warn); font-weight: 600; }
+  :global(.ekip-sonraki.h-bugun) { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+  :global(.ekip-excel) { font: 500 11px var(--f-mono); padding: 1px 6px; border-radius: var(--r-pill); border: 1px solid var(--line); }
+  :global(.ekip-son-not) { flex-basis: 100%; margin: 0; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  :global(.ekip-son-not b) { color: var(--ink); }
+  :global(.ekip-etiket) { font: 500 11px var(--f-mono); color: var(--accent); }
+  :global(.ekip-kaynak) { font: 500 11px var(--f-mono); color: var(--accent); }
+
+  :global([data-ekip-akis] h3) { margin: 18px 0 8px; font-size: 16px; }
+  :global([data-ekip-akis] ol) { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  :global(:is([data-ekip-akis], [data-ekip-akis-listesi]) li) { padding: 8px 12px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--bg); font-size: 14px; }
+  :global(:is([data-ekip-akis], [data-ekip-akis-listesi]) li.degisiklik) { background: transparent; border-style: dashed; font-size: 13px; }
+  :global(:is([data-ekip-akis], [data-ekip-akis-listesi]) li.degisiklik .alt) { display: block; }
+  :global(:is([data-ekip-akis], [data-ekip-akis-listesi]) li.bos) { color: var(--muted); border-style: dashed; }
+  :global(:is([data-ekip-akis], [data-ekip-akis-listesi]) p) { margin: 0 0 4px; }
+  :global(:is([data-ekip-akis], [data-ekip-akis-listesi]) .alt) { color: var(--muted); font-size: 12px; }
+</style>

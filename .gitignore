@@ -1,0 +1,32 @@
+# build çıktısı
+dist/
+# npm run build'in iç veri çıktıları (Excel, JSON, MD); üretilir, git'e girmez
+veri-cikti/
+.astro/
+
+# bağımlılıklar
+node_modules/
+
+# loglar
+npm-debug.log*
+
+# takip terminali içe aktarma çıktısı: e-posta adresleri içerir
+takip-veri*.sql
+
+# ortam değişkenleri
+.env
+.env.*
+!.env.example
+
+# işletim sistemi / editör
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+
+# Altun Hosting'e yüklenecek paket (npm run paket)
+altun-yukleme.zip
+
+# Kişisel editör/araç ayarları
+xcuserdata/
+.claude/settings.local.json

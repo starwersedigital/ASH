@@ -1,0 +1,95 @@
+---
+// Tüm kurumlar tek listede: kategori çipleri ve arama. Kategorilerin kendi sayfaları [kategori]/'da.
+import EkipPaneli from "../../components/EkipPaneli.astro";
+import FiltreCipleri from "../../components/FiltreCipleri.astro";
+import SehirCipleri from "../../components/SehirCipleri.astro";
+import ListeGrubu from "../../components/ListeGrubu.astro";
+import PageHeader from "../../components/PageHeader.astro";
+import SearchBox from "../../components/SearchBox.astro";
+import AktorSatiri from "../../components/satirlar/AktorSatiri.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { alanSayilari, genelExcelYolu, getKurumGruplari, getSayfa, kategoriBasligi } from "../../lib/content";
+import { dilYollari } from "../../lib/dil";
+import { sayfaDili } from "../../lib/yol";
+import { metinler } from "../../i18n";
+
+export const getStaticPaths = dilYollari;
+const dil = sayfaDili(Astro.url);
+const t = metinler(dil);
+
+const [sayfa, gruplar] = await Promise.all([getSayfa("kurumlar", dil), getKurumGruplari(dil)]);
+const toplam = gruplar.reduce((n, g) => n + g.aktorler.length, 0);
+const alanlar = await alanSayilari(gruplar.flatMap((g) => g.aktorler), dil);
+const { baslik, ozet } = sayfa.data;
+---
+
+<BaseLayout title={baslik} description={ozet}>
+  <div data-filter-root>
+    <PageHeader baslik={baslik} ust={`${toplam} ${t.birim.kurum(toplam)} · ${gruplar.length} ${t.birim.kategori(gruplar.length)}`} lede={ozet}>
+      <div class="arac-satiri">
+        <SearchBox etiket={t.kurumlar.ara} placeholder={t.kurumlar.araOrnek} />
+        {/* Site her derlendiğinde yeniden üretilen dosya: sitede ne varsa içinde de o var */}
+        <a class="indir" href={genelExcelYolu()} download>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8m0 0L4.5 6.5M8 10l3.5-3.5M3 13h10" /></svg>
+          {t.kurumlar.excel}
+        </a>
+      </div>
+    </PageHeader>
+
+    <SehirCipleri kapsamlar={gruplar.flatMap((g) => g.aktorler.map((a) => a.data.kapsamlar))} />
+    <FiltreCipleri
+      etiket={t.filtre.kategoriFiltresi}
+      baslik={alanlar.length > 0 ? t.filtre.kategori : undefined}
+      parametre="kategori"
+      bagli="sehir"
+      tumuSayi={toplam}
+      secenekler={gruplar.map(({ kategori, aktorler }) => ({
+        deger: kategori.id,
+        ad: kategoriBasligi(kategori),
+        sayi: aktorler.length,
+        renk: `--c-${kategori.id}`,
+      }))}
+    />
+    {alanlar.length > 0 && (
+      <FiltreCipleri
+        etiket={t.filtre.alanFiltresi}
+        baslik={t.filtre.alan}
+        parametre="alan"
+        bagli="kategori"
+        tumuSayi={toplam}
+        secenekler={alanlar.map(({ alan, sayi }) => ({ deger: alan.id, ad: alan.data.ad, sayi }))}
+      />
+    )}
+
+    <EkipPaneli sayi={toplam} />
+
+    {gruplar.map(({ kategori, aktorler }) => (
+      <ListeGrubu baslik={kategoriBasligi(kategori)} sayi={aktorler.length} birim={t.birim.kayit(aktorler.length)}>
+        <ul class="liste">
+          {aktorler.map((aktor) => <AktorSatiri aktor={aktor} kategori={kategori} />)}
+        </ul>
+      </ListeGrubu>
+    ))}
+    <p class="empty" data-filter-empty hidden>{t.kurumlar.bos}</p>
+  </div>
+</BaseLayout>
+
+<style>
+  .liste { list-style: none; margin: 0; padding: 0; }
+  .arac-satiri { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; width: 100%; }
+  .indir {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font: 600 14px var(--f-body);
+    padding: 9px 14px;
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    background: var(--surface);
+    color: var(--ink);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .indir:hover { border-color: var(--ink); }
+  .indir svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+</style>

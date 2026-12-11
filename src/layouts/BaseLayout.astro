@@ -1,0 +1,86 @@
+---
+import "@fontsource-variable/archivo/wdth.css";
+import "@fontsource-variable/ibm-plex-sans";
+import "@fontsource/ibm-plex-mono/400.css";
+import "@fontsource/ibm-plex-mono/500.css";
+import "../styles/tokens.css";
+import "../styles/base.css";
+import DilSecici from "../components/DilSecici.astro";
+import SiteNav from "../components/SiteNav.astro";
+import ThemeToggle from "../components/ThemeToggle.astro";
+import { metinler } from "../i18n";
+import { DILLER } from "../lib/dil";
+import { baskaDilde, sayfaDili, yol } from "../lib/yol";
+
+interface Props {
+  title: string;
+  description?: string;
+  /** Yalnızca Türkçesi olan iç sayfalar (ör. /tasarim): dil seçici ve hreflang çizilmez */
+  tekDil?: boolean;
+  /** Arama motorlarına kapalı iç araçlar (ör. /takip) */
+  noindex?: boolean;
+}
+
+const dil = sayfaDili(Astro.url);
+const t = metinler(dil);
+const SITE_NAME = t.siteAdi;
+const { title, description = t.siteAciklamasi, tekDil = false, noindex = false } = Astro.props;
+const fullTitle = title === SITE_NAME ? title : `${title} · ${SITE_NAME}`;
+// Diğer dildeki karşılıklar; tam adres gerektiği için yalnızca site adresi tanımlıyken
+const alternatifler = Astro.site && !tekDil ? DILLER.map((d) => ({ dil: d, href: new URL(baskaDilde(Astro.url, d), Astro.site).href })) : [];
+---
+
+<!doctype html>
+<html lang={dil}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    {alternatifler.map((a) => <link rel="alternate" hreflang={a.dil} href={a.href} />)}
+    <script is:inline>
+      // Kayıtlı tema seçimini ilk boyamadan önce uygula (yanıp sönmeyi önler).
+      try {
+        const t = localStorage.getItem("tema");
+        if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <header class="site-header wrap">
+      <div class="topbar">
+        <a class="brand" href={yol("/", dil)}>{SITE_NAME}</a>
+        <div class="sag">
+          {!tekDil && <DilSecici />}
+          <ThemeToggle />
+        </div>
+      </div>
+      <SiteNav />
+    </header>
+    <main class="wrap">
+      <slot />
+    </main>
+  </body>
+</html>
+
+<style>
+  .site-header { padding-top: 12px; }
+  main { padding-block: 28px 56px; }
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+  .sag { display: flex; align-items: center; gap: 8px; }
+  .brand {
+    font: 600 13px var(--f-mono);
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+  }
+  .brand:hover { color: var(--ink); }
+</style>

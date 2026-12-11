@@ -1,0 +1,13 @@
+---
+ad: Akura Madencilik & Çevre Müh.
+kategori: kobi
+konum: OSTİM Teknopark, Yenimahalle
+alanlar: [su-cevre, atik-dongusel]
+etiketler:
+  - çevre mühendisliği
+  - atık yönetimi
+  - ÇED
+kaynak: https://ostimteknopark.com.tr/tr/firmalar-119
+---
+
+OSTİM Teknopark portföyü; ÇED raporları, atık yönetimi planlaması ve çevre danışmanlığı.

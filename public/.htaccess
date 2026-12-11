@@ -1,0 +1,20 @@
+# Altun Hosting (Apache / LiteSpeed) ayarları. Derlemede dist/ köküne kopyalanır.
+# Uzun süreli önbellek kuralı yalnızca dist/_astro/ içindedir (public/_astro/.htaccess).
+
+# Klasör içeriği listelenmesin
+Options -Indexes
+
+# HTTPS'e yönlendir: alan adına SSL sertifikası (cPanel → SSL/TLS, çoğunlukla ücretsiz AutoSSL) kurulduktan sonra açın.
+# Sertifika yokken açılırsa site açılmaz.
+# RewriteEngine On
+# RewriteCond %{HTTPS} !=on
+# RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+<IfModule mod_headers.c>
+  # Sayfalar her seferinde kontrol edilsin ki yeni yükleme hemen görünsün
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>

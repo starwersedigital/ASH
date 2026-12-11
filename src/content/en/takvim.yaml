@@ -1,0 +1,67 @@
+# Takvim kayıtlarının İngilizce çevirileri. Anahtar = src/content/takvim/<kimlik>.yaml.
+# aciklama, durumNotu; duzenleyen yalnızca hedef kitle açıklaması olduğunda (ör. "KOBİ'ler"). Etkinlik/program adı ve düzenleyen kurum çevrilmez.
+
+deep-techankara-2026-demo-day:
+  aciklama: Closing event of the accelerator for deep tech and AI startups; 18 finalists pitched to investors.
+gcip-turkiye-hizlandiricisi:
+  duzenleyen: TÜBİTAK & UNIDO · startups and SMEs
+  aciklama: Clean technology categories and a module for women entrepreneurs; the top 3 can receive a total of TRY 2.25 mn in investment from the BİGG Fund.
+gcip-turkiye-odul-toreni:
+  aciklama: Award ceremony of the clean technology accelerator; 96 applications and 39 teams in the 2025 round.
+kosgeb-cop31-odakli-hizlandirma-destegi:
+  duzenleyen: TEKMER operators and technoparks with a GO
+  aciklama: Up to TRY 6.5 million in support for acceleration programmes for climate startups; at least one activity at COP31 is required.
+sanayi-bakanligi-yesil-donusum-programi:
+  duzenleyen: Manufacturing facilities
+  durumNotu: New call expected
+  aciklama: Incentives for investments that cut emissions; supported facilities receive the Yeşil Dönüşüm Merkezi (Green Transition Centre) title. A Green Transition Team of at least 3 people is required.
+sogreen-sosyal-kapsayici-yesil-gecis:
+  duzenleyen: 81 provinces, including Ankara Kalkınma Ajansı
+  durumNotu: Province-based calls
+  aciklama: World Bank-financed; TRY 2.5–7.5 mn per project for SMEs' green transition investments.
+techankara-proje-pazari:
+  aciklama: Held for the 12th time; 100 projects selected from 460 applications. The winner receives TRY 600K in commercialisation support. Applications open every spring.
+tenmak-ar-ge-tesvik-cagrilari:
+  duzenleyen: Companies, universities
+  durumNotu: Periodic call
+  aciklama: Hydrogen and fuel cells, carbon capture and storage, and digitalisation in energy.
+true-zero-global-prize-demo-day:
+  aciklama: Applications closed on 28 September. Agriculture panel on 9 November, clean energy panel on 10 November; winners will be announced at COP31.
+tubitak-1831-yesil-inovasyon-mentorluk:
+  duzenleyen: SMEs
+  durumNotu: Periodic call
+  aciklama: Up to TRY 250,000, with a 90% support rate.
+tubitak-1832-sanayide-yesil-donusum-2026-2:
+  duzenleyen: Industrial companies
+  aciklama: Green transition R&D; grants and repayable support.
+tubitak-1833-sayem-yesil-donusum-2026-1:
+  duzenleyen: Industry platforms
+  durumNotu: Under evaluation
+  aciklama: Results by 30 October; the last 1833 call under the World Bank programme.
+turkiye-hidrojen-zirvesi-2026:
+  duzenleyen: AYBÜ, Ankara · coordinated by H2TEAM, in collaboration with TESPAM
+  aciklama: Hidrojen Yol Haritası 2035 (Hydrogen Roadmap 2035), fuel cells in defence, green hydrogen and industrial use. Free, with pre-registration; speakers include the President of TENMAK and Prof. Dr. İbrahim Dinçer.
+big-bang-startup-challenge-2026:
+  aciklama: Annual free startup competition and investor meetup. At the 14th edition in 2025, over TRY 1.74 billion in prizes and investments was announced.
+itu-cekirdek-iklim-ve-temiz-teknolojiler-2027:
+  duzenleyen: Early-stage startups
+  aciklama: Run with TTGV; office space, climate-focused training, mentoring and access to an investor and industry network. Smart buildings, environmental sensors, waste, water, sustainable agriculture and carbon reduction.
+icci-2026:
+  aciklama: 30th edition; sessions on decarbonisation, energy efficiency, smart grids, storage, hydrogen and e-mobility. Held together with Electricity Eurasia 2026.
+sifir-atik-forumu-2026:
+  aciklama: Forum and festival during Istanbul Zero Waste Week (1–7 June); the 2026 theme was energy efficiency.
+sifir-atik-festivali-2026:
+  duzenleyen: "Zero Waste Foundation · Atatürk Airport, Istanbul"
+  aciklama: "Festival held alongside the Zero Waste Forum (5–7 June), with participants from more than 150 countries."
+istanbul-iklim-finansmani-zirvesi-2026:
+  duzenleyen: "Presidency of the Republic of Türkiye Investment and Finance Office · Istanbul Financial Centre"
+  aciklama: "Climate finance summit held as part of the run-up to COP31."
+nextgencop-30-5:
+  duzenleyen: "Ministry of Environment, Urbanisation and Climate Change · Cemre Foundation · İTÜ"
+  aciklama: "Youth climate summit and climate diplomacy simulation on Demokrasi ve Özgürlükler Adası."
+iklimfest-2026:
+  duzenleyen: "İklimi Değil Sistemi Değiştir Platform · Burgazada"
+  aciklama: "Festival combining music and climate action; proceeds funded participation in the People's Climate Summit."
+cop31-antalya:
+  duzenleyen: "UNFCCC · Antalya"
+  aciklama: "The 31st Conference of the Parties, hosted and presided over by Türkiye in Antalya."

@@ -1,0 +1,1053 @@
+# Kurumların İngilizce çevirileri. Anahtar = src/content/aktorler/**/<kimlik>.md dosyasının adı.
+# Türkçe kaydın üzerine bindirilir; yazılmayan alan Türkçe kalır. Kurum ve kişi adları çevrilmez.
+#
+# govde               açıklama (Markdown; site içi bağlantılar /en/… ile)
+# konum               yalnızca yer adı değil açıklama olduğunda (ör. "Online")
+# uzmanlik, surdurulebilirlik, kisiler
+# yonetim             Türkçedeki yönetim listesiyle aynı sırada: { rol, ozgecmis }
+# capaFirmalarNot     çapa firmalar listesinin notu
+# etiketler           yazılırsa sözlükteki etiket çevirisinin yerine geçer
+
+acm-bilkent:
+  uzmanlik: Bilkent's ACM student club; runs the AI Talks series together with Bilkent AI Society.
+  surdurulebilirlik: No direct green focus.
+  govde: AI Talks sessions have covered topics such as voice AI and data science.
+acm-w-ankara:
+  uzmanlik: Founded in 2019, Türkiye's first ACM-W professional chapter; supports the participation of women in computing.
+  surdurulebilirlik: No direct green focus.
+  govde: Founded under the leadership of Pelin Angın (ODTÜ) and Öznur Özkasap (Koç). Aims to act as an umbrella for ACM and ACM-W student clubs in Türkiye and to run Grad Cohort events.
+agriverts:
+  kisiler: Ahmet Lütfü Yazıcı · Ahmet F. C. Özkan (founders)
+  govde: Plant-centred SaaS management platform with integrated AI + IoT sensors for greenhouses and vertical farms; optimises water and energy use. TÜBİTAK BiGG + TechAnkara 2024.
+ai-meetup-ankara:
+  uzmanlik: Regular meetup series on AI products and entrepreneurship, organised by Emre Elbeyoğlu and Murathan Yıldırım.
+  surdurulebilirlik: No direct green focus.
+  govde: Supported by Popupsmart, LiveChatAI, Flatart and Ankara TEKMER. The 6th meetup (5 November 2025) hosted Jotform founder Aytekin Tank; earlier meetups covered hands-on topics such as agent-based chatbots.
+ai-safety-turkiye:
+  konum: Across Türkiye (meetups in Ankara)
+  uzmanlik: Türkiye's first AI safety community; independent and run by volunteers. Awareness and career events on AI governance and safety.
+  surdurulebilirlik: No direct green focus.
+  govde: Held the Next Gen AI Forum meetup in Ankara with Encode on 30 January 2026 (Unite Ortak Mekan). Runs joint events with Bilkent AI Society and Effective Altruism Bilkent.
+aisfield:
+  kisiler: Kayıhan Gündoğdu (co-founder & technical director)
+  govde: Ankara-based robotics technology company founded in 2022; one of Tüpraş Ventures' energy-transition investments (September 2023).
+akura-madencilik-cevre-muh:
+  govde: In the OSTİM Teknopark portfolio; environmental impact assessment (EIA) reports, waste management planning and environmental consulting.
+albaraka-garaj-ankara:
+  uzmanlik: The Ankara branch of Albaraka's startup acceleration programme, at Orion TEKMER.
+  surdurulebilirlik: No direct green focus; under the same roof as Orion TEKMER's Yeşil Yaka (Green Collar) programme.
+  govde: One of the Orion TEKMER programmes.
+anbean-kampus:
+  konum: Online
+  uzmanlik: Campus platform listing the profiles and events of university student clubs.
+  surdurulebilirlik: No direct green focus.
+  govde: Membership figures and past events of ODTÜ, Hacettepe, Gazi and TOBB ETÜ clubs are published here.
+ankara-buyuksehir-belediyesi:
+  govde: Following the Ankara İklim Eylem Planı (Climate Action Plan), a Yeşil Şehir Eylem Planı (Green City Action Plan) under the EBRD Green Cities programme.
+istanbul-buyuksehir-belediyesi:
+  konum: Istanbul
+  govde: Istanbul Vision 2050 sets out a long-term development framework for the city, with themes including an environmentally protective, climate-adaptive city and a transformative, resilient economy.
+iicec:
+  konum: Sabancı University, Istanbul
+  govde: IICEC at Sabancı University conducts research, analysis, publications and stakeholder events on energy and climate, including Türkiye-focused work on energy transition and security.
+istac:
+  konum: Istanbul
+  govde: İSTAÇ, an Istanbul Metropolitan Municipality affiliate, provides urban, marine and coastal cleaning and manages household and industrial waste. Recovery, composting and waste-to-energy are among its activities.
+istka:
+  konum: Istanbul
+  govde: İSTKA's report on digital and green transition advisory centres in Istanbul maps their capabilities and services, aiming to guide businesses and strengthen ecosystem collaboration.
+ankara-sanayi-odasi:
+  govde: Eko-Üretim Dönüşüm Programı with Ankara Kalkınma Ajansı and TTGV.
+ankara-tekmer:
+  uzmanlik: Sector-agnostic technology entrepreneurship; opened in February 2022.
+  surdurulebilirlik: No specific green focus; offers access to the LEAP fund, a FabLab and Law 5746 incentives.
+  kisiler: İmran Gürakan (CEO) · Ali Yücelen (Chair of the Board)
+  yonetim:
+    - rol: Co-founder and CEO · Ankara TEKMER and LEAP Investment
+      ozgecmis: B2B- and SaaS-focused investments through LEAP; about $1 million invested in total by mid-2023.
+    - rol: Chair of the Board
+    - rol: Director of Entrepreneurship Programmes and Marketing
+      ozgecmis: About 60 startups in 2026, over 90% occupancy.
+  govde: Türkiye's first private-equity-backed TEKMER; its main investor is LEAP Investment, with a TRY 100 million investment fund.
+ankara-teknoloji-koprusu:
+  uzmanlik: Early-stage incubation (not a TEKMER but a technopark incubation centre).
+  surdurulebilirlik: Sector-agnostic.
+  govde: Ankara's largest incubation centre, set up through a collaboration of Bilkent CYBERPARK, Ankara Büyükşehir Belediyesi and Bilkent Üniversitesi.
+ankara-ticaret-odasi:
+  uzmanlik: Sector investor meetups and a productivity fair.
+  surdurulebilirlik: A health-focused investor meetup in 2025; no green-focused events reported.
+  govde: Co-organiser of the 2025 productivity fair with ASO.
+ankara-universitesi-girisimcilik-ve-inovasyon-toplulugu:
+  uzmanlik: Non-profit student community founded in 2018 that supports young entrepreneurs on campus.
+  surdurulebilirlik: Sector-agnostic; organises the Hult Prize social impact competition.
+  govde: Runs personal development and volunteering projects through the Hult Prize, TEDx talks and Erasmus AB+ events.
+ankara-universitesi-tekmer:
+  uzmanlik: Sector-agnostic; AI, health, energy, agri-food, software and materials are example fields.
+  surdurulebilirlik: Energy and agri-food are among the fields it accepts; it has not announced a separate green programme.
+  govde: A collaboration of Ankara Üniversitesi and KOSGEB; offices, laboratories, prototyping and investor access.
+ankara-universitesi-teknokent:
+  uzmanlik: General technology; ICT and cybersecurity events stand out.
+  surdurulebilirlik: "Promoted with Enerjisa as Türkiye's first green technopark: it buys its electricity from renewable sources under a dedicated contract (about 2.6 GWh in 2025), and lighting and monitoring run on solar and storage; targets about 1,200 tonnes of avoided emissions a year."
+  yonetim:
+    - rol: General Manager
+      ozgecmis: Kuleli Askeri Lisesi and Kara Harp Okulu, Civil Engineering (1988); master's in Industrial Policy and Technology Management from İstanbul Ticaret Üniversitesi. GTÜ Teknopark General Manager and adviser to the Rector; founder of Beykent Üniversitesi Stratejik Araştırma Merkezi; visiting lecturer at Nagoya University; defence projects with BMC, Nurol and YOLBAK.
+    - rol: Deputy General Manager
+  govde: Technology development zone (TGB) based at Ankara Üniversitesi (2006).
+ardventure-tekmer:
+  uzmanlik: General technology startups; offices, investment and funding (GSYF, GSYO, crowdfunding).
+  surdurulebilirlik: No sustainability focus.
+  yonetim:
+    - rol: Founder and CEO
+      ozgecmis: The only TEKMER with two locations, in Ankara and Istanbul (Istanbul opened in October 2025).
+  govde: Operated by Ardventure.
+arf-bio-yenilenebilir-enerji:
+  govde: Electricity from biogas made from organic and animal waste, integrated with solar energy; a 4.8 MW biogas + solar portfolio. Founded in 2015. Backed by RePie Portföy; applied for an IPO in 2025.
+aris-enerji:
+  govde: Member of the OSTİM ENERJİK cluster; develops renewable energy products and solutions. In the OSTİM Teknopark portfolio and a COP31 Startup Zone participant.
+arya-solar:
+  govde: Renewable energy company based in İvedik OSB offering engineering, procurement, construction and financing (EPC) for solar, floating solar, hydropower and wind projects. Over 200 MW of project experience; completed the TÜBİTAK SAGE rooftop solar project in 2023.
+as-biyoteknoloji:
+  govde: Produces fermented algae raw material and supplies the food, cosmetics and health sectors. Second prize at TechAnkara 2024.
+aselsan:
+  govde: Received the Yeşil Dönüşüm Merkezi (Green Transition Centre) Certificate in July 2026; a roadmap for energy, water and raw material efficiency and emission reduction. Entered the BIST Sürdürülebilirlik 25 index in first place in 2025.
+aso-teknopark:
+  uzmanlik: "Industry-oriented technopark: advanced manufacturing and prototyping; 76 companies."
+  surdurulebilirlik: No direct green technology focus. Its partner ASO runs the Eko-Üretim Dönüşüm Programı for manufacturers with TTGV and Ankara Kalkınma Ajansı; the technopark sits close to this industrial base.
+  kisiler: Seyit Ardıç (Chair of the Board)
+  yonetim:
+    - rol: General Manager (since March 2024) · Secretary General of ASO
+      ozgecmis: Worked on technopark policy for about 20 years at DPT, Kalkınma Bakanlığı and Cumhurbaşkanlığı Strateji ve Bütçe Başkanlığı; served on the Teknopark Değerlendirme Kurulu.
+    - rol: Chair of the Board · President of ASO
+  govde: A partnership of ASO, ASO's OSBs, ODTÜ, ODTÜ Teknokent and TOBB ETÜ; leads the 1.2 million m² Ankara Teknoloji Üssü project.
+atlas-noya-enerji:
+  govde: In the OSTİM Teknopark portfolio; renewable energy investments and project development.
+aybu-yenilenebilir-enerji-ve-iklim-kulubu:
+  uzmanlik: Club of Energy Systems Engineering students, active since 2020; at least 15 events a year (technical trips, seminars, webinars, R&D projects).
+  surdurulebilirlik: "Direct focus: renewable energy systems and climate change awareness."
+  govde: Aims to introduce students to renewable energy and build environmental awareness.
+barbiotech-biyoteknoloji-enerji:
+  govde: Member of the OSTİM ENERJİK cluster; a biotechnology company doing R&D and production in biomass and bioenergy.
+baskent-edas-esarj:
+  govde: Başkent EDAŞ serves more than 3.27 million customers in Ankara; TRY 3.485 billion invested in the first nine months of 2025. Eşarj operates its clean-energy fast-charging network.
+baskent-universitesi-biyotek-tekmer:
+  uzmanlik: Biotechnology, judging by its name; thematic focus could not be verified.
+  surdurulebilirlik: Could extend to biotechnology, agriculture and environmental applications; no verified green programme.
+  govde: Başkent Üniversitesi Biyotek Teknoloji Geliştirme Merkezi.
+bilkent-180-degrees-consulting:
+  uzmanlik: Bilkent club of the international 180 Degrees Consulting network, which offers student consulting to non-profits and social enterprises.
+  surdurulebilirlik: Social impact focused; its joint work with the Faculty of Business Administration was showcased at SustainFest 2026.
+  govde: Also on Bilkent's official 2025-2026 club list; advises civil society organisations with student teams.
+bilkent-ai-society:
+  uzmanlik: Bilkent Artificial Intelligence Society; machine learning and natural language processing workshops, seminars, joint projects and a mentoring programme.
+  surdurulebilirlik: No direct green focus.
+  govde: Runs the "AI Talks" series with ACM Bilkent; held a panel with Global Turks AI featuring alumni from companies such as OpenAI, NVIDIA and Google. Its goals include ethical AI and AI literacy.
+bilkent-cyberpark:
+  uzmanlik: Mainly information and communication technologies.
+  surdurulebilirlik: Runs Enerjisa Teknoloji ve Etki Merkezi and the Solutionshop Hackathon with Enerjisa Enerji; energy and green transition work stands out in its reports. ICT is still the main focus.
+  yonetim:
+    - rol: General Manager (since October 2016)
+      ozgecmis: ODTÜ Industrial Engineering (2007). University-industry collaboration specialist at ODTÜ Teknokent (2007–08), special adviser to the TOBB Presidency (2009–10), subcontractor manager at TUSAŞ (2010–13), Director of Entrepreneurship, Collaboration and Technology Transfer at Cyberpark (2013–16). Chair of the Board of TGBD (2017–), IASP board member (2017–22), member of DEİK Dijital Teknolojiler İş Konseyi.
+  capaFirmalarNot: More than 320 high-tech companies; 40 academic and 30 student companies.
+  govde: Founded in 2002 by Bilkent Üniversitesi and Bilkent Holding.
+bilkent-cyberpark-programlari:
+  uzmanlik: The CAP accelerator, an investor-startup matchmaking camp and the Get in the Ring investment competition.
+  surdurulebilirlik: Sector-agnostic.
+  govde: Reported among the active programmes in the Ankara ecosystem in 2025.
+bilkent-electric-car-society:
+  uzmanlik: Electric vehicle society on Bilkent Üniversitesi's official 2025-2026 student club list.
+  surdurulebilirlik: Focused on electric mobility.
+  govde: The club list gives no description; its activities have not been verified separately.
+bilkent-environment-and-sustainability-society:
+  uzmanlik: Environment and sustainability society on Bilkent Üniversitesi's official 2025-2026 student club list.
+  surdurulebilirlik: "Direct focus: environment and sustainability."
+  govde: Bilkent declared 2021-2022 a sustainability year and held SustainFest in 2026. The club's own events have not been verified separately.
+bilkent-innovation-and-research-society:
+  uzmanlik: Innovation and research society on Bilkent Üniversitesi's official 2025-2026 student club list.
+  surdurulebilirlik: Sector-agnostic.
+  govde: The club list gives no description; its activities have not been verified separately.
+bilkent-tekmer:
+  uzmanlik: AI, software, games and animation, and dual-use technologies; managed by HANE, with access to HANE GSYF.
+  surdurulebilirlik: No sustainability focus.
+  govde: In partnership with KOSGEB and Cyberpark.
+bilkent-yes:
+  uzmanlik: Young Entrepreneurs Society; organised the Ankara Start-Up Zirvesi 2025.
+  surdurulebilirlik: Sector-agnostic.
+  govde: Bilkent's student entrepreneurship society; listed as Young Entrepreneurs Society on the official 2025-2026 club list.
+biomass-enerji:
+  konum: Ankara (linked to OSTİM)
+  govde: "Recycling organic waste since 2011: composting machines, pellet presses, and syngas and biochar through gasification and pyrolysis. Has completed three TÜBİTAK SME R&D projects."
+bozok-dijital-donusum:
+  govde: NetZero TEKMER portfolio company; develops analytical measurement devices and IoT sensor systems for the environment, agriculture and industry.
+carbonit:
+  govde: TSE-approved corporate carbon footprint calculation and management software compliant with TS EN ISO 14064-1:2019. Works with organised industrial zones and chambers of industry. Founded in 2007.
+cfl-malzeme-teknolojileri:
+  govde: Materials and biotechnology startup founded in early 2024 with TÜBİTAK BİGG support.
+chemcode-biyoteknoloji:
+  govde: Food safety management system for mycotoxins (mould toxins) combining digital biosensors and software; prevents food loss from farm to processing. TechAnkara 2024 finalist.
+deftr-teknoloji:
+  govde: OSTİM Teknopark company; a platform for digital tracking of industrial waste and circular economy integration.
+doa-smart:
+  govde: Systems that clean indoor air by combining the natural purifying power of plants with technology.
+energyhub-tr:
+  kisiler: Tevfik Akıncı (founder · Hacettepe Üniversitesi graduate, former PwC consultant, 15+ years in energy and finance)
+  govde: Greentech company founded at ASO Teknopark in 2020; its GridX product tests batteries and smart inverters virtually using AI and digital twin technology, and its D-Charge project develops EV charging infrastructure.
+enveritas-enerji:
+  govde: Industrial solar plant installation, maintenance and energy sales consulting under unlicensed electricity generation; focused on organised industrial zones (OSBs).
+ertekno-enerji:
+  govde: Member of the OSTİM ENERJİK cluster; design, installation and operation of solar energy systems; solar plant projects at OSB scale.
+ever-sarj-teknoloji:
+  govde: EV charging station technologies and infrastructure; Türkiye distributor of GO-E CHARGE. Founded in 2006, headquartered in Balgat, Ankara.
+evreka:
+  kisiler: Umutcan Duman (CEO)
+  govde: Digital waste management platform founded in 2015 by ODTÜ graduates; active in more than 20 countries. Its investors include Logo Ventures, the TTGV fund and Ford Otosan's Driventure.
+farmlabs:
+  kisiler: Hasan İmge Çelik (CEO) · Özgehan Özen (co-founder)
+  govde: Founded in 2020; AI-supported variable-rate applications in agricultural production. In the TTGV climate technologies portfolio.
+founder-institute-ankara:
+  uzmanlik: International acceleration programme for early-stage founders.
+  surdurulebilirlik: Sector-agnostic.
+  govde: Run through GarajX TEKMER.
+galiboff:
+  govde: Circular economy technology that turns automotive interior trim offcuts and MDF dust into wood-plastic composite profiles. TechAnkara 2024 + TİM InnovaLig 2024 Top 5.
+garajx-ankara-genc-girisimciler-tekmer:
+  uzmanlik: Young entrepreneurs; co-working space, the Founder Institute accelerator and a marketing programme.
+  surdurulebilirlik: No sustainability focus.
+  yonetim:
+    - rol: General Manager
+      ozgecmis: Its board includes representatives of ATO, ASO, ATB, TOBB ETÜ and TOBB Ankara Genç Girişimciler Kurulu. The same name appears in a 2019 presentation by ODTÜ Teknokent Girişimcilik Direktörlüğü.
+  govde: Law 5746 incentives and access to KOSGEB.
+gazi-g2mg:
+  uzmanlik: Interdisciplinary community founded in 2024 that brings together engineering and architecture students with an entrepreneurial mindset.
+  surdurulebilirlik: Sector-agnostic.
+  govde: A new community at Gazi's Faculty of Technology; no events on its Youthall profile yet.
+gazi-girisimcilik-ve-iletisim-toplulugu:
+  uzmanlik: Community that helps students turn their entrepreneurial ideas into reality, alone or in teams; 300+ members.
+  surdurulebilirlik: Sector-agnostic.
+  govde: Organised Girişimci Buluşmaları (Entrepreneur Meetups) and Find Your Co-Founder Ankara (2023). @gazigirisim on social media.
+gazi-teknopark:
+  uzmanlik: Electronics, software and energy systems.
+  surdurulebilirlik: A research solar plant of about 264 kW built with 18 panel models and 51 inverters; it generates around 40% of its annual energy itself (2015). Hosts companies in biofertilisers, micromobility and battery testing.
+  yonetim:
+    - rol: General Manager (since October 2023)
+      ozgecmis: Gazi Üniversitesi, Public Finance; Anadolu Üniversitesi, banking-insurance and law; certified public accountant. Joined Gazi Teknopark in 2008 as a public relations specialist and became company relations manager and operations director.
+    - rol: Deputy General Manager
+  capaFirmalarNot: About 140 companies; energy and sustainability are among its recent focus areas.
+  govde: Technology development zone (TGB) based at Gazi Üniversitesi (2007).
+gazi-yapay-zeka-toplulugu:
+  uzmanlik: Community of students who want to develop themselves in AI; 1800+ members. Knowledge-sharing and AI awareness events.
+  surdurulebilirlik: No direct green focus.
+  govde: Gazi Üniversitesi student community. Website gaziyapayzeka.com; @gaziyapayzeka on LinkedIn, Instagram and YouTube.
+gdg-ankara:
+  uzmanlik: Ankara's Google developer community, founded in 2011; organises DevFest Ankara every year.
+  surdurulebilirlik: No direct green focus.
+  govde: DevFest Ankara 2024 was held free of charge in December 2024 at Hacettepe's Beytepe Congress and Culture Centre with 20 speakers. DevFest'18, co-organised with IEEE Hacettepe, reached about 900 attendees.
+gdg-community-dev:
+  konum: Online
+  uzmanlik: Membership and events platform of Google Developer Groups and GDG on Campus communities.
+  surdurulebilirlik: No direct green focus.
+  govde: GDG campus communities in Ankara (ODTÜ, OSTİMTECH, Ankara Üniversitesi, Çankaya, THK) announce their events here.
+gdg-on-campus-ankara-universitesi:
+  uzmanlik: Google Developer Groups' Ankara Üniversitesi campus community; held a conference in March 2025.
+  surdurulebilirlik: No direct green focus.
+  govde: An independent student group recognised but not managed by Google; no new events announced at the moment.
+gdg-on-campus-odtu:
+  uzmanlik: Google Developer Groups' ODTÜ campus community; 306 members. Ran an AI/ML training series in October 2026.
+  surdurulebilirlik: No direct green focus.
+  govde: An independent student group recognised but not managed by Google. AI/machine learning and game development training is open with free registration.
+gdg-on-campus-ostimtech:
+  uzmanlik: Community at OSTİM Teknik Üniversitesi running workshops, tech talks and hackathons on software, AI, embedded systems and the cloud; 159 members.
+  surdurulebilirlik: No direct green focus; part of the OSTİM industrial ecosystem.
+  govde: Google Developer Groups' OSTİM Teknik Üniversitesi campus community. Holds panels and coffee chats with industry experts.
+go-enerji:
+  kisiler: Gökhan Yıldız (founder & CEO)
+  govde: Ankara-based energy technology company founded in 2003 as Göktürk Enerji, offering solar energy systems, GOEN-BESS battery storage and GOiris microgrid solutions. Building a €45 million battery pack factory in Temelli, Ankara with LG Energy Solution (initial capacity 2.5 GWh). Member of OSTİM ENERJİK; COP31 Startup Zone participant.
+greenlife-danismanlik:
+  govde: NetZero TEKMER portfolio company; advises companies on sustainability strategy, ESG reporting and carbon management.
+growth-circuit:
+  uzmanlik: Acceleration and investment company set up as ODTÜ Teknokent's financial vehicle.
+  surdurulebilirlik: Sector-agnostic; has access to ODTÜ Teknokent's energy and environment companies.
+  govde: Linked to ODTÜ Teknokent programmes such as Yeni Fikirler Yeni İşler (New Ideas, New Businesses).
+hacettepe-enerji-toplulugu:
+  uzmanlik: Energy society founded in 2012; about 2,000 members. Technical training, seminars and events connecting students with the energy sector.
+  surdurulebilirlik: "Direct focus: the energy sector, technical knowledge and social responsibility; organises the Ankara Enerji Zirvesi (Ankara Energy Summit)."
+  govde: "Describes itself as Türkiye's largest energy society (not verified). Website: hacettepehet.com."
+hacettepe-girisim-ve-yatirim-toplulugu:
+  uzmanlik: Entrepreneurship society founded in 2012-2013; 2,000+ members. Helps students bring their ideas to life, alone or in teams.
+  surdurulebilirlik: Sector-agnostic.
+  govde: Has organised events such as Career In and Vertex & Case Speech. @hacettepegiyat on social media.
+hacettepe-surdurulebilir-yerleskeler:
+  govde: "Campus-wide solar panels on car parks, rooftops and landscaped areas, plus LED and smart building pilots. Estimated carbon footprint at Beytepe: 0.79 tonnes per person (October 2022)."
+hacettepe-teknokent:
+  uzmanlik: 350 companies (2025). Software and ICT come first, followed by defence and health-medical-pharma; energy, food and agriculture are also among its sectors.
+  surdurulebilirlik: Certified to the ISO 14001 Environmental Management System. In 2016 it announced a smart campus project equipping the campus with solar energy, storage and EV fast charging.
+  yonetim:
+    - rol: General Manager (since October 2023)
+      ozgecmis: Fırat Üniversitesi, Electrical-Electronics Engineering (1991). Engineer at EGO Doğal Gaz Dairesi, General Manager of ESGAZ (Eskişehir natural gas distribution) (2003–10), adviser to the President and Head of EPDK Doğal Gaz Piyasası Dairesi (2010–16), General Manager of Aselsannet (2016–23).
+    - rol: Chair of the Board · Rector of Hacettepe Üniversitesi
+  capaFirmalarNot: Companies featured on the Teknokent home page; corporate partners include GAMA Endüstri Tesisleri.
+  govde: Technology development zone (TGB) based at Hacettepe Üniversitesi (2003).
+hacettepe-yapay-zeka-kulubu:
+  uzmanlik: Student community founded in 2018-2019 within the Department of Computer Engineering; 1,000+ members. Runs AI courses, industry talks and programming competitions.
+  surdurulebilirlik: No direct green focus.
+  govde: "Organised the AI Fest summit (2023) and the AI Club Datathon (2024), among Ankara's largest student AI events. Website: hacettepeaiclub.com."
+ieee-bilkent:
+  uzmanlik: IEEE student branch on Bilkent Üniversitesi's official 2025-2026 student club list.
+  surdurulebilirlik: No direct green focus.
+  govde: The club list gives no description; its activities have not been verified separately.
+ieee-odtu:
+  uzmanlik: IEEE student branch founded in 1990; 3,000+ members and 18 sub-units in areas such as careers, robotics and entrepreneurship.
+  surdurulebilirlik: "Active in power and energy: held the first IEEE PES Student Congress (2014) and won the right to host the 8th PES Camp."
+  govde: "One of Türkiye's longest-established IEEE student branches. Website: ieee.metu.edu.tr."
+inavitas:
+  kisiler: Canan Korkmaz (R&D Manager)
+  govde: Energy intelligence platform for electricity distribution companies that combines SCADA, ADMS, OMS and workforce management. Has an R&D centre and more than 20 R&D projects; works with every distribution company in Türkiye.
+inovat:
+  govde: Türkiye's first industrial hydrogen storage + battery hybrid system, offering long-duration storage for energy from renewable sources. Has exported to Hungary.
+inovest:
+  uzmanlik: Designs and runs acceleration programmes; led the strategy of Teknopark Ankara's Deep TechAnkara 2026 programme.
+  surdurulebilirlik: Its programmes focus on deep tech and AI; no direct green focus.
+  kisiler: Dr. Ayşe Kuyrukçu (founder & angel investor)
+  govde: "Deep TechAnkara 2026: 26 startups selected from 98 applications, 80 hours of support from 11 mentors, 18 finalists at Demo Day."
+inres-aluair:
+  govde: Develops AluAir, which uses aluminium-air battery technology to produce hydrogen and electricity off-grid; for micromobility, EVs and off-grid energy storage. TechAnkara Proje Pazarı 2024 participant.
+invest-up-ankara:
+  uzmanlik: Ankara TEKMER's investment readiness and investor meetup programme; also hosted the GCIP Türkiye pre-accelerator information session.
+  surdurulebilirlik: Events linked to the GCIP clean technology programme.
+  govde: Open to Ankara TEKMER startups together with the LEAP fund.
+kalyon-pv:
+  kisiler: Kübra Kalyoncu Şeherli (Chair of the Board) · İhsan Kulalı (CEO) · Mustafa Koçar (Deputy Chair)
+  govde: Integrated plant producing ingots, wafers, cells and modules under one roof; 2 GW a year with over 80% local content. Agrivoltaic pilot in Ayaş.
+kamu-arastirmalari-vakfi:
+  kisiler: Prof. Dr. Ulvi Saran (Chair of the Board of Trustees)
+  govde: Institutional stakeholder of NetZero TEKMER; supports the True Zero Global Prize process.
+kommunity:
+  konum: Online
+  uzmanlik: Turkish community and event platform founded by Emir Karşıyakalı and Güven Atbakan; RSVPs, ticketing and calls for speakers.
+  surdurulebilirlik: No direct green focus.
+  govde: Launched in 2019; passed 50,000 users in 2020. Türkiye Java Community and GDG Ankara events are here.
+kybeles-garden:
+  kisiler: Aygen Savaş Alkan (CEO · ODTÜ ecosystem) · Fırat Alkan (co-founder)
+  govde: Algae biotechnology platform founded at ODTÜ Teknokent in October 2021; bioponic algae farming and fermented algae raw material for agriculture, food and cosmetics. TÜBİTAK 1512 BİGG support; $250K seed investment from Hatcher+ and Sente Ventures (April 2024). Halkbank Üretken Kadınlar 2026 'Sıfır Atık ve Sürdürülebilirlik' award.
+lokman-hekim-tekmer-lhustek:
+  uzmanlik: Biotechnology, pharmaceuticals, medical devices, digital health, biomaterials and phytopharmaceuticals; opened in 2021.
+  surdurulebilirlik: No sustainability focus; standardisation of natural products is the closest topic.
+  govde: A collaboration of Lokman Hekim Üniversitesi and KOSGEB.
+loopyon:
+  govde: Reduces pesticide use and water consumption in agriculture with plasma-activated water (PAW) made with cold plasma. Graduate of the Ankara Teknopark incubation programme.
+luma:
+  konum: Online
+  uzmanlik: Platform for event pages, registration and approved attendance; most meetups in Ankara are announced here.
+  surdurulebilirlik: No direct green focus.
+  govde: AI Meetup Ankara, AI Safety Türkiye, Bilkent AI Society and the Yapay Zekâ Kümelenmesi (AI Cluster) meetup at Teknopark Ankara were announced on Luma.
+m-based:
+  kisiler: Görkem Gökoğlu (CEO)
+  govde: FOMES, a vegan leather alternative made from mushroom mycelium; a bio-based material for fashion, textiles and automotive upholstery. Pre-seed in 2024, about $700K seed in 2026 (ODTÜ 70. Yıl GSYF + Elemental Ventures).
+masqot:
+  konum: Online
+  uzmanlik: "Networking platform for the tech ecosystem: communities, events, a forum, mutually approved introductions and a startup marketplace."
+  surdurulebilirlik: No direct green focus.
+  govde: Founded in 2025 by Buse Mağden. Available on the web in 8 languages and as iOS and Android apps; offers Masqot Creator for community organisers.
+meatec-muhendislik:
+  kisiler: Mehmet Emre Aşlakcı (founder)
+  govde: Machine learning + cloud-based battery management system (BMS) software for EVs and energy storage systems; optimises charging time, range and lifetime. TechAnkara 2024 selection.
+medipol-meditek-tekmer:
+  uzmanlik: Thematic centre; medical technology, judging by its name. 29 private offices.
+  surdurulebilirlik: No sustainability focus.
+  govde: Ankara Medipol Üniversitesi and KOSGEB.
+meetup:
+  konum: Online
+  uzmanlik: "Global platform for local community groups and meetups: creating groups, announcing events and registering attendance."
+  surdurulebilirlik: No direct green focus.
+  govde: Some AI and software groups in Ankara are here; Kommunity supports importing Meetup communities.
+microfert-biyoteknoloji:
+  kisiler: Burak Gürkan (founder)
+  govde: Microorganism-based products that reduce chemical fertiliser use; its siderophore-producing microbial inoculant project was funded under the TÜBİTAK BİGG Yeşil Büyüme call.
+momentum-ar-ge-karayel-turbini:
+  govde: "'Karayel', a quiet 3 kW wind turbine with IoT integration, claimed to produce three times more energy than conventional turbines. For off-grid areas and base stations. Founded in 2014; ODTÜ TEKNOKENT YFYİ award (2016)."
+netzero-tekmer:
+  uzmanlik: Planetary health, climate, clean energy, waste and the circular economy; also open to software, AI and games.
+  surdurulebilirlik: Ankara's only sustainability-focused TEKMER. Organises the True Zero Global Prize with SparkLabs at COP31.
+  govde: Pre-incubation, incubation under Law 5746, NetZero İVME, TEYDEB project preparation and O2Zone Academy. Details on the [NetZero TEKMER page](/en/netzero/).
+odtu-ar-ge-toplulugu:
+  uzmanlik: Student society in entrepreneurship and innovation; 500+ members. Events that develop leadership and communication skills.
+  surdurulebilirlik: Sector-agnostic.
+  govde: "Organises TEDxMETUAnkara, ODTÜ Mülakat Günleri (Interview Days), University4Society@METU and Futurena. Website: odtuarget.com."
+odtu-cemut:
+  uzmanlik: ODTÜ student society focused on environment and sustainability; holds a summit on sustainability, energy and the future of the environment.
+  surdurulebilirlik: "Direct focus: held the Çevrenin Geleceği Zirvesi (Future of the Environment Summit) at ODTÜ KKM on 20 April 2026 (sponsored by GAMA Enerji and Palmate)."
+  govde: The summit was promoted as the first AI-supported sustainability summit. Information comes from the society's LinkedIn posts; not verified by a secondary source.
+odtu-genc-girisimciler-toplulugu:
+  uzmanlik: Entrepreneurship society active since 2003 (METU YES); 300+ members. Connects students who have projects with entrepreneurship support organisations in Türkiye.
+  surdurulebilirlik: Sector-agnostic.
+  govde: "Organises the Kristal Ağaç (Crystal Tree) Awards and Find Your Co-Founder meetups. Website: odtuggt.org."
+odtu-gunam:
+  govde: "Founded in 2009, Türkiye's first integrated solar energy research centre. Seven units: silicon PV, emerging PV, integrated PV, concentrated solar thermal, materials and recycling, power electronics and grid, and socio-economic research."
+odtu-iklim:
+  govde: "İklim Değişikliği ve Sürdürülebilir Kalkınma Merkezi (Climate Change and Sustainable Development Centre), founded in November 2022; climate science, energy transition, sustainable cities and adaptation. Director: Prof. Dr. Barış Salihoğlu."
+odtu-istatistik-ve-veri-bilimi-toplulugu:
+  uzmanlik: Student society founded in 1991; events in statistics, data science and AI, 200+ members.
+  surdurulebilirlik: No direct green focus.
+  govde: One of ODTÜ's oldest technical student societies; AI is among its interests.
+odtu-robot-toplulugu:
+  uzmanlik: Founded in 2000, Türkiye's first student robotics society. Has unmanned aerial vehicle, model satellite and electric racing car teams.
+  surdurulebilirlik: Its Temiz Enerji Kulübü (Clean Energy Club) builds hydrogen-, solar- and electric-powered vehicles; METU Formula Racing develops an electric Formula Student car.
+  govde: "Organises Uluslararası ODTÜ Robot Günleri (International ODTÜ Robot Days), Robotalks and the Görev: Yer Altı (Mission: Underground) competition. Its alternative-energy vehicle team started out by winning TÜBİTAK's Formula-G race in 2005."
+odtu-ruzgem:
+  govde: Rüzgâr Enerjisi Teknolojileri Araştırma Merkezi (Wind Energy Technologies Research Centre); its Büyük Rüzgâr Tüneli (Large Wind Tunnel) is in operation.
+odtu-teknokent:
+  uzmanlik: Software and ICT (50%), electronics (20%), machinery and design (15%), medical (6%), energy and environment (6%).
+  surdurulebilirlik: About 6% of its companies work in energy and environment. On the same campus as ODTÜ-GÜNAM, RÜZGEM and ODTÜ İKLİM; a collaborator of NetZero TEKMER and a partner of ASO Teknopark. Its ODTÜ Teknokent TEKMER focuses on education technology.
+  yonetim:
+    - rol: General Manager · Adviser to the ODTÜ Rector
+      ozgecmis: Graduate of ODTÜ Mechanical Engineering and ETH Zürich Electronics Engineering. Experience in business development, technology management and building entrepreneurship ecosystems.
+  capaFirmalarNot: 2021 list; by 2025 more than 420 R&D companies and the TSSK defence cluster.
+  govde: Türkiye's first technopark; more than 300 R&D companies.
+odtu-teknokent-tekmer:
+  uzmanlik: Education technology (EdTech); opened in April 2023. Not on KOSGEB's current Ankara list.
+  surdurulebilirlik: No sustainability focus.
+  govde: Within ODTÜ Teknokent, with KOSGEB support.
+odtu-yapay-zeka-toplulugu:
+  uzmanlik: Student society founded in 2020; develops AI projects from healthcare to robotics and mentors new members.
+  surdurulebilirlik: No direct green focus.
+  govde: ODTÜ student society that follows and shares academic and industrial developments in AI. Its website does not publish a current event calendar.
+ono-yazilim:
+  kisiler: Esin Özdemir (founder)
+  govde: Climate tech startup at Gazi Teknopark since 2017. Ran a blockchain-based IoT sensor carbon measurement project with Gazi Üniversitesi; develops Carboware ESG reporting software for SMEs.
+orion-tekmer:
+  uzmanlik: Defence, aviation, digital transformation, smart cities and software. Operated as THK & Orion TEKMER.
+  surdurulebilirlik: Ran the Yeşil Yaka (Green Collar) sustainability programme with OSTİM ENERJİK; its smart city theme is also open to environmental applications.
+  yonetim:
+    - rol: General Manager · THK & Orion TEKMER
+      ozgecmis: Signed a collaboration with Albaraka Garaj in October 2026.
+  govde: MentorUp, the Albaraka Garaj Ankara accelerator, VC Academy and BİGG programmes.
+ostim-enerjik:
+  kisiler: Mehmet Suphi İnal (coordinator)
+  govde: OSTİM Renewable Energy and Environmental Technologies Cluster (2007).
+ostim-osb:
+  kisiler: Orhan Aydın (Chair of the Board)
+  govde: Holds the TSE Yeşil OSB (Green OSB) Certificate; rooftop solar is mandatory on new buildings and installed capacity is rising to 5 MW.
+ostim-teknopark:
+  uzmanlik: Türkiye's first green-energy-themed technopark (2014); closely intertwined with the OSTİM clusters.
+  surdurulebilirlik: Its theme is green energy itself; in the same ecosystem as the OSTİM ENERJİK cluster and OSTİM OSB, which holds the Yeşil OSB (Green OSB) certificate. Its 176-company list includes firms with energy, agriculture and environment in their names (sector inferred from company name).
+  yonetim:
+    - rol: General Manager (since 2015)
+      ozgecmis: ODTÜ City and Regional Planning; master's from Ball State; PhD in multi-criteria decision analysis from Purdue. Led NSF-funded urban water management research at California State University, Fresno; Head of the Strategy and Business Development Unit and Coordinator of the Investment Support Office at Ankara Kalkınma Ajansı. Executive board member of the Southeast European Science and Technology Parks Alliance.
+    - rol: Chair of the Board · President of OSTİM OSB
+  govde: OSTİM's technology development zone.
+plankton-deniz-teknolojileri:
+  govde: Startup founded at Bilkent CYBERPARK in January 2022; develops innovative hardware and systems that collect floating plastic waste from water bodies, with a focus on the link between oceans and the climate crisis. TÜBİTAK 1512 BİGG support; TechAnkara 2022 Proje Pazarı office award.
+pomega-enerji-depolama:
+  govde: The first prismatic LFP (lithium iron phosphate) battery cell gigafactory of Türkiye's private sector; aims for 3 GWh a year, with a second plant in the US. A Kontrolmatik Teknoloji affiliate.
+qbivio-gozalici-enerji:
+  kisiler: Ceyhan Gözalıcı (co-founder & GM)
+  govde: Energy conversion technology startup founded in 2022; locally made Micro ORC systems that turn industrial waste heat into electricity (30–180 kW output). Member of OSTİM ENERJİK; COP31 Startup Zone participant.
+ronesans-digital-realty:
+  govde: Data centre whose foundation was laid in October 2026; 22 MW in the first phase, designed in line with green transition goals.
+sbu-tekmer:
+  uzmanlik: Health sciences, judging by its name; its website could not be reached.
+  surdurulebilirlik: Sustainability focus unknown.
+  govde: Sağlık Bilimleri Üniversitesi Teknoloji Geliştirme Merkezi.
+sensgreen:
+  kisiler: Çağla Aydın · Hüseyin Ergin · Pınar Kesgin · Ekin Sipahi (ODTÜ founding team)
+  govde: Wireless sensor network measuring CO₂, humidity, dust and VOCs in offices, schools and factories; suggests energy efficiency improvements through a dashboard. Founded in 2018 by four ODTÜ graduates; has raised $2.5 million.
+sesasis-elektronik:
+  govde: Gazi Teknopark company developing HASAT, an IoT-based wireless energy management and efficiency system. It monitors and optimises energy use in industrial, hospital and school buildings.
+sine-enerji:
+  govde: Power electronics and energy conversion systems; battery capacity testers for EVs and grid-scale storage.
+solar-bim-muhendislik:
+  govde: BIM-based engineering and project management for building-integrated photovoltaics (BIPV) and rooftop solar projects; architectural fit and structural calculations.
+solarvis:
+  kisiler: Samet Yıldırım · Enes Berk Karahançer (founders)
+  govde: AI-based pre-feasibility, project design and quotation platform for solar installers, banks and insurers. Founded in 2019; angel round at a $3.3 million valuation in 2023.
+some-carbon:
+  kisiler: Doğan Çiçek (CTO · Hacettepe Üniversitesi Chemical Engineering, CO2 emission process design)
+  govde: Startup spun out of the Hacettepe Üniversitesi ecosystem in 2021; develops chemical technology that turns CO2 from factory stacks into green fuels such as methanol, and offers full-service carbon reduction to the steel and cement sectors. Partner in the Horizon Europe FLARE project (€9.1 million); TÜBİTAK-backed; in the TT Ventures portfolio (2024).
+spacelis:
+  kisiler: Dr. Güler Kocak (founder & CEO · PhD in polymer solar cells, Flinders University)
+  govde: Develops perovskite-organic tandem solar cells for aerospace systems. Founded in 2023; supported by TÜBİTAK 1512 BİGG and NATO DIANA (Energy Resilience category).
+sparklabs-group:
+  konum: Global · NetZero TEKMER partner
+  uzmanlik: Global investment and acceleration network originating in South Korea.
+  surdurulebilirlik: Runs the SparkLabs TrueZero programme and the True Zero Global Prize with NetZero TEKMER; focused on climate, clean energy, agriculture, water and the circular economy.
+  govde: Operates in Ankara through NetZero TEKMER.
+sputek-teknoloji:
+  kisiler: Ömer Kaan Coşkun · Burhan Doğan (co-founders)
+  govde: "Renewable energy products company founded by four entrepreneurs at Teknopark Ankara in 2020: high-efficiency PV panels (Per PV), semi-flexible modules, lithium battery systems, a wave energy module and a solar smart pergola. More than 200 installed systems, technology licensed in 3 countries, 2 patents."
+startup-grind-ankara:
+  uzmanlik: Ankara chapter of Startup Grind, the world's largest startup community; 170 members. Founder talks and workshops.
+  surdurulebilirlik: Sector-agnostic.
+  govde: Has held events at ODTÜ Z-Garage, including a talk with Otsimo founder Zafer Elcik and an entrepreneurship workshop for high school students (TEINN Shot). Its current event calendar has not been verified.
+startupcentrum:
+  konum: Startup data platform · Istanbul and Ankara
+  uzmanlik: Platform combining startup, investor, incubator and talent data; investment reports, an ecosystem map, grant and incentive guidance and recruitment consulting. Founded in 2021 by Müge Bezgin and Nizamettin Sami Harputlu.
+  surdurulebilirlik: "Prepares Ankara Kalkınma Ajansı's Ankara entrepreneurship reports; the 2025 sustainability investment data on this site comes from that report. Its reports list Sustainability & Environment as a separate sector: about $24 million in Türkiye in 2023. Its ecosystem awards include a 'Yılın Sürdürülebilirlik ve Çevre Girişimi' (Sustainability and Environment Startup of the Year) category; Ankara TEKMER was named 'Yılın TEKMER'i' (TEKMER of the Year) in 2024."
+  kisiler: Müge Bezgin · Nizamettin Sami Harputlu (founders) · Mustafa Erşad Zor (Ankara report team lead)
+  govde: Raised $440K at a $10 million valuation in 2024.
+tarimart-bilisim:
+  govde: In the OSTİM Teknopark portfolio; agricultural data management and a digital farming platform.
+techankara:
+  uzmanlik: The Agency's umbrella entrepreneurship brand (not a TEKMER).
+  surdurulebilirlik: Social/environmental impact is one of its evaluation criteria.
+  govde: Proje Pazarı, Girişimcilik Merkezi, accelerator, mentoring and supply chain localisation.
+techcareer:
+  konum: Online
+  uzmanlik: Platform where hackathons, bootcamps and tech career events are announced.
+  surdurulebilirlik: No direct green focus.
+  govde: Events such as Hacettepe Üniversitesi AI Fest 2024 and DevFest 2024 were listed here.
+teknolus-enerji:
+  govde: Member of the OSTİM ENERJİK cluster; smart building systems and energy efficiency solutions.
+teknopark-ankara:
+  uzmanlik: Defence, aviation, electronics, medical, machinery and software.
+  surdurulebilirlik: Its specialism is not green technology; hosts startups developing renewable energy products.
+  yonetim:
+    - rol: General Manager (since December 2019) · Executive board, İvedik GSYF
+      ozgecmis: Atılım Üniversitesi, Mechatronics Engineering (2009). In 2010 founded Robonik Mekatronik, described as Türkiye's first multirotor UAV maker, and sold it in 2017; joined Teknopark Ankara in 2019 as an unmanned systems adviser.
+    - rol: Chair of the Board · İvedik OSB
+  govde: A partnership of İvedik OSB and AYBÜ; since 2017, more than 150 companies.
+tenmak-temiz-enerji-arastirma-enst:
+  govde: R&D on hydrogen production, storage, fuel cells and carbon capture; prepared Türkiye's Hidrojen Teknolojileri Stratejisi ve Yol Haritası (Hydrogen Technologies Strategy and Roadmap).
+teslaware-enerji-danismanlik:
+  govde: Member of the OSTİM ENERJİK cluster; energy efficiency consulting, energy audits and ISO 50001 implementation support for industrial facilities.
+theta-temiz-enerji:
+  govde: "'Günebakan', a solar-powered food drying system that dries farm produce without chemical or heat loss and reduces food waste. TÜBİTAK-backed, founded in 2018."
+tobb-etu-enerji-arastirma-lab:
+  govde: Part of Materials Science and Nanotechnology Engineering; photoelectrochemical cells that split water into hydrogen and oxygen using sunlight, and nanostructured ZnO electrodes.
+tobb-etu-evt:
+  uzmanlik: Careers, entrepreneurship and productivity society founded in 2005; runs seminars, workshops, technical trips and case competitions.
+  surdurulebilirlik: No direct green focus; focused on productivity and industry.
+  govde: Runs corporate collaborations with companies in the TOBB family and has two national-scale events. The source gives different membership figures, between 500+ and 1,200+.
+toya-yazilim-tarim:
+  govde: In the OSTİM Teknopark portfolio; software for smart irrigation, renewable energy integration and agricultural productivity.
+tripy-mobility:
+  kisiler: Dr. Ali Onuralp Ünal (CEO) · Cengiz Bağmancı (co-founder, MİA Teknoloji)
+  govde: Aims to cut transport emissions with AI-assisted e-bikes and a shared micromobility system. A subsidiary of MİA Teknoloji A.Ş.
+tt-ventures:
+  govde: Türk Telekom's corporate venture capital arm; names energy and mobility technologies as priority investment areas.
+ttgv:
+  kisiler: Değerhan Usluel (President) · Evren Bükülmez
+  govde: "Climate technologies have been its priority since 2023: İklim Teknolojileri Radarı, the İklim Öncüsü (Climate Pioneer) programme and fund, and the Eko-Üretim Dönüşüm Programı with ASO."
+turkiye-java-community:
+  uzmanlik: Ankara-based non-profit community of Java users founded in 2021; 5,500+ members and 125 events.
+  surdurulebilirlik: No direct green focus.
+  govde: Meets regularly at Ankara TEKMER (topics such as Keycloak, Kubernetes, Redis and Elasticsearch).
+vsias-muhendislik:
+  govde: Compact weather station for the environment, agriculture and energy sectors; a precision weather and climate measurement device. TechAnkara 2024 participant.
+vulcan:
+  govde: Develops lithium-sulphur battery technology aiming for higher energy density than conventional lithium-ion batteries. One of the 26 startups selected for Deep TechAnkara 2026.
+werer-energy:
+  kisiler: Ensar Levent (founder · Atılım Üniversitesi Automotive Engineering, from AGT Racing Team)
+  govde: Maker of LiFePO4 battery systems and modular energy storage containers, founded in 2021 by a team from Atılım Üniversitesi's AGT Racing; serves the caravan, marine and solar markets. Raised $600K at a $10 million valuation led by Westure VC (Netherlands) (2025); Clean Cities ClimAccelerator alumnus.
+wwf-bilkent:
+  uzmanlik: WWF student society on Bilkent Üniversitesi's official 2025-2026 student club list.
+  surdurulebilirlik: Focused on nature conservation (WWF).
+  govde: The club list gives no description; its activities have not been verified separately.
+yapay-zeka-politikalari-dernegi:
+  uzmanlik: "Ankara-based association working on AI awareness and policy; described as Türkiye's first formal civil society organisation focused on AI. President: Zafer Küçükşabanoğlu."
+  surdurulebilirlik: No direct green focus; its research includes earthquake risk and smart cities.
+  govde: "Holds the AI Tomorrow Summit in Ankara every year (2026: 4-5 June). Publishes survey research on perceptions of AI and an annual book; Yandex Türkiye is among its corporate members."
+yeo-teknoloji:
+  govde: Listed (YEOTK) Ankara-based energy technology company; IoT-based smart grid and energy efficiency software, and BrandIT cloud-based smart machine management. Invested in ION Membranes, which develops ion-exchange membranes for the green hydrogen ecosystem.
+youthall:
+  konum: Online
+  uzmanlik: Career platform for students and young professionals; more than 2 million users, job listings and a student club directory.
+  surdurulebilirlik: No direct green focus.
+  govde: Student clubs can open profiles and publish events and listings; many Ankara clubs have profiles here.
+itu-ari-teknokent:
+  uzmanlik: İTÜ's technology development zone; runs the İTÜ Çekirdek incubator and the annual Big Bang Startup Challenge.
+  surdurulebilirlik: İklim ve Temiz Teknolojiler Programı (Climate and Clean Technologies Programme, run with TTGV at İTÜ Çekirdek) and the energy-focused Enerjim Sensin programme.
+  govde: İstanbul Teknik Üniversitesi's technology development zone in Maslak. According to General Manager Attila Dikbaş, the 75 İTÜ Çekirdek startups that raised funding in 2025 secured a combined USD 41 million.
+yildiz-teknopark:
+  govde: Yıldız Teknik Üniversitesi's technology development zone on the Davutpaşa Campus; provides office space, incentives and incubation support to R&D companies and startups.
+itu-cekirdek:
+  uzmanlik: Incubator of İTÜ ARI Teknokent; admits early-stage startups through sector-focused calls.
+  surdurulebilirlik: İklim ve Temiz Teknolojiler Programı with TTGV (clean energy, energy and resource efficiency, circular economy, climate-resilient infrastructure) and the Enerjim Sensin programme on hydrogen, solar and carbon capture.
+  govde: Startups admitted to the Climate and Clean Technologies Programme get office space at İTÜ Çekirdek and TTGV ARI 2, climate-focused training, mentoring and access to TTGV's Öncül Proje, Eko-Üretim Dönüşüm and FLUX programmes. The 2027 call is open until 3 January 2027.
+cube-incubation:
+  govde: Teknopark İstanbul's incubator; has held events introducing its sustainable technology startups to businesses and investors.
+fazla:
+  kisiler: Olcay Silahlı · Arda Eren (founders)
+  govde: Founded in 2017 with the mission of cutting food waste and the carbon emissions it causes by 50%; after a name change it also covers textile, chemical product and packaging waste. Works with retail, manufacturing, distribution and hospitality partners. Raised investment from Deniz Portföy and Oxtech Ventures in March 2025.
+buluttan:
+  kisiler: Güven Bölükbaşı · Gökmen Güven · Mehmet Kıral (founders)
+  govde: Weather intelligence startup founded in 2022, building location-specific, high-resolution numerical weather prediction and AI models; supports decisions in air, land and sea transport and logistics. Member of the Horizon WeatherGenerator consortium, which aims to build a foundational AI atmospheric model for Europe. One of the startups that pitched to investors at Tech Istanbul's demo event.
+erguvan:
+  govde: Climate fintech company. ECM Terminal offers trading tools and market data for environmental commodities such as carbon credits and renewable energy certificates; Azalt lets companies measure and report greenhouse gas and ESG data under TSRS, CSRD, CDP and SBTi. Partners with Garanti BBVA to give corporate clients access to carbon credits; in 2023 TAV Airports offset 21,603 tonnes of emissions this way.
+laska-teknoloji:
+  kisiler: Onur Güdü (founder, CEO)
+  govde: İTÜ Çekirdek startup (formerly Laska Enerji) recovering clean fuel, steel, carbon black and electricity from waste tyres and rubber with a thermochemical process. Targets 3,500 tonnes of alternative carbon black from 10,000 tonnes of tyres a year. Its USD 800K investment was announced at Big Bang 2025.
+palgae:
+  kisiler: Eylül Er (founder, CEO)
+  govde: Carbon technologies startup founded in March 2023 by two bioengineers. Treats nitrogen- and phosphorus-rich wastewater from food and agriculture businesses with algae and turns invasive seaweed and algal biomass into low-carbon biopolymers for textiles and packaging. Five-year goals are 240 tonnes of annual capacity and entry into the European market.
+marti:
+  govde: Istanbul-based micromobility company; started with shared e-scooters, e-bikes and mopeds and expanded into ride-hailing. Listed in the US through a SPAC merger in 2023.
+sharz:
+  govde: EV charging network operator and charger manufacturer. In 2022 it announced a TRY 40 million plan to grow from 461 stations to 1,000 by the end of 2023; İSTKA's pre-feasibility study on Istanbul charging infrastructure lists it alongside Eşarj and Voltrun.
+sabanci-iklim-teknolojileri:
+  govde: Climate technology company wholly owned by Sabancı Holding, founded in 2022. Sabancı Renewables builds power plants in the US (232 MW solar and 60 MW storage in Texas); Sabancı Climate Ventures invests in early-stage climate startups and funds (including the German energy management company 1Komma5 in 2025). In 2025 the holding raised its total capital commitment to about USD 362 million.
+koc-kutem:
+  kisiler: Alper Uzun · Sarp Kaya (co-directors)
+  govde: Energy research centre founded in 2012 with funding from Tüpraş; about 30 faculty members from engineering, sciences and economics work on fossil fuels, biofuels and solar fuels. Projects include catalytic conversion of waste CO₂ into fuels and hydrogen production from ammonia.
+bogazici-enerji-politikalari-merkezi:
+  kisiler: Gürkan Kumbaroğlu (founding director)
+  govde: Research centre working on energy policy, energy efficiency, e-mobility and climate change. Its founding director, Prof. Dr. Gürkan Kumbaroğlu, developed the BUEMS Türkiye Energy Modelling System in a TÜBİTAK-funded project.
+istanbul-politikalar-merkezi:
+  govde: Policy research centre affiliated with Sabancı Üniversitesi; publishes reports on climate change and the energy transition. Through the Mercator-İPM fellowship it has supported work such as reports on climate change and its impacts in Türkiye.
+koc-iklim-teknolojileri-hizlandirma-programi:
+  govde: Three-year accelerator run by Koç Holding and Koç Üniversitesi's entrepreneurship research centre KWORKS; the first year (2025–2026) focuses on water technologies. Revenue-generating startups ready to scale get pilot projects with Koç Group companies, and Ford Otosan Driventure and Tüpraş Ventures may invest. First cohort - BlueIT, Cleture, Generative Nature and Gristek.
+tech-istanbul:
+  govde: Technology and entrepreneurship platform of İstanbul Büyükşehir Belediyesi. Its demo event brought 14 startups, from AI to sustainable technologies and mobility, together with industry leaders and international investors.
+istanbul-ticaret-odasi:
+  govde: Launched the "Gıdada İsrafa Dur De" (Say Stop to Food Waste) campaign in February 2025, training producers, retailers, the service sector and schools to reach 100,000 people in Istanbul directly and 500,000 indirectly.
+sifir-atik-vakfi:
+  kisiler: Samed Ağırbaş (President; COP31 High-Level Climate Champion)
+  govde: Organises the Zero Waste Forum and Festival during Istanbul Zero Waste Week (the 2026 theme was energy efficiency). With the Governor's Office it is planning zero waste, environment and climate workshops in all 39 districts of Istanbul, feeding into an "Istanbul Zero Waste, Environment and Climate Target Document".
+acibadem-universitesi-tekmer:
+  govde: "Technology development centre (TEKMER) under KOSGEB's Technology Centre Support Programme, offering office space, mentoring and incubation to technology-based startups. Website: [tekmer.acibadem.edu.tr](https://tekmer.acibadem.edu.tr/)"
+apy-atasehir-tekmer:
+  govde: "Technology development centre (TEKMER) under KOSGEB's Technology Centre Support Programme, offering office space, mentoring and incubation to technology-based startups. Website: [apytekmer.com](https://apytekmer.com/)"
+ardventure-tekmer-istanbul:
+  govde: "Technology development centre (TEKMER) under KOSGEB's Technology Centre Support Programme, offering office space, mentoring and incubation to technology-based startups. Website: [www.ardventure.com.tr](https://www.ardventure.com.tr/)"
+atlas-universitesi-tekmer:
+  govde: "Technology development centre (TEKMER) under KOSGEB's Technology Centre Support Programme, offering office space, mentoring and incubation to technology-based startups. Website: [www.atlas.edu.tr/atlas-teknoloji-merkezi](https://www.atlas.edu.tr/atlas-teknoloji-merkezi/)"
+btm-tekmer:
+  govde: "Technology development centre (TEKMER) under KOSGEB's Technology Centre Support Programme, offering office space, mentoring and incubation to technology-based startups. Website: [btmtekmer.com](https://btmtekmer.com/)"
+bug-lab-tekmer:
+  govde: "Technology development centre (TEKMER) under KOSGEB's Technology Centre Support Programme, offering office space, mentoring and incubation to technology-based startups. Website: [www.buglab.ist](https://www.buglab.ist/)"
+ceotekmer:
+  govde: "Technology development centre (TEKMER) under KOSGEB's Technology Centre Support Programme, offering office space, mentoring and incubation to technology-based startups. Website: [www.ceotekmer.com](https://www.ceotekmer.com/)"
+camlica-tekmer:
+  govde: "Technology development centre (TEKMER) under KOSGEB's Technology Centre Support Programme, offering office space, mentoring and incubation to technology-based startups. Website: [www.camlicatekmer.com](https://www.camlicatekmer.com/)"
+fark-labs-tekmer:
+  govde: "Technology development centre (TEKMER) under KOSGEB's Technology Centre Support Programme, offering office space, mentoring and incubation to technology-based startups. Website: [tekmer.farklabs.com](https://tekmer.farklabs.com/)"
+fmv-isik-universitesi-tekmer:
+  govde: "Technology development centre (TEKMER) under KOSGEB's Technology Centre Support Programme, offering office space, mentoring and incubation to technology-based startups. Website: [isiktekmer.com](https://isiktekmer.com/)"
+gelisim-biotech-tekmer:
+  govde: "Technology development centre (TEKMER) under KOSGEB's Technology Centre Support Programme, offering office space, mentoring and incubation to technology-based startups. Focuses on pharmaceutical, medical device and biotechnology startups. Website: [tto.gelisim.edu.tr/Duyuru/gelisim-biotech-tekmer](https://tto.gelisim.edu.tr/Duyuru/gelisim-biotech-tekmer)"
+halic-ai-tekmer:
+  govde: "Technology development centre (TEKMER) under KOSGEB's Technology Centre Support Programme, offering office space, mentoring and incubation to technology-based startups. Geared towards artificial intelligence startups. Website: [halicaitekmer.com](https://halicaitekmer.com/)"
+ikuants-tekmer:
+  govde: "Technology development centre (TEKMER) under KOSGEB's Technology Centre Support Programme, offering office space, mentoring and incubation to technology-based startups. Website: [ikuantstekmer.com/tr](https://ikuantstekmer.com/tr/)"
+arel-tekmer:
+  govde: "Technology development centre (TEKMER) under KOSGEB's Technology Centre Support Programme, offering office space, mentoring and incubation to technology-based startups. Website: [www.areltekmer.com](https://www.areltekmer.com/)"
+istanbul-aydin-universitesi-tekmer:
+  govde: "Technology development centre (TEKMER) under KOSGEB's Technology Centre Support Programme, offering office space, mentoring and incubation to technology-based startups. Website: [tekmer.aydin.edu.tr](https://tekmer.aydin.edu.tr/)"
+istanbul-bilgi-universitesi-tekmer:
+  govde: "Technology development centre (TEKMER) under KOSGEB's Technology Centre Support Programme, offering office space, mentoring and incubation to technology-based startups. Website: [tekmer.bilgi.org.tr/tr](http://tekmer.bilgi.org.tr/tr/)"
+medipol-meta-tekmer:
+  govde: "Technology development centre (TEKMER) under KOSGEB's Technology Centre Support Programme, offering office space, mentoring and incubation to technology-based startups. Website: [tekmermeta.medipol.edu.tr](https://tekmermeta.medipol.edu.tr/)"
+meftek-tekmer:
+  govde: "Technology development centre (TEKMER) under KOSGEB's Technology Centre Support Programme, offering office space, mentoring and incubation to technology-based startups. Website: [meftek.mef.edu.tr](https://meftek.mef.edu.tr/)"
+metropol-tekmer:
+  govde: "Technology development centre (TEKMER) under KOSGEB's Technology Centre Support Programme, offering office space, mentoring and incubation to technology-based startups. Website: [metropoltekmer.com](https://metropoltekmer.com)"
+proplaces-kartal-tekmer:
+  govde: "Technology development centre (TEKMER) under KOSGEB's Technology Centre Support Programme, offering office space, mentoring and incubation to technology-based startups. Website: [proplacestekmer.com](https://proplacestekmer.com/)"
+startgate-tekmer:
+  govde: "Technology development centre (TEKMER) under KOSGEB's Technology Centre Support Programme, offering office space, mentoring and incubation to technology-based startups. Website: [www.startgate.com](https://www.startgate.com/)"
+t-gate-tekmer:
+  govde: "Technology development centre (TEKMER) under KOSGEB's Technology Centre Support Programme, offering office space, mentoring and incubation to technology-based startups. Website: [t-gate.co](https://t-gate.co/)"
+the-hood-tekmer:
+  govde: "Technology development centre (TEKMER) under KOSGEB's Technology Centre Support Programme, offering office space, mentoring and incubation to technology-based startups. Website: [thehoodtekmer.com](https://thehoodtekmer.com/)"
+tuzla-tekmer:
+  govde: "Technology development centre (TEKMER) under KOSGEB's Technology Centre Support Programme, offering office space, mentoring and incubation to technology-based startups. Website: [www.tuzlatekmer.com](https://www.tuzlatekmer.com/)"
+vema-tekmer:
+  govde: "Technology development centre (TEKMER) under KOSGEB's Technology Centre Support Programme, offering office space, mentoring and incubation to technology-based startups. Website: [vematekmer.com](https://vematekmer.com)"
+izmir-tarim-tekmer:
+  govde: "Technology development centre (TEKMER) under KOSGEB's Technology Centre Support Programme, offering office space, mentoring and incubation to technology-based startups. Run within the İzmir Commodity Exchange and focused on agricultural technologies. Website: [ittm.itb.org.tr](https://ittm.itb.org.tr/)"
+bakircay-saglik-tekmer:
+  govde: "Technology development centre (TEKMER) under KOSGEB's Technology Centre Support Programme, offering office space, mentoring and incubation to technology-based startups. Focuses on health and life sciences startups. Website: [bakircaytekmer.com](http://bakircaytekmer.com/)"
+kuzey-izmir-tekmer:
+  govde: "Technology development centre (TEKMER) under KOSGEB's Technology Centre Support Programme, offering office space, mentoring and incubation to technology-based startups. Website: [www.kuzeyizmirtekmer.com.tr](https://www.kuzeyizmirtekmer.com.tr/)"
+bitlis-tekmer:
+  govde: "Technology development centre (TEKMER) under KOSGEB's Technology Centre Support Programme, offering office space, mentoring and incubation to technology-based startups. Website: [bitlistekmer.com](https://bitlistekmer.com/)"
+tekirdag-tekmer:
+  govde: "Technology development centre (TEKMER) under KOSGEB's Technology Centre Support Programme, offering office space, mentoring and incubation to technology-based startups."
+trakya-tekmer:
+  govde: "Technology development centre (TEKMER) under KOSGEB's Technology Centre Support Programme, offering office space, mentoring and incubation to technology-based startups. Website: [www.trakyatekmer.com](https://www.trakyatekmer.com/)"
+alanya-tekmer:
+  govde: "Technology development centre (TEKMER) under KOSGEB's Technology Centre Support Programme, offering office space, mentoring and incubation to technology-based startups. Website: [www.alanyatekmer.com](https://www.alanyatekmer.com/)"
+yalova-tekmer:
+  govde: "Technology development centre (TEKMER) under KOSGEB's Technology Centre Support Programme, offering office space, mentoring and incubation to technology-based startups. Website: [yalovatekmer.com.tr](https://yalovatekmer.com.tr/)"
+sirnak-universitesi-tekmer:
+  govde: "Technology development centre (TEKMER) under KOSGEB's Technology Centre Support Programme, offering office space, mentoring and incubation to technology-based startups. Website: [tekmer.sirnak.edu.tr/tr](https://tekmer.sirnak.edu.tr/tr)"
+apy-bursa-tekmer:
+  govde: "Technology development centre (TEKMER) under KOSGEB's Technology Centre Support Programme, offering office space, mentoring and incubation to technology-based startups. Website: [bursa.apytekmer.com](https://bursa.apytekmer.com/)"
+bursa-tekmer:
+  govde: "Technology development centre (TEKMER) under KOSGEB's Technology Centre Support Programme, offering office space, mentoring and incubation to technology-based startups. Website: [tekmerbursa.com.tr](https://tekmerbursa.com.tr/)"
+ipekyolu-tekmer:
+  govde: "Technology development centre (TEKMER) under KOSGEB's Technology Centre Support Programme, offering office space, mentoring and incubation to technology-based startups. Website: [www.ipekyolutekmer.com](https://www.ipekyolutekmer.com/)"
+eskisehir-tekmer:
+  govde: "Technology development centre (TEKMER) under KOSGEB's Technology Centre Support Programme, offering office space, mentoring and incubation to technology-based startups."
+tenex-tekmer:
+  govde: "Technology development centre (TEKMER) under KOSGEB's Technology Centre Support Programme, offering office space, mentoring and incubation to technology-based startups. Website: [www.tenex.tr](https://www.tenex.tr)"
+kayseri-tekmer:
+  govde: "Technology development centre (TEKMER) under KOSGEB's Technology Centre Support Programme, offering office space, mentoring and incubation to technology-based startups."
+gamezantep-tekmer:
+  govde: "Technology development centre (TEKMER) under KOSGEB's Technology Centre Support Programme, offering office space, mentoring and incubation to technology-based startups. Operated by GBB Bilişim at the Gaziantep Science Centre and focused on game startups. Website: [gamezantep.com](https://gamezantep.com/)"
+agu-teknopark:
+  govde: "Technology development zone in Kayseri, listed by the Ministry of Industry and Technology as \"Abdullah Gül Üniversitesi Teknoloji Geliştirme Bölgesi\". R&D and software companies in the zone benefit from tax and employment incentives under Law No. 4691."
+adiyaman-universitesi-tgb:
+  govde: "Technology development zone in Adıyaman, listed by the Ministry of Industry and Technology as \"Adıyaman Üniversitesi Teknoloji Geliştirme Bölgesi\". R&D and software companies in the zone benefit from tax and employment incentives under Law No. 4691."
+adnan-menderes-universitesi-tgb:
+  govde: "Technology development zone in Aydın, listed by the Ministry of Industry and Technology as \"Adnan Menderes Üniversitesi Teknoloji Geliştirme Bölgesi\". R&D and software companies in the zone benefit from tax and employment incentives under Law No. 4691."
+zafer-teknopark:
+  govde: "Technology development zone in Afyonkarahisar, listed by the Ministry of Industry and Technology as \"Afyon Uşak Zafer Teknoloji Geliştirme Bölgesi\". R&D and software companies in the zone benefit from tax and employment incentives under Law No. 4691."
+aksaray-teknopark:
+  govde: "Technology development zone in Aksaray, listed by the Ministry of Industry and Technology as \"Aksaray Üniversitesi Teknoloji Geliştirme Bölgesi\". R&D and software companies in the zone benefit from tax and employment incentives under Law No. 4691."
+alanya-tgb:
+  govde: "Technology development zone in Antalya, listed by the Ministry of Industry and Technology as \"Alanya Teknoloji Geliştirme Bölgesi\". R&D and software companies in the zone benefit from tax and employment incentives under Law No. 4691."
+amasya-tgb:
+  govde: "Technology development zone in Amasya, listed by the Ministry of Industry and Technology as \"Amasya Teknoloji Geliştirme Bölgesi\". R&D and software companies in the zone benefit from tax and employment incentives under Law No. 4691."
+antalya-osb-teknopark:
+  govde: "Technology development zone in Antalya, listed by the Ministry of Industry and Technology as \"Antalya Organize Sanayi Bölgesi Teknoloji Geliştirme Bölgesi\". R&D and software companies in the zone benefit from tax and employment incentives under Law No. 4691."
+balikesir-teknopark:
+  govde: "Technology development zone in Balıkesir, listed by the Ministry of Industry and Technology as \"Balıkesir Üniversitesi Teknoloji Geliştirme Bölgesi\". R&D and software companies in the zone benefit from tax and employment incentives under Law No. 4691."
+bandirma-tgb:
+  govde: "Technology development zone in Balıkesir, listed by the Ministry of Industry and Technology as \"Bandırma Onyedi Eylül Üniversitesi Teknoloji Geliştirme Bölgesi\". R&D and software companies in the zone benefit from tax and employment incentives under Law No. 4691."
+bartin-tgb:
+  govde: "Technology development zone in Bartın, listed by the Ministry of Industry and Technology as \"Bartın Üniversitesi Teknoloji Geliştirme Bölgesi\". R&D and software companies in the zone benefit from tax and employment incentives under Law No. 4691."
+antalya-teknokent:
+  govde: "Technology development zone in Antalya, listed by the Ministry of Industry and Technology as \"Batı Akdeniz Teknokenti Teknoloji Geliştirme Bölgesi\". R&D and software companies in the zone benefit from tax and employment incentives under Law No. 4691."
+batman-teknokent:
+  govde: "Technology development zone in Batman, listed by the Ministry of Industry and Technology as \"Batman Üniversitesi Teknoloji Geliştirme Bölgesi\". R&D and software companies in the zone benefit from tax and employment incentives under Law No. 4691."
+bilisim-vadisi:
+  govde: "Technology development zone in Kocaeli, listed by the Ministry of Industry and Technology as \"Bilişim Vadisi Teknoloji Geliştirme Bölgesi\". R&D and software companies in the zone benefit from tax and employment incentives under Law No. 4691."
+bingol-tgb:
+  govde: "Technology development zone in Bingöl, listed by the Ministry of Industry and Technology as \"Bingöl Teknoloji Geliştirme Bölgesi\". R&D and software companies in the zone benefit from tax and employment incentives under Law No. 4691."
+bolu-teknokent:
+  govde: "Technology development zone in Bolu, listed by the Ministry of Industry and Technology as \"Bolu Teknoloji Geliştirme Bölgesi\". R&D and software companies in the zone benefit from tax and employment incentives under Law No. 4691."
+bozok-tgb:
+  govde: "Technology development zone in Yozgat, listed by the Ministry of Industry and Technology as \"Bozok Teknoloji Geliştirme Bölgesi\". R&D and software companies in the zone benefit from tax and employment incentives under Law No. 4691."
+bursa-teknopark:
+  govde: "Technology development zone in Bursa, listed by the Ministry of Industry and Technology as \"Bursa Teknik Üniversitesi Teknoloji Geliştirme Bölgesi\". R&D and software companies in the zone benefit from tax and employment incentives under Law No. 4691."
+manisa-teknokent:
+  govde: "Technology development zone in Manisa, listed by the Ministry of Industry and Technology as \"Celal Bayar Üniversitesi Teknoloji Geliştirme Bölgesi\". R&D and software companies in the zone benefit from tax and employment incentives under Law No. 4691."
+cumhuriyet-teknokent:
+  govde: "Technology development zone in Sivas, listed by the Ministry of Industry and Technology as \"Cumhuriyet Teknoloji Geliştirme Bölgesi\". R&D and software companies in the zone benefit from tax and employment incentives under Law No. 4691."
+canakkale-teknopark:
+  govde: "Technology development zone in Çanakkale, listed by the Ministry of Industry and Technology as \"Çanakkale Teknoloji Geliştirme Bölgesi\". R&D and software companies in the zone benefit from tax and employment incentives under Law No. 4691."
+cankiri-teknokent:
+  govde: "Technology development zone in Çankırı, listed by the Ministry of Industry and Technology as \"Çankırı Teknoloji Geliştirme Bölgesi\". R&D and software companies in the zone benefit from tax and employment incentives under Law No. 4691."
+corum-teknokent:
+  govde: "Technology development zone in Çorum, listed by the Ministry of Industry and Technology as \"Çorum Teknoloji Geliştirme Bölgesi\". R&D and software companies in the zone benefit from tax and employment incentives under Law No. 4691."
+cukurova-teknokent:
+  govde: "Technology development zone in Adana, listed by the Ministry of Industry and Technology as \"Çukurova Teknoloji Geliştirme Bölgesi\". R&D and software companies in the zone benefit from tax and employment incentives under Law No. 4691."
+denizli-osb-teknopark:
+  govde: "Technology development zone in Denizli, listed by the Ministry of Industry and Technology as \"Denizli OSB Teknoloji Geliştirme Bölgesi\". R&D and software companies in the zone benefit from tax and employment incentives under Law No. 4691."
+dicle-teknokent:
+  govde: "Technology development zone in Diyarbakır, listed by the Ministry of Industry and Technology as \"Dicle Üniversitesi Teknoloji Geliştirme Bölgesi\". R&D and software companies in the zone benefit from tax and employment incentives under Law No. 4691."
+depark:
+  govde: "Technology development zone in İzmir, listed by the Ministry of Industry and Technology as \"Dokuz Eylül Teknoloji Geliştirme Bölgesi\". R&D and software companies in the zone benefit from tax and employment incentives under Law No. 4691."
+duzce-teknopark:
+  govde: "Technology development zone in Düzce, listed by the Ministry of Industry and Technology as \"Düzce Teknopark Teknoloji Geliştirme Bölgesi\". R&D and software companies in the zone benefit from tax and employment incentives under Law No. 4691."
+ege-teknopark:
+  govde: "Technology development zone in İzmir, listed by the Ministry of Industry and Technology as \"Ege Teknopark Teknoloji Geliştirme Bölgesi\". R&D and software companies in the zone benefit from tax and employment incentives under Law No. 4691."
+erciyes-teknopark:
+  govde: "Technology development zone in Kayseri, listed by the Ministry of Industry and Technology as \"Erciyes Üniversitesi Teknoloji Geliştirme Bölgesi\". R&D and software companies in the zone benefit from tax and employment incentives under Law No. 4691."
+ata-teknokent:
+  govde: "Technology development zone in Erzurum, listed by the Ministry of Industry and Technology as \"Erzurum Ata Teknokent Teknoloji Geliştirme Bölgesi\". R&D and software companies in the zone benefit from tax and employment incentives under Law No. 4691."
+eskisehir-teknopark:
+  govde: "Technology development zone in Eskişehir, listed by the Ministry of Industry and Technology as \"Eskişehir Teknoloji Geliştirme Bölgesi\". R&D and software companies in the zone benefit from tax and employment incentives under Law No. 4691."
+firat-teknokent:
+  govde: "Technology development zone in Elazığ, listed by the Ministry of Industry and Technology as \"Fırat Teknoloji Geliştirme Bölgesi\". R&D and software companies in the zone benefit from tax and employment incentives under Law No. 4691."
+gaziantep-osb-teknokent:
+  govde: "Technology development zone in Gaziantep, listed by the Ministry of Industry and Technology as \"Gaziantep OSB Teknoloji Geliştirme Bölgesi\". R&D and software companies in the zone benefit from tax and employment incentives under Law No. 4691."
+gaziantep-teknopark:
+  govde: "Technology development zone in Gaziantep, listed by the Ministry of Industry and Technology as \"Gaziantep Üniversitesi Teknoloji Geliştirme Bölgesi\". R&D and software companies in the zone benefit from tax and employment incentives under Law No. 4691."
+gtu-teknopark:
+  govde: "Technology development zone in Kocaeli, listed by the Ministry of Industry and Technology as \"Gebze Teknik Üniversitesi Teknoloji Geliştirme Bölgesi\". R&D and software companies in the zone benefit from tax and employment incentives under Law No. 4691."
+giresun-tgb:
+  govde: "Technology development zone in Giresun, listed by the Ministry of Industry and Technology as \"Giresun Teknoloji Geliştirme Bölgesi\". R&D and software companies in the zone benefit from tax and employment incentives under Law No. 4691."
+gosb-teknopark:
+  govde: "Technology development zone in Kocaeli, listed by the Ministry of Industry and Technology as \"GOSB Teknopark Teknoloji Geliştirme Bölgesi\". R&D and software companies in the zone benefit from tax and employment incentives under Law No. 4691."
+goller-bolgesi-teknokent:
+  govde: "Technology development zone in Isparta, listed by the Ministry of Industry and Technology as \"Göller Bölgesi Teknoloji Geliştirme Bölgesi\". R&D and software companies in the zone benefit from tax and employment incentives under Law No. 4691."
+harran-teknokent:
+  govde: "Technology development zone in Şanlıurfa, listed by the Ministry of Industry and Technology as \"Harran Üniversitesi Teknoloji Geliştirme Bölgesi\". R&D and software companies in the zone benefit from tax and employment incentives under Law No. 4691."
+hatay-teknokent:
+  govde: "Technology development zone in Hatay, listed by the Ministry of Industry and Technology as \"Hatay Teknoloji Geliştirme Bölgesi\". R&D and software companies in the zone benefit from tax and employment incentives under Law No. 4691."
+serhat-teknopark:
+  govde: "Technology development zone in Iğdır, listed by the Ministry of Industry and Technology as \"Iğdır Üniversitesi Serhat Teknoloji Geliştirme Bölgesi\". R&D and software companies in the zone benefit from tax and employment incentives under Law No. 4691."
+iste-teknopark:
+  govde: "Technology development zone in Hatay, listed by the Ministry of Industry and Technology as \"İskenderun Teknik Üniversitesi Teknoloji Geliştirme Bölgesi\". R&D and software companies in the zone benefit from tax and employment incentives under Law No. 4691."
+izmir-bilimpark:
+  govde: "Technology development zone in İzmir, listed by the Ministry of Industry and Technology as \"İzmir Bilim ve Teknoloji Parkı Teknoloji Geliştirme Bölgesi\". R&D and software companies in the zone benefit from tax and employment incentives under Law No. 4691."
+teknopark-izmir:
+  govde: "Technology development zone in İzmir, listed by the Ministry of Industry and Technology as \"İzmir Teknoloji Geliştirme Bölgesi\". R&D and software companies in the zone benefit from tax and employment incentives under Law No. 4691."
+kahramanmaras-teknokent:
+  govde: "Technology development zone in Kahramanmaraş, listed by the Ministry of Industry and Technology as \"Kahramanmaraş Teknoloji Geliştirme Bölgesi\". R&D and software companies in the zone benefit from tax and employment incentives under Law No. 4691."
+kapadokya-teknopark:
+  govde: "Technology development zone in Nevşehir, listed by the Ministry of Industry and Technology as \"Kapadokya Teknoloji Geliştirme Bölgesi\". R&D and software companies in the zone benefit from tax and employment incentives under Law No. 4691."
+karabuk-tgb:
+  govde: "Technology development zone in Karabük, listed by the Ministry of Industry and Technology as \"Karabük Üniversitesi Teknoloji Geliştirme Bölgesi\". R&D and software companies in the zone benefit from tax and employment incentives under Law No. 4691."
+karaman-teknopark:
+  govde: "Technology development zone in Karaman, listed by the Ministry of Industry and Technology as \"Karaman Teknoloji Geliştirme Bölgesi\". R&D and software companies in the zone benefit from tax and employment incentives under Law No. 4691."
+kastamonu-teknokent:
+  govde: "Technology development zone in Kastamonu, listed by the Ministry of Industry and Technology as \"Kastamonu Üniversitesi Teknoloji Geliştirme Bölgesi\". R&D and software companies in the zone benefit from tax and employment incentives under Law No. 4691."
+kirikkale-teknopark:
+  govde: "Technology development zone in Kırıkkale, listed by the Ministry of Industry and Technology as \"Kırıkkale Üniversitesi Teknoloji Geliştirme Bölgesi\". R&D and software companies in the zone benefit from tax and employment incentives under Law No. 4691."
+kirklareli-teknokent:
+  govde: "Technology development zone in Kırklareli, listed by the Ministry of Industry and Technology as \"Kırklareli Üniversitesi Teknoloji Geliştirme Bölgesi\". R&D and software companies in the zone benefit from tax and employment incentives under Law No. 4691."
+ahi-evran-tgb:
+  govde: "Technology development zone in Kırşehir, listed by the Ministry of Industry and Technology as \"Kırşehir Ahi Evran Üniversitesi Teknoloji Geliştirme Bölgesi\". R&D and software companies in the zone benefit from tax and employment incentives under Law No. 4691."
+kou-teknopark:
+  govde: "Technology development zone in Kocaeli, listed by the Ministry of Industry and Technology as \"Kocaeli Üniversitesi Teknoloji Geliştirme Bölgesi\". R&D and software companies in the zone benefit from tax and employment incentives under Law No. 4691."
+konya-innopark:
+  govde: "Technology development zone in Konya, listed by the Ministry of Industry and Technology as \"Konya Teknoloji Geliştirme Bölgesi\". R&D and software companies in the zone benefit from tax and employment incentives under Law No. 4691."
+kuzey-izmir-tgb:
+  govde: "Technology development zone in İzmir, listed by the Ministry of Industry and Technology as \"Kuzey İzmir Teknoloji Geliştirme Bölgesi\". R&D and software companies in the zone benefit from tax and employment incentives under Law No. 4691."
+dumlupinar-teknokent:
+  govde: "Technology development zone in Kütahya, listed by the Ministry of Industry and Technology as \"Kütahya Dumlupınar Tasarım Teknoloji Geliştirme Bölgesi\". R&D and software companies in the zone benefit from tax and employment incentives under Law No. 4691."
+malatya-teknokent:
+  govde: "Technology development zone in Malatya, listed by the Ministry of Industry and Technology as \"Malatya Teknoloji Geliştirme Bölgesi\". R&D and software companies in the zone benefit from tax and employment incentives under Law No. 4691."
+maku-baka-teknokent:
+  govde: "Technology development zone in Burdur, listed by the Ministry of Industry and Technology as \"Mehmet Akif Ersoy Üniversitesi MAKÜ BAKA Teknoloji Geliştirme Bölgesi\". R&D and software companies in the zone benefit from tax and employment incentives under Law No. 4691."
+mersin-agropark:
+  govde: "Technology development zone in Mersin, listed by the Ministry of Industry and Technology as \"Mersin Tarım ve Gıda İhtisas Teknoloji Geliştirme Bölgesi\". R&D and software companies in the zone benefit from tax and employment incentives under Law No. 4691."
+mersin-teknopark:
+  govde: "Technology development zone in Mersin, listed by the Ministry of Industry and Technology as \"Mersin Teknoloji Geliştirme Bölgesi\". R&D and software companies in the zone benefit from tax and employment incentives under Law No. 4691."
+mugla-teknopark:
+  govde: "Technology development zone in Muğla, listed by the Ministry of Industry and Technology as \"Muğla Sıtkı Koçman Üniversitesi Teknoloji Geliştirme Bölgesi\". R&D and software companies in the zone benefit from tax and employment incentives under Law No. 4691."
+nku-teknopark:
+  govde: "Technology development zone in Tekirdağ, listed by the Ministry of Industry and Technology as \"Namık Kemal Üniversitesi Teknoloji Geliştirme Bölgesi\". R&D and software companies in the zone benefit from tax and employment incentives under Law No. 4691."
+nigde-teknopark:
+  govde: "Technology development zone in Niğde, listed by the Ministry of Industry and Technology as \"Niğde Ömer Halisdemir Üniversitesi Teknoloji Geliştirme Bölgesi\". R&D and software companies in the zone benefit from tax and employment incentives under Law No. 4691."
+osmaniye-tgb:
+  govde: "Technology development zone in Osmaniye, listed by the Ministry of Industry and Technology as \"Osmaniye Teknoloji Geliştirme Bölgesi\". R&D and software companies in the zone benefit from tax and employment incentives under Law No. 4691."
+pau-teknokent:
+  govde: "Technology development zone in Denizli, listed by the Ministry of Industry and Technology as \"Pamukkale Üniversitesi Teknoloji Geliştirme Bölgesi\". R&D and software companies in the zone benefit from tax and employment incentives under Law No. 4691."
+dijital-park-teknokent:
+  govde: "Technology development zone in Rize, listed by the Ministry of Industry and Technology as \"Recep Tayyip Erdoğan Üniversitesi ve Türk-Alman Üniversitesi Teknoloji Geliştirme Bölgesi\". R&D and software companies in the zone benefit from tax and employment incentives under Law No. 4691."
+nehir-teknokent:
+  govde: "Technology development zone in Sakarya, listed by the Ministry of Industry and Technology as \"Sakarya Uygulamalı Bilimler Üniversitesi Teknoloji Geliştirme Bölgesi\". R&D and software companies in the zone benefit from tax and employment incentives under Law No. 4691."
+sakarya-teknokent:
+  govde: "Technology development zone in Sakarya, listed by the Ministry of Industry and Technology as \"Sakarya Üniversitesi Teknoloji Geliştirme Bölgesi\". R&D and software companies in the zone benefit from tax and employment incentives under Law No. 4691."
+samsun-teknopark:
+  govde: "Technology development zone in Samsun, listed by the Ministry of Industry and Technology as \"Samsun Teknoloji Geliştirme Bölgesi\". R&D and software companies in the zone benefit from tax and employment incentives under Law No. 4691."
+konya-teknokent:
+  govde: "Technology development zone in Konya, listed by the Ministry of Industry and Technology as \"Selçuk Üniversitesi Teknoloji Geliştirme Bölgesi\". R&D and software companies in the zone benefit from tax and employment incentives under Law No. 4691."
+sinop-tgb:
+  govde: "Technology development zone in Sinop, listed by the Ministry of Industry and Technology as \"Sinop Teknoloji Geliştirme Bölgesi\". R&D and software companies in the zone benefit from tax and employment incentives under Law No. 4691."
+sivas-bilim-teknoloji-teknopark:
+  govde: "Technology development zone in Sivas, listed by the Ministry of Industry and Technology as \"Sivas Bilim ve Teknoloji Üniversitesi Teknopark Teknoloji Geliştirme Bölgesi\". R&D and software companies in the zone benefit from tax and employment incentives under Law No. 4691."
+teknogu:
+  govde: "Technology development zone in Eskişehir, listed by the Ministry of Industry and Technology as \"TEKNOGÜ Teknoloji Geliştirme Bölgesi\". R&D and software companies in the zone benefit from tax and employment incentives under Law No. 4691."
+tokat-teknopark:
+  govde: "Technology development zone in Tokat, listed by the Ministry of Industry and Technology as \"Tokat Teknoloji Geliştirme Bölgesi\". R&D and software companies in the zone benefit from tax and employment incentives under Law No. 4691."
+trabzon-teknokent:
+  govde: "Technology development zone in Trabzon, listed by the Ministry of Industry and Technology as \"Trabzon Teknoloji Geliştirme Bölgesi\". R&D and software companies in the zone benefit from tax and employment incentives under Law No. 4691."
+trakya-teknopark:
+  govde: "Technology development zone in Edirne, listed by the Ministry of Industry and Technology as \"Trakya Üniversitesi Edirne Teknoloji Geliştirme Bölgesi\". R&D and software companies in the zone benefit from tax and employment incentives under Law No. 4691."
+marmara-teknokent:
+  govde: "Technology development zone in Kocaeli, listed by the Ministry of Industry and Technology as \"Tübitak-Marmara Araştırma Merkezi Teknopark Teknoloji Geliştirme Bölgesi\". R&D and software companies in the zone benefit from tax and employment incentives under Law No. 4691."
+ulutek:
+  govde: "Technology development zone in Bursa, listed by the Ministry of Industry and Technology as \"Ulutek Teknoloji Geliştirme Bölgesi\". R&D and software companies in the zone benefit from tax and employment incentives under Law No. 4691."
+yalova-tgb:
+  govde: "Technology development zone in Yalova, listed by the Ministry of Industry and Technology as \"Yalova Teknoloji Geliştirme Bölgesi\". R&D and software companies in the zone benefit from tax and employment incentives under Law No. 4691."
+van-teknokent:
+  govde: "Technology development zone in Van, listed by the Ministry of Industry and Technology as \"Yüzüncü Yıl Üniversitesi Teknoloji Geliştirme Bölgesi\". R&D and software companies in the zone benefit from tax and employment incentives under Law No. 4691."
+zonguldak-teknopark:
+  govde: "Technology development zone in Zonguldak, listed by the Ministry of Industry and Technology as \"Zonguldak Teknoloji Geliştirme Bölgesi\". R&D and software companies in the zone benefit from tax and employment incentives under Law No. 4691."
+zorlu-enerji:
+  govde: "Zorlu Group's energy company. The first point of its ZES charging network, set up in 2018, was a fast charger at Zorlu Center; by 2021 the network had reached 1,000 sockets across all 81 provinces."
+galata-wind:
+  govde: "Renewable energy company running wind and solar plants. Installed capacity reached 354.2 MW at the end of 2025 (283.9 MW wind, 70.3 MW solar), including Şah RES (Bandırma), Mersin RES and the Taşpınar wind + hybrid solar plant (Bursa). Targets 600 MW by 2027 and 1,000 MW by 2030."
+enerjisa-uretim:
+  govde: "Electricity generator jointly owned by Sabancı Holding and E.ON. As of June 2026 its renewable capacity exceeded 2,400 MW (about 55% of its total); it was the first company in Türkiye to pass 1,000 MW of installed wind capacity and targets 2,500 MW of wind."
+smart-gunes-teknolojileri:
+  govde: "Solar panel maker whose Gebze factory opened in 2017 and reached 1,200 MW of annual capacity in 2020; with a second plant in Aliağa, İzmir, panel capacity totals 2,400 MW, and it is also investing in cell production."
+togg:
+  govde: "Türkiye's electric car maker. Series production started at its Gemlik factory in October 2022; it sells the T10X and T10F. SIRO, its joint venture with Farasis, will make 15 GWh of battery cells and modules in Gemlik. Togg accounted for 31% of Türkiye's electric car sales in the first nine months of 2026."
+aspilsan-enerji:
+  govde: "Lithium-ion cylindrical cell (18650) plant with 25,000 m² of indoor space in Kayseri's Mimarsinan OSB; built for about TRY 1.5 billion, it can make around 21 million cells a year. Also makes portable suitcase, bag and rack-type batteries."
+cw-enerji:
+  govde: "Solar company founded in Antalya in 2010, with 1.8 GW of annual panel capacity at its Antalya OSB factory. Under the HIT-30 programme it will invest USD 520 million in production starting from ingot, with over 80% local content."
+alfa-solar:
+  govde: "Solar panel maker founded in 2011 and listed on Borsa İstanbul since 2022; annual panel capacity at its Kırıkkale OSB plant is about 1.98 GW. It is also moving into wafer and cell production."
+petkim:
+  govde: "Petrochemical complex within SOCAR Türkiye. Its 51 MW, 17-turbine Petkim wind farm, operating since 2017, avoids about 100,000 tonnes of CO₂ a year; it is also working on sustainable aviation fuel from waste CO₂ and hydrogen."
+vestel-mobilite:
+  govde: "Vestel's energy storage and EV charging company. It designs 2–5 MWh container-type battery systems for homes, industry, solar/wind plants and telecoms, and commissioned Türkiye's first domestic battery energy storage system in 2024."
+erdemir:
+  govde: "Flat steel producer within OYAK Mining Metallurgy. Its Net Zero Roadmap, announced in 2024, targets cutting crude-steel emissions by 25% by 2030 and 40% by 2040, and net zero in 2050; it carried out Türkiye's first hydrogen injection into a blast furnace."
+euronova:
+  govde: "Sabancı University spin-off developing low-carbon thermoplastic compounds that replace glass-fibre-reinforced composites and metal parts, using waste-derived graphene, recycled carbon fibre and natural fibres. Raised a round led by Fark Holding in July 2024."
+rumitech:
+  govde: "Startup founded in 2023 developing vertical-axis wind turbines and smart pole systems; it is setting up a production plant in Kocaeli and entering Europe through Rumitech BV in the Netherlands. Raised a total of USD 665K across two rounds in 2024."
+io-cevre-cozumleri:
+  govde: "İTÜ ARI Teknokent startup offering water footprint, climate risk analysis and circular economy solutions."
+algbio:
+  govde: "BTM startup developing microalgae-based infrastructure for data centres and industrial plants."
+agromini:
+  govde: "Smart irrigation system that runs water, energy and fertiliser management autonomously, saving up to 50% water compared with drip irrigation; used in industrial strawberry and blueberry growing. Backed by the TARS venture capital fund."
+kadikoy-belediyesi:
+  govde: "District municipality that joined the Covenant of Mayors in 2012 and has been on the CDP A List three years running. In September 2026 it announced a 2050 climate-neutral target and began updating its climate action plan as SECAP 3.0."
+iett:
+  govde: "İBB's bus and metrobus operator. In 2026 it ordered 50 twelve-metre AKIA electric buses, Türkiye's largest single electric bus purchase (deliveries in 2027), and is planning a high-capacity charging and operations centre."
+istanbul-sanayi-odasi:
+  govde: "Runs briefings for industrialists on CBAM and emissions trading, and leads the ClimaTech4Industry project with TÜBİTAK MAM to measure the adaptation capacity of climate-sensitive industrial sectors. Gave its Green Transformation Awards for the 20th time in 2025."
+marmara-belediyeler-birligi:
+  govde: "Union of municipalities in the Marmara region; supports shared targets and knowledge exchange through the Sea of Marmara Action Plan, the Climate Neutral Cities Network and Covenant of Mayors work."
+izmir-buyuksehir-belediyesi:
+  govde: "Prepared corporate and city-wide greenhouse gas inventories under its Sustainable Energy and Climate Action Plan (SECAP); targets a 40% cut city-wide and at least 57% in municipal buildings and facilities."
+eshot:
+  govde: "İzmir Metropolitan Municipality's bus operator; its electric buses have carried 16 million passengers. Solar plants at its Gediz facilities generated 33% more electricity than the electric fleet used."
+antalya-buyuksehir-belediyesi:
+  govde: "Its 2021 Sustainable Energy Action Plan targets a 40% cut in per-capita greenhouse gas emissions by the end of 2030 against 2019; it has committed to carbon neutrality by 2050."
+bursa-buyuksehir-belediyesi:
+  govde: "Revised its first climate action plan (BİDEP) as BUSECAP in 2017, committing to a 40% cut in per-capita emissions by 2030 against 2014."
+gaziantep-buyuksehir-belediyesi:
+  govde: "Signed the Covenant of Mayors in December 2017; in 2021 it raised its target, committing to an 80% emissions cut by 2050."
+konya-buyuksehir-belediyesi:
+  govde: "Signed the Covenant of Mayors on 14 October 2022. Its SECAP aims to cut per-capita emissions by 40% to 3.12 tCO₂e by 2030, with 30 mitigation and 120 adaptation actions."
+kocaeli-buyuksehir-belediyesi:
+  govde: "Prepared the Kocaeli Greenhouse Gas Inventory and Climate Change Action Plan (İDEP) in 2018, targeting a 21% cut against projected 2030 emissions."
+izka:
+  govde: "In 2025 it backed 28 projects with a combined TRY 20 million through its Industrial Green Transformation Technical Support Programme and industrial symbiosis grants; it runs the Green Transformation in Production grant programme under SoGreen."
+bebka:
+  govde: "Development agency for the TR41 region; in 2025 it ran a Resource Efficiency Technical Support Programme for SMEs, a symbiosis programme and a green transformation perspective document."
+khas-cesd:
+  govde: "Centre founded in 2015; runs the Energy and Sustainable Development master's programme and took part in the EU S-PARCS energy project."
+bogazici-cevre-bilimleri-enstitusu:
+  govde: "Institute for graduate teaching and research on air pollution, water resources, cleaner production and climate change impacts; its Air Pollution Laboratory studies particulate matter and gas-phase pollutants."
+bogazici-iklim-merkezi:
+  govde: "Centre directed by Prof. Dr. Levent Kurnaz, working on climate science and policy; it ran climate trainings for students at Istanbul universities ahead of COP31."
+sabanci-sunum:
+  govde: "Centre founded in 2010 and designated a National Research Infrastructure in 2017; works on energy storage, hydrogen-based flow batteries, supercapacitors and lithium-ion cathode recovery."
+itu-enerji-enstitusu:
+  govde: "Institute with 22 faculty and about 350 graduate students across renewable energy, conventional energy, nuclear research, energy planning and management, and energy science and technology."
+koc-kuhytech:
+  govde: "Hydrogen technologies centre founded in early 2024, working alongside KUTEM researchers on electrocatalysis and green hydrogen production."
+tubitak-mam:
+  govde: "Built Türkiye's first domestic PEM electrolyser for the South Marmara Hydrogen Coast project at the end of 2023; part of a 16-partner, roughly EUR 37 million EU Hydrogen Valley project and working on integration for BMC's fuel-cell truck."
+ege-gunes-enerjisi-enstitusu:
+  govde: "Institute for graduate teaching and research on solar energy, photovoltaics, biomass and biogas; its faculty take part in industry platforms such as the İzmir Chamber of Commerce Clean Energy Committee."
+iyte-enerji-sistemleri:
+  govde: "Department working on geothermal energy systems, building energy efficiency, wind energy, carbon capture and hydrogen production."
+skd-turkiye:
+  govde: "Business association founded in 2005 and WBCSD's regional network in Türkiye; its 194 corporate members represent 25% of Türkiye's GDP. Ahead of COP31 it published a guide covering 103 core climate terms."
+iklim-agi:
+  govde: "Climate civil society network first set up in 2012 and relaunched in Istanbul in January 2025; led by TEMA and WWF-Türkiye, its 17 members push for 1.5 °C-aligned national climate policy and a coal exit."
+kworks:
+  govde: "Koç University's entrepreneurship research centre; runs the Climate Technologies Acceleration Programme with Koç Holding."
+bugday-dernegi:
+  govde: "Association supporting ecological living and farming; a founding member of İklim Ağı both in 2012 and in 2025."
+yesil-dusunce-dernegi:
+  govde: "Association doing publishing and advocacy on ecology and climate policy; a founding member of İklim Ağı."
+temiz-hava-hakki-dernegi:
+  govde: "Association campaigning on air pollution and the health impacts of coal power plants; a member of İklim Ağı."
+greenpeace-turkiye:
+  govde: "Environmental group campaigning on the climate crisis and coal exit; in September 2026 its Arctic Sunrise ship unfurled an \"Exit coal, now!\" banner on the Bosphorus. A member of İklim Ağı."
+350-turkiye:
+  govde: "Association working on climate activism and fossil fuel exit; in 2023 it published, with SEFiA, a report assessing how Borsa İstanbul's 30 largest companies approach climate change."
+sefia:
+  govde: "Research association on sustainable economy and finance; behind reports arguing that removing coal subsidies and pricing carbon would lead to a coal exit by 2030 at the latest. A member of İklim Ağı."
+kedv:
+  govde: "Foundation supporting women's labour and cooperatives; as a member of İklim Ağı it calls for a planned and fair exit from fossil fuels."
+marmara-yesk:
+  govde: "Student club in the Faculty of Economics running events on renewable energy, the circular economy, sustainable farming and waste management. Volunteered at the \"Road to COP31\" workshop, attended by about 200 students from 25 Istanbul universities."
+itu-sdg-club:
+  govde: "Student group founded in 2023 that brings students from different fields together around the UN Sustainable Development Goals."
+iklimi-degil-sistemi-degistir:
+  govde: "Climate justice platform; organised İklimFest on Burgazada in September 2026, with proceeds funding participation in the People's Climate Summit in Antalya."
+altinbas-teknopark:
+  govde: "Technology development zone in Istanbul, listed by the Ministry of Industry and Technology as \"Altınbaş Üniversitesi Teknoloji Geliştirme Bölgesi\". R&D and software companies in the zone benefit from tax and employment incentives under Law No. 4691."
+biruni-teknopark:
+  govde: "Technology development zone in Istanbul, listed by the Ministry of Industry and Technology as \"Biruni Üniversitesi Teknoloji Geliştirme Bölgesi\". R&D and software companies in the zone benefit from tax and employment incentives under Law No. 4691."
+bogazici-kandilli-tgb:
+  govde: "Technology development zone in Istanbul, listed by the Ministry of Industry and Technology as \"Boğaziçi Üniversitesi Kandilli Teknoloji Geliştirme Bölgesi\". R&D and software companies in the zone benefit from tax and employment incentives under Law No. 4691."
+bogazici-teknopark:
+  govde: "Technology development zone in Istanbul, listed by the Ministry of Industry and Technology as \"Boğaziçi Üniversitesi Teknoloji Geliştirme Bölgesi\". R&D and software companies in the zone benefit from tax and employment incentives under Law No. 4691."
+dudullu-osb-bogazici-tgb:
+  govde: "Technology development zone in Istanbul, listed by the Ministry of Industry and Technology as \"Dudullu OSB Boğaziçi Üniversitesi Teknoloji Geliştirme Bölgesi\". R&D and software companies in the zone benefit from tax and employment incentives under Law No. 4691."
+teknopark-esenler:
+  govde: "Technology development zone in Istanbul, listed by the Ministry of Industry and Technology as \"Esenler Akıllı Şehir Odaklı İhtisas Teknoloji Geliştirme Bölgesi\". R&D and software companies in the zone benefit from tax and employment incentives under Law No. 4691."
+ifm-tgb:
+  govde: "Technology development zone in Istanbul, listed by the Ministry of Industry and Technology as \"İstanbul Finans ve Teknoloji Üssü Teknoloji Geliştirme Bölgesi\". R&D and software companies in the zone benefit from tax and employment incentives under Law No. 4691."
+medeniyet-teknopark:
+  govde: "Technology development zone in Istanbul, listed by the Ministry of Industry and Technology as \"İstanbul Medeniyet Üniversitesi Teknoloji Geliştirme Bölgesi\". R&D and software companies in the zone benefit from tax and employment incentives under Law No. 4691."
+zaim-teknopark:
+  govde: "Technology development zone in Istanbul, listed by the Ministry of Industry and Technology as \"İstanbul Sabahattin Zaim Üniversitesi Teknoloji Geliştirme Bölgesi\". R&D and software companies in the zone benefit from tax and employment incentives under Law No. 4691."
+itu-teknopark:
+  govde: "Technology development zone in Istanbul, listed by the Ministry of Industry and Technology as \"İTÜ Teknopark Teknoloji Geliştirme Bölgesi\". R&D and software companies in the zone benefit from tax and employment incentives under Law No. 4691."
+khas-silivri-teknopark:
+  govde: "Technology development zone in Istanbul, listed by the Ministry of Industry and Technology as \"Kadir Has Üniversitesi Silivri Teknoloji Geliştirme Bölgesi\". R&D and software companies in the zone benefit from tax and employment incentives under Law No. 4691."
+marmara-teknopark:
+  govde: "Technology development zone in Istanbul, listed by the Ministry of Industry and Technology as \"Marmara Üniversitesi Teknoloji Geliştirme Bölgesi\". R&D and software companies in the zone benefit from tax and employment incentives under Law No. 4691."
+msu-tgb:
+  govde: "Technology development zone in Istanbul, listed by the Ministry of Industry and Technology as \"Milli Savunma Üniversitesi Teknoloji Geliştirme Bölgesi\". R&D and software companies in the zone benefit from tax and employment incentives under Law No. 4691."
+polsan-tgb:
+  govde: "Technology development zone in Istanbul, listed by the Ministry of Industry and Technology as \"POLSAN Teknoloji Geliştirme Bölgesi\". R&D and software companies in the zone benefit from tax and employment incentives under Law No. 4691."
+sbu-saglik-teknokenti:
+  govde: "Technology development zone in Istanbul, listed by the Ministry of Industry and Technology as \"Sağlık Bilimleri Üniversitesi Teknoloji Geliştirme Bölgesi Sağlık Teknokenti\". R&D and software companies in the zone benefit from tax and employment incentives under Law No. 4691."
+renlob-enerji:
+  govde: "Develops high-efficiency robotic devices for solar energy technologies."
+pikare:
+  govde: "Develops \"water positive, carbon negative\" water and energy solutions for water-stressed communities."
+tech2biology:
+  govde: "Develops smart beehive technologies."
+helios-bilim-ve-teknoloji:
+  govde: "Develops MOF-based carbon capture materials and systems for hard-to-abate sectors such as cement, iron and steel, aluminium and shipping; plans pilots in Türkiye in 2026 and tonne-scale production from 2027."
+rotamat:
+  govde: "Offers fleet electrification solutions powered by digital twin intelligence."
+raymare:
+  govde: "Biotech startup making biostimulants from agricultural waste for drought resilience; attended COP31 with İTÜ ARI Teknokent's ARI GO Greentech programme."
+radem-global-ai:
+  govde: "Develops human-centred AI for resilience and sustainable transformation."
+upperagri:
+  govde: "Digital agriculture platform for farm records, traceability and better-informed decisions."
+ergops:
+  govde: "Climate-tech SaaS platform that helps companies measure and verify their emissions."
+rotakip:
+  govde: "AI-powered operating layer for renewable energy projects."
+alazir:
+  govde: "Industrial AI video analytics running on existing CCTV cameras."
+fabrik-guard:
+  govde: "AI retrofit for knitting machines that stops defects in real time, cutting waste and CO₂."
+minteracem:
+  govde: "Makes engineered calcium carbonate for dry-mix mortars from steel slag and CO₂."
+nefes-plus:
+  govde: "Develops green transformation and artificial intelligence applications."
+gsh-hafif-celik-yapi:
+  govde: "Builds energy- and water-efficient homes using light-gauge steel structures and smart systems."
+symbio:
+  govde: "AI-powered industrial symbiosis and circular waste matching platform."
+astrosit:
+  govde: "AI-powered odour sensing platform for health and industrial safety."
+sterling-whitman:
+  govde: "Consulting and technology company for sustainability, risk management and digital transformation."
+biomecorp:
+  govde: "Biotech R&D startup developing bio-programmed nutrition to improve immunity and reduce antibiotic use."
+atak-ileri-malzeme:
+  govde: "Turns industrial waste into high-value activated carbon."
+urbaniqs:
+  govde: "Public transport network optimisation software."
+fikogya:
+  govde: "Environmental technology startup."
+nanomik:
+  govde: "Develops bio-protective products with its MGS microencapsulation platform."
+rhizis:
+  govde: "Developing maintenance-free wildfire forecasting powered by energy harvested from soil."
+oxypome:
+  govde: "Develops bio-based antioxidants."
+mapla-biotech:
+  govde: "Biotechnology startup."
+afara-agtech:
+  govde: "Builds modular electric farm robots."
+nv-carbon:
+  govde: "Scalable climate-tech venture focused on biochar and durable carbon removal."
+icarbon:
+  govde: "Turns industrial waste back into raw material through hydrothermal upcycling."
+esular:
+  govde: "Precision irrigation and fertigation system that saves water and energy in farming."
+yugen:
+  govde: "Makes a plant-based leather alternative from pomegranate peel."
+alkazar-urclimate:
+  govde: "Platform that analyses and scores physical climate risk."
+step4:
+  govde: "Digitises carbon footprint and sustainability reporting with AI."
+myconom:
+  govde: "Makes biological packaging from mycelium biocomposites."
+carbondigit:
+  govde: "Platform that tracks carbon, water and energy use in real time with IoT and AI agents, offering CBAM reporting and digital product passports. Also has an office at Pamukkale Teknokent."
+areka-carbon-hub:
+  govde: "Brings carbon accounting into everyday financial transactions with API and blockchain-based tools."
