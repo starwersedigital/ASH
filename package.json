@@ -12,7 +12,8 @@
     "preview": "astro preview",
     "check": "astro check",
     "astro": "astro",
-    "paket": "npm run build && rm -f altun-yukleme.zip && cd dist && zip -qr ../altun-yukleme.zip . -x '*.DS_Store' -x 'veri/*' && echo 'altun-yukleme.zip hazır (iç veri çıktıları dist/veri/ pakete girmez)'"
+    "paket": "npm run build && rm -f altun-yukleme.zip && cd dist && zip -qr ../altun-yukleme.zip . -x '*.DS_Store' -x 'veri/*' && echo 'altun-yukleme.zip hazır (iç veri çıktıları dist/veri/ pakete girmez)'",
+    "yayinla": "sh scripts/yayinla.sh"
   },
   "dependencies": {
     "@fontsource-variable/archivo": "^5.3.0",

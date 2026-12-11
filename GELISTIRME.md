@@ -190,18 +190,30 @@ Kurallara henüz tam uymayan yerler. Bu dosyalara dokunulurken düzeltilir.
 - **Bileşenler Astro koleksiyon tiplerini kullanıyor** (`CollectionEntry`, `aktor.data.ad`). Tipler `content.ts`'ten dışarı açıldığı için tek noktadan değiştirilebilir. API'ye geçerken API cevabı aynı `{ id, data, body }` biçimine dönüştürülürse bileşenler değişmez.
 - **`tasarim.astro` koleksiyonları doğrudan okuyor** (`getCollection`). Yalnızca tasarım önizleme sayfası, ama `content.ts` üzerinden okumalı.
 
-## 8. Altun Hosting'e yayın
+## 8. Altun VDS'e yayın
 
-Site statiktir: `dist/` klasörü olduğu gibi yüklenir, sunucuda Node ya da veritabanı gerekmez.
+Site statiktir: `dist/` klasörü bir web sunucusundan olduğu gibi sunulur. Docker, veritabanı ya da uygulama
+sunucusu gerekmez; takip verisi Supabase'te (bulut) durur, tarayıcı doğrudan oraya bağlanır.
 
-1. `.env`'de `PUBLIC_SUPABASE_URL`, `PUBLIC_SUPABASE_ANON_KEY` ve alan adı belli olunca `SITE_URL=https://…` dolu olmalı.
-2. `npm run paket` → kontrol + derleme + `altun-yukleme.zip`. İç veri çıktıları (`dist/veri/`: sorun raporu, veri.json/md/xlsx) pakete girmez (WP-01 kararı); sitedeki genel Excel `dist/indir/` altındadır ve yayınlanır.
-3. cPanel → **Dosya Yöneticisi** → `harita` alt alan adının belge kök dizini (Document Root) → zip'i yükleyip **Extract** edin. Gizli dosyalar (`.htaccess`) da açılmalıdır. Güncellemede eski dosyaların üzerine yazılır. **Aynı hesapta başka statik siteler de var:** zip `public_html/` köküne ya da başka bir sitenin klasörüne açılmamalı.
-4. SSL kurulunca `public/.htaccess`'teki HTTPS yönlendirmesini açıp paketi yeniden yükleyin.
-5. Supabase → **Authentication → URL Configuration**: **Site URL** = yayın adresi, **Redirect URLs**'e `https://<alan adı>/takip/` eklenir.
-6. Supabase'in kendi e-posta servisi saatte çok az e-posta gönderir ve yalnızca Supabase organizasyonu üyelerine ulaşır. Ekibin tamamı giriş yapacaksa **Authentication → SMTP Settings**'e kurumsal bir e-posta hesabının SMTP bilgileri yazılır (ör. Altun'daki bir posta kutusu).
+- **Sunucu:** Altun VDS (TR VDS - Paket 2), `89.144.20.77`, nginx. Aynı sunucuda KAV, SparkLabs True Zero ve
+  NetZero TEKMER da yayında; harita yalnızca kendi nginx dosyasıyla eklenir, diğerlerine dokunulmaz.
+- **Alan adı:** `harita.netzerotekmer.com.tr`. DNS Metunic'te: `harita` için **A → 89.144.20.77** (TTL 300).
+  Aynı addaki TXT kaydı Google Workspace doğrulamasıdır, silinmez.
+- **nginx:** `deploy/nginx/harita.netzerotekmer.com.tr.conf` (kurulum komutları dosyanın başında). Önbellek
+  kuralları, gizli dosyaların ve iç veri klasörünün (`/veri/`) kapatılması burada. SSL: `certbot --nginx`.
 
-`public/.htaccess` klasör listelemeyi kapatır ve sayfaların önbelleğe takılmamasını sağlar. `public/_astro/.htaccess`, adı içeriğe göre değişen dosyaları bir yıl önbellekte tutar.
+Yayın:
+
+1. `.env`'de `PUBLIC_SUPABASE_URL`, `PUBLIC_SUPABASE_ANON_KEY` ve `SITE_URL=https://harita.netzerotekmer.com.tr` dolu olmalı.
+2. SSH erişimi olan: `HARITA_SUNUCU=kullanici@89.144.20.77 npm run yayinla` → derler ve `rsync` ile
+   `/var/www/harita/`'ya gönderir. Olmayan: `npm run paket` → `altun-yukleme.zip`, sunucuya erişimi olan kişiye iletilir.
+   İki yolda da iç veri çıktıları (`dist/veri/`: sorun raporu, veri.json/md/xlsx) gönderilmez (WP-01 kararı);
+   sitedeki herkese açık Excel `dist/indir/` altındadır.
+3. Supabase → **Authentication → URL Configuration**: **Site URL** = `https://harita.netzerotekmer.com.tr`,
+   **Redirect URLs**'e `https://harita.netzerotekmer.com.tr/takip/`.
+4. Supabase'in kendi e-posta servisi saatte çok az e-posta gönderir ve yalnızca Supabase organizasyonu üyelerine
+   ulaşır. Ekibin tamamı giriş yapacaksa **Authentication → SMTP Settings**'e kurumsal SMTP yazılır
+   (alan adının e-postası Google Workspace'te: `smtp.gmail.com`, uygulama şifresiyle).
 
 ## 9. Takip terminali
 
@@ -226,4 +238,4 @@ Site statiktir: `dist/` klasörü olduğu gibi yüklenir, sunucuda Node ya da ve
 2. Aynı yerde ekip e-postalarını ekleyin: `insert into public.ekip (eposta, ad) values ('ad.soyad@ornek.com', 'Ad Soyad');`
 3. **Authentication → URL Configuration**'da Site URL'yi ve Redirect URL'lere sitenin `/takip/` adresini (yerelde `http://localhost:4321/takip/`) ekleyin.
 4. Excel'i aktarın: `node scripts/takip-ice-aktar.mjs "<Excel yolu>" ~/takip-veri.sql`. Çıkan dosyayı SQL Editor'da çalıştırın, sonra silin (e-posta içerir; proje içinde `takip-veri*.sql` git'e girmez). Yeniden aktarmak güvenlidir: ekibin girdiği durum, sorumlu ve notlar korunur.
-5. **Project Settings → API**'deki Project URL ve `anon` anahtarını yerelde `.env`'e (`.env.example`'a bakın), GitHub'da depo **Settings → Secrets and variables → Actions → Variables** altına `PUBLIC_SUPABASE_URL` ve `PUBLIC_SUPABASE_ANON_KEY` olarak yazın. Altun Hosting'e yüklenen `dist/` yerelde bu `.env` ile derlenir. `service_role` anahtarı hiçbir yere yazılmaz.
+5. **Project Settings → API**'deki Project URL ve `anon` anahtarını yerelde `.env`'e (`.env.example`'a bakın). Altun VDS'e gönderilen `dist/` yerelde bu `.env` ile derlenir (8. bölüm). `service_role` anahtarı hiçbir yere yazılmaz.

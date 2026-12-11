@@ -2,7 +2,7 @@
 import { defineConfig } from "astro/config";
 import { loadEnv } from "vite";
 
-// Statik çıktı (Astro varsayılanı): dist/ klasörü Altun Hosting'e olduğu gibi yüklenir.
+// Statik çıktı (Astro varsayılanı): dist/ klasörü Altun VDS'te nginx ile sunulur (GELISTIRME.md 8).
 // Site alt klasörde yayınlanacaksa BASE_PATH ortam değişkeniyle verilir. Yerelde ve
 // Altun Hosting'de boş kalır, site kökte çalışır.
 const base = process.env.BASE_PATH || "/";
