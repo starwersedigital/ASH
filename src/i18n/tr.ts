@@ -174,6 +174,8 @@ export const tr = {
     merkezIstanbul: "İSTANBUL",
     merkezIzmir: "İZMİR",
     merkezTurkiye: "DİĞER İLLER",
+    ankaraBaslik: "Ankara Sürdürülebilirlik Ekosistemi Haritası",
+    ankaraAciklama: "Ankara'da sürdürülebilirlik ve yeşil dönüşüm alanında çalışan teknoparklar, TEKMER'ler, girişimler, araştırma merkezleri, akademisyenler ve ekosistem aktörleri.",
     istanbulBaslik: "İstanbul Sürdürülebilirlik Ekosistemi Haritası",
     istanbulAciklama: "İstanbul'da sürdürülebilirlik ve yeşil dönüşüm alanında çalışan kurumlar, araştırma merkezleri ve ekosistem aktörleri.",
     izmirBaslik: "İzmir Sürdürülebilirlik Ekosistemi Haritası",

@@ -175,6 +175,8 @@ export const en: Metinler = {
     merkezIstanbul: "ISTANBUL",
     merkezIzmir: "IZMIR",
     merkezTurkiye: "OTHER CITIES",
+    ankaraBaslik: "Ankara Sustainability Ecosystem Map",
+    ankaraAciklama: "Technoparks, TEKMERs, start-ups, research centres, academics and ecosystem actors working on sustainability and green transition in Ankara.",
     istanbulBaslik: "Istanbul Sustainability Ecosystem Map",
     istanbulAciklama: "Institutions, research centres and ecosystem actors working on sustainability and green transition in Istanbul.",
     izmirBaslik: "Izmir Sustainability Ecosystem Map",
