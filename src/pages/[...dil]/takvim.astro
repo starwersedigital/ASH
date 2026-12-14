@@ -3,6 +3,7 @@ import FiltreCipleri from "../../components/FiltreCipleri.astro";
 import SehirCipleri from "../../components/SehirCipleri.astro";
 import PageHeader from "../../components/PageHeader.astro";
 import SearchBox from "../../components/SearchBox.astro";
+import TakvimAyGorunumu from "../../components/TakvimAyGorunumu.astro";
 import TakvimSatiri from "../../components/satirlar/TakvimSatiri.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getKategoriler, getSayfa, getTakvim, idSozlugu } from "../../lib/content";
@@ -52,6 +53,8 @@ const { baslik, ozet } = sayfa.data;
         renk: `--c-${k.id}`,
       }))}
     />
+
+    <TakvimAyGorunumu />
 
     <ul class="liste" data-takvim-listesi>
       {sirali.map((kayit) => <TakvimSatiri kayit={kayit} kategori={kategoriler.get(kayit.data.tur)!} />)}

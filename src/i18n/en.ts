@@ -85,6 +85,13 @@ export const en: Metinler = {
     bos: "No matching records.",
     tarih: "Date",
     durum: "Status",
+    ayTakvimi: "Monthly calendar",
+    oncekiAy: "Previous month",
+    sonrakiAy: "Next month",
+    buAy: "Today",
+    basliyor: "starts",
+    sonGun: "last day",
+    dahaFazla: (n: number) => `+${n} more`,
   },
   yatirimlar: {
     ara: "Search investments",

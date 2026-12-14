@@ -65,6 +65,12 @@ const altAktif = (b: Baglanti) => (b.yol === KURUMLAR_YOLU ? simdiki === KURUMLA
         </a>
       </li>
     ))}
+    {/* Ekip takibi (/takip): giriş ve firma takibi burada; ekip araçları yalnızca Türkçe */}
+    {dil === "tr" && (
+      <li class="ekip">
+        <a href="/takip/" aria-current={altinda("/takip/") ? "page" : undefined}>Ekip girişi</a>
+      </li>
+    )}
   </ul>
 </nav>
 
@@ -97,6 +103,9 @@ const altAktif = (b: Baglanti) => (b.yol === KURUMLAR_YOLU ? simdiki === KURUMLA
   }
   a:hover { color: var(--ink); }
   a[aria-current="page"] { color: var(--accent); border-bottom-color: var(--accent); }
+  /* Ekip girişi menünün sağ ucunda, bölümlerden ayrı */
+  .ekip { margin-left: auto; }
+  .ekip a { font-weight: 500; font-size: 13px; }
 
   /* Kurumlar'ın alt menüsü olduğunu gösteren ok; alt menü açıkken yukarı döner */
   .ok {

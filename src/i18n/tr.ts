@@ -84,6 +84,13 @@ export const tr = {
     bos: "Eşleşen kayıt yok.",
     tarih: "Tarih",
     durum: "Durum",
+    ayTakvimi: "Aylık takvim",
+    oncekiAy: "Önceki ay",
+    sonrakiAy: "Sonraki ay",
+    buAy: "Bugün",
+    basliyor: "başlıyor",
+    sonGun: "son gün",
+    dahaFazla: (n: number) => `+${n} daha`,
   },
   yatirimlar: {
     ara: "Yatırımlarda ara",

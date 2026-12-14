@@ -1051,3 +1051,66 @@ carbondigit:
   govde: "Platform that tracks carbon, water and energy use in real time with IoT and AI agents, offering CBAM reporting and digital product passports. Also has an office at Pamukkale Teknokent."
 areka-carbon-hub:
   govde: "Brings carbon accounting into everyday financial transactions with API and blockchain-based tools."
+
+ieu-senlab:
+  govde: "Centre whose founding regulation was published in the Official Gazette on 19 August 2024; works on energy security, social acceptance of the energy transition and alignment of energy-climate policy with the UN SDGs. Takes part in Horizon 2020 and Horizon Europe projects with a combined budget above EUR 20 million."
+deu-euam:
+  govde: "Founded in 2015; carries out academic work, R&D services, training and scientific events on fossil, renewable and alternative energy sources, and aims to build an energy data centre."
+deu-cevmer:
+  govde: "Founded in 1991; carries out national and international technical and scientific environmental research and provides environmental analysis and consulting to the public sector and industry."
+iyte-cevre-arge:
+  govde: "Plans, designs and builds environmental systems with industry for public bodies and private companies, and supports İYTE students' environmental research. Its labs can measure gases including hydrogen, hydrogen sulphide and methane."
+iyte-jeomer:
+  govde: "İYTE centre for research, analysis and consulting on the geothermal resources of İzmir and the Aegean; housed in the Environmental R&D building. İYTE also has RÜZMER, a wind energy meteorology centre founded in 2022."
+iongenics:
+  govde: "Develops and manufactures hydrogen generators using PEM electrolysers built on its own catalyst technology; founded at Teknopark İzmir in September 2020 with TÜBİTAK BİGG support by Dr Erdal Uzunlar (İYTE) and Prof. Can Erkey (Koç University). Tüpraş Ventures' first investment (2023)."
+filament-teknoloji:
+  govde: "Develops composite Type-4 tanks for storing and transporting hydrogen and alternative gases, targeting up to 70% lower weight and up to 3x the gas capacity of metal tanks. Received a Seal of Excellence under TÜBİTAK 2025-1 BİGG+."
+nicat-batarya:
+  govde: "Teknopark İzmir start-up developing battery cathode materials; YEO Teknoloji invested as a partner."
+salty-enerji-depolama:
+  govde: "Teknopark İzmir company developing battery energy storage systems."
+gigapulse-enerji:
+  govde: "Teknopark İzmir company working on energy storage, batteries and energy management systems."
+hyrec:
+  govde: "At Teknopark İzmir since 2016; its patented membrane concentration technology produces drinking water, salt and valuable minerals from seawater, and can recover raw materials from industrial wastewater for zero liquid discharge."
+winddecision:
+  govde: "Brand of Üstün Enerji, developing consulting and software for the wind energy market; founded in 2014 by academics and engineers. Contact: Dr Ferhat Bingöl (İYTE)."
+emissary-cevre-teknolojileri:
+  govde: "Founded in August 2025; builds carbon accounting and environmental compliance software to help Turkish manufacturers meet the EU Green Deal and CBAM."
+carbonemit:
+  govde: "Teknopark İzmir start-up building carbon measurement and reduction software."
+waste-cycles:
+  govde: "Teknopark İzmir start-up scaling recycling processes from lab to industrial scale."
+biotide:
+  govde: "Teknopark İzmir start-up producing biomaterials from aquatic waste."
+farmolog:
+  govde: "Teknopark İzmir start-up building digital tools for agricultural production management."
+esinotek-enerji:
+  govde: "Founded under TÜBİTAK's 1512 young entrepreneur programme; provides R&D, engineering and training mainly in solar and other clean, renewable energy technologies."
+hitit-gunes-enerjisi:
+  govde: "Teknopark İzmir company doing R&D on solar energy systems."
+kocak-mar-yuzer-ges:
+  govde: "Teknopark İzmir company doing R&D on floating solar power plants, floating piers and pontoons."
+serpula-deniz-arastirmalari:
+  govde: "Teknopark İzmir company providing marine ecology research and monitoring."
+izmir-ticaret-odasi:
+  govde: "Held a Sustainability Summit with Hürriyet in January 2025 and ran a three-month Green Transformation Mentoring programme for 26 businesses. Its 2027–2030 roadmap includes a Twin Transformation Centre to give SMEs technical support on energy efficiency, carbon management and digitalisation."
+ebso:
+  govde: "Through a TÜBİTAK 1831 Green Innovation mentoring protocol, gives SME members support on CBAM compliance, ISO 14064-1 corporate carbon footprint reporting and green transformation roadmaps (90% of the cost covered by TÜBİTAK)."
+izmir-ataturk-osb:
+  govde: "Received the Green OIZ certificate after the Ministry of Industry and TSE audit. Built Türkiye's first OIZ wastewater treatment plant in 1993 and, with a World Bank loan, a EUR 9 million wastewater recovery plant aiming to reuse 55% of daily wastewater. Has a 442 kWe solar plant and the 120 MW ATAER power plant."
+sosyal-iklim-dernegi:
+  govde: "Climate association working in İzmir and across Türkiye; founded the Coastal Aegean Climate Movement Network, bringing together NGOs, municipalities and activists from seven Aegean provinces (January 2020, EU Sivil Düşün support)."
+ankara-bilim-universitesi-tgb:
+  govde: "Officially \"Ankara Bilim Üniversitesi Teknoloji Geliştirme Bölgesi\" on the Ministry of Industry and Technology's list; R&D and software firms in the zone benefit from tax and employment incentives under Law 4691."
+aybu-tgb:
+  govde: "Officially \"Ankara Yıldırım Beyazıt Üniversitesi Teknoloji Geliştirme Bölgesi\"; a separate zone from Teknopark Ankara (the İvedik OSB partnership). Firms benefit from Law 4691 incentives."
+asbu-tgb:
+  govde: "Ankara Social Sciences University's technology development zone focused on social innovation and entrepreneurship."
+odtu-uzay-tgb:
+  govde: "Specialised technology development zone for space technologies, declared separately from METU Technopolis."
+teknohab:
+  govde: "Technology development zone focused on aviation and defence; firms benefit from Law 4691 incentives."
+tobb-etu-tgb:
+  govde: "TOBB University of Economics and Technology's technology development zone."

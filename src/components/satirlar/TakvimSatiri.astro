@@ -22,6 +22,8 @@ const dil = sayfaDili(Astro.url);
   data-facet-sehir={kayit.data.kapsamlar.join(" ")}
   data-search={takvimAramaMetni(kayit)}
   data-baslangic={isoGun(d.baslangic)}
+  data-bitis={isoGun(d.bitis)}
+  data-ad={d.ad}
 >
   <time datetime={isoGun(d.baslangic)}>{tarihAraligi(d.baslangic, d.bitis, dil)}</time>
   <TakvimDurumu kayit={kayit} />

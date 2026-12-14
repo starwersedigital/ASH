@@ -1,0 +1,169 @@
+---
+/*
+  Takvim sayfasının aylık görünümü. Kendi verisi yoktur: aynı sayfadaki liste satırlarından
+  ([data-takvim-listesi] > li; data-baslangic, data-bitis, data-ad, data-facet-tur) tarayıcıda çizilir.
+  Böylece şehir/tür süzgeçleri ve arama takvime de uygulanır (gizlenen satır takvimde de görünmez).
+
+  Kısa kayıtlar (en çok 7 gün) her gününde gösterilir; uzun çağrılar ay boyunca hücreleri
+  doldurmasın diye yalnızca başladığı ve bittiği günde ("başlıyor" / "son gün").
+  Bir kayda tıklayınca listedeki satırına gidilir.
+*/
+import { metinler } from "../i18n";
+import { sayfaDili } from "../lib/yol";
+
+const dil = sayfaDili(Astro.url);
+const t = metinler(dil).takvim;
+const yazilar = { basliyor: t.basliyor, sonGun: t.sonGun, daha: t.dahaFazla(0).replace("0", "{n}") };
+---
+
+<section class="ay-takvimi" aria-label={t.ayTakvimi} data-ay-takvimi data-dil={dil} data-yazilar={JSON.stringify(yazilar)}>
+  <header>
+    <button type="button" data-ay-onceki aria-label={t.oncekiAy}>‹</button>
+    <h2 data-ay-baslik aria-live="polite"></h2>
+    <button type="button" data-ay-sonraki aria-label={t.sonrakiAy}>›</button>
+    <button type="button" class="bugun" data-ay-bugun>{t.buAy}</button>
+  </header>
+  <div class="izgara" data-ay-izgara></div>
+</section>
+
+<style>
+  .ay-takvimi { margin: 0 0 22px; border: 1px solid var(--line); border-radius: var(--r-xl); background: var(--surface); overflow: hidden; }
+  header { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+  h2 { margin: 0; font: 600 16px var(--f-body); min-width: 150px; text-align: center; }
+  header button { font: 600 15px var(--f-body); padding: 4px 10px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--soft); color: var(--ink); cursor: pointer; }
+  header button:hover { border-color: var(--accent); color: var(--accent); }
+  .bugun { margin-left: auto; font-size: 12.5px !important; }
+
+  .izgara { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+  .izgara :global(.gun-adi) { padding: 6px 8px; font: 600 11px var(--f-mono); color: var(--muted); text-transform: uppercase; border-bottom: 1px solid var(--line); }
+  .izgara :global(.hucre) { min-height: 92px; padding: 4px 5px 6px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .izgara :global(.hucre:nth-child(7n)) { border-right: 0; }
+  .izgara :global(.hucre.disarida) { background: var(--soft); }
+  .izgara :global(.hucre.disarida .no) { opacity: .45; }
+  .izgara :global(.no) { font: 500 12px var(--f-mono); color: var(--muted); }
+  .izgara :global(.hucre.bugun .no) { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--accent); color: var(--surface); font-weight: 700; }
+  .izgara :global(.olay) {
+    display: block; padding: 2px 5px; border-radius: 4px; font-size: 11.5px; line-height: 1.3; text-decoration: none;
+    color: var(--ink); background: color-mix(in srgb, var(--renk, var(--accent)) 16%, transparent);
+    border-left: 3px solid var(--renk, var(--accent)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .izgara :global(.olay:hover) { background: color-mix(in srgb, var(--renk, var(--accent)) 30%, transparent); }
+  .izgara :global(.olay i) { font-style: normal; color: var(--muted); }
+  .izgara :global(.daha) { font: 500 11px var(--f-mono); color: var(--muted); }
+
+  /* Dar ekranda yalnızca renkli noktalar; ayrıntı listede */
+  @media (max-width: 620px) {
+    .izgara :global(.hucre) { min-height: 54px; }
+    .izgara :global(.olay) { font-size: 0; padding: 0; height: 6px; border-left-width: 0; background: var(--renk, var(--accent)); }
+    .izgara :global(.olay i) { display: none; }
+  }
+</style>
+
+<script>
+  const kok = document.querySelector<HTMLElement>("[data-ay-takvimi]");
+  const liste = document.querySelector<HTMLElement>("[data-takvim-listesi]");
+  if (kok && liste) {
+    const dil = kok.dataset.dil === "en" ? "en-GB" : "tr-TR";
+    const yazilar = JSON.parse(kok.dataset.yazilar ?? "{}") as { basliyor: string; sonGun: string; daha: string };
+    const izgara = kok.querySelector<HTMLElement>("[data-ay-izgara]")!;
+    const baslik = kok.querySelector<HTMLElement>("[data-ay-baslik]")!;
+    const KISA_KAYIT_GUN = 7;
+    const HUCRE_BASINA = 3;
+    const GUN = 86_400_000;
+
+    // Tarihler "YYYY-AA-GG" metni olarak karşılaştırılır (saat dilimi kaymasın diye UTC).
+    const iso = (d: Date) => d.toISOString().slice(0, 10);
+    const utc = (s: string) => new Date(`${s}T00:00:00Z`);
+    const yerelBugun = () => {
+      const s = new Date();
+      return iso(new Date(Date.UTC(s.getFullYear(), s.getMonth(), s.getDate())));
+    };
+
+    let ay = (() => {
+      const s = new Date();
+      return new Date(Date.UTC(s.getFullYear(), s.getMonth(), 1));
+    })();
+
+    const kacis = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
+
+    const ciz = () => {
+      const bugun = yerelBugun();
+      baslik.textContent = new Intl.DateTimeFormat(dil, { month: "long", year: "numeric", timeZone: "UTC" }).format(ay);
+
+      // Pazartesiden başlayan 6 haftalık ızgara
+      const ilkGun = (ay.getUTCDay() + 6) % 7;
+      const bas = new Date(ay.getTime() - ilkGun * GUN);
+      const gunler = Array.from({ length: 42 }, (_, i) => new Date(bas.getTime() + i * GUN));
+      const ilk = iso(gunler[0]);
+      const son = iso(gunler[41]);
+
+      const olaylar = new Map<string, string[]>();
+      const ekle = (gun: string, html: string) => {
+        if (gun < ilk || gun > son) return;
+        olaylar.set(gun, [...(olaylar.get(gun) ?? []), html]);
+      };
+      for (const li of liste.querySelectorAll<HTMLElement>(":scope > li:not([hidden])")) {
+        const { baslangic, bitis = baslangic, ad = "", facetTur = "" } = li.dataset;
+        if (!baslangic || bitis! < ilk || baslangic > son) continue;
+        const link = (ek = "") =>
+          `<a class="olay" href="#${li.id}" style="--renk: var(--c-${facetTur})" title="${kacis(ad)}">${kacis(ad)}${ek ? ` <i>· ${ek}</i>` : ""}</a>`;
+        const sure = (utc(bitis!).getTime() - utc(baslangic).getTime()) / GUN + 1;
+        if (sure <= KISA_KAYIT_GUN) {
+          for (let d = utc(baslangic); iso(d) <= bitis!; d = new Date(d.getTime() + GUN)) ekle(iso(d), link());
+        } else {
+          ekle(baslangic, link(yazilar.basliyor));
+          ekle(bitis!, link(yazilar.sonGun));
+        }
+      }
+
+      const gunAdlari = Array.from({ length: 7 }, (_, i) =>
+        new Intl.DateTimeFormat(dil, { weekday: "short", timeZone: "UTC" }).format(new Date(Date.UTC(2024, 0, 1 + i))),
+      );
+      izgara.innerHTML =
+        gunAdlari.map((g) => `<div class="gun-adi">${g}</div>`).join("") +
+        gunler
+          .map((d) => {
+            const g = iso(d);
+            const o = olaylar.get(g) ?? [];
+            const fazla = o.length - HUCRE_BASINA;
+            const sinif = ["hucre", d.getUTCMonth() !== ay.getUTCMonth() && "disarida", g === bugun && "bugun"].filter(Boolean).join(" ");
+            return `<div class="${sinif}"><span class="no">${d.getUTCDate()}</span>${o.slice(0, fazla > 0 ? HUCRE_BASINA - 1 : HUCRE_BASINA).join("")}${
+              fazla > 0 ? `<span class="daha">${yazilar.daha.replace("{n}", String(fazla + 1))}</span>` : ""
+            }</div>`;
+          })
+          .join("");
+    };
+
+    const kaydir = (n: number) => {
+      ay = new Date(Date.UTC(ay.getUTCFullYear(), ay.getUTCMonth() + n, 1));
+      ciz();
+    };
+    kok.querySelector("[data-ay-onceki]")!.addEventListener("click", () => kaydir(-1));
+    kok.querySelector("[data-ay-sonraki]")!.addEventListener("click", () => kaydir(1));
+    kok.querySelector("[data-ay-bugun]")!.addEventListener("click", () => {
+      const s = new Date();
+      ay = new Date(Date.UTC(s.getFullYear(), s.getMonth(), 1));
+      ciz();
+    });
+
+    // Takvimden tıklanan satırı kısa süre vurgula
+    izgara.addEventListener("click", (e) => {
+      const a = (e.target as Element).closest<HTMLAnchorElement>("a.olay");
+      const hedef = a && document.getElementById(a.hash.slice(1));
+      if (!hedef) return;
+      e.preventDefault();
+      hedef.scrollIntoView({ behavior: "smooth", block: "center" });
+      history.replaceState(null, "", a.hash);
+      hedef.classList.add("vurgulu");
+      setTimeout(() => hedef.classList.remove("vurgulu"), 1600);
+    });
+
+    // Süzgeç/arama satırları gizleyip açtıkça takvimi yeniden çiz
+    new MutationObserver(ciz).observe(liste, { subtree: true, attributes: true, attributeFilter: ["hidden"] });
+    ciz();
+  }
+</script>
+
+<style is:global>
+  [data-takvim-listesi] > li.vurgulu { background: color-mix(in srgb, var(--accent) 12%, transparent); transition: background .3s; }
+</style>
