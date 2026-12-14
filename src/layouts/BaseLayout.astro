@@ -70,8 +70,10 @@ const alternatifler = Astro.site && !tekDil ? DILLER.map((d) => ({ dil: d, href:
       <slot />
     </main>
     <footer class="site-footer wrap">
-      <p>© {new Date().getFullYear()} NetZero TEKMER · {SITE_NAME}. {metinler(dil).altBilgi.haklar}</p>
-      <p>{metinler(dil).altBilgi.iletisim} <a href="mailto:info@netzerotekmer.com.tr">info@netzerotekmer.com.tr</a></p>
+      <p>
+        © {new Date().getFullYear()} NetZero TEKMER · {SITE_NAME}. {metinler(dil).altBilgi.haklar}
+        {metinler(dil).altBilgi.iletisim} <a href="mailto:info@netzerotekmer.com.tr">info@netzerotekmer.com.tr</a>
+      </p>
       <p class="tesekkur">{metinler(dil).altBilgi.tesekkur}</p>
     </footer>
   </body>
