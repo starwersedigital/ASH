@@ -419,6 +419,8 @@ const SATIR_ARALIGI = 16;
     stroke-width: 4px;
   }
 
+  /* Askıda kutusu büyüyünce sağ sütun her şeyin üstüne çıkar (yapışkan sütun kendi katmanını açıyor) */
+  .yan:has([data-askida][data-buyuk]) { z-index: 120; }
   /* Sağ sütun: kayıt detayı ve altında Askıda problem kutusu, birlikte yapışkan */
   .yan {
     display: grid;

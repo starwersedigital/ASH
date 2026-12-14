@@ -16,6 +16,7 @@ const t = metinler(dil).askida;
   <div class="ust">
     <span class="rozet" aria-hidden="true">?</span>
     <h2 id="askida-baslik">{t.baslik}</h2>
+    <button type="button" class="kapat" data-askida-kapat hidden aria-label={t.kapat}>✕ {t.kapat}</button>
   </div>
   <p class="yok" data-askida-yok hidden>{t.yok}</p>
   <div data-askida-liste></div>
@@ -57,6 +58,31 @@ const t = metinler(dil).askida;
     const sablon = kutu.querySelector<HTMLTemplateElement>("[data-askida-sablon]")!;
     const liste = kutu.querySelector<HTMLElement>("[data-askida-liste]")!;
     const KISA = 220;
+    const tamMetinler: (() => void)[] = [];
+    const kapat = kutu.querySelector<HTMLButtonElement>("[data-askida-kapat]")!;
+
+    // Kutuya tıklayınca büyür (ekranın ortasında, tam metinle); ✕, Esc ya da dışarı tıklama küçültür
+    const buyut = (buyuk: boolean) => {
+      kutu.toggleAttribute("data-buyuk", buyuk);
+      kapat.hidden = !buyuk;
+      document.documentElement.style.overflow = buyuk ? "hidden" : "";
+      if (buyuk) tamMetinler.forEach((f) => f());
+    };
+    kutu.addEventListener("click", (e) => {
+      if (kutu.hasAttribute("data-buyuk")) return;
+      if ((e.target as Element).closest("button, a, input, textarea, label, form")) return;
+      buyut(true);
+    });
+    kapat.addEventListener("click", (e) => {
+      e.stopPropagation();
+      buyut(false);
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && kutu.hasAttribute("data-buyuk")) buyut(false);
+    });
+    document.addEventListener("click", (e) => {
+      if (kutu.hasAttribute("data-buyuk") && !kutu.contains(e.target as Node)) buyut(false);
+    });
 
     askidaProblemler()
       .then(({ problemler }) => {
@@ -77,14 +103,17 @@ const t = metinler(dil).askida;
           if (uzun) {
             const devami = $("[data-p-devami]");
             devami.hidden = false;
-            devami.addEventListener("click", () => {
+            const tamGoster = () => {
               metin.textContent = p.aciklama;
               devami.hidden = true;
-            });
+            };
+            tamMetinler.push(tamGoster);
+            devami.addEventListener("click", () => buyut(true));
           }
           const form = $<HTMLFormElement>("[data-p-form]");
           const ac = $("[data-p-ac]");
           ac.addEventListener("click", () => {
+            buyut(true);
             form.hidden = false;
             ac.hidden = true;
             form.querySelector("input")?.focus();
@@ -135,6 +164,18 @@ const t = metinler(dil).askida;
     padding: 16px 18px;
   }
   .ust { display: flex; align-items: center; gap: 10px; }
+  .askida:not([data-buyuk]) { cursor: zoom-in; transition: box-shadow .15s; }
+  .askida:not([data-buyuk]):hover { box-shadow: 0 4px 16px #0002; }
+  /* Büyük görünüm: ekranın ortasında, arkası karartılmış */
+  .askida[data-buyuk] {
+    position: fixed; z-index: 120; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: min(760px, calc(100vw - 24px)); max-height: calc(100vh - 32px); overflow: auto;
+    padding: 24px 28px; box-shadow: 0 0 0 100vmax #0009, 0 10px 40px #0005;
+  }
+  .askida[data-buyuk] h2 { font-size: 20px; }
+  .askida[data-buyuk] :global(h3) { font-size: 19px; }
+  .askida[data-buyuk] :global(.metin) { font-size: 15px; line-height: 1.6; }
+  .kapat { margin-left: auto; padding: 6px 12px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); color: var(--ink); font: 600 13px var(--f-body); cursor: pointer; }
   .rozet {
     display: grid;
     place-items: center;

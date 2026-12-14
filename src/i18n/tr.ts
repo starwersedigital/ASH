@@ -199,6 +199,7 @@ export const tr = {
     tesekkur: "Haritayı hazırlayan Emin Şimşek ve Hamza Bayar'a teşekkürler.",
   },
   askida: {
+    kapat: "Kapat",
     baslik: "Askıda problem",
     numara: "Askıda problem {n}",
     ozet: "Çözülmesini beklediğimiz bir problem var. Fikriniz ya da çözümünüz varsa dosya olarak gönderin.",

@@ -200,6 +200,7 @@ export const en: Metinler = {
     tesekkur: "Thanks to Emin Şimşek and Hamza Bayar, who built the map.",
   },
   askida: {
+    kapat: "Close",
     baslik: "Open problem",
     numara: "Open problem {n}",
     ozet: "There is a problem we would like to see solved. If you have an idea or a solution, send it as a file.",
