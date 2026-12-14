@@ -35,6 +35,12 @@ def _son_giris(kullanici) -> str:
     return kullanici.last_login.isoformat() if kullanici.last_login else "-"
 
 
+def baglanti_uret(kullanici) -> str:
+    """Tek kullanımlık giriş bağlantısı (ilk girişte last_login değişir, bağlantı geçersizleşir)."""
+    anahtar = signing.dumps({"k": kullanici.pk, "s": _son_giris(kullanici)}, salt=TUZ, compress=True)
+    return f"{settings.SITE_URL}/takip/?giris={anahtar}"
+
+
 def baglanti_gonder(eposta: str) -> None:
     eposta = (eposta or "").strip().lower()
     if not eposta or "@" not in eposta:
@@ -49,8 +55,7 @@ def baglanti_gonder(eposta: str) -> None:
     if kullanici is None:
         log.info("Ekipte olmayan e-postaya giriş isteği: %s", eposta)
         return
-    anahtar = signing.dumps({"k": kullanici.pk, "s": _son_giris(kullanici)}, salt=TUZ, compress=True)
-    baglanti = f"{settings.SITE_URL}/takip/?giris={anahtar}"
+    baglanti = baglanti_uret(kullanici)
     dakika = settings.GIRIS_BAGLANTISI_SURESI // 60
     send_mail(
         subject="Sürdürülebilirlik Ekosistemi Haritası · ekip girişi",
