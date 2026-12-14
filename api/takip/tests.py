@@ -50,6 +50,16 @@ class GirisTesti(TestCase):
         kilitli = json_istek(Client(), "post", "/api/giris/parola/", {"eposta": "uye@ornek.com", "parola": "dogru-parola-123"})
         self.assertEqual(kilitli.status_code, 429)
 
+    def test_ipucu_cerezi_her_giris_yolunda_ve_cikista(self):
+        u = get_user_model().objects.get(username="uye@ornek.com")
+        self.client.force_login(u)  # ör. yönetim paneli girişi: ipucu çerezini giriş görünümü koymaz
+        self.assertEqual(self.client.get("/api/ben/").cookies["harita_ekip"].value, "1")
+        cikis = json_istek(self.client, "post", "/api/cikis/", {})
+        self.assertEqual(cikis.cookies["harita_ekip"].value, "")
+        c = Client()
+        c.cookies["harita_ekip"] = "1"  # oturum düşmüş ama çerez kalmış
+        self.assertEqual(c.get("/api/ben/").cookies["harita_ekip"].value, "")
+
     def test_baglanti_tek_kullanimlik(self):
         anahtar = self._baglanti_al()
         self.assertEqual(json_istek(Client(), "post", "/api/giris/dogrula/", {"anahtar": anahtar}).status_code, 200)

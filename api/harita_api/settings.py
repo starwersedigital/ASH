@@ -48,6 +48,7 @@ MIDDLEWARE = [
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
+    "takip.middleware.EkipIpucuMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
@@ -109,7 +110,10 @@ STORAGES = {
 }
 
 # Oturum: ekip üyesi 30 gün açık kalır. Çerezler yalnızca HTTPS'te (yayında).
-SESSION_COOKIE_AGE = 60 * 60 * 24 * 30
+# Oturum her istekte yenilenir: siteyi kullanan ekip üyesinden giriş istenmez; 90 gün hiç girilmezse düşer
+SESSION_COOKIE_AGE = 60 * 60 * 24 * 90
+SESSION_SAVE_EVERY_REQUEST = True
+SESSION_EXPIRE_AT_BROWSER_CLOSE = False
 SESSION_COOKIE_SAMESITE = "Lax"
 SESSION_COOKIE_SECURE = not DEBUG
 CSRF_COOKIE_SECURE = not DEBUG
