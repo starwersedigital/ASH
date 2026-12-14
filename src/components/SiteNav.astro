@@ -37,6 +37,8 @@ const anaBaglantilar: Baglanti[] = [
   { ad: t.yurtDisi, yol: yol("/yurt-disi/", dil) },
   { ad: t.duzenlemeler, yol: yol("/duzenlemeler/", dil) },
   { ad: t.netzero, yol: yol("/netzero/", dil) },
+  // Ekosistem analizi terminali yalnızca Türkçe (src/pages/analiz.astro)
+  ...(dil === "tr" ? [{ ad: "Analiz", yol: "/analiz/" }] : []),
 ];
 
 const simdiki = Astro.url.pathname.replace(/\/?$/, "/");

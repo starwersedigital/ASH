@@ -1,0 +1,346 @@
+---
+/*
+  Ekosistem analizi: terminal görünümlü tek sayfa. Veri ve bulgular lib/analiz.ts'te, derleme anında
+  sitedeki kayıtlardan hesaplanır (yeni kayıt eklendikçe kendiliğinden güncellenir). Yalnızca Türkçe.
+*/
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { analizEt, ROLLER, SEHIRLER } from "../lib/analiz";
+
+const v = await analizEt();
+const sayi = new Intl.NumberFormat("tr-TR");
+const bugun = new Intl.DateTimeFormat("tr-TR", { dateStyle: "long" }).format(new Date());
+
+// Isı haritası rengi: sütunun en büyük değerine göre yoğunluk
+const enBuyuk = (deger: (a: (typeof v.alanSatirlari)[number]) => number) => Math.max(1, ...v.alanSatirlari.map(deger));
+const sehirMax = Object.fromEntries(SEHIRLER.map((s) => [s.id, enBuyuk((a) => a.sehir[s.id])]));
+const rolMax = Object.fromEntries(ROLLER.map((r) => [r.id, enBuyuk((a) => a.rol[r.id])]));
+const disMax = enBuyuk((a) => a.yurtdisi);
+const yatMax = enBuyuk((a) => a.yatirim);
+const yogunluk = (n: number, max: number) => (n === 0 ? 0 : 0.15 + 0.85 * (n / max));
+
+const BULGU_ETIKET = { firsat: "FIRSAT", acik: "AÇIK", risk: "RİSK", guclu: "GÜÇLÜ" } as const;
+
+// Ağ çizimi
+const dugumSozluk = new Map(v.ag.map((d) => [d.id, d]));
+const yaricap = (derece: number) => Math.min(16, 3 + Math.sqrt(derece) * 2.4);
+const RENK: Record<string, string> = {
+  universite: "#f5b942",
+  dis: "#8a9a94",
+  girisim: "#5cc0a2",
+  arastirma: "#e07a5f",
+  kamu: "#7aa2f7",
+  teknopark: "#c3a6ff",
+  tekmer: "#c3a6ff",
+  platform: "#f7768e",
+  topluluk: "#f7768e",
+  sirket: "#9ece6a",
+  kobi: "#9ece6a",
+};
+const renk = (d: (typeof v.ag)[number]) => (d.tur === "kurum" ? (RENK[d.kategori ?? ""] ?? "#d0d7d4") : RENK[d.tur]);
+const etiketli = new Set(v.enBagli.map((d) => d.id));
+const toplamBar = Math.max(1, ...v.yatirimTuruSayilari.map((t) => t.n));
+const ibBar = Math.max(1, ...v.isbirligiTuruSayilari.map((t) => t.n));
+const yatirimciBar = Math.max(1, ...v.enAktifYatirimcilar.map(([, n]) => n));
+---
+
+<BaseLayout title="Ekosistem analizi" description="Sürdürülebilirlik ekosistemi: kim ne yapıyor, nerede açık var, nerede fırsat var." tekDil>
+  <section class="terminal">
+    <header class="t-ust">
+      <div>
+        <p class="t-kod">ANLZ &lt;GO&gt; · EKOSİSTEM TERMİNALİ</p>
+        <h1>Sürdürülebilirlik ekosistemi analizi</h1>
+      </div>
+      <p class="t-zaman">{bugun} · haritadaki {sayi.format(v.toplamlar.kurum)} kurumdan otomatik</p>
+    </header>
+
+    <ul class="ticker">
+      <li><span>KURUM</span><b>{sayi.format(v.toplamlar.kurum)}</b></li>
+      <li><span>GİRİŞİM</span><b>{sayi.format(v.toplamlar.girisim)}</b></li>
+      <li><span>AKADEMİSYEN</span><b>{sayi.format(v.toplamlar.akademisyen)}</b></li>
+      <li><span>YATIRIM</span><b>{sayi.format(v.toplamlar.yatirim)}</b></li>
+      <li><span>İŞ BİRLİĞİ</span><b>{sayi.format(v.toplamlar.isbirligi)}</b></li>
+      <li><span>BAĞLANTI</span><b>{sayi.format(v.toplamlar.baglanti)}</b></li>
+      <li><span>YURT DIŞI</span><b>{sayi.format(v.toplamlar.yurtdisi)}</b></li>
+      <li><span>DÜZENLEME</span><b>{sayi.format(v.toplamlar.duzenleme)}</b></li>
+    </ul>
+
+    <div class="izgara">
+      <!-- Bulgular -->
+      <section class="panel bulgular">
+        <h2><span>01</span> Boşluklar ve fırsatlar</h2>
+        <p class="aciklama">Verideki örüntülerden kural tabanlı çıkarımlar; en dikkat çekici olan üstte.</p>
+        <ol>
+          {v.bulgular.slice(0, 14).map((b) => (
+            <li class={b.tur}>
+              <span class="rozet">{BULGU_ETIKET[b.tur]}</span>
+              <div><b>{b.baslik}</b><p>{b.metin}</p></div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <!-- Şehir özetleri -->
+      <section class="panel sehirler">
+        <h2><span>02</span> Şehir karşılaştırması</h2>
+        <table>
+          <thead><tr><th></th><th>Kurum</th><th>Girişim</th><th>Kuluçka</th><th>Araştırma</th><th>Sanayi</th><th>Yatırım</th></tr></thead>
+          <tbody>
+            {v.sehirOzetleri.map((s) => (
+              <tr>
+                <th>{s.ad}</th><td>{s.toplam}</td><td>{s.girisim}</td><td>{s.kulucka}</td><td>{s.arastirma}</td><td>{s.sanayi}</td><td>{s.yatirim}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <h3>Yatırım türleri</h3>
+        <ul class="barlar">
+          {v.yatirimTuruSayilari.map((t) => <li><span>{t.ad}</span><i style={`--w:${(t.n / toplamBar) * 100}%`}></i><b>{t.n}</b></li>)}
+        </ul>
+        <h3>İş birliği türleri</h3>
+        <ul class="barlar">
+          {v.isbirligiTuruSayilari.map((t) => <li><span>{t.ad}</span><i style={`--w:${(t.n / ibBar) * 100}%`}></i><b>{t.n}</b></li>)}
+        </ul>
+        {/* Her yatırımcı bir kez geçiyorsa sıralama anlamsız; o zaman gösterilmez */}
+        {yatirimciBar > 1 && (
+          <>
+            <h3>En aktif yatırımcılar</h3>
+            <ul class="barlar">
+              {v.enAktifYatirimcilar.filter(([, n]) => n > 1).map(([ad, n]) => <li><span title={ad}>{ad}</span><i style={`--w:${(n / yatirimciBar) * 100}%`}></i><b>{n}</b></li>)}
+            </ul>
+          </>
+        )}
+      </section>
+
+      <!-- Alan × şehir -->
+      <section class="panel genis">
+        <h2><span>03</span> Nerede ne var: alan × şehir</h2>
+        <p class="aciklama">Kurum sayısı (bir kurum en çok 3 alanda sayılır). Koyu = o sütunda yoğun, boş = kayıt yok. Son iki sütun: yurt dışı kayıtları ve yatırım kayıtları.</p>
+        <div class="tablo-kap">
+          <table class="isi">
+            <thead>
+              <tr><th>Alan</th>{SEHIRLER.map((s) => <th>{s.ad}</th>)}<th class="ayrac">Yurt dışı</th><th>Yatırım</th><th>Toplam</th></tr>
+            </thead>
+            <tbody>
+              {v.alanSatirlari.map((a) => (
+                <tr>
+                  <th>{a.ad}</th>
+                  {SEHIRLER.map((s) => <td style={`--o:${yogunluk(a.sehir[s.id], sehirMax[s.id])}`}>{a.sehir[s.id] || "·"}</td>)}
+                  <td class="ayrac dis" style={`--o:${yogunluk(a.yurtdisi, disMax)}`}>{a.yurtdisi || "·"}</td>
+                  <td class="yat" style={`--o:${yogunluk(a.yatirim, yatMax)}`}>{a.yatirim || "·"}</td>
+                  <td class="toplam">{a.toplam}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Alan × rol -->
+      <section class="panel genis">
+        <h2><span>04</span> Kim ne yapıyor: alan × kurum türü</h2>
+        <p class="aciklama">Her alanda hangi tür kurumların çalıştığı. Bir satırda boş hücreler, o alanda eksik olan halkayı gösterir (ör. araştırma var, girişim yok).</p>
+        <div class="tablo-kap">
+          <table class="isi">
+            <thead><tr><th>Alan</th>{ROLLER.map((r) => <th>{r.ad}</th>)}</tr></thead>
+            <tbody>
+              {v.alanSatirlari.map((a) => (
+                <tr>
+                  <th>{a.ad}</th>
+                  {ROLLER.map((r) => <td style={`--o:${yogunluk(a.rol[r.id], rolMax[r.id])}`}>{a.rol[r.id] || "·"}</td>)}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- İlişkiler ağı -->
+      <section class="panel genis ag">
+        <h2><span>05</span> İlişkiler ağı</h2>
+        <p class="aciklama">
+          İş birlikleri, yatırımlar (yatırımcı → kurum) ve akademisyen–merkez bağları. Daire büyüklüğü bağlantı sayısı; en bağlantılı
+          {v.enBagli.length} düğümün adı yazılı. Bir düğümün üzerine gelin ya da tıklayın.
+        </p>
+        <div class="ag-kap">
+          <svg viewBox="0 0 1000 640" role="img" aria-label="Kurumlar arası ilişkiler ağı" data-ag>
+            <g class="kenarlar">
+              {v.kenarlar.map((e) => {
+                const a = dugumSozluk.get(e.a)!;
+                const b = dugumSozluk.get(e.b)!;
+                return <line class={e.tur} x1={a.x} y1={a.y} x2={b.x} y2={b.y} data-a={e.a} data-b={e.b} />;
+              })}
+            </g>
+            <g class="dugumler">
+              {v.ag.map((d) => (
+                <g class="dugum" data-id={d.id} transform={`translate(${d.x} ${d.y})`}>
+                  <title>{`${d.ad} · ${d.derece} bağlantı`}</title>
+                  <circle r={yaricap(d.derece)} fill={renk(d)} />
+                  {etiketli.has(d.id) && <text y={-yaricap(d.derece) - 4} text-anchor="middle">{d.ad.length > 26 ? `${d.ad.slice(0, 25)}…` : d.ad}</text>}
+                </g>
+              ))}
+            </g>
+          </svg>
+          <aside class="ag-yan">
+            <h3>En bağlantılı</h3>
+            <ol class="en-bagli">
+              {v.enBagli.map((d) => (
+                <li>
+                  <i style={`background:${renk(d)}`}></i>
+                  {d.yol ? <a href={d.yol} target="_blank" rel="noopener">{d.ad}</a> : <span>{d.ad}</span>}
+                  <b>{d.derece}</b>
+                </li>
+              ))}
+            </ol>
+            <h3>Lejant</h3>
+            <ul class="lejant">
+              <li><i style="background:#5cc0a2"></i>Girişim</li>
+              <li><i style="background:#9ece6a"></i>KOBİ & şirket</li>
+              <li><i style="background:#e07a5f"></i>Araştırma</li>
+              <li><i style="background:#c3a6ff"></i>Teknopark & TEKMER</li>
+              <li><i style="background:#7aa2f7"></i>Kamu & küme</li>
+              <li><i style="background:#f7768e"></i>Platform & topluluk</li>
+              <li><i style="background:#f5b942"></i>Üniversite</li>
+              <li><i style="background:#8a9a94"></i>Haritada olmayan taraf</li>
+            </ul>
+            <p class="secili" data-ag-secili>Bir düğüm seçin.</p>
+          </aside>
+        </div>
+      </section>
+    </div>
+
+    <p class="t-not">
+      Yöntem: sayılar haritadaki kayıtlardan derleme anında hesaplanır; bulgular sabit kurallarla üretilir (araştırma/girişim oranı,
+      girişim/yatırım oranı, yurt dışı ve yurt içi alan payları, şehir yoğunlaşması, destek kurumu varlığı). Veri eksikliği bulguları
+      etkileyebilir: "açık" görünen bir alan, henüz haritaya eklenmemiş kurumlar nedeniyle de boş görünebilir.
+    </p>
+  </section>
+</BaseLayout>
+
+<script>
+  // Ağda bir düğüm seçilince komşuları vurgulanır, diğerleri soluklaşır
+  const svg = document.querySelector<SVGSVGElement>("[data-ag]");
+  const bilgi = document.querySelector<HTMLElement>("[data-ag-secili]");
+  if (svg && bilgi) {
+    const kenarlar = [...svg.querySelectorAll<SVGLineElement>(".kenarlar line")];
+    const sec = (id: string | null) => {
+      svg.toggleAttribute("data-secim", Boolean(id));
+      const komsu = new Set<string>(id ? [id] : []);
+      for (const k of kenarlar) {
+        const ilgili = id !== null && (k.dataset.a === id || k.dataset.b === id);
+        k.classList.toggle("vurgu", ilgili);
+        if (ilgili) komsu.add(k.dataset.a!).add(k.dataset.b!);
+      }
+      for (const g of svg.querySelectorAll<SVGGElement>(".dugum")) g.classList.toggle("vurgu", komsu.has(g.dataset.id!));
+      if (!id) {
+        bilgi.textContent = "Bir düğüm seçin.";
+        return;
+      }
+      const ad = (d: string) => svg.querySelector(`.dugum[data-id="${CSS.escape(d)}"] title`)?.textContent?.split(" · ")[0] ?? d;
+      const digerleri = [...komsu].filter((d) => d !== id).map(ad);
+      bilgi.textContent = `${ad(id)} → ${digerleri.length} bağlantı: ${digerleri.join(", ")}`;
+    };
+    let secili: string | null = null;
+    svg.addEventListener("click", (e) => {
+      const g = (e.target as Element).closest<SVGGElement>(".dugum");
+      secili = g && g.dataset.id !== secili ? g.dataset.id! : null;
+      sec(secili);
+    });
+    svg.addEventListener("mouseover", (e) => {
+      const g = (e.target as Element).closest<SVGGElement>(".dugum");
+      if (g && !secili) sec(g.dataset.id!);
+    });
+    svg.addEventListener("mouseleave", () => {
+      if (!secili) sec(null);
+    });
+  }
+</script>
+
+<style>
+  /* Terminal görünümü: koyu zemin, eş aralıklı yazı, amber ve yeşil vurgular; site temasından bağımsız */
+  .terminal {
+    --z: #07110e;
+    --p: #0c1a15;
+    --c: #1d3a30;
+    --y: #d8e6e0;
+    --s: #7f9a90;
+    --amber: #f5b942;
+    --yesil: #5cc0a2;
+    --kirmizi: #ff6b6b;
+    --mavi: #7aa2f7;
+    background: var(--z);
+    color: var(--y);
+    border-radius: var(--r-lg);
+    padding: 18px;
+    font-family: var(--f-mono);
+    font-size: 13px;
+  }
+  .t-ust { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 8px; border-bottom: 1px solid var(--c); padding-bottom: 10px; }
+  .t-kod { margin: 0; color: var(--amber); font-weight: 600; letter-spacing: .08em; font-size: 12px; }
+  h1 { margin: 2px 0 0; font: 800 26px var(--f-display); color: #fff; }
+  .t-zaman { margin: 0; color: var(--s); font-size: 12px; }
+
+  .ticker { list-style: none; margin: 12px 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 1px; background: var(--c); border: 1px solid var(--c); }
+  .ticker li { background: var(--p); padding: 8px 10px; display: flex; flex-direction: column; gap: 2px; }
+  .ticker span { color: var(--s); font-size: 10.5px; letter-spacing: .08em; }
+  .ticker b { color: var(--amber); font-size: 22px; font-variant-numeric: tabular-nums; }
+
+  .izgara { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 12px; }
+  .genis { grid-column: 1 / -1; }
+  @media (max-width: 960px) { .izgara { grid-template-columns: 1fr; } }
+  .panel { background: var(--p); border: 1px solid var(--c); padding: 12px 14px; min-width: 0; }
+  h2 { margin: 0 0 4px; font: 700 13px var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: #fff; }
+  h2 span { color: var(--z); background: var(--amber); padding: 1px 5px; margin-right: 6px; }
+  h3 { margin: 14px 0 6px; font: 600 11px var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--amber); }
+  .aciklama { margin: 0 0 10px; color: var(--s); font-size: 11.5px; font-family: var(--f-body); }
+
+  .bulgular ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  .bulgular li { display: grid; grid-template-columns: 64px 1fr; gap: 10px; padding: 8px; border-left: 3px solid var(--s); background: #0f211b; }
+  .bulgular li b { color: #fff; font-family: var(--f-body); font-size: 13.5px; }
+  .bulgular li p { margin: 2px 0 0; color: #b8c9c2; font-family: var(--f-body); font-size: 12.5px; line-height: 1.45; }
+  .rozet { align-self: start; text-align: center; font-size: 10.5px; font-weight: 700; padding: 2px 0; color: var(--z); background: var(--s); }
+  .firsat { border-left-color: var(--yesil) !important; } .firsat .rozet { background: var(--yesil); }
+  .acik { border-left-color: var(--amber) !important; } .acik .rozet { background: var(--amber); }
+  .risk { border-left-color: var(--kirmizi) !important; } .risk .rozet { background: var(--kirmizi); }
+  .guclu { border-left-color: var(--mavi) !important; } .guclu .rozet { background: var(--mavi); }
+
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  th, td { padding: 4px 6px; text-align: right; border-bottom: 1px solid var(--c); white-space: nowrap; }
+  th:first-child { text-align: left; color: var(--y); font-weight: 500; }
+  thead th { color: var(--s); font-weight: 500; font-size: 11px; text-transform: uppercase; letter-spacing: .04em; }
+  .sehirler td { color: var(--amber); }
+  .tablo-kap { overflow-x: auto; }
+  .isi td { text-align: center; color: #fff; background: rgb(92 192 162 / var(--o)); }
+  .isi td.dis { background: rgb(122 162 247 / var(--o)); }
+  .isi td.yat { background: rgb(245 185 66 / var(--o)); }
+  .isi td.toplam { background: none; color: var(--amber); font-weight: 700; }
+  .isi .ayrac { border-left: 2px solid var(--s); }
+
+  .barlar { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+  .barlar li { display: grid; grid-template-columns: minmax(0, 150px) 1fr 28px; gap: 8px; align-items: center; }
+  .barlar span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--y); font-size: 12px; }
+  .barlar i { display: block; height: 8px; width: var(--w); background: var(--yesil); }
+  .barlar b { text-align: right; color: var(--amber); }
+
+  .ag-kap { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 12px; }
+  @media (max-width: 960px) { .ag-kap { grid-template-columns: 1fr; } }
+  svg { width: 100%; height: auto; background: radial-gradient(circle at 50% 50%, #10251e, var(--p) 70%); border: 1px solid var(--c); }
+  .kenarlar line { stroke: #2c5446; stroke-width: 1; opacity: .7; }
+  .kenarlar line.yatirim { stroke: #7a6430; }
+  .kenarlar line.akademi { stroke: #5a4d2a; stroke-dasharray: 3 3; }
+  .dugum { cursor: pointer; }
+  .dugum circle { stroke: var(--z); stroke-width: 1.5; }
+  .dugum text { fill: #e8f2ee; font: 600 10px var(--f-body); paint-order: stroke; stroke: var(--z); stroke-width: 3px; pointer-events: none; }
+  svg[data-secim] .dugum:not(.vurgu) { opacity: .15; }
+  svg[data-secim] .kenarlar line:not(.vurgu) { opacity: .06; }
+  .kenarlar line.vurgu { stroke: var(--amber); stroke-width: 2; opacity: 1; }
+  .ag-yan h3:first-child { margin-top: 0; }
+  .en-bagli, .lejant { list-style: none; margin: 0; padding: 0; display: grid; gap: 3px; }
+  .en-bagli li { display: grid; grid-template-columns: 10px 1fr auto; gap: 6px; align-items: center; font-size: 12px; }
+  .en-bagli a { color: var(--y); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .en-bagli a:hover { color: var(--amber); }
+  .en-bagli b { color: var(--amber); }
+  .en-bagli i, .lejant i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+  .lejant li { display: flex; gap: 6px; align-items: center; font-size: 11.5px; color: var(--s); }
+  .secili { margin-top: 12px; color: var(--y); font-family: var(--f-body); font-size: 12px; line-height: 1.45; border-top: 1px solid var(--c); padding-top: 8px; }
+  .t-not { margin: 12px 0 0; color: var(--s); font-family: var(--f-body); font-size: 11.5px; line-height: 1.5; }
+</style>
