@@ -4,7 +4,8 @@
   sitedeki kayıtlardan hesaplanır (yeni kayıt eklendikçe kendiliğinden güncellenir). Yalnızca Türkçe.
 */
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { analizEt, ROLLER, SEHIRLER } from "../lib/analiz";
+import { analizEt, KITA_ADLARI, ROLLER, SEHIRLER } from "../lib/analiz";
+import { KITALAR } from "../lib/bolgeler";
 
 const v = await analizEt();
 const sayi = new Intl.NumberFormat("tr-TR");
@@ -17,6 +18,9 @@ const rolMax = Object.fromEntries(ROLLER.map((r) => [r.id, enBuyuk((a) => a.rol[
 const disMax = enBuyuk((a) => a.yurtdisi);
 const yatMax = enBuyuk((a) => a.yatirim);
 const yogunluk = (n: number, max: number) => (n === 0 ? 0 : 0.15 + 0.85 * (n / max));
+
+const kitaMax = Object.fromEntries(KITALAR.map((k) => [k, Math.max(1, ...v.kitaAlanSatirlari.map((a) => a.kita[k]))]));
+const ulkeBar = Math.max(1, ...v.enCokUlkeler.map(([, n]) => n));
 
 const BULGU_ETIKET = { firsat: "FIRSAT", acik: "AÇIK", risk: "RİSK", guclu: "GÜÇLÜ" } as const;
 
@@ -154,9 +158,51 @@ const yatirimciBar = Math.max(1, ...v.enAktifYatirimcilar.map(([, n]) => n));
         </div>
       </section>
 
+      <!-- Yurt dışı -->
+      <section class="panel genis">
+        <h2><span>05</span> Yurt dışı: dünya ne yapıyor, biz nerede duruyoruz</h2>
+        <p class="aciklama">
+          Yurt dışı kayıtlarının kıta ve alan dağılımı. Son iki sütun, aynı alanın Türkiye kayıtlarındaki ve yurt dışı kayıtlarındaki payı:
+          dünyada payı belirgin şekilde yüksek olan alanlar Türkiye için açık alan işaretidir.
+        </p>
+        <div class="yd-ust">
+          <table>
+            <thead><tr><th></th><th>Kayıt</th><th>Girişim</th><th>Kuruluş</th><th>Kişi</th><th>Ülke</th></tr></thead>
+            <tbody>
+              {v.kitaOzetleri.map((k) => (
+                <tr><th>{k.ad}</th><td>{k.toplam}</td><td>{k.girisim}</td><td>{k.kurulus}</td><td>{k.kisi}</td><td>{k.ulke}</td></tr>
+              ))}
+            </tbody>
+          </table>
+          <div>
+            <h3 class="ilk">En çok kayıt olan ülkeler</h3>
+            <ul class="barlar">
+              {v.enCokUlkeler.map(([ad, n]) => <li><span>{ad}</span><i style={`--w:${(n / ulkeBar) * 100}%`}></i><b>{n}</b></li>)}
+            </ul>
+          </div>
+        </div>
+        <div class="tablo-kap">
+          <table class="isi">
+            <thead>
+              <tr><th>Alan</th>{KITALAR.map((k) => <th>{KITA_ADLARI[k]}</th>)}<th class="ayrac">Türkiye payı</th><th>Dünya payı</th></tr>
+            </thead>
+            <tbody>
+              {v.kitaAlanSatirlari.map((a) => (
+                <tr>
+                  <th>{a.ad}</th>
+                  {KITALAR.map((k) => <td class="dis" style={`--o:${yogunluk(a.kita[k], kitaMax[k])}`}>{a.kita[k] || "·"}</td>)}
+                  <td class="ayrac pay">%{a.yerelPay}</td>
+                  <td class:list={["pay", { fark: a.disPay >= a.yerelPay * 1.8 && a.disPay >= 3 }]}>%{a.disPay}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
       <!-- İlişkiler ağı -->
       <section class="panel genis ag">
-        <h2><span>05</span> İlişkiler ağı</h2>
+        <h2><span>06</span> İlişkiler ağı</h2>
         <p class="aciklama">
           İş birlikleri, yatırımlar (yatırımcı → kurum) ve akademisyen–merkez bağları. Daire büyüklüğü bağlantı sayısı; en bağlantılı
           {v.enBagli.length} düğümün adı yazılı. Bir düğümün üzerine gelin ya da tıklayın.
@@ -314,6 +360,12 @@ const yatirimciBar = Math.max(1, ...v.enAktifYatirimcilar.map(([, n]) => n));
   .isi td.yat { background: rgb(245 185 66 / var(--o)); }
   .isi td.toplam { background: none; color: var(--amber); font-weight: 700; }
   .isi .ayrac { border-left: 2px solid var(--s); }
+  .isi td.pay { background: none; color: var(--y); }
+  .isi td.pay.fark { color: var(--z); background: var(--amber); font-weight: 700; }
+  .yd-ust { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; margin-bottom: 12px; }
+  .yd-ust td { color: var(--amber); }
+  @media (max-width: 960px) { .yd-ust { grid-template-columns: 1fr; } }
+  h3.ilk { margin-top: 0; }
 
   .barlar { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
   .barlar li { display: grid; grid-template-columns: minmax(0, 150px) 1fr 28px; gap: 8px; align-items: center; }

@@ -16,6 +16,7 @@ import {
   getYurtDisi,
   getDuzenlemeler,
 } from "./content";
+import { KITALAR } from "./bolgeler";
 
 const DIL = "tr" as const;
 
@@ -28,6 +29,15 @@ export const SEHIRLER = [
 ] as const;
 
 /** "Kim ne yapıyor" matrisinin sütunları: kurum türü grupları */
+export const KITA_ADLARI: Record<(typeof KITALAR)[number], string> = {
+  avrupa: "Avrupa",
+  asya: "Asya",
+  "kuzey-amerika": "K. Amerika",
+  "guney-amerika": "G. Amerika",
+  afrika: "Afrika",
+  avustralya: "Okyanusya",
+};
+
 export const ROLLER = [
   { id: "girisim", ad: "Girişim", kategoriler: ["girisim"] },
   { id: "sanayi", ad: "KOBİ & şirket", kategoriler: ["kobi", "sirket"] },
@@ -232,6 +242,50 @@ export async function analizEt() {
     }
   }
 
+  // --- Yurt dışı: kıta × alan, ülkeler, Türkiye–dünya karşılaştırması ---------------------------------
+  const kitaMatrisi = Object.fromEntries(KITALAR.map((k) => [k, bos()])) as Record<string, Record<string, number>>;
+  for (const k of yurtdisi) for (const alan of k.data.alanlar) kitaMatrisi[k.data.kita][alan]++;
+  const kitaOzetleri = KITALAR.map((k) => {
+    const burada = yurtdisi.filter((x) => x.data.kita === k);
+    return {
+      id: k,
+      ad: KITA_ADLARI[k],
+      toplam: burada.length,
+      girisim: burada.filter((x) => x.data.tur === "girisim").length,
+      kurulus: burada.filter((x) => x.data.tur === "kurulus").length,
+      kisi: burada.filter((x) => x.data.tur === "kisi").length,
+      ulke: new Set(burada.map((x) => x.data.ulke)).size,
+    };
+  });
+  const ulkeSayaci = new Map<string, number>();
+  for (const k of yurtdisi) ulkeSayaci.set(k.data.ulke, (ulkeSayaci.get(k.data.ulke) ?? 0) + 1);
+  const enCokUlkeler = [...ulkeSayaci.entries()].sort((a, b) => b[1] - a[1]).slice(0, 10);
+  const kitaAlanSatirlari = alanSatirlari.map((a) => ({
+    id: a.id,
+    ad: a.ad,
+    kita: Object.fromEntries(KITALAR.map((k) => [k, kitaMatrisi[k][a.id]])) as Record<string, number>,
+    yerelPay: yuzde(a.toplam, yerelGenel),
+    disPay: yuzde(a.yurtdisi, disGenel),
+  }));
+
+  // Dünyada girişim ağırlıklı alan, Türkiye'de girişimi zayıf: model alınacak örnekler
+  for (const a of alanSatirlari) {
+    const disGirisim = yurtdisi.filter((x) => x.data.tur === "girisim" && x.data.alanlar.includes(a.id)).length;
+    if (disGirisim >= 4 && a.rol.girisim <= 3) {
+      const ornekler = yurtdisi
+        .filter((x) => x.data.tur === "girisim" && x.data.alanlar.includes(a.id))
+        .slice(0, 3)
+        .map((x) => `${x.data.ad} (${x.data.ulke})`)
+        .join(", ");
+      bulgular.push({
+        tur: "firsat",
+        baslik: `${a.ad}: yurt dışında model girişimler var`,
+        metin: `Yurt dışında bu alanda ${disGirisim} girişim kayıtlı, Türkiye'de ${a.rol.girisim}. Örnekler: ${ornekler}. Yerel uyarlama ya da ortaklık fırsatı.`,
+        puan: 48 + disGirisim * 2 - a.rol.girisim * 3,
+      });
+    }
+  }
+
   bulgular.sort((a, b) => b.puan - a.puan);
 
   // --- İlişkiler ağı -------------------------------------------------------------------------------
@@ -304,6 +358,9 @@ export async function analizEt() {
     },
     alanSatirlari,
     sehirOzetleri,
+    kitaOzetleri,
+    kitaAlanSatirlari,
+    enCokUlkeler,
     bulgular,
     ag,
     kenarlar,
