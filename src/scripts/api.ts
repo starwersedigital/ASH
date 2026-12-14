@@ -200,6 +200,7 @@ export const iklimDurumu = () => istek<IklimDurumu>("GET", "/iklim/");
 /** Ekipteyse e-postaya giriş bağlantısı gider; ekipte olmayana da aynı yanıt döner. */
 export const girisBaglantisiIste = (eposta: string) => istek<{ gonderildi: boolean }>("POST", "/giris/", { eposta });
 export const girisiDogrula = (anahtar: string) => istek<Ben>("POST", "/giris/dogrula/", { anahtar });
+export const parolaIleGiris = (eposta: string, parola: string) => istek<Ben>("POST", "/giris/parola/", { eposta, parola });
 export const cikis = () => istek<{ cikildi: boolean }>("POST", "/cikis/");
 
 // --- Site kayıtlarının takibi ------------------------------------------------

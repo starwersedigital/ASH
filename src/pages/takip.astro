@@ -34,10 +34,13 @@ const siteKayitlariJson = JSON.stringify(siteKayitlari).replace(/</g, "\\u003c")
       <img class="logo" src={`${import.meta.env.BASE_URL}netzero-tekmer-logo.png`} alt="NetZero TEKMER" width="150" height="103" />
       <p class="giris-baslik">Sürdürülebilirlik Ekosistemi Haritası · Ekip girişi</p>
       <label for="giris-eposta">Ekip e-postanız</label>
+      <input id="giris-eposta" type="email" required autocomplete="username" placeholder="ad.soyad@ornek.com" />
+      <label for="giris-parola">Parola</label>
       <div class="satir">
-        <input id="giris-eposta" type="email" required autocomplete="email" placeholder="ad.soyad@ornek.com" />
-        <button type="submit">Giriş bağlantısı gönder</button>
+        <input id="giris-parola" type="password" autocomplete="current-password" />
+        <button type="submit">Giriş yap</button>
       </div>
+      <button type="button" class="baglanti-iste">Parolam yok ya da unuttum: e-postama giriş bağlantısı gönder</button>
       <p class="durum-mesaji" aria-live="polite"></p>
     </form>
 
@@ -451,6 +454,25 @@ const siteKayitlariJson = JSON.stringify(siteKayitlari).replace(/</g, "\\u003c")
     $(".giris").addEventListener("submit", async (e) => {
       e.preventDefault();
       const eposta = $<HTMLInputElement>("#giris-eposta").value.trim().toLowerCase();
+      const parola = $<HTMLInputElement>("#giris-parola").value;
+      const mesaj = $(".durum-mesaji");
+      if (!parola) {
+        mesaj.textContent = "Parolanızı yazın ya da aşağıdaki düğmeyle e-postanıza giriş bağlantısı isteyin.";
+        return;
+      }
+      mesaj.textContent = "Giriş yapılıyor…";
+      try {
+        await oturumuIsle(await api.parolaIleGiris(eposta, parola));
+        mesaj.textContent = "";
+      } catch (e) {
+        mesaj.textContent = e instanceof Error ? e.message : String(e);
+      }
+    });
+    // Parolasız giriş: e-postaya tek kullanımlık bağlantı
+    $(".baglanti-iste").addEventListener("click", async () => {
+      const kutu = $<HTMLInputElement>("#giris-eposta");
+      if (!kutu.reportValidity()) return;
+      const eposta = kutu.value.trim().toLowerCase();
       const mesaj = $(".durum-mesaji");
       mesaj.textContent = "Gönderiliyor…";
       try {
@@ -734,6 +756,7 @@ const siteKayitlariJson = JSON.stringify(siteKayitlari).replace(/</g, "\\u003c")
   .takip .giris .giris-baslik { margin: 4px 0 6px; font: 600 15px var(--f-body); }
   .takip .giris .satir { display: flex; gap: 8px; flex-wrap: wrap; }
   .takip .giris input { flex: 1 1 240px; }
+  .takip .giris .baglanti-iste { justify-self: start; padding: 0; border: 0; background: none; color: var(--accent); font-size: 13px; text-decoration: underline; cursor: pointer; }
   .takip .durum-mesaji { margin: 0; color: var(--muted); font-size: 14px; }
   .takip .pano { display: grid; gap: 12px; }
   /* Üst: arama + işlemler, etiket ve durum çipleri, katlanan filtreler */

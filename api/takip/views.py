@@ -10,7 +10,8 @@ import hashlib
 import json
 from functools import wraps
 
-from django.contrib.auth import get_user_model, login, logout
+from django.contrib.auth import authenticate, get_user_model, login, logout
+from django.core.cache import cache
 from django.db import transaction
 from django.db.models import Count
 from django.http import HttpResponse, JsonResponse
@@ -173,7 +174,11 @@ def giris_dogrula(request):
     kullanici = giris.anahtari_coz(str(veri.get("anahtar", "")))
     if kullanici is None:
         return _hata("Bağlantının süresi dolmuş ya da daha önce kullanılmış. Yeni bağlantı isteyin.", 400)
-    login(request, kullanici)
+    return _oturum_ac(request, kullanici)
+
+
+def _oturum_ac(request, kullanici) -> JsonResponse:
+    login(request, kullanici, backend="django.contrib.auth.backends.ModelBackend")
     yanit = JsonResponse({"eposta": kullanici.username, "ad": kullanici.first_name or None, "ekipte": True})
     yanit.set_cookie(
         giris.IPUCU_CEREZI,
@@ -184,6 +189,29 @@ def giris_dogrula(request):
         httponly=False,
     )
     return yanit
+
+
+PAROLA_DENEME_SINIRI = 10  # e-posta başına, 15 dakikada
+
+
+@require_http_methods(["POST"])
+def giris_parola(request):
+    """E-posta + parola ile giriş (bağlantılı girişe ek). Hatalı denemeler e-posta başına sınırlıdır."""
+    try:
+        veri = _govde(request)
+    except GecersizVeri as e:
+        return _hata(str(e), 400)
+    eposta = str(veri.get("eposta", "")).strip().lower()
+    parola = str(veri.get("parola", ""))
+    sayac = f"parola-deneme:{eposta}"
+    if cache.get(sayac, 0) >= PAROLA_DENEME_SINIRI:
+        return _hata("Çok fazla hatalı deneme. 15 dakika sonra tekrar deneyin.", 429)
+    kullanici = authenticate(request, username=eposta, password=parola)
+    if kullanici is None or not kullanici.is_active:
+        cache.set(sayac, cache.get(sayac, 0) + 1, 15 * 60)
+        return _hata("E-posta ya da parola hatalı.", 400)
+    cache.delete(sayac)
+    return _oturum_ac(request, kullanici)
 
 
 @require_http_methods(["POST"])

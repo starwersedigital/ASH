@@ -34,6 +34,22 @@ class GirisTesti(TestCase):
         self.assertEqual(yanit.cookies["harita_ekip"].value, "1")
         self.assertTrue(self.client.get("/api/ben/").json()["ekipte"])
 
+    def test_parola_ile_giris_ve_deneme_siniri(self):
+        u = get_user_model().objects.get(username="uye@ornek.com")
+        u.set_password("dogru-parola-123")
+        u.save()
+        self.assertEqual(
+            json_istek(Client(), "post", "/api/giris/parola/", {"eposta": "uye@ornek.com", "parola": "yanlis"}).status_code, 400
+        )
+        yanit = json_istek(self.client, "post", "/api/giris/parola/", {"eposta": " UYE@ornek.com", "parola": "dogru-parola-123"})
+        self.assertEqual(yanit.status_code, 200)
+        self.assertEqual(yanit.cookies["harita_ekip"].value, "1")
+        self.assertTrue(self.client.get("/api/ben/").json()["ekipte"])
+        for _ in range(10):
+            json_istek(Client(), "post", "/api/giris/parola/", {"eposta": "uye@ornek.com", "parola": "yanlis"})
+        kilitli = json_istek(Client(), "post", "/api/giris/parola/", {"eposta": "uye@ornek.com", "parola": "dogru-parola-123"})
+        self.assertEqual(kilitli.status_code, 429)
+
     def test_baglanti_tek_kullanimlik(self):
         anahtar = self._baglanti_al()
         self.assertEqual(json_istek(Client(), "post", "/api/giris/dogrula/", {"anahtar": anahtar}).status_code, 200)

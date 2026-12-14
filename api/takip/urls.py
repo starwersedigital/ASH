@@ -9,6 +9,7 @@ urlpatterns = [
     path("iklim/", views.iklim_durumu),
     path("giris/", views.giris_iste),
     path("giris/dogrula/", views.giris_dogrula),
+    path("giris/parola/", views.giris_parola),
     path("cikis/", views.cikis),
     path("takip/", views.takip_verisi),
     path("takip/<str:kayit>/", views.takip_kaydet),
