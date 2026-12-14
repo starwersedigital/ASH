@@ -21,6 +21,8 @@ services:
 
   api:
     build: ../api
+    # E-postada EHLO adı (Google SMTP relay tam alan adı bekler)
+    hostname: harita.netzerotekmer.com.tr
     restart: unless-stopped
     env_file: .env
     environment:

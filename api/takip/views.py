@@ -5,6 +5,7 @@ korumalıdır: önyüz önce /api/ben/'i çağırır (csrftoken çerezi), sonra 
 Canlı güncelleme yoklamayla yapılır: /api/takip/ ve /api/firmalar/ ETag döner; değişiklik yoksa 304.
 """
 
+import logging
 import hashlib
 import json
 from functools import wraps
@@ -19,6 +20,8 @@ from django.views.decorators.http import require_http_methods
 from . import excel, giris, services
 from .models import Firma, FirmaNotu, Gecmis, KayitNotu, KayitTakip
 from .services import GecersizVeri
+
+log = logging.getLogger(__name__)
 
 # --- Yardımcılar -------------------------------------------------------------
 
@@ -151,7 +154,12 @@ def giris_iste(request):
         veri = _govde(request)
     except GecersizVeri as e:
         return _hata(str(e), 400)
-    giris.baglanti_gonder(str(veri.get("eposta", "")))
+    try:
+        giris.baglanti_gonder(str(veri.get("eposta", "")))
+    except OSError:
+        # SMTP'ye ulaşılamadı ya da reddedildi (smtplib hataları OSError'dur); ayrıntı kayıtta
+        log.exception("Giriş e-postası gönderilemedi")
+        return _hata("Giriş e-postası şu an gönderilemiyor. Biraz sonra tekrar deneyin.", 503)
     # Ekipte olsun olmasın aynı yanıt
     return JsonResponse({"gonderildi": True})
 

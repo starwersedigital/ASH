@@ -3,8 +3,9 @@
 from django.contrib import admin
 from django.urls import include, path
 
-admin.site.site_header = "Harita yönetimi"
-admin.site.site_title = "Harita yönetimi"
+admin.site.site_header = "Sürdürülebilirlik Ekosistemi Haritası"
+admin.site.site_title = "Sürdürülebilirlik Ekosistemi Haritası"
+admin.site.index_title = "Yönetim"
 
 urlpatterns = [
     path("api/admin/", admin.site.urls),

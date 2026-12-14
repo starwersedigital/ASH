@@ -23,6 +23,7 @@ const siteKayitlariJson = JSON.stringify(siteKayitlari).replace(/</g, "\\u003c")
       </div>
       <div class="oturum" hidden>
         <span class="kim"></span>
+        <a class="yonetim" href="/api/admin/" title="Yalnızca yöneticiler (parolayla)">Yönetim paneli ↗</a>
         <button type="button" class="cikis">Çıkış</button>
       </div>
     </header>
@@ -30,6 +31,8 @@ const siteKayitlariJson = JSON.stringify(siteKayitlari).replace(/</g, "\\u003c")
     <p class="baglanti-yok uyari" hidden>Sunucuya ulaşılamadı. Biraz sonra sayfayı yenileyin.</p>
 
     <form class="giris" hidden>
+      <img class="logo" src={`${import.meta.env.BASE_URL}netzero-tekmer-logo.png`} alt="NetZero TEKMER" width="150" height="103" />
+      <p class="giris-baslik">Sürdürülebilirlik Ekosistemi Haritası · Ekip girişi</p>
       <label for="giris-eposta">Ekip e-postanız</label>
       <div class="satir">
         <input id="giris-eposta" type="email" required autocomplete="email" placeholder="ad.soyad@ornek.com" />
@@ -724,7 +727,11 @@ const siteKayitlariJson = JSON.stringify(siteKayitlari).replace(/</g, "\\u003c")
   .takip button:hover { border-color: var(--ink); }
   .takip button[type="submit"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
   .takip :is(select, input, textarea) { padding: 7px 10px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); }
+  .takip .oturum .yonetim { font: 500 13px var(--f-body); color: var(--accent); }
   .takip .giris { display: grid; gap: 8px; max-width: 520px; }
+  /* Logo koyu yazılı: koyu temada da okunsun diye açık zemin üzerinde */
+  .takip .giris .logo { width: 150px; height: auto; padding: 10px 14px; background: #fff; border-radius: var(--r-md); box-sizing: content-box; }
+  .takip .giris .giris-baslik { margin: 4px 0 6px; font: 600 15px var(--f-body); }
   .takip .giris .satir { display: flex; gap: 8px; flex-wrap: wrap; }
   .takip .giris input { flex: 1 1 240px; }
   .takip .durum-mesaji { margin: 0; color: var(--muted); font-size: 14px; }

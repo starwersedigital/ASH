@@ -1,0 +1,53 @@
+{% extends "admin/base.html" %}
+{% load static %}
+{# Yönetim paneli: NetZero TEKMER logosu ve site adı (başlık urls.py'de admin.site.site_header) #}
+
+{% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | {{ site_title|default:_('Django site admin') }}{% endblock %}
+
+{% block extrastyle %}{{ block.super }}
+<style>
+  /* NetZero TEKMER renkleri (Django'nun mavi-sarı varsayılanı yerine) */
+  :root, html[data-theme="light"], html[data-theme="dark"] {
+    --primary: #17805d;
+    --secondary: #0f5c43;
+    --header-color: #e6f4ee;
+    --header-branding-color: #ffffff;
+    --header-link-color: #ffffff;
+    --breadcrumbs-bg: #17805d;
+    --link-fg: #17805d;
+    --link-hover-color: #0f5c43;
+    --link-selected-fg: #0f5c43;
+    --button-bg: #17805d;
+    --button-hover-bg: #0f5c43;
+    --default-button-bg: #0f5c43;
+    --default-button-hover-bg: #0b4733;
+  }
+  #site-name a, #site-name a:link, #site-name a:visited { color: #fff !important; }
+  .site-gecis { display: flex; gap: 14px; justify-content: center; margin-top: 8px; font-size: 13px; }
+  .site-gecis a, .site-gecis a:link, .site-gecis a:visited { color: #d7efe5 !important; text-decoration: underline; }
+  #header .site-gecis { justify-content: flex-start; margin-top: 4px; }
+  .site-gecis a { white-space: nowrap; }
+  .login #branding { flex-wrap: wrap; justify-content: center; }
+  .login .site-gecis { flex-basis: 100%; order: 3; justify-content: center !important; margin-top: 10px; }
+  #site-name .logo { height: 40px; width: auto; padding: 4px 8px; background: #fff; border-radius: 6px; }
+  .login #site-name a { flex-direction: column; gap: 10px !important; text-align: center; }
+  .login #site-name .logo { height: 72px; }
+</style>
+{% endblock %}
+
+{% block branding %}
+<div id="site-name">
+  <a href="{% url 'admin:index' %}" style="display:flex;align-items:center;gap:12px;text-decoration:none;">
+    <img class="logo" src="{% static 'takip/netzero-tekmer-logo.png' %}" alt="NetZero TEKMER">
+    <span>{{ site_header|default:_('Django administration') }}</span>
+  </a>
+</div>
+{# Haritanın diğer tarafına geçiş: herkese açık site ve ekip takip terminali #}
+<nav class="site-gecis" aria-label="Site bağlantıları">
+  <a href="/">← Haritaya git</a>
+  <a href="/takip/">Takip terminali</a>
+</nav>
+{% if user.is_anonymous %}{% include "admin/color_theme_toggle.html" %}{% endif %}
+{% endblock %}
+
+{% block nav-global %}{% endblock %}

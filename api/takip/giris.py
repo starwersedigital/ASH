@@ -53,7 +53,7 @@ def baglanti_gonder(eposta: str) -> None:
     baglanti = f"{settings.SITE_URL}/takip/?giris={anahtar}"
     dakika = settings.GIRIS_BAGLANTISI_SURESI // 60
     send_mail(
-        subject="Harita ekip girişi",
+        subject="Sürdürülebilirlik Ekosistemi Haritası · ekip girişi",
         message=(
             f"Merhaba{(' ' + kullanici.first_name) if kullanici.first_name else ''},\n\n"
             f"Sürdürülebilirlik Ekosistemi Haritası ekip girişi için bağlantınız:\n\n{baglanti}\n\n"
