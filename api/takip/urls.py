@@ -2,11 +2,17 @@
 
 from django.urls import path
 
-from . import views
+from . import askida, views
 
 urlpatterns = [
     path("ben/", views.ben),
     path("iklim/", views.iklim_durumu),
+    path("askida/", askida.acik_problemler),
+    path("askida/<int:problem_id>/cozum/", askida.cozum_gonder),
+    path("askida/yonetim/", askida.yonetim),
+    path("askida/yonetim/<int:problem_id>/", askida.yonetim_problem),
+    path("askida/cozum/<int:cozum_id>/", askida.yonetim_cozum),
+    path("askida/cozum/<int:cozum_id>/dosya/", askida.cozum_dosyasi),
     path("giris/", views.giris_iste),
     path("giris/dogrula/", views.giris_dogrula),
     path("giris/parola/", views.giris_parola),

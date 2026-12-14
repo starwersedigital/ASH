@@ -17,6 +17,7 @@
   altındaki lejanttadır (telefonda harita küçüldüğü için yazı okunmaz).
 */
 import { getKategoriler } from "../../lib/content";
+import AskidaKutusu from "../AskidaKutusu.astro";
 import FiltreCipleri from "../FiltreCipleri.astro";
 import { DURUMLAR, type Durum } from "../../scripts/ekip";
 import { haritaYerlesimi, HARITA_VIEWBOX, YOGUN_HALKA, type DilimGirdisi, type HalkaAyari, type Yerlesim } from "../../lib/harita-yerlesim";
@@ -254,7 +255,10 @@ const SATIR_ARALIGI = 16;
         </ol>
       ))}
     </div>
-    <aside class="panel" data-detay-panel aria-live="polite"></aside>
+    <div class="yan">
+      <aside class="panel" data-detay-panel aria-live="polite"></aside>
+      <AskidaKutusu />
+    </div>
   </div>
 
   {dugumler.map(({ id, detay: { Bilesen, props } }) => (
@@ -394,17 +398,22 @@ const SATIR_ARALIGI = 16;
     stroke-width: 4px;
   }
 
-  .panel {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: var(--r-lg);
-    padding: 20px;
+  /* Sağ sütun: kayıt detayı ve altında Askıda problem kutusu, birlikte yapışkan */
+  .yan {
+    display: grid;
+    gap: 14px;
     position: sticky;
     top: calc(env(safe-area-inset-top, 0px) + 12px);
     max-height: calc(100vh - 24px);
     overflow-y: auto;
   }
-  @media (max-width: 860px) { .panel { position: static; max-height: none; } }
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    padding: 20px;
+  }
+  @media (max-width: 860px) { .yan { position: static; max-height: none; overflow: visible; } }
 </style>
 
 <script>

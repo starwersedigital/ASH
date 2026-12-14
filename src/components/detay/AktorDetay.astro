@@ -37,6 +37,7 @@ const alanlar = await aktorAlanlari(aktor, dil);
   baslikYolu={sayfaYolu}
   altBaslik={d.konum}
   baslikSeviyesi={baslikSeviyesi}
+  logo={aktor.id === "netzero-tekmer" ? { src: `${import.meta.env.BASE_URL}netzero-tekmer-logo.png`, alt: "NetZero TEKMER logosu" } : undefined}
 >
   <div class="aciklama"><Content /></div>
 

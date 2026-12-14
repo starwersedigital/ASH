@@ -15,11 +15,15 @@ SABLONLAR = {
     "giris_baglantisi": "Sürdürülebilirlik Ekosistemi Haritası · ekip girişi",
     "hos_geldin": "Sürdürülebilirlik Ekosistemi Haritası ekibine hoş geldiniz",
     "parola_bilgisi": "Sürdürülebilirlik Ekosistemi Haritası · giriş bilgileriniz",
+    "cozum_alindi": "Askıda problem · çözümünüz bize ulaştı",
+    "cozum_geldi": "Askıda probleme yeni çözüm geldi",
 }
 ONIZLEMELER = {
     "giris_baglantisi": "Ekip girişi bağlantınız: tek kullanımlık, kısa süreli.",
     "hos_geldin": "Takip terminaline nasıl gireceğiniz bu e-postada.",
     "parola_bilgisi": "Ekip girişi için kullanıcı adınız ve parolanız.",
+    "cozum_alindi": "Gönderdiğiniz çözüm NetZero TEKMER ekibine ulaştı.",
+    "cozum_geldi": "Yeni bir çözüm dosyası incelenmeyi bekliyor.",
 }
 
 

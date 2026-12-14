@@ -1,0 +1,9 @@
+Merhaba {{ ad }},
+
+"{{ problem }}" için gönderdiğiniz çözüm bize ulaştı. Katkınız için teşekkür ederiz.
+
+NetZero TEKMER ekibi çözümünüzü inceleyecek; değerlendirmeye alınırsa sizinle bu e-posta adresinden iletişime geçeceğiz.
+
+--
+NetZero TEKMER · Sürdürülebilirlik Ekosistemi Haritası
+{{ site_url }}/

@@ -19,6 +19,15 @@ ORNEK = {
     "giris_baglantisi": {"ad": "", "baglanti": None, "dakika": 30},
     "hos_geldin": {"ad": "", "eposta": None, "yonetici": True},
     "parola_bilgisi": {"ad": "", "eposta": None, "parola": "ORNEK-PAROLA-12345"},
+    "cozum_alindi": {"ad": "Ayşe Yılmaz", "problem": "Örnek problem: OSB'de atık ısının değerlendirilmesi"},
+    "cozum_geldi": {
+        "problem": "Örnek problem: OSB'de atık ısının değerlendirilmesi",
+        "gonderen": "Ayşe Yılmaz",
+        "gonderen_eposta": "ayse@ornek.com",
+        "kurum": "Örnek Enerji A.Ş.",
+        "aciklama": "Isı pompası ve bölgesel ısıtma hattıyla çözüm önerisi ekte.",
+        "dosya_adi": "cozum-onerisi.pdf",
+    },
 }
 
 

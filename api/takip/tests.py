@@ -1,5 +1,6 @@
 """python manage.py test  (yerelde SQLite; sunucuda aynı testler PostgreSQL ile de çalışır)"""
 
+import datetime as dt
 import io
 import json
 import re
@@ -430,5 +431,105 @@ class EpostaSablonTesti(TestCase):
         from django.core.management import call_command
 
         call_command("eposta_dene", "deneme@ornek.com", stdout=io.StringIO())
-        self.assertEqual(len(mail.outbox), 3)
+        self.assertEqual(len(mail.outbox), 5)
         self.assertTrue(all(m.alternatives for m in mail.outbox))
+
+
+@override_settings(SITE_URL="https://harita.ornek")
+class AskidaProblemTesti(TestCase):
+    def setUp(self):
+        cache.clear()
+        from django.utils import timezone
+
+        from .models import AskidaProblem
+
+        self.bugun = timezone.localdate()
+        self.acik = AskidaProblem.objects.create(baslik="Atık ısı", aciklama="OSB atık ısısı", yayinda=True, olusturan="uye@ornek.com")
+        self.taslak = AskidaProblem.objects.create(baslik="Taslak", aciklama="x", yayinda=False)
+        self.gecmis = AskidaProblem.objects.create(
+            baslik="Süresi geçmiş", aciklama="x", yayinda=True, son_tarih=self.bugun - dt.timedelta(days=1)
+        )
+        self.uye = get_user_model().objects.create(username="uye@ornek.com", email="uye@ornek.com")
+        get_user_model().objects.create(username="yonetici@ornek.com", email="yonetici@ornek.com", is_staff=True)
+
+    def _gonder(self, client=None, **alanlar):
+        from django.core.files.uploadedfile import SimpleUploadedFile
+
+        veri = {
+            "ad": "Ayşe Yılmaz",
+            "eposta": "ayse@ornek.com",
+            "kurum": "Örnek A.Ş.",
+            "aciklama": "Isı pompası",
+            "onay": "1",
+            "dosya": SimpleUploadedFile("çözüm önerisi.pdf", b"%PDF-1.4 deneme", content_type="application/pdf"),
+        }
+        veri.update(alanlar)
+        return (client or self.client).post(f"/api/askida/{alanlar.pop('problem_id', self.acik.id)}/cozum/", veri)
+
+    def test_yalnizca_acik_problemler_listelenir(self):
+        veri = self.client.get("/api/askida/").json()["problemler"]
+        self.assertEqual([p["baslik"] for p in veri], ["Atık ısı"])
+
+    def test_cozum_kaydedilir_ve_epostalar_gider(self):
+        from .models import Cozum
+
+        yanit = self._gonder()
+        self.assertEqual(yanit.status_code, 201)
+        c = Cozum.objects.get()
+        self.assertEqual((c.ad, c.dosya_adi, bytes(c.dosya)), ("Ayşe Yılmaz", "çözüm önerisi.pdf", b"%PDF-1.4 deneme"))
+        alicilar = sorted(m.to[0] for m in mail.outbox)
+        self.assertEqual(alicilar, ["ayse@ornek.com", "uye@ornek.com", "yonetici@ornek.com"])
+        bildirim = next(m for m in mail.outbox if m.to == ["uye@ornek.com"])
+        self.assertIn("https://harita.ornek/takip/askida/", bildirim.body)
+        self.assertNotIn("%PDF", bildirim.body)
+
+    def test_kapali_problem_ve_gecersiz_gonderimler_reddedilir(self):
+        from django.core.files.uploadedfile import SimpleUploadedFile
+
+        from .models import Cozum
+
+        for pid in (self.taslak.id, self.gecmis.id):
+            self.assertEqual(self.client.post(f"/api/askida/{pid}/cozum/", {}).status_code, 404)
+        self.assertEqual(self._gonder(onay="").status_code, 400)
+        self.assertEqual(self._gonder(eposta="gecersiz").status_code, 400)
+        self.assertEqual(self._gonder(dosya=SimpleUploadedFile("x.exe", b"MZ")).status_code, 400)
+        buyuk = SimpleUploadedFile("buyuk.pdf", b"0" * (10 * 1024 * 1024 + 1))
+        self.assertEqual(self._gonder(dosya=buyuk).status_code, 400)
+        self.assertEqual(Cozum.objects.count(), 0)
+
+    def test_bot_tuzagi_ve_saatlik_sinir(self):
+        from .models import Cozum
+
+        self.assertEqual(self._gonder(web="http://spam").status_code, 200)
+        self.assertEqual(Cozum.objects.count(), 0)
+        for _ in range(5):
+            self.assertEqual(self._gonder().status_code, 201)
+        self.assertEqual(self._gonder().status_code, 429)
+
+    def test_ekip_yonetimi_ve_dosya_indirme(self):
+        from .models import Cozum
+
+        self._gonder()
+        c = Cozum.objects.get()
+        # Ekip dışı: yönetim ve dosya kapalı
+        self.assertEqual(self.client.get("/api/askida/yonetim/").status_code, 401)
+        self.assertEqual(self.client.get(f"/api/askida/cozum/{c.id}/dosya/").status_code, 401)
+        self.client.force_login(self.uye)
+        liste = self.client.get("/api/askida/yonetim/").json()["problemler"]
+        self.assertEqual(len(liste), 3)
+        acik = next(p for p in liste if p["id"] == self.acik.id)
+        self.assertEqual(acik["cozumler"][0]["dosya_adi"], "çözüm önerisi.pdf")
+        indir = self.client.get(f"/api/askida/cozum/{c.id}/dosya/")
+        self.assertEqual(indir.content, b"%PDF-1.4 deneme")
+        self.assertIn("attachment;", indir["Content-Disposition"])
+        self.assertEqual(indir["Content-Type"], "application/octet-stream")
+        # Yeni problem, yayına alma, incelendi işareti
+        yeni = json_istek(self.client, "post", "/api/askida/yonetim/", {"baslik": "Yeni", "aciklama": "Açıklama", "son_tarih": "2099-01-01"})
+        self.assertEqual(yeni.status_code, 201)
+        self.assertEqual(yeni.json()["olusturan"], "uye@ornek.com")
+        pid = yeni.json()["id"]
+        self.assertFalse(yeni.json()["yayinda"])
+        json_istek(self.client, "patch", f"/api/askida/yonetim/{pid}/", {"yayinda": True})
+        self.assertIn("Yeni", [p["baslik"] for p in Client().get("/api/askida/").json()["problemler"]])
+        self.assertTrue(json_istek(self.client, "patch", f"/api/askida/cozum/{c.id}/", {"incelendi": True}).json()["incelendi"])
+        self.assertEqual(json_istek(self.client, "post", "/api/askida/yonetim/", {"baslik": "", "aciklama": ""}).status_code, 400)

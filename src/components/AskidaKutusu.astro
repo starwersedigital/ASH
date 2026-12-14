@@ -1,0 +1,181 @@
+---
+/*
+  Haritanın sağ sütununda, kayıt detayının altında "Askıda problem" kutusu. Problemler ekip tarafından
+  /takip/askida/ sayfasından yayınlanır; veri tarayıcıda /api/askida/'dan gelir (api/takip/askida.py).
+  Ziyaretçi çözümünü dosya olarak gönderir. API'ye ulaşılamazsa kutu hiç görünmez.
+*/
+import { metinler } from "../i18n";
+import { YEREL_AYAR } from "../lib/dil";
+import { sayfaDili } from "../lib/yol";
+
+const dil = sayfaDili(Astro.url);
+const t = metinler(dil).askida;
+---
+
+<section class="askida" hidden data-askida data-yerel={YEREL_AYAR[dil]} data-metinler={JSON.stringify(t)} aria-labelledby="askida-baslik">
+  <div class="ust">
+    <span class="rozet" aria-hidden="true">?</span>
+    <h2 id="askida-baslik">{t.baslik}</h2>
+  </div>
+  <p class="yok" data-askida-yok hidden>{t.yok}</p>
+  <div data-askida-liste></div>
+
+  <template data-askida-sablon>
+    <article class="problem">
+      <h3 data-p-baslik></h3>
+      <p class="tarih" data-p-tarih hidden></p>
+      <p class="metin" data-p-metin></p>
+      <button type="button" class="devami" data-p-devami hidden>{t.devami}</button>
+      <button type="button" class="ac" data-p-ac>{t.gonder}</button>
+      <form class="form" data-p-form hidden>
+        <label>{t.ad}<input name="ad" required maxlength="150" autocomplete="name" /></label>
+        <label>{t.eposta}<input name="eposta" type="email" required autocomplete="email" /></label>
+        <label>{t.kurum}<input name="kurum" maxlength="200" autocomplete="organization" /></label>
+        <label>{t.aciklama}<textarea name="aciklama" rows="3" maxlength="5000"></textarea></label>
+        <label>{t.dosya}<input name="dosya" type="file" required accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.odt,.ods,.odp,.txt,.csv,.zip,.png,.jpg,.jpeg" /></label>
+        {/* Bot tuzağı: insan görmez; doluysa sunucu sessizce yok sayar */}
+        <label class="tuzak" aria-hidden="true">Web<input name="web" tabindex="-1" autocomplete="off" /></label>
+        <label class="onay"><input name="onay" type="checkbox" value="1" required /> <span>{t.onay}</span></label>
+        <div class="dugmeler">
+          <button type="submit">{t.yolla}</button>
+          <button type="button" class="ikincil" data-p-vazgec>{t.vazgec}</button>
+        </div>
+        <p class="durum" data-p-durum aria-live="polite"></p>
+      </form>
+    </article>
+  </template>
+</section>
+
+<script>
+  import { askidaProblemler, cozumGonder } from "../scripts/api";
+
+  const kutu = document.querySelector<HTMLElement>("[data-askida]");
+  if (kutu) {
+    const t = JSON.parse(kutu.dataset.metinler!) as Record<string, string>;
+    const yerel = kutu.dataset.yerel!;
+    const sablon = kutu.querySelector<HTMLTemplateElement>("[data-askida-sablon]")!;
+    const liste = kutu.querySelector<HTMLElement>("[data-askida-liste]")!;
+    const KISA = 220;
+
+    askidaProblemler()
+      .then(({ problemler }) => {
+        kutu.querySelector<HTMLElement>("[data-askida-yok]")!.hidden = problemler.length > 0;
+        for (const p of problemler) {
+          const el = sablon.content.firstElementChild!.cloneNode(true) as HTMLElement;
+          const $ = <T extends HTMLElement = HTMLElement>(s: string) => el.querySelector<T>(s)!;
+          $("[data-p-baslik]").textContent = p.baslik;
+          if (p.son_tarih) {
+            const tarih = new Intl.DateTimeFormat(yerel, { day: "numeric", month: "long", year: "numeric" }).format(new Date(`${p.son_tarih}T00:00:00`));
+            $("[data-p-tarih]").textContent = `${t.sonTarih}: ${tarih}`;
+            $("[data-p-tarih]").hidden = false;
+          }
+          const metin = $("[data-p-metin]");
+          const uzun = p.aciklama.length > KISA;
+          metin.textContent = uzun ? `${p.aciklama.slice(0, KISA).trimEnd()}…` : p.aciklama;
+          if (uzun) {
+            const devami = $("[data-p-devami]");
+            devami.hidden = false;
+            devami.addEventListener("click", () => {
+              metin.textContent = p.aciklama;
+              devami.hidden = true;
+            });
+          }
+          const form = $<HTMLFormElement>("[data-p-form]");
+          const ac = $("[data-p-ac]");
+          ac.addEventListener("click", () => {
+            form.hidden = false;
+            ac.hidden = true;
+            form.querySelector("input")?.focus();
+          });
+          $("[data-p-vazgec]").addEventListener("click", () => {
+            form.hidden = true;
+            ac.hidden = false;
+          });
+          form.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const durum = $("[data-p-durum]");
+            const dosya = form.querySelector<HTMLInputElement>('input[name="dosya"]')!.files?.[0];
+            if (dosya && dosya.size > 10 * 1024 * 1024) {
+              durum.textContent = t.buyuk;
+              return;
+            }
+            const gonderDugmesi = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+            gonderDugmesi.disabled = true;
+            durum.textContent = t.gonderiliyor;
+            try {
+              await cozumGonder(p.id, new FormData(form));
+              form.reset();
+              form.hidden = true;
+              ac.hidden = false;
+              ac.insertAdjacentHTML("beforebegin", `<p class="tesekkur"></p>`);
+              el.querySelector(".tesekkur")!.textContent = t.tesekkur;
+              durum.textContent = "";
+            } catch (hata) {
+              durum.textContent = hata instanceof Error ? hata.message : String(hata);
+            } finally {
+              gonderDugmesi.disabled = false;
+            }
+          });
+          liste.append(el);
+        }
+        kutu.hidden = false;
+      })
+      .catch(() => undefined);
+  }
+</script>
+
+<style>
+  .askida {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--accent);
+    border-radius: var(--r-lg);
+    padding: 16px 18px;
+  }
+  .ust { display: flex; align-items: center; gap: 10px; }
+  .rozet {
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    font: 800 15px var(--f-display);
+  }
+  h2 { margin: 0; font: 700 17px var(--f-body); }
+  .yok { margin: 8px 0 0; font-size: 13px; color: var(--muted); }
+  .askida :global(.problem) { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); display: grid; gap: 6px; }
+  .askida :global(.problem:first-child) { border-top: 0; padding-top: 0; }
+  .askida :global(h3) { margin: 0; font: 600 15px var(--f-body); }
+  .askida :global(.tarih) { margin: 0; font: 500 12px var(--f-mono); color: var(--muted); }
+  .askida :global(.metin) { margin: 0; font-size: 14px; white-space: pre-line; }
+  .askida :global(.devami) { justify-self: start; padding: 0; border: 0; background: none; color: var(--accent); font-size: 13px; text-decoration: underline; cursor: pointer; }
+  .askida :global(.ac), .askida :global(.form button[type="submit"]) {
+    justify-self: start;
+    padding: 8px 14px;
+    border: 0;
+    border-radius: var(--r-md);
+    background: var(--accent);
+    color: #fff;
+    font: 600 14px var(--f-body);
+    cursor: pointer;
+  }
+  .askida :global(.form) { display: grid; gap: 8px; margin-top: 4px; }
+  .askida :global(.form label) { display: grid; gap: 3px; font-size: 12.5px; color: var(--muted); }
+  .askida :global(.form input:not([type="checkbox"])), .askida :global(.form textarea) {
+    font: 14px var(--f-body);
+    padding: 7px 9px;
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    background: var(--bg);
+    color: var(--ink);
+  }
+  .askida :global(.form .onay) { display: flex; gap: 8px; align-items: flex-start; font-size: 12px; line-height: 1.4; }
+  .askida :global(.form .onay input) { margin-top: 2px; }
+  .askida :global(.tuzak) { position: absolute !important; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .askida :global(.dugmeler) { display: flex; gap: 8px; }
+  .askida :global(.ikincil) { padding: 8px 12px; border: 1px solid var(--line); border-radius: var(--r-md); background: none; color: var(--ink); cursor: pointer; }
+  .askida :global(.durum) { margin: 0; font-size: 13px; }
+  .askida :global(.tesekkur) { margin: 0; padding: 8px 10px; border-radius: var(--r-md); background: var(--soft); font-size: 13px; }
+</style>

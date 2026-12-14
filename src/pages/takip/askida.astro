@@ -1,0 +1,217 @@
+---
+// Askıda problemler (ekip): problem yaz, yayına al/kapat, gelen çözümleri gör ve indir.
+// Herkese açık kutu: components/AskidaKutusu.astro. API: api/takip/askida.py. Giriş /takip/'te yapılır.
+import BaseLayout from "../../layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="Askıda problemler" description="Ekip içi: askıda problem yönetimi." tekDil noindex>
+  <section class="askida-yonetim">
+    <header class="ust">
+      <div>
+        <p class="ust-etiket">EKİP İÇİ</p>
+        <h1>Askıda problemler</h1>
+      </div>
+      <a href="/takip/">← Takip terminali</a>
+    </header>
+
+    <p class="giris-gerek" hidden>Bu sayfa için ekip girişi gerekli. <a href="/takip/">Giriş yapın</a>, sonra bu sayfaya dönün.</p>
+
+    <div class="icerik" hidden>
+      <p class="bilgi">
+        Yayındaki problemler haritanın sağındaki <b>Askıda problem</b> kutusunda görünür; ziyaretçiler çözümlerini
+        dosya olarak gönderir. Yeni çözüm geldiğinde problemi açan kişiye ve yöneticilere e-posta gider.
+      </p>
+
+      <form class="yeni">
+        <h2>Yeni problem</h2>
+        <label>Başlık<input name="baslik" required maxlength="200" placeholder="ör. OSB'de atık ısının değerlendirilmesi" /></label>
+        <label>Açıklama<textarea name="aciklama" required rows="6" placeholder="Problem nedir, kimi etkiliyor, nasıl bir çözüm arıyoruz, beklenen çıktı…"></textarea></label>
+        <div class="satir">
+          <label>Son gönderim tarihi (isteğe bağlı)<input name="son_tarih" type="date" /></label>
+          <label class="kutucuk"><input name="yayinda" type="checkbox" checked /> Hemen yayınla</label>
+        </div>
+        <button type="submit">Problemi kaydet</button>
+        <p class="durum" aria-live="polite"></p>
+      </form>
+
+      <h2>Problemler</h2>
+      <p class="bos" hidden>Henüz problem yok.</p>
+      <div class="liste"></div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import * as api from "../../scripts/api";
+
+  const kok = document.querySelector<HTMLElement>(".askida-yonetim")!;
+  const $ = <T extends HTMLElement = HTMLElement>(s: string, el: ParentNode = kok) => el.querySelector<T>(s)!;
+  const tarih = (iso: string) => new Intl.DateTimeFormat("tr-TR", { dateStyle: "medium" }).format(new Date(iso.length === 10 ? `${iso}T00:00:00` : iso));
+  const boyut = (n: number) => (n > 1024 * 1024 ? `${(n / 1024 / 1024).toFixed(1)} MB` : `${Math.ceil(n / 1024)} KB`);
+
+  // Küçük DOM yardımcısı; özellikler doğrudan öğeye atanır (textContent değil, çocuklar append ile: XSS yok)
+  function el(etiket: string, ozellik: Record<string, unknown> = {}, ...cocuk: (Node | string)[]): HTMLElement {
+    const e = Object.assign(document.createElement(etiket), ozellik);
+    e.append(...cocuk);
+    return e;
+  }
+
+  async function yukle() {
+    const { problemler } = await api.askidaYonetim();
+    const liste = $(".liste");
+    liste.replaceChildren();
+    $(".bos").hidden = problemler.length > 0;
+    for (const p of problemler) liste.append(problemKarti(p));
+  }
+
+  function problemKarti(p: api.AskidaYonetimProblemi): HTMLElement {
+    const durum = p.acik ? "Yayında" : p.yayinda ? "Süresi doldu" : "Taslak / kapalı";
+    const kart = el("article", { className: `problem ${p.acik ? "acik" : ""}` });
+    const yeni = p.cozumler.filter((c) => !c.incelendi).length;
+    kart.append(
+      el("div", { className: "baslik" },
+        el("h3", {}, p.baslik),
+        el("span", { className: `rozet ${p.acik ? "yesil" : ""}` }, durum),
+        el("span", { className: "rozet" }, `${p.cozumler.length} çözüm${yeni ? ` · ${yeni} yeni` : ""}`),
+      ),
+      el("p", { className: "meta" }, `${p.olusturan || "—"} · ${tarih(p.olusturuldu)}${p.son_tarih ? ` · son tarih ${tarih(p.son_tarih)}` : ""}`),
+      el("p", { className: "metin" }, p.aciklama),
+    );
+
+    const islemler = el("div", { className: "islemler" });
+    const yayinDugmesi = el("button", { type: "button" }, p.yayinda ? "Yayından kaldır" : "Yayınla");
+    yayinDugmesi.addEventListener("click", async () => {
+      await api.problemGuncelle(p.id, { yayinda: !p.yayinda });
+      await yukle();
+    });
+    const duzenle = el("button", { type: "button" }, "Düzenle");
+    duzenle.addEventListener("click", () => kart.replaceWith(duzenlemeFormu(p)));
+    const sil = el("button", { type: "button", className: "tehlike" }, "Sil");
+    sil.addEventListener("click", async () => {
+      if (!confirm(`"${p.baslik}" ve ${p.cozumler.length} çözümü silinsin mi? Geri alınamaz.`)) return;
+      await api.problemSil(p.id);
+      await yukle();
+    });
+    islemler.append(yayinDugmesi, duzenle, sil);
+    kart.append(islemler);
+
+    if (p.cozumler.length) {
+      const tablo = el("ul", { className: "cozumler" });
+      for (const c of p.cozumler) {
+        const incele = el("input", { type: "checkbox", checked: c.incelendi, title: "İncelendi" }) as HTMLInputElement;
+        incele.addEventListener("change", () => api.cozumIncelendi(c.id, incele.checked).then(yukle));
+        tablo.append(
+          el("li", { className: c.incelendi ? "incelendi" : "" },
+            el("label", { className: "incele" }, incele, "İncelendi"),
+            el("div", {},
+              el("b", {}, c.ad),
+              ` · `,
+              el("a", { href: `mailto:${c.eposta}` }, c.eposta),
+              c.kurum ? ` · ${c.kurum}` : "",
+              el("div", { className: "meta" }, tarih(c.gonderildi)),
+              c.aciklama ? el("p", { className: "metin" }, c.aciklama) : "",
+            ),
+            el("a", { className: "indir", href: api.cozumDosyaAdresi(c.id) }, `⬇ ${c.dosya_adi} (${boyut(c.boyut)})`),
+          ),
+        );
+      }
+      kart.append(tablo);
+    }
+    return kart;
+  }
+
+  function duzenlemeFormu(p: api.AskidaYonetimProblemi): HTMLElement {
+    const form = el("form", { className: "yeni duzen" }) as HTMLFormElement;
+    form.innerHTML = `
+      <label>Başlık<input name="baslik" required maxlength="200" /></label>
+      <label>Açıklama<textarea name="aciklama" required rows="6"></textarea></label>
+      <label>Son gönderim tarihi<input name="son_tarih" type="date" /></label>
+      <div class="islemler"><button type="submit">Kaydet</button><button type="button" class="vazgec">Vazgeç</button></div>
+      <p class="durum" aria-live="polite"></p>`;
+    $<HTMLInputElement>('[name="baslik"]', form).value = p.baslik;
+    $<HTMLTextAreaElement>('[name="aciklama"]', form).value = p.aciklama;
+    $<HTMLInputElement>('[name="son_tarih"]', form).value = p.son_tarih ?? "";
+    $(".vazgec", form).addEventListener("click", () => yukle());
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const v = new FormData(form);
+      try {
+        await api.problemGuncelle(p.id, {
+          baslik: String(v.get("baslik")),
+          aciklama: String(v.get("aciklama")),
+          son_tarih: String(v.get("son_tarih")) || null,
+        });
+        await yukle();
+      } catch (hata) {
+        $(".durum", form).textContent = hata instanceof Error ? hata.message : String(hata);
+      }
+    });
+    return form;
+  }
+
+  $<HTMLFormElement>("form.yeni").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const form = e.currentTarget as HTMLFormElement;
+    const v = new FormData(form);
+    const durum = $(".durum", form);
+    try {
+      await api.problemOlustur({
+        baslik: String(v.get("baslik")),
+        aciklama: String(v.get("aciklama")),
+        son_tarih: String(v.get("son_tarih")) || null,
+        yayinda: v.get("yayinda") === "on",
+      });
+      form.reset();
+      durum.textContent = "Kaydedildi.";
+      await yukle();
+    } catch (hata) {
+      durum.textContent = hata instanceof Error ? hata.message : String(hata);
+    }
+  });
+
+  api
+    .ben()
+    .then(async (ben) => {
+      if (!ben?.ekipte) {
+        $(".giris-gerek").hidden = false;
+        return;
+      }
+      $(".icerik").hidden = false;
+      await yukle();
+    })
+    .catch(() => ($(".giris-gerek").hidden = false));
+</script>
+
+<style is:global>
+  .askida-yonetim { max-width: 900px; }
+  .askida-yonetim .ust { display: flex; justify-content: space-between; align-items: end; gap: 12px; margin-bottom: 14px; }
+  .askida-yonetim .ust-etiket { margin: 0; font: 500 12px var(--f-mono); letter-spacing: .08em; color: var(--muted); }
+  .askida-yonetim h1 { margin: 0; }
+  .askida-yonetim h2 { font: 700 18px var(--f-body); margin: 22px 0 10px; }
+  .askida-yonetim .bilgi { color: var(--muted); font-size: 14px; }
+  .askida-yonetim .yeni { display: grid; gap: 10px; padding: 16px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+  .askida-yonetim .yeni h2 { margin: 0; }
+  .askida-yonetim label { display: grid; gap: 4px; font-size: 13px; color: var(--muted); }
+  .askida-yonetim input:not([type="checkbox"]), .askida-yonetim textarea { font: 14px var(--f-body); padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--bg); color: var(--ink); }
+  .askida-yonetim .satir { display: flex; flex-wrap: wrap; gap: 14px; align-items: end; }
+  .askida-yonetim .kutucuk { display: flex; align-items: center; gap: 6px; }
+  .askida-yonetim button { justify-self: start; padding: 8px 14px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); color: var(--ink); font: 600 13px var(--f-body); cursor: pointer; }
+  .askida-yonetim .yeni > button[type="submit"], .askida-yonetim .duzen button[type="submit"] { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .askida-yonetim .tehlike { color: #b91c1c; }
+  .askida-yonetim .durum { margin: 0; font-size: 13px; }
+  .askida-yonetim .problem { padding: 14px 16px; margin-bottom: 12px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+  .askida-yonetim .problem.acik { border-left: 4px solid var(--accent); }
+  .askida-yonetim .problem .baslik { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .askida-yonetim .problem h3 { margin: 0; font: 600 16px var(--f-body); }
+  .askida-yonetim .rozet { font: 500 11.5px var(--f-mono); padding: 2px 8px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); }
+  .askida-yonetim .rozet.yesil { color: var(--accent); border-color: var(--accent); }
+  .askida-yonetim .meta { font: 500 12px var(--f-mono); color: var(--muted); margin: 4px 0; }
+  .askida-yonetim .metin { white-space: pre-line; font-size: 14px; margin: 6px 0; }
+  .askida-yonetim .islemler { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0; }
+  .askida-yonetim .cozumler { list-style: none; margin: 10px 0 0; padding: 0; border-top: 1px solid var(--line); }
+  .askida-yonetim .cozumler li { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: start; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+  .askida-yonetim .cozumler li.incelendi { opacity: .65; }
+  .askida-yonetim .incele { display: flex; align-items: center; gap: 4px; font-size: 12px; }
+  .askida-yonetim .indir { white-space: nowrap; font-size: 13px; }
+  @media (max-width: 640px) { .askida-yonetim .cozumler li { grid-template-columns: 1fr; } }
+</style>

@@ -114,3 +114,52 @@ class Gecmis(models.Model):
     class Meta:
         verbose_name_plural = "geçmiş"
         ordering = ["-zaman", "-id"]
+
+
+# --- Askıda problem: ekip bir problem yayınlar, herkes dosya olarak çözüm gönderir -------------------
+
+
+class AskidaProblem(models.Model):
+    """Haritadaki "Askıda problem" kutusunda yayınlanan, çözüm aranan problem."""
+
+    baslik = models.CharField(max_length=200)
+    aciklama = models.TextField()
+    # Bu tarihten sonra form kapanır (boşsa süresiz)
+    son_tarih = models.DateField(blank=True, null=True)
+    yayinda = models.BooleanField(default=False)
+    olusturan = models.EmailField(blank=True)
+    olusturuldu = models.DateTimeField(auto_now_add=True)
+    guncellendi = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["-olusturuldu"]
+        verbose_name = "askıda problem"
+        verbose_name_plural = "askıda problemler"
+
+    def __str__(self):
+        return self.baslik
+
+
+class Cozum(models.Model):
+    """Bir probleme gönderilen çözüm. Dosya veritabanında durur: gecelik yedeğe kendiliğinden girer."""
+
+    problem = models.ForeignKey(AskidaProblem, on_delete=models.CASCADE, related_name="cozumler")
+    ad = models.CharField(max_length=150)
+    eposta = models.EmailField()
+    kurum = models.CharField(max_length=200, blank=True)
+    aciklama = models.TextField(blank=True)
+    dosya_adi = models.CharField(max_length=255)
+    dosya_turu = models.CharField(max_length=100, blank=True)
+    boyut = models.PositiveIntegerField()
+    dosya = models.BinaryField()
+    ip = models.GenericIPAddressField(blank=True, null=True)
+    incelendi = models.BooleanField(default=False)
+    gonderildi = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-gonderildi"]
+        verbose_name = "çözüm"
+        verbose_name_plural = "çözümler"
+
+    def __str__(self):
+        return f"{self.ad} → {self.problem}"

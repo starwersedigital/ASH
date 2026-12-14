@@ -1,0 +1,13 @@
+"{{ problem }}" askıda problemine yeni bir çözüm geldi.
+
+Gönderen: {{ gonderen }} <{{ gonderen_eposta }}>
+{% if kurum %}Kurum: {{ kurum }}
+{% endif %}Dosya: {{ dosya_adi }}
+{% if aciklama %}
+Açıklama:
+{{ aciklama }}
+{% endif %}
+Görüntüle ve indir (ekip girişi): {{ site_url }}/takip/askida/
+
+--
+NetZero TEKMER · Sürdürülebilirlik Ekosistemi Haritası

@@ -133,6 +133,33 @@ export interface IklimDurumu {
   } | null;
 }
 
+// --- Askıda problem (api/takip/askida.py) ---
+export interface AskidaProblem {
+  id: number;
+  baslik: string;
+  aciklama: string;
+  son_tarih: string | null;
+}
+export interface AskidaCozum {
+  id: number;
+  ad: string;
+  eposta: string;
+  kurum: string;
+  aciklama: string;
+  dosya_adi: string;
+  boyut: number;
+  incelendi: boolean;
+  gonderildi: string;
+}
+export interface AskidaYonetimProblemi extends AskidaProblem {
+  yayinda: boolean;
+  acik: boolean;
+  olusturan: string;
+  olusturuldu: string;
+  cozumler: AskidaCozum[];
+}
+export type ProblemBilgisi = Partial<Pick<AskidaYonetimProblemi, "baslik" | "aciklama" | "son_tarih" | "yayinda">>;
+
 export class ApiHatasi extends Error {
   constructor(
     message: string,
@@ -197,6 +224,16 @@ export const ekipOturumuOlabilir = () => cerez(IPUCU_CEREZI) === "1";
 
 export const ben = () => istek<Ben>("GET", "/ben/");
 export const iklimDurumu = () => istek<IklimDurumu>("GET", "/iklim/");
+
+export const askidaProblemler = () => istek<{ problemler: AskidaProblem[] }>("GET", "/askida/");
+/** FormData: ad, eposta, kurum, aciklama, dosya, onay ("1"), web (bot tuzağı, boş) */
+export const cozumGonder = (problemId: number, form: FormData) => istek<{ alindi: boolean }>("POST", `/askida/${problemId}/cozum/`, form);
+export const askidaYonetim = () => istek<{ problemler: AskidaYonetimProblemi[] }>("GET", "/askida/yonetim/");
+export const problemOlustur = (bilgi: ProblemBilgisi) => istek<AskidaYonetimProblemi>("POST", "/askida/yonetim/", bilgi);
+export const problemGuncelle = (id: number, bilgi: ProblemBilgisi) => istek<AskidaYonetimProblemi>("PATCH", `/askida/yonetim/${id}/`, bilgi);
+export const problemSil = (id: number) => istek<void>("DELETE", `/askida/yonetim/${id}/`);
+export const cozumIncelendi = (id: number, incelendi: boolean) => istek<AskidaCozum>("PATCH", `/askida/cozum/${id}/`, { incelendi });
+export const cozumDosyaAdresi = (id: number) => `${API}/askida/cozum/${id}/dosya/`;
 /** Ekipteyse e-postaya giriş bağlantısı gider; ekipte olmayana da aynı yanıt döner. */
 export const girisBaglantisiIste = (eposta: string) => istek<{ gonderildi: boolean }>("POST", "/giris/", { eposta });
 export const girisiDogrula = (anahtar: string) => istek<Ben>("POST", "/giris/dogrula/", { anahtar });

@@ -1,0 +1,16 @@
+{% extends "eposta/_taban.html" %}
+{% block icerik %}
+<p style="margin:0 0 14px;"><b>"{{ problem }}"</b> askıda problemine yeni bir çözüm geldi.</p>
+<table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 18px;font-size:14px;">
+  <tr><td style="padding:3px 14px 3px 0;color:#4b5a55;">Gönderen</td><td style="padding:3px 0;"><b>{{ gonderen }}</b> · <a href="mailto:{{ gonderen_eposta }}" style="color:#17805d;">{{ gonderen_eposta }}</a></td></tr>
+  {% if kurum %}<tr><td style="padding:3px 14px 3px 0;color:#4b5a55;">Kurum</td><td style="padding:3px 0;">{{ kurum }}</td></tr>{% endif %}
+  <tr><td style="padding:3px 14px 3px 0;color:#4b5a55;">Dosya</td><td style="padding:3px 0;">{{ dosya_adi }}</td></tr>
+</table>
+{% if aciklama %}<p style="margin:0 0 18px;padding:10px 14px;background:#f7faf8;border-left:3px solid #17805d;white-space:pre-line;">{{ aciklama }}</p>{% endif %}
+<table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 8px;"><tr>
+  <td style="background:#17805d;border-radius:6px;">
+    <a href="{{ site_url }}/takip/askida/" style="display:inline-block;padding:12px 22px;color:#ffffff;font-weight:600;text-decoration:none;">Çözümü görüntüle ve indir</a>
+  </td>
+</tr></table>
+<p style="margin:0;font-size:12px;color:#6b7a75;">Dosya güvenlik için e-postaya eklenmez; ekip girişiyle indirilir.</p>
+{% endblock %}
