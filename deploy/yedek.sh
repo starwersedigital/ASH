@@ -6,6 +6,6 @@ set -eu
 cd "$(dirname "$0")"
 KLASOR=/opt/harita/yedekler
 mkdir -p "$KLASOR"
-. ./.env
-docker compose exec -T db pg_dump -U "$POSTGRES_USER" "$POSTGRES_DB" | gzip > "$KLASOR/harita-$(date +%Y-%m-%d).sql.gz"
+# Kullanıcı/veritabanı adı konteynerin kendi ortamından okunur (.env kabukla okunamaz: "Ad <e-posta>" satırı)
+docker compose exec -T db sh -c 'pg_dump -U "$POSTGRES_USER" "$POSTGRES_DB"' | gzip > "$KLASOR/harita-$(date +%Y-%m-%d).sql.gz"
 find "$KLASOR" -name 'harita-*.sql.gz' -mtime +30 -delete

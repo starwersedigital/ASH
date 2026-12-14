@@ -201,25 +201,29 @@ alan adında: nginx sayfaları klasörden sunar, `/api/` isteklerini Django kont
   Aynı addaki TXT kaydı Google Workspace doğrulamasıdır, silinmez.
 - **Klasörler (sunucu):** site `/var/www/harita/`, API `/opt/harita/api/`, Docker ayarları `/opt/harita/deploy/`
   (gizli değerler `deploy/.env`'de, yalnızca sunucuda), yedekler `/opt/harita/yedekler/`.
-- **nginx:** `deploy/nginx/harita.netzerotekmer.com.tr.conf` (kurulum komutları dosyanın başında). SSL: `certbot --nginx`.
+- **nginx:** `deploy/nginx/harita.netzerotekmer.com.tr.conf` → sunucuda `/etc/nginx/sites-available/harita`;
+  `yayinla` her seferinde kopyalar, `nginx -t` geçmezse eskisini geri koyar. SSL: diğer sitelerle aynı yöntem,
+  `certbot certonly --webroot` (nginx ayarına dokunmaz; yenilemede nginx kendiliğinden yeniden yüklenir).
+- **SSH:** Mac'te `~/.ssh/harita_altun` anahtarı, `~/.ssh/config`'te `harita-sunucu` kısa adı (`root` ile girilir).
 - **Docker:** `deploy/docker-compose.yml`: `db` (PostgreSQL 17) ve `api` (gunicorn). Hiçbir port dışarı açık
   değil; API yalnızca `127.0.0.1:8010`'da. Açılışta bekleyen migration'lar kendiliğinden uygulanır.
 - **Yedek:** `deploy/yedek.sh` her gece (cron) veritabanını `/opt/harita/yedekler/`'e yazar, 30 gün tutar.
 
-### İlk kurulum (sunucuda, bir kez)
+### İlk kurulum (2026-12-14'te yapıldı)
 
-1. `sudo mkdir -p /var/www/harita /opt/harita && sudo chown $USER /var/www/harita /opt/harita`
-2. Yerelden `npm run yayinla` (aşağıda) dosyaları gönderir; ilk seferde `docker compose` `.env` olmadığı için durur.
-3. `cp /opt/harita/deploy/.env.example /opt/harita/deploy/.env` ve değerleri doldurun (gizli anahtar, veritabanı
-   parolası, Google Workspace uygulama şifresi). Sonra `cd /opt/harita/deploy && docker compose up -d --build`.
-4. nginx dosyasını ekleyin, `nginx -t`, `reload`, `certbot --nginx -d harita.netzerotekmer.com.tr`.
-5. Ekip: `docker compose exec api python manage.py ekip_ekle ad@ornek.com --ad "Ad Soyad"` (yönetici için `--yonetici`,
-   panel parolası için `changepassword`).
-6. Yedek: `crontab -e` → `30 3 * * * /opt/harita/deploy/yedek.sh`
+1. Docker: `apt install docker.io docker-compose-v2`.
+2. `/var/www/harita` ve geçici bir HTTP nginx dosyası, ardından
+   `certbot certonly --webroot -w /var/www/harita -d harita.netzerotekmer.com.tr --deploy-hook "systemctl reload nginx"`.
+3. `/opt/harita/deploy/.env` (`.env.example`'a göre; gizli anahtar ve veritabanı parolası rastgele üretildi).
+   E-posta ayarı boşsa giriş bağlantıları gönderilmez, `docker compose logs api`'ye yazılır.
+4. Yerelden `npm run yayinla` (aşağıda).
+5. Ekip: `cd /opt/harita/deploy && docker compose exec api python manage.py ekip_ekle ad@ornek.com --ad "Ad Soyad"`
+   (yönetici için `--yonetici`, panel parolası için `changepassword`).
+6. Yedek: root crontab'ında `30 3 * * * /opt/harita/deploy/yedek.sh`.
 
 ### Güncelleme
 
-`.env`'de (proje kökü, git'e girmez) `HARITA_SUNUCU=kullanici@89.144.20.77` olsun, sonra:
+`.env`'de (proje kökü, git'e girmez) `HARITA_SUNUCU=root@harita-sunucu` olsun, sonra:
 
 ```sh
 npm run yayinla                  # site + API (API konteyneri yeniden derlenir)

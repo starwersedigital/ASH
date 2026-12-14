@@ -29,6 +29,11 @@ if [ "${1:-}" != "--sadece-site" ]; then
     api/ "$HARITA_SUNUCU:$API/api/"
   # deploy/.env sunucuda kalır (gizli değerler), buradan gönderilmez ve silinmez
   rsync -az -e "$SSH" --exclude '.env' deploy/ "$HARITA_SUNUCU:$API/deploy/"
+  # nginx ayarı: yalnızca bu sitenin dosyası; `nginx -t` geçmezse eski hâli geri konur, diğer siteler etkilenmez
+  $SSH "$HARITA_SUNUCU" "cp /etc/nginx/sites-available/harita /tmp/harita.nginx.eski \
+    && cp $API/deploy/nginx/harita.netzerotekmer.com.tr.conf /etc/nginx/sites-available/harita \
+    && if nginx -t 2>/dev/null; then systemctl reload nginx; \
+       else cp /tmp/harita.nginx.eski /etc/nginx/sites-available/harita; echo 'nginx ayarı hatalı, eskisi korundu' >&2; exit 1; fi"
   $SSH "$HARITA_SUNUCU" "cd $API/deploy && docker compose up -d --build && docker compose ps"
 fi
 echo "Gönderildi: https://harita.netzerotekmer.com.tr/"
