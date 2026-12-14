@@ -1,4 +1,5 @@
 ---
+// Bütün şehirlerin kayıtları birlikte (Türkiye haritası). Diğer iller tek başına: diger-sehirler.astro.
 import Harita from "../../components/harita/Harita.astro";
 import PageHeader from "../../components/PageHeader.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
@@ -11,7 +12,7 @@ const dil = sayfaDili(Astro.url);
 const t = metinler(dil);
 ---
 
-<BaseLayout title={t.harita.turkiyeBaslik} description={t.harita.turkiyeAciklama}>
-  <PageHeader baslik={t.harita.turkiyeBaslik} ust={t.harita.turkiye} lede={t.harita.turkiyeAciklama} />
-  <Harita bolge="turkiye" />
+<BaseLayout title={t.harita.tumuBaslik} description={t.harita.tumuAciklama}>
+  <PageHeader baslik={t.harita.tumuBaslik} ust={t.harita.tumu} lede={t.harita.tumuAciklama} />
+  <Harita bolge="tumu" />
 </BaseLayout>

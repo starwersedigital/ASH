@@ -27,7 +27,7 @@ import {
   yatirimAramaMetni,
   type Kategori,
 } from "../../lib/content";
-import type { Bolge } from "../../lib/bolgeler";
+import type { Bolge, HaritaGorunumu } from "../../lib/bolgeler";
 import type { Dil } from "../../lib/dil";
 import { yol } from "../../lib/yol";
 import AkademisyenDetay from "../detay/AkademisyenDetay.astro";
@@ -152,8 +152,9 @@ const yatirimlar: HaritaKaynagi = async (dil) => {
 
 const HARITA_KAYNAKLARI: HaritaKaynagi[] = [aktorler, akademisyenler, takvim, yatirimlar];
 
-export async function haritaDugumleri(dil: Dil, bolge: HaritaBolgesi): Promise<HaritaDugumu[]> {
+/** "tumu": bütün şehirlerin kayıtları birlikte (Türkiye haritası). */
+export async function haritaDugumleri(dil: Dil, bolge: HaritaGorunumu): Promise<HaritaDugumu[]> {
   return (await Promise.all(HARITA_KAYNAKLARI.map((kaynak) => kaynak(dil))))
     .flat()
-    .filter((dugum) => dugum.bolgeler.includes(bolge));
+    .filter((dugum) => bolge === "tumu" || dugum.bolgeler.includes(bolge));
 }

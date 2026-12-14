@@ -12,3 +12,14 @@
 
 export const BOLGELER = ["ankara", "istanbul", "izmir", "turkiye"] as const;
 export type Bolge = (typeof BOLGELER)[number];
+
+/**
+ * Harita görünümleri: "tumu" bütün kayıtları birlikte gösteren Türkiye haritasıdır (/turkiye/);
+ * "turkiye" kapsamı ise listedeki şehirler dışındaki iller, arayüzde "Diğer şehirler" (/diger-sehirler/).
+ */
+export const HARITA_GORUNUMLERI = ["tumu", ...BOLGELER] as const;
+export type HaritaGorunumu = (typeof HARITA_GORUNUMLERI)[number];
+
+/** Yurt dışı bölümünün kıtaları (src/content/yurtdisi). Ülke kayıtların kendisinde yazar. */
+export const KITALAR = ["avrupa", "asya", "kuzey-amerika", "guney-amerika", "afrika", "avustralya"] as const;
+export type Kita = (typeof KITALAR)[number];

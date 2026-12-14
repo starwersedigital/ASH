@@ -1,0 +1,56 @@
+---
+// Yurt dışı listesinin satırı: ad · tür · ülke (Türkiye kayıtlarındaki il yerine).
+import { yurtDisiAramaMetni, type YurtDisiKaydi } from "../../lib/content";
+import { metinler } from "../../i18n";
+import { sayfaDili } from "../../lib/yol";
+import ExternalLink from "../ExternalLink.astro";
+
+interface Props {
+  kayit: YurtDisiKaydi;
+}
+const { kayit } = Astro.props;
+const d = kayit.data;
+const t = metinler(sayfaDili(Astro.url)).yurtDisi;
+---
+
+<li
+  id={kayit.id}
+  class="satir kayit-hedefi"
+  data-filter-item
+  data-facet-kita={d.kita}
+  data-facet-tur={d.tur}
+  data-search={yurtDisiAramaMetni(kayit)}
+>
+  <span class="ulke">{d.ulke}{d.sehir && <small>{d.sehir}</small>}</span>
+  <span class:list={["tur", d.tur]}>{t.turler[d.tur]}</span>
+  <div>
+    <b>{d.ad}</b>{d.rol && <span class="sub"> · {d.rol}</span>}
+    <div class="sub">
+      {kayit.body}
+      {d.web && <a href={d.web} target="_blank" rel="noopener">{t.web} ↗</a>}
+      {d.kaynak && <ExternalLink href={d.kaynak} />}
+    </div>
+    {d.etiketler.length > 0 && <div class="etiketler">{d.etiketler.map((e) => <span>{e}</span>)}</div>}
+  </div>
+</li>
+
+<style>
+  .satir {
+    display: grid;
+    grid-template-columns: 150px 96px minmax(0, 1fr);
+    gap: 14px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+    align-items: baseline;
+  }
+  @media (max-width: 680px) { .satir { grid-template-columns: 1fr; gap: 3px; } }
+  .ulke { font-weight: 600; font-size: 14px; }
+  .ulke small { display: block; font: 500 12px var(--f-mono); color: var(--muted); }
+  .tur { font: 600 11px var(--f-mono); letter-spacing: .05em; text-transform: uppercase; color: var(--accent); }
+  .tur.kisi { color: var(--c-akademisyen, var(--accent)); }
+  .tur.girisim { color: var(--c-girisim, var(--accent)); }
+  b { font-weight: 600; }
+  .sub a { margin-left: 6px; }
+  .etiketler { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+  .etiketler span { font: 500 11px var(--f-mono); padding: 1px 7px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); }
+</style>

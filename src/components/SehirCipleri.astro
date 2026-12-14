@@ -1,5 +1,5 @@
 ---
-// Liste sayfalarında şehir (Ankara / İstanbul / İzmir / Türkiye; lib/bolgeler.ts) çipleri. Öğeler data-facet-sehir taşır;
+// Liste sayfalarında şehir çipleri: Türkiye (hepsi) / Ankara / İstanbul / İzmir / Diğer şehirler (lib/bolgeler.ts). Öğeler data-facet-sehir taşır;
 // seçim hatırlanır, haritada seçilen şehir de listelerde aynı şehirle açılır (scripts/list-filter.ts).
 import FiltreCipleri from "./FiltreCipleri.astro";
 import type { HaritaBolgesi } from "./harita/kaynaklar";
@@ -20,6 +20,6 @@ const secenekler = BOLGELER.map((b) => ({ deger: b, ad: t.harita[b], sayi: kapsa
 
 {
   secenekler.length > 1 && (
-    <FiltreCipleri etiket={t.filtre.sehirFiltresi} baslik={t.filtre.sehir} parametre="sehir" hatirla tumuSayi={kapsamlar.length} secenekler={secenekler} />
+    <FiltreCipleri etiket={t.filtre.sehirFiltresi} baslik={t.filtre.sehir} parametre="sehir" hatirla tumuAd={t.harita.tumu} tumuSayi={kapsamlar.length} secenekler={secenekler} />
   )
 }

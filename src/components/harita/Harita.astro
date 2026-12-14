@@ -19,14 +19,14 @@
 import { getKategoriler } from "../../lib/content";
 import FiltreCipleri from "../FiltreCipleri.astro";
 import { DURUMLAR, type Durum } from "../../scripts/ekip";
-import { haritaYerlesimi, HARITA_VIEWBOX, type DilimGirdisi, type HalkaAyari, type Yerlesim } from "../../lib/harita-yerlesim";
+import { haritaYerlesimi, HARITA_VIEWBOX, YOGUN_HALKA, type DilimGirdisi, type HalkaAyari, type Yerlesim } from "../../lib/harita-yerlesim";
 import { haritaDugumleri, type HaritaBolgesi, type HaritaDugumu } from "./kaynaklar";
 import { metinler } from "../../i18n";
-import { BOLGELER } from "../../lib/bolgeler";
+import { HARITA_GORUNUMLERI, type HaritaGorunumu } from "../../lib/bolgeler";
 import { bolgeYolu, sayfaDili } from "../../lib/yol";
 
 interface Props {
-  bolge?: HaritaBolgesi;
+  bolge?: HaritaGorunumu;
 }
 
 const { bolge = "ankara" } = Astro.props;
@@ -34,13 +34,16 @@ const dil = sayfaDili(Astro.url);
 const t = metinler(dil);
 const [kategoriler, dugumler] = await Promise.all([getKategoriler(dil), haritaDugumleri(dil, bolge)]);
 const bolgeAdi = t.harita[bolge];
-const MERKEZ_YAZILARI: Record<HaritaBolgesi, string> = {
+const MERKEZ_YAZILARI: Record<HaritaGorunumu, string> = {
+  tumu: t.harita.merkezTumu,
   ankara: t.harita.merkezAnkara,
   istanbul: t.harita.merkezIstanbul,
   izmir: t.harita.merkezIzmir,
   turkiye: t.harita.merkezTurkiye,
 };
 const merkezYazi = MERKEZ_YAZILARI[bolge];
+// Türkiye görünümünde bütün kayıtlar birlikte: genel görünüm sık halkalı ve küçük noktalı çizilir
+const yogun = bolge === "tumu";
 const aktifKategoriler = kategoriler.filter((k) => dugumler.some((n) => n.kategori === k.id));
 
 const yerlesim = haritaYerlesimi(
@@ -49,6 +52,7 @@ const yerlesim = haritaYerlesimi(
     etiket: k.data.kisaAd,
     dugumIdleri: dugumler.filter((n) => n.kategori === k.id).map((n) => n.id),
   })),
+  yogun ? YOGUN_HALKA : undefined,
 );
 const dugumById = new Map(dugumler.map((n) => [n.id, n]));
 
@@ -65,11 +69,12 @@ function altGrupDilimleri(kategoriId: string, varsayilanEtiket: string): DilimGi
 
 // Kategori görünümünde düğüm az; halkalar dıştan başlar ki düğümler merkeze yığılmasın
 const KATEGORI_HALKASI: HalkaAyari = { ilk: 140, son: 318, adim: 30 };
+const YOGUN_KATEGORI_HALKASI: HalkaAyari = { ilk: 96, son: 324, adim: 14, aralik: 12 };
 
 const kategoriGorunumleri: { kategori: (typeof kategoriler)[number]; girdiler: DilimGirdisi[]; yerlesim: Yerlesim }[] =
   aktifKategoriler.map((kategori) => {
     const girdiler = altGrupDilimleri(kategori.id, kategori.data.ad);
-    return { kategori, girdiler, yerlesim: haritaYerlesimi(girdiler, KATEGORI_HALKASI) };
+    return { kategori, girdiler, yerlesim: haritaYerlesimi(girdiler, yogun ? YOGUN_KATEGORI_HALKASI : KATEGORI_HALKASI) };
   });
 
 /** Düğümün kategori görünümündeki konumunun genel konumdan farkı ve o görünümde girdiği dilim. */
@@ -135,11 +140,11 @@ const gorunumler: GorunumCizimi[] = [
 const SATIR_ARALIGI = 16;
 ---
 
-<div class="harita" data-harita data-gorunum="genel" data-varsayilan={varsayilan} data-merkez-x={merkez.x}>
+<div class="harita" data-yogun={yogun ? "" : undefined} data-harita data-gorunum="genel" data-varsayilan={varsayilan} data-merkez-x={merkez.x}>
   <div class="araclar">
     <nav class="bolge-secici" aria-label={t.harita.bolgeSecici}>
-      {BOLGELER.map((b) => (
-        <a href={bolgeYolu(b, dil)} data-sehir-sec={b} aria-current={bolge === b ? "page" : undefined}>{t.harita[b]}</a>
+      {HARITA_GORUNUMLERI.map((b) => (
+        <a href={bolgeYolu(b, dil)} data-sehir-sec={b === "tumu" ? "" : b} aria-current={bolge === b ? "page" : undefined}>{t.harita[b]}</a>
       ))}
     </nav>
     <FiltreCipleri
@@ -223,8 +228,8 @@ const SATIR_ARALIGI = 16;
               data-dilim-kategori={dilim}
               style={`--c:var(--c-${n.kategori}); --dx:${dx}; --dy:${dy}`}
             >
-              <circle class="vurus" cx={p.x} cy={p.y} r="11" />
-              <circle class="nokta" cx={p.x} cy={p.y} r="7" />
+              <circle class="vurus" cx={p.x} cy={p.y} r={yogun ? 6 : 11} />
+              <circle class="nokta" cx={p.x} cy={p.y} r={yogun ? 4 : 7} />
               <title>{n.ad}</title>
             </g>
           );
@@ -347,6 +352,7 @@ const SATIR_ARALIGI = 16;
   .kategoride .dilim.vurgulu .dilim-etiket { font-size: 15.5px; }
   .nokta { transition: r .2s ease; }
   .node.vurgulu .nokta { r: 9; }
+  .harita[data-yogun] .node.vurgulu .nokta { r: 6; }
   .node.soluk:not(.gizli):not(.sel):not(.dim) { opacity: .4; }
   @media (prefers-reduced-motion: reduce) {
     .dilim-alan, .dilim-etiket, .nokta { transition: none; }

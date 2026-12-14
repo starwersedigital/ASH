@@ -27,15 +27,17 @@ interface Props {
   bagli?: string;
   /** Seçim tarayıcıda hatırlansın ve adreste parametre yoksa sayfa bu seçimle açılsın */
   hatirla?: boolean;
+  /** "Tümü" çipinin adı (ör. şehirde "Türkiye") */
+  tumuAd?: string;
 }
-const { etiket, secenekler, tumuSayi, parametre, baslik, bagli, hatirla = false } = Astro.props;
+const { etiket, secenekler, tumuSayi, parametre, baslik, bagli, hatirla = false, tumuAd } = Astro.props;
 const dil = sayfaDili(Astro.url);
 const t = metinler(dil);
 ---
 
 <div class="chips" role="group" aria-label={etiket} data-filter-facet={parametre} data-filter-bagli={bagli} data-filter-hatirla={hatirla ? "" : undefined}>
   {baslik && <span class="baslik" aria-hidden="true">{baslik}</span>}
-  <Cip basili={true} sayi={tumuSayi} data-filter-chip data-deger="">{t.ortak.tumu}</Cip>
+  <Cip basili={true} sayi={tumuSayi} data-filter-chip data-deger="">{tumuAd ?? t.ortak.tumu}</Cip>
   {secenekler.map((s) => (
     <Cip basili={false} renk={s.renk} sayi={s.sayi} data-filter-chip data-deger={s.deger}>{s.ad}</Cip>
   ))}

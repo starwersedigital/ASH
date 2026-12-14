@@ -70,3 +70,15 @@ iyte:
   ad: İzmir Yüksek Teknoloji Enstitüsü
   sira: 20
   kapsamlar: [izmir]
+deu:
+  ad: Dokuz Eylül Üniversitesi
+  sira: 21
+  kapsamlar: [izmir]
+ieu:
+  ad: İzmir Ekonomi Üniversitesi
+  sira: 22
+  kapsamlar: [izmir]
+yasar:
+  ad: Yaşar Üniversitesi
+  sira: 23
+  kapsamlar: [izmir]

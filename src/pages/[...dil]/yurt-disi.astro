@@ -1,0 +1,67 @@
+---
+/*
+  Yurt dışı: dünyadaki önemli kişiler, kuruluşlar ve girişimler (src/content/yurtdisi/<kıta>/).
+  Kıta ve tür çipleriyle süzülür; her satırda ülke yazar.
+*/
+import FiltreCipleri from "../../components/FiltreCipleri.astro";
+import PageHeader from "../../components/PageHeader.astro";
+import SearchBox from "../../components/SearchBox.astro";
+import YurtDisiSatiri from "../../components/satirlar/YurtDisiSatiri.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { KITALAR } from "../../lib/bolgeler";
+import { getYurtDisi } from "../../lib/content";
+import { dilYollari } from "../../lib/dil";
+import { sayfaDili } from "../../lib/yol";
+import { metinler } from "../../i18n";
+
+export const getStaticPaths = dilYollari;
+const dil = sayfaDili(Astro.url);
+const t = metinler(dil);
+const y = t.yurtDisi;
+
+const kayitlar = await getYurtDisi();
+const TURLER = ["kurulus", "girisim", "kisi"] as const;
+const ulkeSayisi = new Set(kayitlar.map((k) => k.data.ulke)).size;
+---
+
+<BaseLayout title={y.baslik} description={y.ozet}>
+  <div data-filter-root>
+    <PageHeader baslik={y.baslik} ust={`${kayitlar.length} ${t.birim.kayit(kayitlar.length)} · ${ulkeSayisi} ${y.ulke}`} lede={y.ozet}>
+      <SearchBox etiket={y.ara} placeholder={y.araOrnek} />
+    </PageHeader>
+
+    <FiltreCipleri
+      etiket={y.kitaFiltresi}
+      baslik={y.kitaFiltresi}
+      parametre="kita"
+      tumuSayi={kayitlar.length}
+      secenekler={KITALAR.map((k) => ({ deger: k, ad: y.kitalar[k], sayi: kayitlar.filter((x) => x.data.kita === k).length })).filter((s) => s.sayi > 0)}
+    />
+    <FiltreCipleri
+      etiket={y.turFiltresi}
+      baslik={y.turFiltresi}
+      parametre="tur"
+      bagli="kita"
+      tumuSayi={kayitlar.length}
+      secenekler={TURLER.map((k) => ({ deger: k, ad: y.turler[k], sayi: kayitlar.filter((x) => x.data.tur === k).length })).filter((s) => s.sayi > 0)}
+    />
+
+    {KITALAR.map((kita) => {
+      const grup = kayitlar.filter((k) => k.data.kita === kita);
+      return grup.length > 0 && (
+        <section class="kita" data-filter-group>
+          <h2>{y.kitalar[kita]} <small data-filter-grup-sayi>{grup.length}</small></h2>
+          <ul class="liste">{grup.map((k) => <YurtDisiSatiri kayit={k} />)}</ul>
+        </section>
+      );
+    })}
+    <p class="empty" data-filter-empty hidden>{y.bos}</p>
+  </div>
+</BaseLayout>
+
+<style>
+  .kita { margin-top: 26px; }
+  h2 { font: 700 20px var(--f-display); margin: 0 0 8px; }
+  h2 small { font: 500 12px var(--f-mono); color: var(--muted); margin-left: 6px; }
+  .liste { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+</style>

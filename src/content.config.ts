@@ -15,7 +15,7 @@ import { defineCollection } from "astro:content";
 import { file, glob, type Loader } from "astro/loaders";
 import { z } from "astro/zod";
 import YAML from "yaml";
-import { BOLGELER } from "./lib/bolgeler";
+import { BOLGELER, KITALAR } from "./lib/bolgeler";
 
 const SOZLUKLER = {
   kategoriler: "src/content/kategoriler.yaml",
@@ -434,6 +434,27 @@ const sayfalarEn = defineCollection({
   schema: sayfaSemasi,
 });
 
+/*
+  Yurt dışı: dünyadaki önemli kişiler, kuruluşlar ve girişimler. Kıtaya göre süzülür; Türkiye
+  kayıtlarındaki il yerine ülke yazılır. Gövde = kısa açıklama.
+*/
+const yurtdisi = defineCollection({
+  loader: recordsIn("yurtdisi", "**/*.md"),
+  schema: z.object({
+    ad: z.string(),
+    tur: z.enum(["kisi", "kurulus", "girisim"]),
+    kita: z.enum(KITALAR),
+    ulke: z.string(),
+    sehir: z.string().optional(),
+    /** Kişiler için görev/unvan (ör. "BM İklim Değişikliği Sekreteryası Başkanı") */
+    rol: z.string().optional(),
+    alanlar: z.array(idIn("alanlar")).max(3).default([]),
+    etiketler: z.array(z.string()).default([]),
+    web: z.url().optional(),
+    kaynak: z.url().optional(),
+  }),
+});
+
 export const collections = {
   kategoriler,
   universiteler,
@@ -448,6 +469,7 @@ export const collections = {
   takvim,
   yatirimlar,
   isbirlikleri,
+  yurtdisi,
   sozlukEn,
   aktorlerEn,
   akademisyenlerEn,

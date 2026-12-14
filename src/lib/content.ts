@@ -23,6 +23,7 @@ export type Isbirligi = CollectionEntry<"isbirlikleri">;
 export type IsbirligiTuru = CollectionEntry<"isbirligiTurleri">;
 export type Sayfa = CollectionEntry<"sayfalar">;
 export type Alan = CollectionEntry<"alanlar">;
+export type YurtDisiKaydi = CollectionEntry<"yurtdisi">;
 
 /** Kimliğe göre arama için. */
 export const idSozlugu = <T extends { id: string }>(liste: T[]) => new Map(liste.map((x) => [x.id, x]));
@@ -434,4 +435,16 @@ export async function getTakipKayitlari(dil: Dil): Promise<TakipKaydi[]> {
       yol: akademisyenKategorisi ? kayitYolu(akademisyenKategorisi, a.id, dil) : "",
     })),
   ];
+}
+
+/** Yurt dışı kayıtları: kıta, ülke, ad sırasıyla. */
+export async function getYurtDisi(): Promise<YurtDisiKaydi[]> {
+  return (await getCollection("yurtdisi")).sort(
+    (a, b) => a.data.ulke.localeCompare(b.data.ulke, "tr") || a.data.ad.localeCompare(b.data.ad, "tr"),
+  );
+}
+
+export function yurtDisiAramaMetni(x: YurtDisiKaydi): string {
+  const d = x.data;
+  return searchKey(d.ad, d.ulke, d.sehir, d.rol, x.body, ...d.etiketler);
 }

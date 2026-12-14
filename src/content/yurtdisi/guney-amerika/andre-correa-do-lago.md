@@ -1,0 +1,15 @@
+---
+ad: "André Corrêa do Lago"
+tur: kisi
+kita: guney-amerika
+ulke: "Brezilya"
+sehir: "Brasília"
+rol: "COP30 Başkanı (2025)"
+alanlar: [karbon-iklim]
+etiketler:
+  - "COP30"
+  - "diplomasi"
+kaynak: https://en.wikipedia.org/wiki/Andr%C3%A9_Corr%C3%AAa_do_Lago
+---
+
+Brezilyalı kariyer diplomat; Belém'de düzenlenen COP30 İklim Konferansı'na başkanlık etti.

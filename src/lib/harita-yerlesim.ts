@@ -46,8 +46,12 @@ export interface HalkaAyari {
   ilk: number;
   son: number;
   adim: number;
+  /** Halka üzerinde düğümler arası en az mesafe (varsayılan DUGUM_ARALIGI) */
+  aralik?: number;
 }
 const HALKA: HalkaAyari = { ilk: 78, son: 318, adim: 24 };
+/** Bütün şehirlerin birlikte gösterildiği yoğun harita (Türkiye): sık halkalar, küçük düğümler. */
+export const YOGUN_HALKA: HalkaAyari = { ilk: 66, son: 324, adim: 12, aralik: 15 };
 const DILIM_DOLULUK = 0.86; // dilimin kenarlarında boşluk kalsın
 
 const yuvarla = (n: number) => Math.round(n * 10) / 10;
@@ -104,7 +108,7 @@ export function haritaYerlesimi(girdiler: DilimGirdisi[], halka: HalkaAyari = HA
 
     let i = 0;
     for (let r = halka.ilk; i < g.dugumIdleri.length && r <= halka.son; r += halka.adim) {
-      const kapasite = Math.max(1, Math.floor((aralik * r * DILIM_DOLULUK) / DUGUM_ARALIGI));
+      const kapasite = Math.max(1, Math.floor((aralik * r * DILIM_DOLULUK) / (halka.aralik ?? DUGUM_ARALIGI)));
       const n = Math.min(kapasite, g.dugumIdleri.length - i);
       for (let j = 0; j < n; j++, i++) {
         const aci = a0 + aralik * ((1 - DILIM_DOLULUK) / 2) + aralik * DILIM_DOLULUK * ((j + 0.5) / n);

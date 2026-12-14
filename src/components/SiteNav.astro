@@ -7,7 +7,7 @@
 */
 import { metinler } from "../i18n";
 import { getMenuKategorileri, kategoriYolu } from "../lib/content";
-import { BOLGELER } from "../lib/bolgeler";
+import { HARITA_GORUNUMLERI } from "../lib/bolgeler";
 import { bolgeYolu, sayfaDili, yol } from "../lib/yol";
 
 interface Baglanti {
@@ -19,7 +19,7 @@ const dil = sayfaDili(Astro.url);
 const t = metinler(dil).menu;
 const ANA_YOL = yol("/", dil);
 /** Harita bölümü: bütün şehir haritaları (Ankara ana sayfa, diğerleri /istanbul/, /izmir/, /turkiye/) */
-const HARITA_YOLLARI = BOLGELER.map((b) => bolgeYolu(b, dil));
+const HARITA_YOLLARI = HARITA_GORUNUMLERI.map((b) => bolgeYolu(b, dil));
 const KURUMLAR_YOLU = yol("/kurumlar/", dil);
 
 const kurumKategorileri: Baglanti[] = (await getMenuKategorileri(dil)).map((k) => ({
@@ -34,6 +34,7 @@ const anaBaglantilar: Baglanti[] = [
   { ad: t.yatirimlar, yol: yol("/yatirimlar/", dil) },
   { ad: t.takvim, yol: yol("/takvim/", dil) },
   { ad: t.isbirlikleri, yol: yol("/isbirlikleri/", dil) },
+  { ad: t.yurtDisi, yol: yol("/yurt-disi/", dil) },
   { ad: t.netzero, yol: yol("/netzero/", dil) },
 ];
 
