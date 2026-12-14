@@ -33,6 +33,8 @@ ve yatırımları tek yerde gösteren harita ve rehber.
 | Takvim | `/takvim/` | Aylık takvim görünümü ve liste: etkinlikler ve destek çağrıları, durumu tarihten hesaplanır |
 | İş birlikleri | `/isbirlikleri/` | Kurumlar ve üniversiteler arası iş birlikleri |
 | Yurt dışı | `/yurt-disi/` | Kıtalara (Avrupa, Asya, Kuzey/Güney Amerika, Afrika, Avustralya) göre önemli kişiler, kuruluşlar ve girişimler; her kayıtta ülke |
+| Düzenlemeler | `/duzenlemeler/` | Türkiye mevzuatı (4691, 5746, İklim Kanunu, TR ETS…), AB düzenlemeleri (İklim Yasası, SKDM, CSRD…), uluslararası anlaşmalar, diğer ülkeler; hedefler ve durum |
+| İklim ve su kartı | ana sayfa | NASA GISTEMP, NOAA Mauna Loa ve Dünya Bankası verisi; `/api/iklim/` üzerinden 6 saatte bir güncellenir |
 | NetZero TEKMER | `/netzero/` | NetZero TEKMER tanıtımı |
 | Ekip girişi | `/takip/` | Yalnızca ekip: firma takibi, notlar, Excel yükleme (bkz. [Ekip takibi](#ekip-takibi)) |
 
@@ -93,6 +95,7 @@ Her kayıt ayrı bir dosyadır; yeni kayıt için kod değiştirmek gerekmez. Al
 | Teknopark, TEKMER, girişim, şirket, KOBİ, araştırma merkezi, kamu, platform, topluluk, uygulama | `src/content/aktorler/<kategori>/<ad>.md` | frontmatter + açıklama |
 | Akademisyen | `src/content/akademisyenler/<universite>/<ad-soyad>.md` | frontmatter + çalışma alanları |
 | Yurt dışı kişi / kuruluş / girişim | `src/content/yurtdisi/<kita>/<ad>.md` | frontmatter (`tur`, `kita`, `ulke`, `sehir`, `rol`) + açıklama |
+| Düzenleme / yasa | `src/content/duzenlemeler/<kapsam>/<ad>.md` | frontmatter (`kapsam`, `tur`, `yil`, `numara`, `durum`, `hedefler`, `kaynak`) + özet |
 | Etkinlik ya da destek çağrısı | `src/content/takvim/<ad>.yaml` | YAML |
 | Yatırım | `src/content/yatirimlar/<ad>.yaml` | YAML |
 | İş birliği | `src/content/isbirlikleri/<taraf-a>-<taraf-b>.yaml` | YAML |
@@ -202,7 +205,7 @@ Excel, Kurumlar sayfasındaki "Excel olarak indir" düğmesidir (`/indir/`).
 
 ```
 src/
-  content/            Bütün içerik (aktorler/, akademisyenler/, yurtdisi/, takvim/, yatirimlar/,
+  content/            Bütün içerik (aktorler/, akademisyenler/, yurtdisi/, duzenlemeler/, takvim/, yatirimlar/,
                       isbirlikleri/, sayfalar/, en/ çeviriler, *.yaml sözlükler)
   content.config.ts   İçerik şemaları
   pages/[...dil]/     Sayfalar (her biri Türkçe ve /en/ olarak üretilir); takip.astro ekip ekranı

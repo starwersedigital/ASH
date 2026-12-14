@@ -1,0 +1,60 @@
+---
+// Düzenlemeler listesinin satırı: yıl + numara · tür/durum · ad, özet, hedefler.
+import { duzenlemeAramaMetni, type DuzenlemeKaydi } from "../../lib/content";
+import { metinler } from "../../i18n";
+import { sayfaDili } from "../../lib/yol";
+
+interface Props {
+  kayit: DuzenlemeKaydi;
+}
+const { kayit } = Astro.props;
+const d = kayit.data;
+const t = metinler(sayfaDili(Astro.url)).duzenlemeler;
+---
+
+<li
+  id={kayit.id}
+  class="satir kayit-hedefi"
+  data-filter-item
+  data-facet-kapsam={d.kapsam}
+  data-facet-tur={d.tur}
+  data-search={duzenlemeAramaMetni(kayit)}
+>
+  <span class="yil">{d.yil}{d.numara && <small>{d.numara}</small>}{d.ulke && <small>{d.ulke}</small>}</span>
+  <span class="tur">
+    {t.turler[d.tur]}
+    <small class:list={["durum", d.durum]}>{t.durumlar[d.durum]}</small>
+  </span>
+  <div>
+    <b>{d.ad}</b>
+    <div class="sub">{kayit.body} <a href={d.kaynak} target="_blank" rel="noopener">{t.metin} ↗</a></div>
+    {d.hedefler.length > 0 && (
+      <ul class="hedefler" aria-label={t.hedefler}>{d.hedefler.map((h) => <li>{h}</li>)}</ul>
+    )}
+    {d.etiketler.length > 0 && <div class="etiketler">{d.etiketler.map((e) => <span>{e}</span>)}</div>}
+  </div>
+</li>
+
+<style>
+  .satir {
+    display: grid;
+    grid-template-columns: 120px 130px minmax(0, 1fr);
+    gap: 14px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+    align-items: baseline;
+  }
+  @media (max-width: 680px) { .satir { grid-template-columns: 1fr; gap: 3px; } }
+  .yil { font: 700 16px var(--f-mono); }
+  .yil small { display: block; font: 500 11.5px var(--f-mono); color: var(--muted); }
+  .tur { font: 600 11px var(--f-mono); letter-spacing: .05em; text-transform: uppercase; color: var(--accent); }
+  .durum { display: block; margin-top: 4px; font: 500 11px var(--f-body); letter-spacing: 0; text-transform: none; color: var(--muted); }
+  .durum.gecis { color: #b45309; }
+  .durum.muzakere { color: #b91c1c; }
+  b { font-weight: 600; }
+  .sub a { margin-left: 4px; white-space: nowrap; }
+  .hedefler { margin: 6px 0 0; padding-left: 18px; font-size: 13px; }
+  .hedefler li { margin: 2px 0; }
+  .etiketler { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+  .etiketler span { font: 500 11px var(--f-mono); padding: 1px 7px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); }
+</style>

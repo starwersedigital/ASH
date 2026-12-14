@@ -17,7 +17,7 @@ from django.http import HttpResponse, JsonResponse
 from django.views.decorators.csrf import ensure_csrf_cookie
 from django.views.decorators.http import require_http_methods
 
-from . import excel, giris, services
+from . import excel, giris, iklim, services
 from .models import Firma, FirmaNotu, Gecmis, KayitNotu, KayitTakip
 from .services import GecersizVeri
 
@@ -326,3 +326,14 @@ def firma_notu_sil(request, not_id):
     if not services.notu_sil(FirmaNotu, not_id, _ben(request)):
         return _hata("Not bulunamadı ya da size ait değil.", 404)
     return HttpResponse(status=204)
+
+
+# --- Herkese açık: ana sayfanın iklim ve su kartı -----------------------------
+
+
+@require_http_methods(["GET"])
+def iklim_durumu(request):
+    """Giriş gerektirmez. Veri sunucuda 6 saat önbelleklenir; tarayıcı 10 dakika tutabilir."""
+    yanit = JsonResponse(iklim.guncel_durum())
+    yanit["Cache-Control"] = "public, max-age=600"
+    return yanit

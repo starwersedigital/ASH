@@ -26,6 +26,7 @@ export const en: Metinler = {
     isbirlikleri: "Collaborations",
     netzero: "NetZero TEKMER",
     yurtDisi: "International",
+    duzenlemeler: "Regulations",
     tumu: "All",
   },
 
@@ -92,6 +93,20 @@ export const en: Metinler = {
     turler: { kisi: "Person", kurulus: "Organisation", girisim: "Start-up" },
     web: "Website",
     ulke: "countries",
+  },
+  duzenlemeler: {
+    baslik: "Regulations and laws",
+    ozet: "Turkish legislation, EU regulations, international agreements and notable climate laws of other countries shaping the sustainability ecosystem, with their targets and current status.",
+    ara: "Search regulations",
+    araOrnek: "Search: technopark, CBAM, 2053, reporting…",
+    bos: "No matching regulations.",
+    kapsamFiltresi: "Scope",
+    turFiltresi: "Type",
+    kapsamlar: { turkiye: "Türkiye", ab: "European Union", uluslararasi: "International", diger: "Other countries" },
+    turler: { kanun: "Law", yonetmelik: "Regulation (national)", strateji: "Strategy / plan", anlasma: "Agreement", "ab-tuzugu": "EU regulation", "ab-direktifi": "EU directive", standart: "Standard" },
+    durumlar: { yururlukte: "In force", gecis: "Phasing in", muzakere: "Amendment under negotiation" },
+    hedefler: "Targets and dates",
+    metin: "Official text / source",
   },
   takvim: {
     ara: "Search the calendar",
@@ -173,6 +188,20 @@ export const en: Metinler = {
     araOrnek: "Search the map: hydrogen, ODTÜ, waste…",
     svg: (city: string) => `Map of the ${city} ecosystem divided into category slices`,
     lejant: "Map slices",
+  },
+
+  iklim: {
+    baslik: "Climate and water: current status",
+    aciklama: "Updated automatically from open data sources.",
+    sicaklik: "Global temperature anomaly · {ay}",
+    sicaklikNot: "relative to {ref} · {yil} average {yilDeger}, warmest year {enSicakYil} ({enSicakDeger})",
+    co2: "Atmospheric CO₂ · {ay}",
+    co2Not: "+{artis} ppm in a year · ~280 ppm before industrialisation",
+    suStresi: "Water stress in Türkiye · {yil}",
+    suStresiNot: "freshwater withdrawal as a share of available resources; above 25% counts as water stress (FAO)",
+    kisiBasi: "Renewable freshwater per person · Türkiye, {yil}",
+    kisiBasiNot: "world average {dunya} m³ · below 1,700 m³ is the water-stress threshold",
+    kaynak: "Source",
   },
 
   durum: {

@@ -16,6 +16,7 @@ import { file, glob, type Loader } from "astro/loaders";
 import { z } from "astro/zod";
 import YAML from "yaml";
 import { BOLGELER, KITALAR } from "./lib/bolgeler";
+import { DUZENLEME_DURUMLARI, DUZENLEME_KAPSAMLARI, DUZENLEME_TURLERI } from "./lib/duzenleme";
 
 const SOZLUKLER = {
   kategoriler: "src/content/kategoriler.yaml",
@@ -455,6 +456,29 @@ const yurtdisi = defineCollection({
   }),
 });
 
+/*
+  Düzenlemeler ve yasalar: Türkiye mevzuatı, AB düzenlemeleri, uluslararası anlaşmalar ve diğer ülkelerin
+  öne çıkan iklim yasaları. Gövde = kısa özet; hedefler ayrı listede (sayısal hedefler).
+*/
+const duzenlemeler = defineCollection({
+  loader: recordsIn("duzenlemeler", "**/*.md"),
+  schema: z.object({
+    ad: z.string(),
+    /** Resmî numara: "7552", "(AB) 2023/956" */
+    numara: z.string().optional(),
+    kapsam: z.enum(DUZENLEME_KAPSAMLARI),
+    /** "diger" kapsamında ülke adı */
+    ulke: z.string().optional(),
+    tur: z.enum(DUZENLEME_TURLERI),
+    yil: z.number().int(),
+    durum: z.enum(DUZENLEME_DURUMLARI).default("yururlukte"),
+    hedefler: z.array(z.string()).default([]),
+    alanlar: z.array(idIn("alanlar")).max(3).default([]),
+    etiketler: z.array(z.string()).default([]),
+    kaynak: z.url(),
+  }),
+});
+
 export const collections = {
   kategoriler,
   universiteler,
@@ -470,6 +494,7 @@ export const collections = {
   yatirimlar,
   isbirlikleri,
   yurtdisi,
+  duzenlemeler,
   sozlukEn,
   aktorlerEn,
   akademisyenlerEn,

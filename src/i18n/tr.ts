@@ -25,6 +25,7 @@ export const tr = {
     isbirlikleri: "İş Birlikleri",
     netzero: "NetZero TEKMER",
     yurtDisi: "Yurt Dışı",
+    duzenlemeler: "Düzenlemeler",
     tumu: "Tümü",
   },
 
@@ -91,6 +92,20 @@ export const tr = {
     turler: { kisi: "Kişi", kurulus: "Kuruluş", girisim: "Girişim" },
     web: "Web",
     ulke: "ülke",
+  },
+  duzenlemeler: {
+    baslik: "Düzenlemeler ve yasalar",
+    ozet: "Sürdürülebilirlik ekosistemini şekillendiren Türkiye mevzuatı, AB düzenlemeleri, uluslararası anlaşmalar ve diğer ülkelerin öne çıkan iklim yasaları; hedefleri ve güncel durumlarıyla.",
+    ara: "Düzenlemelerde ara",
+    araOrnek: "Ara: teknopark, SKDM, 2053, raporlama…",
+    bos: "Eşleşen düzenleme yok.",
+    kapsamFiltresi: "Kapsam",
+    turFiltresi: "Tür",
+    kapsamlar: { turkiye: "Türkiye", ab: "Avrupa Birliği", uluslararasi: "Uluslararası", diger: "Diğer ülkeler" },
+    turler: { kanun: "Kanun", yonetmelik: "Yönetmelik", strateji: "Strateji / plan", anlasma: "Anlaşma", "ab-tuzugu": "AB tüzüğü", "ab-direktifi": "AB direktifi", standart: "Standart" },
+    durumlar: { yururlukte: "Yürürlükte", gecis: "Geçiş / kademeli", muzakere: "Değişiklik müzakerede" },
+    hedefler: "Hedefler ve tarihler",
+    metin: "Resmî metin / kaynak",
   },
   takvim: {
     ara: "Takvimde ara",
@@ -172,6 +187,20 @@ export const tr = {
     araOrnek: "Haritada ara: hidrojen, ODTÜ, atık…",
     svg: (sehir: string) => `Kategori dilimlerine ayrılmış ${sehir} ekosistem haritası`,
     lejant: "Harita dilimleri",
+  },
+
+  iklim: {
+    baslik: "İklim ve su: güncel durum",
+    aciklama: "Açık veri kaynaklarından kendiliğinden güncellenir.",
+    sicaklik: "Küresel sıcaklık anomalisi · {ay}",
+    sicaklikNot: "{ref} ortalamasına göre · {yil} yılı ortalaması {yilDeger}, en sıcak yıl {enSicakYil} ({enSicakDeger})",
+    co2: "Atmosferdeki CO₂ · {ay}",
+    co2Not: "bir yılda +{artis} ppm · sanayi öncesinde ~280 ppm",
+    suStresi: "Türkiye'de su stresi · {yil}",
+    suStresiNot: "çekilen tatlı suyun kullanılabilir kaynağa oranı; %25 üstü su stresi sayılır (FAO)",
+    kisiBasi: "Kişi başı yenilenebilir tatlı su · Türkiye, {yil}",
+    kisiBasiNot: "dünya ortalaması {dunya} m³ · 1.700 m³ altı su stresi eşiği",
+    kaynak: "Kaynak",
   },
 
   durum: {

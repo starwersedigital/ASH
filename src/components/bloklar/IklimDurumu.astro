@@ -1,0 +1,117 @@
+---
+/*
+  Ana sayfadaki "İklim ve su: güncel durum" kartı. Veri derlemede değil tarayıcıda /api/iklim/'den
+  gelir (api/takip/iklim.py: NASA GISTEMP, NOAA Mauna Loa, Dünya Bankası); site yeniden yayınlanmadan
+  güncel kalır. API'ye ulaşılamazsa kart hiç görünmez; tek bir kaynak düşerse yalnızca o kutu gizlenir.
+*/
+import { metinler } from "../../i18n";
+import { YEREL_AYAR } from "../../lib/dil";
+import { sayfaDili } from "../../lib/yol";
+
+const dil = sayfaDili(Astro.url);
+const t = metinler(dil).iklim;
+---
+
+<section class="iklim" hidden data-yerel={YEREL_AYAR[dil]} data-metinler={JSON.stringify(t)} aria-labelledby="iklim-baslik">
+  <header>
+    <h2 id="iklim-baslik">{t.baslik}</h2>
+    <p>{t.aciklama}</p>
+  </header>
+  <ul>
+    <li data-kutu="sicaklik" hidden><span class="etiket"></span><b class="isik"></b><span class="not"></span><a class="kaynak" target="_blank" rel="noopener"></a></li>
+    <li data-kutu="co2" hidden><span class="etiket"></span><b></b><span class="not"></span><a class="kaynak" target="_blank" rel="noopener"></a></li>
+    <li data-kutu="suStresi" hidden><span class="etiket"></span><b></b><span class="not"></span><a class="kaynak" target="_blank" rel="noopener"></a></li>
+    <li data-kutu="kisiBasi" hidden><span class="etiket"></span><b></b><span class="not"></span><a class="kaynak" target="_blank" rel="noopener"></a></li>
+  </ul>
+</section>
+
+<script>
+  import { iklimDurumu } from "../../scripts/api";
+
+  const bolum = document.querySelector<HTMLElement>("section.iklim");
+  if (bolum) {
+    const t = JSON.parse(bolum.dataset.metinler!) as Record<string, string>;
+    const yerel = bolum.dataset.yerel!;
+    const sayi = (n: number, basamak = 1) =>
+      new Intl.NumberFormat(yerel, { minimumFractionDigits: basamak, maximumFractionDigits: basamak }).format(n);
+    const derece = (n: number) => `${n > 0 ? "+" : ""}${sayi(n, 2)} °C`;
+    const ayAdi = (yil: number, ay: number) =>
+      new Intl.DateTimeFormat(yerel, { month: "long", year: "numeric" }).format(new Date(yil, ay - 1, 1));
+    const doldur = (metin: string, degerler: Record<string, string | number>) =>
+      metin.replace(/\{(\w+)\}/g, (_, k) => String(degerler[k] ?? ""));
+
+    const kutu = (ad: string, etiket: string, deger: string, not: string, kaynak: { ad: string; url: string }) => {
+      const li = bolum.querySelector<HTMLElement>(`[data-kutu="${ad}"]`)!;
+      li.querySelector(".etiket")!.textContent = etiket;
+      li.querySelector("b")!.textContent = deger;
+      li.querySelector(".not")!.textContent = not;
+      const a = li.querySelector<HTMLAnchorElement>(".kaynak")!;
+      a.textContent = `${t.kaynak}: ${kaynak.ad} ↗`;
+      a.href = kaynak.url;
+      li.hidden = false;
+    };
+
+    iklimDurumu()
+      .then(({ sicaklik, co2, su }) => {
+        if (sicaklik?.sonAy) {
+          kutu(
+            "sicaklik",
+            doldur(t.sicaklik, { ay: ayAdi(sicaklik.sonAy.yil, sicaklik.sonAy.ay) }),
+            derece(sicaklik.sonAy.deger),
+            doldur(t.sicaklikNot, {
+              ref: sicaklik.referans,
+              yil: sicaklik.sonYil.yil,
+              yilDeger: derece(sicaklik.sonYil.deger),
+              enSicakYil: sicaklik.enSicakYil.yil,
+              enSicakDeger: derece(sicaklik.enSicakYil.deger),
+            }),
+            { ad: sicaklik.kaynak, url: sicaklik.url },
+          );
+        }
+        if (co2?.deger != null) {
+          kutu(
+            "co2",
+            doldur(t.co2, { ay: ayAdi(co2.yil, co2.ay) }),
+            `${sayi(co2.deger)} ppm`,
+            co2.yillikArtis != null ? doldur(t.co2Not, { artis: sayi(co2.yillikArtis, 2) }) : "",
+            { ad: co2.kaynak, url: co2.url },
+          );
+        }
+        if (su?.turkiyeSuStresi) {
+          kutu(
+            "suStresi",
+            doldur(t.suStresi, { yil: su.turkiyeSuStresi.yil }),
+            `%${sayi(su.turkiyeSuStresi.deger)}`,
+            t.suStresiNot,
+            { ad: su.kaynak, url: su.url },
+          );
+        }
+        if (su?.turkiyeKisiBasi) {
+          kutu(
+            "kisiBasi",
+            doldur(t.kisiBasi, { yil: su.turkiyeKisiBasi.yil }),
+            `${sayi(su.turkiyeKisiBasi.deger, 0)} m³`,
+            su.dunyaKisiBasi ? doldur(t.kisiBasiNot, { dunya: sayi(su.dunyaKisiBasi.deger, 0) }) : "",
+            { ad: su.kaynak, url: su.url },
+          );
+        }
+        bolum.hidden = !bolum.querySelector("li:not([hidden])");
+      })
+      .catch(() => undefined); // API yoksa (ör. yalnızca statik önizleme) kart gizli kalır
+  }
+</script>
+
+<style>
+  .iklim { margin: 18px 0; padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--soft); }
+  header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-bottom: 10px; }
+  h2 { margin: 0; font: 700 15px var(--f-body); }
+  header p { margin: 0; font-size: 12px; color: var(--muted); }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+  li { display: flex; flex-direction: column; gap: 3px; padding: 10px 12px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); }
+  .etiket { font-size: 12px; color: var(--muted); }
+  b { font: 800 24px var(--f-display); font-stretch: 85%; font-variant-numeric: tabular-nums; line-height: 1.1; }
+  .isik { color: #c2410c; }
+  .not { font-size: 11.5px; color: var(--muted); line-height: 1.35; }
+  .kaynak { margin-top: auto; padding-top: 4px; font-size: 11px; color: var(--muted); }
+  .kaynak:hover { color: var(--ink); }
+</style>

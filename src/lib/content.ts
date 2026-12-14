@@ -24,6 +24,7 @@ export type IsbirligiTuru = CollectionEntry<"isbirligiTurleri">;
 export type Sayfa = CollectionEntry<"sayfalar">;
 export type Alan = CollectionEntry<"alanlar">;
 export type YurtDisiKaydi = CollectionEntry<"yurtdisi">;
+export type DuzenlemeKaydi = CollectionEntry<"duzenlemeler">;
 
 /** Kimliğe göre arama için. */
 export const idSozlugu = <T extends { id: string }>(liste: T[]) => new Map(liste.map((x) => [x.id, x]));
@@ -447,4 +448,16 @@ export async function getYurtDisi(): Promise<YurtDisiKaydi[]> {
 export function yurtDisiAramaMetni(x: YurtDisiKaydi): string {
   const d = x.data;
   return searchKey(d.ad, d.ulke, d.sehir, d.rol, x.body, ...d.etiketler);
+}
+
+/** Düzenlemeler: yeniden eskiye, aynı yılda ada göre. */
+export async function getDuzenlemeler(): Promise<DuzenlemeKaydi[]> {
+  return (await getCollection("duzenlemeler")).sort(
+    (a, b) => b.data.yil - a.data.yil || a.data.ad.localeCompare(b.data.ad, "tr"),
+  );
+}
+
+export function duzenlemeAramaMetni(x: DuzenlemeKaydi): string {
+  const d = x.data;
+  return searchKey(d.ad, d.numara, d.ulke, String(d.yil), x.body, ...d.hedefler, ...d.etiketler);
 }

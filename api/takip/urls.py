@@ -6,6 +6,7 @@ from . import views
 
 urlpatterns = [
     path("ben/", views.ben),
+    path("iklim/", views.iklim_durumu),
     path("giris/", views.giris_iste),
     path("giris/dogrula/", views.giris_dogrula),
     path("cikis/", views.cikis),

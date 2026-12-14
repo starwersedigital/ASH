@@ -5,7 +5,7 @@
   Kökte yayında (Altun Hosting) yol olduğu gibi kalır. Türkçe dışındaki dillerde
   dil öneki de eklenir ("/en/kurumlar/").
 */
-import type { Bolge, HaritaGorunumu } from "./bolgeler";
+import type { HaritaGorunumu } from "./bolgeler";
 import { adrestenDil, baskaDildeAdres, dilOneki, VARSAYILAN_DIL, type Dil } from "./dil";
 
 const KOK = import.meta.env.BASE_URL.replace(/\/?$/, "/");

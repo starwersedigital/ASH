@@ -330,3 +330,39 @@ class VeriGirisiTesti(TestCase):
     def test_giris_yoksa_yuklenemez(self):
         self.assertEqual(Client().post("/api/firmalar/yukle/").status_code, 401)
         self.assertEqual(Client().get("/api/firmalar/sablon/").status_code, 401)
+
+
+class IklimVerisiTesti(TestCase):
+    """Kaynak dosyalarının biçimini ağa çıkmadan doğrular (takip/iklim.py)."""
+
+    GISTEMP = (
+        "Land-Ocean: Global Means\n"
+        "Year,Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec,J-D,D-N,DJF,MAM,JJA,SON\n"
+        "2024,1.25,1.43,1.39,1.32,1.16,1.23,1.20,1.30,1.21,1.34,1.29,1.26,1.28,1.29,1.35,1.29,1.24,1.28\n"
+        "2025,1.37,1.25,1.36,1.24,1.07,1.06,1.02,1.17,1.24,1.19,1.21,1.05,1.19,1.20,1.29,1.22,1.08,1.21\n"
+        "2026,1.08,1.23,***,***,***,***,***,***,***,***,***,***,***,***,1.12,***,***,***\n"
+    )
+    CO2 = "# yorum\nyear,month,decimal date,average,deseasonalized,ndays,sdev,unc\n2025,3,2025.2,424.0,1,1,1,1\n2026,2,2026.1,428.5,1,1,1,1\n2026,3,2026.2,426.0,1,1,1,1\n"
+
+    def test_ayristirma(self):
+        from unittest import mock
+
+        from takip import iklim
+
+        with mock.patch.object(iklim, "_indir", return_value=self.GISTEMP):
+            s = iklim.sicaklik()
+        self.assertEqual(s["sonAy"], {"yil": 2026, "ay": 2, "deger": 1.23})
+        self.assertEqual(s["sonYil"], {"yil": 2025, "deger": 1.19})
+        self.assertEqual(s["enSicakYil"]["yil"], 2024)
+        with mock.patch.object(iklim, "_indir", return_value=self.CO2):
+            c = iklim.co2()
+        self.assertEqual((c["yil"], c["ay"], c["deger"], c["yillikArtis"]), (2026, 3, 426.0, 2.0))
+
+    def test_kaynak_dusunce_bos_doner(self):
+        from unittest import mock
+
+        from takip import iklim
+
+        with mock.patch.object(iklim, "_indir", side_effect=OSError("ağ yok")), self.assertLogs("takip.iklim", "ERROR"):
+            veri = self.client.get("/api/iklim/").json()
+        self.assertEqual(veri, {"sicaklik": None, "co2": None, "su": None})

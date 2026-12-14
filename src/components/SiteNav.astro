@@ -35,6 +35,7 @@ const anaBaglantilar: Baglanti[] = [
   { ad: t.takvim, yol: yol("/takvim/", dil) },
   { ad: t.isbirlikleri, yol: yol("/isbirlikleri/", dil) },
   { ad: t.yurtDisi, yol: yol("/yurt-disi/", dil) },
+  { ad: t.duzenlemeler, yol: yol("/duzenlemeler/", dil) },
   { ad: t.netzero, yol: yol("/netzero/", dil) },
 ];
 
@@ -66,10 +67,13 @@ const altAktif = (b: Baglanti) => (b.yol === KURUMLAR_YOLU ? simdiki === KURUMLA
         </a>
       </li>
     ))}
-    {/* Ekip takibi (/takip): giriş ve firma takibi burada; ekip araçları yalnızca Türkçe */}
+    {/* Ekip takibi (/takip) ve Django yönetim paneli (/api/admin/); ekip araçları yalnızca Türkçe */}
     {dil === "tr" && (
       <li class="ekip">
         <a href="/takip/" aria-current={altinda("/takip/") ? "page" : undefined}>Ekip girişi</a>
+      </li>
+      <li class="yonetici">
+        <a href="/api/admin/login/?next=/api/admin/" title="Django yönetim paneli (kullanıcı adı ve parola ile)">Yönetici girişi</a>
       </li>
     )}
   </ul>
@@ -106,7 +110,8 @@ const altAktif = (b: Baglanti) => (b.yol === KURUMLAR_YOLU ? simdiki === KURUMLA
   a[aria-current="page"] { color: var(--accent); border-bottom-color: var(--accent); }
   /* Ekip girişi menünün sağ ucunda, bölümlerden ayrı */
   .ekip { margin-left: auto; }
-  .ekip a { font-weight: 500; font-size: 13px; }
+  .ekip a, .yonetici a { font-weight: 500; font-size: 13px; }
+  .yonetici a { padding-left: 4px; }
 
   /* Kurumlar'ın alt menüsü olduğunu gösteren ok; alt menü açıkken yukarı döner */
   .ok {

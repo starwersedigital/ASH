@@ -109,6 +109,30 @@ export interface FirmaAkisi {
 
 // --- İstek altyapısı ---------------------------------------------------------
 
+// --- Herkese açık: iklim ve su kartı (api/takip/iklim.py) ---
+export interface YilDeger {
+  yil: number;
+  deger: number;
+}
+export interface IklimDurumu {
+  sicaklik: {
+    sonAy: { yil: number; ay: number; deger: number } | null;
+    sonYil: YilDeger;
+    enSicakYil: YilDeger;
+    referans: string;
+    kaynak: string;
+    url: string;
+  } | null;
+  co2: { yil: number; ay: number; deger: number; yillikArtis: number | null; kaynak: string; url: string } | null;
+  su: {
+    turkiyeSuStresi: YilDeger | null;
+    turkiyeKisiBasi: YilDeger | null;
+    dunyaKisiBasi: YilDeger | null;
+    kaynak: string;
+    url: string;
+  } | null;
+}
+
 export class ApiHatasi extends Error {
   constructor(
     message: string,
@@ -172,6 +196,7 @@ async function yokla<T>(yol: string, etag?: string): Promise<Yoklama<T>> {
 export const ekipOturumuOlabilir = () => cerez(IPUCU_CEREZI) === "1";
 
 export const ben = () => istek<Ben>("GET", "/ben/");
+export const iklimDurumu = () => istek<IklimDurumu>("GET", "/iklim/");
 /** Ekipteyse e-postaya giriş bağlantısı gider; ekipte olmayana da aynı yanıt döner. */
 export const girisBaglantisiIste = (eposta: string) => istek<{ gonderildi: boolean }>("POST", "/giris/", { eposta });
 export const girisiDogrula = (anahtar: string) => istek<Ben>("POST", "/giris/dogrula/", { anahtar });

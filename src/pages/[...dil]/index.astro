@@ -1,4 +1,5 @@
 ---
+import IklimDurumu from "../../components/bloklar/IklimDurumu.astro";
 import OneCikanSayilar from "../../components/bloklar/OneCikanSayilar.astro";
 import Harita from "../../components/harita/Harita.astro";
 import PageHeader from "../../components/PageHeader.astro";
@@ -16,4 +17,5 @@ const t = metinler(dil);
   <PageHeader baslik={t.siteAdi} ust={t.harita.ankara} />
   <OneCikanSayilar />
   <Harita bolge="ankara" />
+  <IklimDurumu />
 </BaseLayout>
