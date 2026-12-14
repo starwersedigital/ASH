@@ -187,6 +187,8 @@ export const tr = {
     bolgeSecici: "Şehir kapsamı",
     ara: "Haritada ara",
     araOrnek: "Haritada ara: hidrojen, ODTÜ, atık…",
+    buyut: "Haritayı büyüt",
+    kucult: "Küçült",
     svg: (sehir: string) => `Kategori dilimlerine ayrılmış ${sehir} ekosistem haritası`,
     lejant: "Harita dilimleri",
   },

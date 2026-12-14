@@ -48,14 +48,22 @@ const alternatifler = Astro.site && !tekDil ? DILLER.map((d) => ({ dil: d, href:
     </script>
   </head>
   <body>
-    <header class="site-header wrap">
-      <div class="topbar">
-        <a class="brand" href={yol("/", dil)}>{SITE_NAME}</a>
+    <div class="serit">
+      <div class="topbar wrap">
+        <div class="sol">
+          <a class="netzero" href="https://www.netzerotekmer.com.tr/" target="_blank" rel="noopener" title="NetZero TEKMER web sitesi">
+            <img src={`${import.meta.env.BASE_URL}netzero-tekmer-logo.png`} alt="NetZero TEKMER" width="72" height="36" />
+          </a>
+          <a class="brand" href={yol("/", dil)}>{SITE_NAME}</a>
+        </div>
         <div class="sag">
+          <a class="netzero-site" href="https://www.netzerotekmer.com.tr/" target="_blank" rel="noopener">netzerotekmer.com.tr ↗</a>
           {!tekDil && <DilSecici />}
           <ThemeToggle />
         </div>
       </div>
+    </div>
+    <header class="site-header wrap">
       <SiteNav />
     </header>
     <main class="wrap">
@@ -65,7 +73,17 @@ const alternatifler = Astro.site && !tekDil ? DILLER.map((d) => ({ dil: d, href:
 </html>
 
 <style>
-  .site-header { padding-top: 12px; }
+  .site-header { padding-top: 6px; }
+  /* Üst şerit: e-posta şablonlarıyla aynı yeşil; iki temada da aynı kalır */
+  .serit { background: #0f5c43; color: #fff; }
+  .serit .topbar { padding-block: 10px; margin-bottom: 0; }
+  .serit .sag { --muted: #d7e6df; }
+  .sol { display: flex; align-items: center; gap: 14px; min-width: 0; }
+  .netzero { display: flex; flex: none; background: #fff; border-radius: 6px; padding: 3px 8px; }
+  .netzero img { height: 30px; width: auto; display: block; }
+  .netzero-site { font: 600 13px var(--f-body); color: #fff; text-decoration: none; opacity: .9; white-space: nowrap; }
+  .netzero-site:hover { opacity: 1; text-decoration: underline; }
+  @media (max-width: 640px) { .netzero-site { display: none; } }
   main { padding-block: 28px 56px; }
   .topbar {
     display: flex;
@@ -79,8 +97,9 @@ const alternatifler = Astro.site && !tekDil ? DILLER.map((d) => ({ dil: d, href:
     font: 600 13px var(--f-mono);
     letter-spacing: .04em;
     text-transform: uppercase;
-    color: var(--muted);
+    font-size: 14px;
+    color: #fff;
     text-decoration: none;
   }
-  .brand:hover { color: var(--ink); }
+  .brand:hover { text-decoration: underline; }
 </style>

@@ -188,6 +188,8 @@ export const en: Metinler = {
     bolgeSecici: "City scope",
     ara: "Search the map",
     araOrnek: "Search the map: hydrogen, ODTÜ, waste…",
+    buyut: "Enlarge map",
+    kucult: "Shrink",
     svg: (city: string) => `Map of the ${city} ecosystem divided into category slices`,
     lejant: "Map slices",
   },
