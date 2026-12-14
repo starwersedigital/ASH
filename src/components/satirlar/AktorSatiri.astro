@@ -50,7 +50,7 @@ const sayfaYolu = aktorYolu(kategori, aktor, dil);
       <div class="alt">
         <AlanBaglantilari aktor={aktor} />
         {d.kaynak && <ExternalLink href={d.kaynak} />}
-        <a class="sayfa" href={sayfaYolu}>{t.ortak.tumAyrintilar}</a>
+        <a class="sayfa" href={sayfaYolu} target="_blank" rel="noopener">{t.ortak.tumAyrintilar}</a>
       </div>
       <div data-ekip-alan hidden></div>
     </div>

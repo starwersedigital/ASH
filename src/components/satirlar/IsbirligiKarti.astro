@@ -30,7 +30,7 @@ const taraflar = await taraflariCoz(isbirligi, dil);
     {taraflar.map((taraf, i) => (
       <>
         {i > 0 && <span aria-label={t.ortak.ile}>⟷</span>}
-        {taraf.yol ? <a class="taraf" href={taraf.yol}>{taraf.ad}</a> : <div class="taraf">{taraf.ad}</div>}
+        {taraf.yol ? <a class="taraf" href={taraf.yol} target="_blank" rel="noopener">{taraf.ad}</a> : <div class="taraf">{taraf.ad}</div>}
       </>
     ))}
   </div>

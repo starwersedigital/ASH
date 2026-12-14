@@ -197,7 +197,7 @@ export const en: Metinler = {
   altBilgi: {
     haklar: "All rights reserved.",
     iletisim: "To request corrections or additions to the data, or for any questions:",
-    tesekkur: "Thanks to Emin Şimşek and Hamza Bayar, who built the map.",
+    tesekkur: "We thank the NetZero TEKMER team who built the map: Emin Şimşek, Hamza Bayar, Yusuf Kansız and Süha Berkay Topçu.",
   },
   askida: {
     kapat: "Close",

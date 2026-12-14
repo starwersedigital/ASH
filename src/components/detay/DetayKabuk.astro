@@ -24,7 +24,7 @@ const Baslik = baslikSeviyesi;
   <div class="cat">{kategoriAdi}</div>
   <div class:list={["baslik-satiri", { logolu: !!logo }]}>
     {logo && <img class="logo" src={logo.src} alt={logo.alt} width="72" height="49" />}
-    <Baslik class="ad">{baslikYolu ? <a href={baslikYolu}>{baslik}</a> : baslik}</Baslik>
+    <Baslik class="ad">{baslikYolu ? <a href={baslikYolu} target="_blank" rel="noopener">{baslik}</a> : baslik}</Baslik>
   </div>
   {altBaslik && <div class="alt">{altBaslik}</div>}
   <slot />

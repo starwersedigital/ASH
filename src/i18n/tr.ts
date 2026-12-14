@@ -196,7 +196,7 @@ export const tr = {
   altBilgi: {
     haklar: "Tüm hakları saklıdır.",
     iletisim: "Verilerde düzeltme ya da ekleme talepleriniz ve sorularınız için:",
-    tesekkur: "Haritayı hazırlayan Emin Şimşek ve Hamza Bayar'a teşekkürler.",
+    tesekkur: "Haritayı hazırlayan NetZero TEKMER ekibi Emin Şimşek, Hamza Bayar, Yusuf Kansız ve Süha Berkay Topçu'ya teşekkür ederiz.",
   },
   askida: {
     kapat: "Kapat",
