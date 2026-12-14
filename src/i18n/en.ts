@@ -194,6 +194,11 @@ export const en: Metinler = {
     lejant: "Map slices",
   },
 
+  altBilgi: {
+    haklar: "All rights reserved.",
+    iletisim: "To request corrections or additions to the data, or for any questions:",
+    tesekkur: "Thanks to Emin Şimşek and Hamza Bayar, who built the map.",
+  },
   askida: {
     baslik: "Open problem",
     numara: "Open problem {n}",

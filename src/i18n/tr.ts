@@ -193,6 +193,11 @@ export const tr = {
     lejant: "Harita dilimleri",
   },
 
+  altBilgi: {
+    haklar: "Tüm hakları saklıdır.",
+    iletisim: "Verilerde düzeltme ya da ekleme talepleriniz ve sorularınız için:",
+    tesekkur: "Haritayı hazırlayan Emin Şimşek ve Hamza Bayar'a teşekkürler.",
+  },
   askida: {
     baslik: "Askıda problem",
     numara: "Askıda problem {n}",
