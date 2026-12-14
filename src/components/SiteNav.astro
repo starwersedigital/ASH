@@ -70,9 +70,8 @@ const altAktif = (b: Baglanti) => (b.yol === KURUMLAR_YOLU ? simdiki === KURUMLA
     {/* Ekip takibi (/takip) ve Django yönetim paneli (/api/admin/); ekip araçları yalnızca Türkçe */}
     {dil === "tr" && (
       <li class="ekip">
-        <a href="/takip/" aria-current={altinda("/takip/") ? "page" : undefined}>Ekip girişi</a>
-      </li>
-      <li class="yonetici">
+        <a href="/takip/" aria-current={altinda("/takip/") ? "page" : undefined}>Ekip</a>
+        <span aria-hidden="true">/</span>
         <a href="/api/admin/login/?next=/api/admin/" title="Django yönetim paneli (kullanıcı adı ve parola ile)">Yönetici girişi</a>
       </li>
     )}
@@ -109,9 +108,9 @@ const altAktif = (b: Baglanti) => (b.yol === KURUMLAR_YOLU ? simdiki === KURUMLA
   a:hover { color: var(--ink); }
   a[aria-current="page"] { color: var(--accent); border-bottom-color: var(--accent); }
   /* Ekip girişi menünün sağ ucunda, bölümlerden ayrı */
-  .ekip { margin-left: auto; }
-  .ekip a, .yonetici a { font-weight: 500; font-size: 13px; }
-  .yonetici a { padding-left: 4px; }
+  .ekip { margin-left: auto; display: flex; align-items: center; }
+  .ekip a { font-weight: 500; font-size: 13px; padding-inline: 6px; }
+  .ekip span { color: var(--line); font-size: 13px; padding-bottom: 2px; }
 
   /* Kurumlar'ın alt menüsü olduğunu gösteren ok; alt menü açıkken yukarı döner */
   .ok {

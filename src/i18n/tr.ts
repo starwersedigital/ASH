@@ -160,6 +160,11 @@ export const tr = {
 
   sayilar: {
     kurumHaritada: "kurum haritada",
+    girisim: "girişim",
+    teknopark: "teknopark",
+    tekmer: "TEKMER ve kuluçka",
+    kobiSirket: "KOBİ ve şirket",
+    yatirim: "yatırım kaydı",
     akademisyen: (universite: number) => `akademisyen · ${universite} üniversite`,
   },
 

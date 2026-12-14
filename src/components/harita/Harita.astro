@@ -24,7 +24,7 @@ import { haritaYerlesimi, HARITA_VIEWBOX, YOGUN_HALKA, type DilimGirdisi, type H
 import { haritaDugumleri, type HaritaDugumu } from "./kaynaklar";
 import { metinler } from "../../i18n";
 import { HARITA_GORUNUMLERI, type HaritaGorunumu } from "../../lib/bolgeler";
-import { bolgeYolu, sayfaDili } from "../../lib/yol";
+import { bolgeYolu, sayfaDili, yol } from "../../lib/yol";
 
 interface Props {
   bolge?: HaritaGorunumu;
@@ -147,6 +147,7 @@ const SATIR_ARALIGI = 16;
       {HARITA_GORUNUMLERI.map((b) => (
         <a href={bolgeYolu(b, dil)} data-sehir-sec={b === "tumu" ? "" : b} aria-current={bolge === b ? "page" : undefined}>{t.harita[b]}</a>
       ))}
+      <a href={yol("/yurt-disi/", dil)}>{t.menu.yurtDisi}</a>
     </nav>
     <FiltreCipleri
       etiket={t.filtre.kategoriFiltresi}

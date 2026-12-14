@@ -161,6 +161,11 @@ export const en: Metinler = {
 
   sayilar: {
     kurumHaritada: "institutions on the map",
+    girisim: "startups",
+    teknopark: "technoparks",
+    tekmer: "TEKMERs and incubators",
+    kobiSirket: "SMEs and companies",
+    yatirim: "investment records",
     akademisyen: (universite: number) => `academics · ${universite} universities`,
   },
 

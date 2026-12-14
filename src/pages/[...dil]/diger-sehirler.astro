@@ -1,6 +1,7 @@
 ---
 // Ankara, İstanbul ve İzmir dışındaki iller (kapsam: "turkiye"). Bütün Türkiye haritası: turkiye.astro.
 import Harita from "../../components/harita/Harita.astro";
+import OneCikanSayilar from "../../components/bloklar/OneCikanSayilar.astro";
 import PageHeader from "../../components/PageHeader.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { dilYollari } from "../../lib/dil";
@@ -14,5 +15,6 @@ const t = metinler(dil);
 
 <BaseLayout title={t.harita.turkiyeBaslik} description={t.harita.turkiyeAciklama}>
   <PageHeader baslik={t.harita.turkiyeBaslik} ust={t.harita.turkiye} lede={t.harita.turkiyeAciklama} />
+  <OneCikanSayilar bolge="turkiye" />
   <Harita bolge="turkiye" />
 </BaseLayout>

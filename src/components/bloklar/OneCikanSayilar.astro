@@ -1,38 +1,48 @@
 ---
 /*
-  Ana sayfadaki sayı şeridi: one-cikan-sayilar.yaml'daki elle girilen değerler
-  ve içerikten hesaplanan sayılar (yeni kayıt eklendikçe kendiliğinden güncellenir).
+  Harita sayfalarının başlığı altındaki sayı şeridi. Bütün sayılar sitedeki kayıtlardan hesaplanır;
+  yeni kayıt eklendikçe kendiliğinden güncellenir. `bolge`: "tumu" bütün Türkiye, diğerleri o şehrin
+  kapsamındaki kayıtlar ("turkiye" = diğer şehirler).
 */
-import { getAkademisyenler, getAktorGruplari, getOneCikanSayilar, getUniversiteler } from "../../lib/content";
+import { getAkademisyenler, getAktorGruplari, getUniversiteler, getYatirimlar } from "../../lib/content";
+import type { HaritaGorunumu } from "../../lib/bolgeler";
 import { metinler } from "../../i18n";
 import { YEREL_AYAR } from "../../lib/dil";
 import { sayfaDili, yol } from "../../lib/yol";
 
+interface Props {
+  bolge: HaritaGorunumu;
+}
+
+const { bolge } = Astro.props;
 const dil = sayfaDili(Astro.url);
 const t = metinler(dil).sayilar;
-const [elle, gruplar, akademisyenler, universiteler] = await Promise.all([
-  getOneCikanSayilar(dil),
+const [gruplar, akademisyenler, universiteler, yatirimlar] = await Promise.all([
   getAktorGruplari(dil),
   getAkademisyenler(dil),
   getUniversiteler(),
+  getYatirimlar(dil),
 ]);
+const kapsamda = (kapsamlar: readonly string[]) => bolge === "tumu" || kapsamlar.includes(bolge);
 const sayiBicimi = new Intl.NumberFormat(YEREL_AYAR[dil]);
 
+const aktorler = gruplar.flatMap((g) => g.aktorler).filter((a) => kapsamda(a.data.kapsamlar));
+const kategoride = (id: string) => aktorler.filter((a) => a.data.kategori === id).length;
+const universiteKapsami = new Map(universiteler.map((u) => [u.id, u.data.kapsamlar]));
+const bolgeAkademisyenleri = akademisyenler.filter((a) => kapsamda(universiteKapsami.get(a.data.universite) ?? []));
+const bolgeUniversiteSayisi = new Set(bolgeAkademisyenleri.map((a) => a.data.universite)).size;
+
 const sayilar = [
-  ...elle.map((s) => s.data),
-  {
-    deger: sayiBicimi.format(
-      gruplar.reduce((n, g) => n + g.aktorler.filter((aktor) => aktor.data.kapsamlar.includes("ankara")).length, 0),
-    ),
-    etiket: t.kurumHaritada,
-    yol: "/kurumlar/",
-  },
-  {
-    deger: sayiBicimi.format(akademisyenler.length),
-    etiket: t.akademisyen(universiteler.length),
-    yol: "/akademisyenler/",
-  },
-];
+  { n: kategoride("girisim"), etiket: t.girisim, yol: "/girisimler/" },
+  { n: kategoride("teknopark"), etiket: t.teknopark, yol: "/teknoparklar/" },
+  { n: kategoride("tekmer"), etiket: t.tekmer, yol: "/tekmerler/" },
+  { n: kategoride("kobi") + kategoride("sirket"), etiket: t.kobiSirket, yol: "/kobiler/" },
+  { n: yatirimlar.filter((y) => kapsamda(y.data.kapsamlar)).length, etiket: t.yatirim, yol: "/yatirimlar/" },
+  { n: aktorler.length, etiket: t.kurumHaritada, yol: "/kurumlar/" },
+  { n: bolgeAkademisyenleri.length, etiket: t.akademisyen(bolgeUniversiteSayisi), yol: "/akademisyenler/" },
+]
+  .filter((s) => s.n > 0)
+  .map((s) => ({ deger: sayiBicimi.format(s.n), etiket: s.etiket, yol: s.yol }));
 ---
 
 <ul class="sayilar">

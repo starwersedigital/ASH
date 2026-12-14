@@ -1,5 +1,6 @@
 ---
 import Harita from "../../components/harita/Harita.astro";
+import OneCikanSayilar from "../../components/bloklar/OneCikanSayilar.astro";
 import PageHeader from "../../components/PageHeader.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { dilYollari } from "../../lib/dil";
@@ -13,5 +14,6 @@ const t = metinler(dil);
 
 <BaseLayout title={t.harita.izmirBaslik} description={t.harita.izmirAciklama}>
   <PageHeader baslik={t.harita.izmirBaslik} ust={t.harita.izmir} lede={t.harita.izmirAciklama} />
+  <OneCikanSayilar bolge="izmir" />
   <Harita bolge="izmir" />
 </BaseLayout>
