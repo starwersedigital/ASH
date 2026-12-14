@@ -74,3 +74,13 @@
 
 :root[data-theme="light"] { color-scheme: light; }
 :root[data-theme="dark"] { color-scheme: dark; }
+
+/* Yurt dışı haritasının kıta renkleri (Harita bolge="yurtdisi") */
+:root {
+  --c-kita-avrupa: light-dark(#2F5DA8, #7AA2F7);
+  --c-kita-asya: light-dark(#B5462F, #F08A6C);
+  --c-kita-kuzey-amerika: light-dark(#6B4FA8, #B49AF2);
+  --c-kita-guney-amerika: light-dark(#2E7D4F, #6DC99E);
+  --c-kita-afrika: light-dark(#A8741E, #E8B04F);
+  --c-kita-avustralya: light-dark(#1F7A85, #5CC4CF);
+}

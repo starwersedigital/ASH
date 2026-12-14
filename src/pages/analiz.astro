@@ -45,6 +45,13 @@ const etiketli = new Set(v.enBagli.map((d) => d.id));
 const toplamBar = Math.max(1, ...v.yatirimTuruSayilari.map((t) => t.n));
 const ibBar = Math.max(1, ...v.isbirligiTuruSayilari.map((t) => t.n));
 const yatirimciBar = Math.max(1, ...v.enAktifYatirimcilar.map(([, n]) => n));
+
+// Tıklanabilir sayı: arkasında kayıt listesi varsa hücreye data-liste + başlık eklenir
+const L = (anahtar: string, baslik: string) => ((v.listeler[anahtar]?.length ?? 0) > 0 ? { "data-liste": anahtar, "data-baslik": baslik } : {});
+const bulgular = v.bulgular.slice(0, 14);
+const ROL_AD = Object.fromEntries(ROLLER.map((r) => [r.id, r.ad]));
+// Tarayıcıya giden veri: varlıklar + listeler + bulgu ayrıntıları ("</" kaçışıyla)
+const istemciVerisi = JSON.stringify({ v: v.varliklar, l: v.listeler, b: bulgular }).replace(/</g, "\\u003c");
 ---
 
 <BaseLayout title="Ekosistem analizi" description="Sürdürülebilirlik ekosistemi: kim ne yapıyor, nerede açık var, nerede fırsat var." tekDil>
@@ -58,13 +65,13 @@ const yatirimciBar = Math.max(1, ...v.enAktifYatirimcilar.map(([, n]) => n));
     </header>
 
     <ul class="ticker">
-      <li><span>KURUM</span><b>{sayi.format(v.toplamlar.kurum)}</b></li>
-      <li><span>GİRİŞİM</span><b>{sayi.format(v.toplamlar.girisim)}</b></li>
+      <li {...L("t:kurum", "Tüm kurumlar")}><span>KURUM</span><b>{sayi.format(v.toplamlar.kurum)}</b></li>
+      <li {...L("t:girisim", "Tüm girişimler")}><span>GİRİŞİM</span><b>{sayi.format(v.toplamlar.girisim)}</b></li>
       <li><span>AKADEMİSYEN</span><b>{sayi.format(v.toplamlar.akademisyen)}</b></li>
-      <li><span>YATIRIM</span><b>{sayi.format(v.toplamlar.yatirim)}</b></li>
+      <li {...L("t:yatirim", "Tüm yatırım kayıtları")}><span>YATIRIM</span><b>{sayi.format(v.toplamlar.yatirim)}</b></li>
       <li><span>İŞ BİRLİĞİ</span><b>{sayi.format(v.toplamlar.isbirligi)}</b></li>
       <li><span>BAĞLANTI</span><b>{sayi.format(v.toplamlar.baglanti)}</b></li>
-      <li><span>YURT DIŞI</span><b>{sayi.format(v.toplamlar.yurtdisi)}</b></li>
+      <li {...L("t:yurtdisi", "Tüm yurt dışı kayıtları")}><span>YURT DIŞI</span><b>{sayi.format(v.toplamlar.yurtdisi)}</b></li>
       <li><span>DÜZENLEME</span><b>{sayi.format(v.toplamlar.duzenleme)}</b></li>
     </ul>
 
@@ -74,8 +81,8 @@ const yatirimciBar = Math.max(1, ...v.enAktifYatirimcilar.map(([, n]) => n));
         <h2><span>01</span> Boşluklar ve fırsatlar</h2>
         <p class="aciklama">Verideki örüntülerden kural tabanlı çıkarımlar; en dikkat çekici olan üstte.</p>
         <ol>
-          {v.bulgular.slice(0, 14).map((b) => (
-            <li class={b.tur}>
+          {bulgular.map((b, i) => (
+            <li class={b.tur} data-bulgu={i} tabindex="0" role="button">
               <span class="rozet">{BULGU_ETIKET[b.tur]}</span>
               <div><b>{b.baslik}</b><p>{b.metin}</p></div>
             </li>
@@ -91,7 +98,10 @@ const yatirimciBar = Math.max(1, ...v.enAktifYatirimcilar.map(([, n]) => n));
           <tbody>
             {v.sehirOzetleri.map((s) => (
               <tr>
-                <th>{s.ad}</th><td>{s.toplam}</td><td>{s.girisim}</td><td>{s.kulucka}</td><td>{s.arastirma}</td><td>{s.sanayi}</td><td>{s.yatirim}</td>
+                <th>{s.ad}</th>
+                {(["toplam", "girisim", "kulucka", "arastirma", "sanayi", "yatirim"] as const).map((k) => (
+                  <td {...L(`s:${s.id}:${k}`, `${s.ad} · ${{ toplam: "Kurumlar", girisim: "Girişimler", kulucka: "Kuluçka", arastirma: "Araştırma", sanayi: "Sanayi", yatirim: "Yatırımlar" }[k]}`)}>{s[k]}</td>
+                ))}
               </tr>
             ))}
           </tbody>
@@ -128,10 +138,10 @@ const yatirimciBar = Math.max(1, ...v.enAktifYatirimcilar.map(([, n]) => n));
               {v.alanSatirlari.map((a) => (
                 <tr>
                   <th>{a.ad}</th>
-                  {SEHIRLER.map((s) => <td style={`--o:${yogunluk(a.sehir[s.id], sehirMax[s.id])}`}>{a.sehir[s.id] || "·"}</td>)}
-                  <td class="ayrac dis" style={`--o:${yogunluk(a.yurtdisi, disMax)}`}>{a.yurtdisi || "·"}</td>
-                  <td class="yat" style={`--o:${yogunluk(a.yatirim, yatMax)}`}>{a.yatirim || "·"}</td>
-                  <td class="toplam">{a.toplam}</td>
+                  {SEHIRLER.map((s) => <td {...L(`sa:${s.id}:${a.id}`, `${a.ad} · ${s.ad}`)} style={`--o:${yogunluk(a.sehir[s.id], sehirMax[s.id])}`}>{a.sehir[s.id] || "·"}</td>)}
+                  <td {...L(`yd:${a.id}`, `${a.ad} · Yurt dışı`)} class="ayrac dis" style={`--o:${yogunluk(a.yurtdisi, disMax)}`}>{a.yurtdisi || "·"}</td>
+                  <td {...L(`ya:${a.id}`, `${a.ad} · Yatırımlar`)} class="yat" style={`--o:${yogunluk(a.yatirim, yatMax)}`}>{a.yatirim || "·"}</td>
+                  <td {...L(`a:${a.id}`, `${a.ad} · Tüm kurumlar`)} class="toplam">{a.toplam}</td>
                 </tr>
               ))}
             </tbody>
@@ -150,7 +160,7 @@ const yatirimciBar = Math.max(1, ...v.enAktifYatirimcilar.map(([, n]) => n));
               {v.alanSatirlari.map((a) => (
                 <tr>
                   <th>{a.ad}</th>
-                  {ROLLER.map((r) => <td style={`--o:${yogunluk(a.rol[r.id], rolMax[r.id])}`}>{a.rol[r.id] || "·"}</td>)}
+                  {ROLLER.map((r) => <td {...L(`ra:${r.id}:${a.id}`, `${a.ad} · ${ROL_AD[r.id]}`)} style={`--o:${yogunluk(a.rol[r.id], rolMax[r.id])}`}>{a.rol[r.id] || "·"}</td>)}
                 </tr>
               ))}
             </tbody>
@@ -170,14 +180,21 @@ const yatirimciBar = Math.max(1, ...v.enAktifYatirimcilar.map(([, n]) => n));
             <thead><tr><th></th><th>Kayıt</th><th>Girişim</th><th>Kuruluş</th><th>Kişi</th><th>Ülke</th></tr></thead>
             <tbody>
               {v.kitaOzetleri.map((k) => (
-                <tr><th>{k.ad}</th><td>{k.toplam}</td><td>{k.girisim}</td><td>{k.kurulus}</td><td>{k.kisi}</td><td>{k.ulke}</td></tr>
+                <tr>
+                  <th>{k.ad}</th>
+                  <td {...L(`k:${k.id}:toplam`, `${k.ad} · Tüm kayıtlar`)}>{k.toplam}</td>
+                  <td {...L(`k:${k.id}:girisim`, `${k.ad} · Girişimler`)}>{k.girisim}</td>
+                  <td {...L(`k:${k.id}:kurulus`, `${k.ad} · Kuruluşlar`)}>{k.kurulus}</td>
+                  <td {...L(`k:${k.id}:kisi`, `${k.ad} · Kişiler`)}>{k.kisi}</td>
+                  <td>{k.ulke}</td>
+                </tr>
               ))}
             </tbody>
           </table>
           <div>
             <h3 class="ilk">En çok kayıt olan ülkeler</h3>
             <ul class="barlar">
-              {v.enCokUlkeler.map(([ad, n]) => <li><span>{ad}</span><i style={`--w:${(n / ulkeBar) * 100}%`}></i><b>{n}</b></li>)}
+              {v.enCokUlkeler.map(([ad, n]) => <li {...L(`u:${ad}`, ad)}><span>{ad}</span><i style={`--w:${(n / ulkeBar) * 100}%`}></i><b>{n}</b></li>)}
             </ul>
           </div>
         </div>
@@ -190,7 +207,7 @@ const yatirimciBar = Math.max(1, ...v.enAktifYatirimcilar.map(([, n]) => n));
               {v.kitaAlanSatirlari.map((a) => (
                 <tr>
                   <th>{a.ad}</th>
-                  {KITALAR.map((k) => <td class="dis" style={`--o:${yogunluk(a.kita[k], kitaMax[k])}`}>{a.kita[k] || "·"}</td>)}
+                  {KITALAR.map((k) => <td {...L(`ka:${k}:${a.id}`, `${a.ad} · ${KITA_ADLARI[k]}`)} class="dis" style={`--o:${yogunluk(a.kita[k], kitaMax[k])}`}>{a.kita[k] || "·"}</td>)}
                   <td class="ayrac pay">%{a.yerelPay}</td>
                   <td class:list={["pay", { fark: a.disPay >= a.yerelPay * 1.8 && a.disPay >= 3 }]}>%{a.disPay}</td>
                 </tr>
@@ -208,6 +225,8 @@ const yatirimciBar = Math.max(1, ...v.enAktifYatirimcilar.map(([, n]) => n));
           {v.enBagli.length} düğümün adı yazılı. Bir düğümün üzerine gelin ya da tıklayın.
         </p>
         <div class="ag-kap">
+          <div class="ag-cizim">
+          <button type="button" class="ag-geri" data-ag-geri hidden>← Tüm ağ</button>
           <svg viewBox="0 0 1000 640" role="img" aria-label="Kurumlar arası ilişkiler ağı" data-ag>
             <g class="kenarlar">
               {v.kenarlar.map((e) => {
@@ -221,11 +240,12 @@ const yatirimciBar = Math.max(1, ...v.enAktifYatirimcilar.map(([, n]) => n));
                 <g class="dugum" data-id={d.id} transform={`translate(${d.x} ${d.y})`}>
                   <title>{`${d.ad} · ${d.derece} bağlantı`}</title>
                   <circle r={yaricap(d.derece)} fill={renk(d)} />
-                  {etiketli.has(d.id) && <text y={-yaricap(d.derece) - 4} text-anchor="middle">{d.ad.length > 26 ? `${d.ad.slice(0, 25)}…` : d.ad}</text>}
+                  <text class:list={[{ ikincil: !etiketli.has(d.id) }]} y={-yaricap(d.derece) - 4} text-anchor="middle">{d.ad.length > 26 ? `${d.ad.slice(0, 25)}…` : d.ad}</text>
                 </g>
               ))}
             </g>
           </svg>
+          </div>
           <aside class="ag-yan">
             <h3>En bağlantılı</h3>
             <ol class="en-bagli">
@@ -260,43 +280,197 @@ const yatirimciBar = Math.max(1, ...v.enAktifYatirimcilar.map(([, n]) => n));
       etkileyebilir: "açık" görünen bir alan, henüz haritaya eklenmemiş kurumlar nedeniyle de boş görünebilir.
     </p>
   </section>
+
+  {/* Sayıya ya da bulguya tıklayınca açılan liste penceresi */}
+  <dialog class="liste-pencere" data-pencere>
+    <div class="lp-ust">
+      <h2 data-lp-baslik></h2>
+      <button type="button" data-lp-kapat aria-label="Kapat">✕</button>
+    </div>
+    <p class="lp-metin" data-lp-metin hidden></p>
+    <input type="search" placeholder="Listede ara…" data-lp-ara />
+    <div data-lp-govde></div>
+  </dialog>
+  <script type="application/json" data-analiz-veri set:html={istemciVerisi} />
 </BaseLayout>
 
 <script>
-  // Ağda bir düğüm seçilince komşuları vurgulanır, diğerleri soluklaşır
+  interface Varlik { ad: string; alt: string; yol?: string }
+  interface Bulgu { baslik: string; metin: string; listeler?: { etiket: string; anahtar: string }[] }
+  const veri = JSON.parse(document.querySelector("[data-analiz-veri]")!.textContent!) as {
+    v: Varlik[];
+    l: Record<string, number[]>;
+    b: Bulgu[];
+  };
+
+  // --- Liste penceresi: sayıya tıklayınca o sayının arkasındaki kayıtlar; bulguya tıklayınca ayrıntı ---
+  const pencere = document.querySelector<HTMLDialogElement>("[data-pencere]")!;
+  const govde = pencere.querySelector<HTMLElement>("[data-lp-govde]")!;
+  const ara = pencere.querySelector<HTMLInputElement>("[data-lp-ara]")!;
+  const metin = pencere.querySelector<HTMLElement>("[data-lp-metin]")!;
+
+  const liste = (etiket: string | null, nolar: number[]) => {
+    const kap = document.createElement("section");
+    if (etiket) {
+      const h = document.createElement("h3");
+      h.textContent = `${etiket} · ${nolar.length}`;
+      kap.append(h);
+    }
+    const ol = document.createElement("ol");
+    for (const no of nolar) {
+      const x = veri.v[no];
+      const li = document.createElement("li");
+      li.dataset.ara = `${x.ad} ${x.alt}`.toLocaleLowerCase("tr");
+      const ad = document.createElement(x.yol ? "a" : "span");
+      ad.textContent = x.ad;
+      if (ad instanceof HTMLAnchorElement && x.yol) {
+        ad.href = x.yol;
+        ad.target = "_blank";
+        ad.rel = "noopener";
+      }
+      const alt = document.createElement("small");
+      alt.textContent = x.alt;
+      li.append(ad, alt);
+      ol.append(li);
+    }
+    if (!nolar.length) {
+      const bos = document.createElement("p");
+      bos.className = "lp-bos";
+      bos.textContent = "Kayıt yok.";
+      kap.append(bos);
+    }
+    kap.append(ol);
+    return kap;
+  };
+  const ac = (baslik: string, aciklama: string | null, bolumler: [string | null, number[]][]) => {
+    pencere.querySelector("[data-lp-baslik]")!.textContent = baslik;
+    metin.hidden = !aciklama;
+    metin.textContent = aciklama ?? "";
+    govde.replaceChildren(...bolumler.map(([e, n]) => liste(e, n)));
+    const toplam = bolumler.reduce((n, [, l]) => n + l.length, 0);
+    ara.value = "";
+    ara.hidden = toplam < 12;
+    pencere.showModal();
+  };
+  ara.addEventListener("input", () => {
+    const q = ara.value.trim().toLocaleLowerCase("tr");
+    for (const li of govde.querySelectorAll<HTMLElement>("li")) li.hidden = Boolean(q) && !li.dataset.ara!.includes(q);
+  });
+  pencere.querySelector("[data-lp-kapat]")!.addEventListener("click", () => pencere.close());
+  pencere.addEventListener("click", (e) => {
+    if (e.target === pencere) pencere.close(); // arka plana tıklama
+  });
+
+  document.addEventListener("click", (e) => {
+    const t = e.target as Element;
+    if (t.closest("a, dialog")) return;
+    const hucre = t.closest<HTMLElement>("[data-liste]");
+    if (hucre) {
+      const nolar = veri.l[hucre.dataset.liste!] ?? [];
+      ac(`${hucre.dataset.baslik} · ${nolar.length}`, null, [[null, nolar]]);
+      return;
+    }
+    const b = t.closest<HTMLElement>("[data-bulgu]");
+    if (b) bulguAc(Number(b.dataset.bulgu));
+  });
+  const bulguAc = (i: number) => {
+    const b = veri.b[i];
+    ac(b.baslik, b.metin, (b.listeler ?? []).map((x) => [x.etiket, veri.l[x.anahtar] ?? []] as [string, number[]]));
+  };
+  document.addEventListener("keydown", (e) => {
+    const b = (e.target as Element).closest?.<HTMLElement>("[data-bulgu]");
+    if (b && (e.key === "Enter" || e.key === " ")) {
+      e.preventDefault();
+      bulguAc(Number(b.dataset.bulgu));
+    }
+  });
+
+  // --- İlişkiler ağı: üzerine gelince komşular vurgulanır; tıklayınca yalnızca o düğümün ağı kalır ve yakınlaşır ---
   const svg = document.querySelector<SVGSVGElement>("[data-ag]");
   const bilgi = document.querySelector<HTMLElement>("[data-ag-secili]");
-  if (svg && bilgi) {
+  const geri = document.querySelector<HTMLButtonElement>("[data-ag-geri]");
+  if (svg && bilgi && geri) {
     const kenarlar = [...svg.querySelectorAll<SVGLineElement>(".kenarlar line")];
-    const sec = (id: string | null) => {
+    const dugumler = [...svg.querySelectorAll<SVGGElement>(".dugum")];
+    const konum = new Map(dugumler.map((g) => {
+      const m = g.getAttribute("transform")!.match(/translate\(([-\d.]+) ([-\d.]+)\)/)!;
+      return [g.dataset.id!, [Number(m[1]), Number(m[2])] as const];
+    }));
+    const TAM = [0, 0, 1000, 640];
+    let kutu = [...TAM];
+    let anim = 0;
+    const kutuyaGit = (hedef: number[]) => {
+      cancelAnimationFrame(anim);
+      const bas = [...kutu];
+      const t0 = performance.now();
+      const adim = (t: number) => {
+        const k = Math.min(1, (t - t0) / 450);
+        const e = 1 - (1 - k) ** 3;
+        kutu = bas.map((b, i) => b + (hedef[i] - b) * e);
+        svg.setAttribute("viewBox", kutu.join(" "));
+        // Yazılar ve çizgiler yakınlaşınca büyümesin
+        svg.style.setProperty("--olcek", String(kutu[2] / 1000));
+        if (k < 1) anim = requestAnimationFrame(adim);
+      };
+      anim = requestAnimationFrame(adim);
+    };
+
+    const komsulari = (id: string) => {
+      const komsu = new Set<string>([id]);
+      for (const k of kenarlar) if (k.dataset.a === id || k.dataset.b === id) komsu.add(k.dataset.a!).add(k.dataset.b!);
+      return komsu;
+    };
+    const vurgula = (id: string | null) => {
       svg.toggleAttribute("data-secim", Boolean(id));
-      const komsu = new Set<string>(id ? [id] : []);
-      for (const k of kenarlar) {
-        const ilgili = id !== null && (k.dataset.a === id || k.dataset.b === id);
-        k.classList.toggle("vurgu", ilgili);
-        if (ilgili) komsu.add(k.dataset.a!).add(k.dataset.b!);
-      }
-      for (const g of svg.querySelectorAll<SVGGElement>(".dugum")) g.classList.toggle("vurgu", komsu.has(g.dataset.id!));
+      const komsu = id ? komsulari(id) : new Set<string>();
+      for (const k of kenarlar) k.classList.toggle("vurgu", id !== null && (k.dataset.a === id || k.dataset.b === id));
+      for (const g of dugumler) g.classList.toggle("vurgu", komsu.has(g.dataset.id!));
+      return komsu;
+    };
+    const ad = (d: string) => svg.querySelector(`.dugum[data-id="${CSS.escape(d)}"] title`)?.textContent?.split(" · ")[0] ?? d;
+
+    let secili: string | null = null;
+    const sec = (id: string | null) => {
+      secili = id;
+      const komsu = vurgula(id);
+      svg.toggleAttribute("data-odak", Boolean(id));
+      geri.hidden = !id;
       if (!id) {
         bilgi.textContent = "Bir düğüm seçin.";
+        kutuyaGit(TAM);
         return;
       }
-      const ad = (d: string) => svg.querySelector(`.dugum[data-id="${CSS.escape(d)}"] title`)?.textContent?.split(" · ")[0] ?? d;
+      for (const g of dugumler) g.classList.toggle("merkez", g.dataset.id === id);
       const digerleri = [...komsu].filter((d) => d !== id).map(ad);
       bilgi.textContent = `${ad(id)} → ${digerleri.length} bağlantı: ${digerleri.join(", ")}`;
+      // Yakınlaşma kutusu: seçilen düğüm ve komşuları, ağın en-boy oranında
+      const xs = [...komsu].map((d) => konum.get(d)![0]);
+      const ys = [...komsu].map((d) => konum.get(d)![1]);
+      let [x0, y0, x1, y1] = [Math.min(...xs) - 60, Math.min(...ys) - 40, Math.max(...xs) + 60, Math.max(...ys) + 30];
+      let w = Math.max(x1 - x0, 240);
+      let h = Math.max(y1 - y0, 240 * 0.64);
+      const oran = 640 / 1000;
+      if (h / w > oran) w = h / oran;
+      else h = w * oran;
+      const cx = (x0 + x1) / 2;
+      const cy = (y0 + y1) / 2;
+      kutuyaGit([cx - w / 2, cy - h / 2, w, h]);
     };
-    let secili: string | null = null;
     svg.addEventListener("click", (e) => {
       const g = (e.target as Element).closest<SVGGElement>(".dugum");
-      secili = g && g.dataset.id !== secili ? g.dataset.id! : null;
-      sec(secili);
+      if (g && secili && !g.classList.contains("vurgu")) return; // gizli düğüm
+      sec(g && g.dataset.id !== secili ? g.dataset.id! : null);
+    });
+    geri.addEventListener("click", () => sec(null));
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && secili && !pencere.open) sec(null);
     });
     svg.addEventListener("mouseover", (e) => {
       const g = (e.target as Element).closest<SVGGElement>(".dugum");
-      if (g && !secili) sec(g.dataset.id!);
+      if (g && !secili) vurgula(g.dataset.id!);
     });
     svg.addEventListener("mouseleave", () => {
-      if (!secili) sec(null);
+      if (!secili) vurgula(null);
     });
   }
 </script>
@@ -381,9 +555,42 @@ const yatirimciBar = Math.max(1, ...v.enAktifYatirimcilar.map(([, n]) => n));
   .kenarlar line.akademi { stroke: #5a4d2a; stroke-dasharray: 3 3; }
   .dugum { cursor: pointer; }
   .dugum circle { stroke: var(--z); stroke-width: 1.5; }
-  .dugum text { fill: #e8f2ee; font: 600 10px var(--f-body); paint-order: stroke; stroke: var(--z); stroke-width: 3px; pointer-events: none; }
+  .dugum text { fill: #e8f2ee; font: 600 calc(10px * var(--olcek, 1)) var(--f-body); paint-order: stroke; stroke: var(--z); stroke-width: calc(3px * var(--olcek, 1)); pointer-events: none; }
+  .dugum text.ikincil { display: none; }
+  svg[data-secim] .dugum.vurgu text.ikincil { display: block; }
   svg[data-secim] .dugum:not(.vurgu) { opacity: .15; }
   svg[data-secim] .kenarlar line:not(.vurgu) { opacity: .06; }
+  /* Odak: yalnızca seçilen düğümün ağı kalır */
+  svg[data-odak] .dugum:not(.vurgu), svg[data-odak] .kenarlar line:not(.vurgu) { opacity: 0; pointer-events: none; }
+  svg[data-odak] .dugum.merkez circle { stroke: var(--amber); stroke-width: calc(3px * var(--olcek, 1)); }
+  svg[data-odak] .dugum.merkez text { fill: var(--amber); font-size: calc(13px * var(--olcek, 1)); }
+  svg[data-odak] .dugum circle { stroke-width: calc(1.5px * var(--olcek, 1)); }
+  svg[data-odak] .kenarlar line.vurgu { stroke-width: calc(2px * var(--olcek, 1)); }
+  .ag-cizim { position: relative; }
+  .ag-geri { position: absolute; top: 8px; left: 8px; z-index: 1; padding: 4px 10px; border: 1px solid var(--amber); background: var(--z); color: var(--amber); font: 600 12px var(--f-mono); cursor: pointer; }
+
+  /* Tıklanabilir sayılar ve bulgular */
+  [data-liste] { cursor: pointer; }
+  td[data-liste]:hover, .ticker li[data-liste]:hover, .barlar li[data-liste]:hover span { outline: 1px solid var(--amber); outline-offset: -1px; }
+  .ticker li[data-liste]:hover b { text-decoration: underline; }
+  .bulgular li[data-bulgu] { cursor: pointer; transition: background .15s; }
+  .bulgular li[data-bulgu]:hover, .bulgular li[data-bulgu]:focus-visible { background: #15302a; outline: none; }
+
+  .liste-pencere { width: min(720px, calc(100vw - 24px)); max-height: calc(100vh - 48px); padding: 16px 18px; background: #0c1a15; color: #d8e6e0; border: 1px solid #f5b942; font-family: var(--f-mono); }
+  .liste-pencere::backdrop { background: #000a; }
+  .lp-ust { display: flex; gap: 10px; align-items: start; justify-content: space-between; }
+  .lp-ust h2 { color: #f5b942; font-size: 14px; }
+  .lp-ust button { border: 1px solid #1d3a30; background: none; color: #d8e6e0; padding: 2px 8px; cursor: pointer; }
+  .lp-metin { margin: 6px 0 10px; font: 13px/1.5 var(--f-body); color: #b8c9c2; }
+  .liste-pencere input[type="search"] { width: 100%; margin: 4px 0 8px; padding: 6px 8px; background: #07110e; color: #d8e6e0; font: 13px var(--f-mono); }
+  .liste-pencere input[hidden] { display: none; }
+  .liste-pencere :global(h3) { margin: 12px 0 4px; }
+  .liste-pencere :global(ol) { margin: 0; padding-left: 22px; display: grid; gap: 3px; }
+  .liste-pencere :global(li) { font: 13px var(--f-body); }
+  .liste-pencere :global(li a) { color: #e8f2ee; }
+  .liste-pencere :global(li a:hover) { color: #f5b942; }
+  .liste-pencere :global(li small) { margin-left: 8px; color: #7f9a90; font-size: 11.5px; }
+  .liste-pencere :global(.lp-bos) { margin: 0; color: #7f9a90; font-size: 12px; }
   .kenarlar line.vurgu { stroke: var(--amber); stroke-width: 2; opacity: 1; }
   .ag-yan h3:first-child { margin-top: 0; }
   .en-bagli, .lejant { list-style: none; margin: 0; padding: 0; display: grid; gap: 3px; }

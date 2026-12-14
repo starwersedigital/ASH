@@ -17,6 +17,7 @@ import {
   getDuzenlemeler,
 } from "./content";
 import { KITALAR } from "./bolgeler";
+import { yol } from "./yol";
 
 const DIL = "tr" as const;
 
@@ -53,6 +54,15 @@ export interface Bulgu {
   baslik: string;
   metin: string;
   puan: number; // sıralama için; büyük = daha dikkat çekici
+  /** Tıklayınca açılan ayrıntıda gösterilecek listeler (anahtar: `listeler` sözlüğünde) */
+  listeler?: { etiket: string; anahtar: string }[];
+}
+
+/** Sayıya tıklayınca açılan listelerin satırı */
+export interface Varlik {
+  ad: string;
+  alt: string;
+  yol?: string;
 }
 
 export interface AgDugumu {
@@ -93,6 +103,25 @@ export async function analizEt() {
   const aktorBilgi = new Map(aktorler.map((x) => [x.aktor.id, x]));
   const rolu = (kategori: string): RolId | undefined => ROLLER.find((r) => (r.kategoriler as readonly string[]).includes(kategori))?.id;
 
+  // --- Tıklanabilir sayılar: her sayının arkasındaki kayıtlar (varlık dizisine indeksle) ----------------
+  const varliklar: Varlik[] = [];
+  const varlikNo = new Map<string, number>();
+  const listeler: Record<string, number[]> = {};
+  const varlik = (anahtar: string, v: () => Varlik) => {
+    if (!varlikNo.has(anahtar)) varlikNo.set(anahtar, varliklar.push(v()) - 1);
+    return varlikNo.get(anahtar)!;
+  };
+  const listeye = (liste: string, no: number) => {
+    const l = (listeler[liste] ??= []);
+    if (!l.includes(no)) l.push(no);
+  };
+  const aktorNo = (x: (typeof aktorler)[number]) =>
+    varlik(`a:${x.aktor.id}`, () => ({ ad: x.aktor.data.ad, alt: `${x.kategori.data.ad} · ${x.aktor.data.kapsamlar.map((k) => SEHIRLER.find((s) => s.id === k)?.ad ?? k).join(", ")}`, yol: aktorYolu(x.kategori, x.aktor, DIL) }));
+  const disNo = (k: (typeof yurtdisi)[number]) =>
+    varlik(`y:${k.id}`, () => ({ ad: k.data.ad, alt: `${k.data.ulke} · ${KITA_ADLARI[k.data.kita as keyof typeof KITA_ADLARI] ?? k.data.kita}`, yol: yol(`/yurt-disi/#${k.id}`, DIL) }));
+  const yatNo = (y: (typeof yatirimlar)[number]) =>
+    varlik(`i:${y.id}`, () => ({ ad: y.data.ad, alt: `${y.data.yatirimci} · ${y.data.tutar}`, yol: yol(`/yatirimlar/#${y.id}`, DIL) }));
+
   // --- Alan × şehir ve alan × rol matrisleri -----------------------------------------------------
   // Bir kurum en çok 3 alana yazılır; her alanında bir kez sayılır (birincil alan ayrımı yapılmaz).
   const bos = () => Object.fromEntries(alanlar.map((a) => [a.id, 0])) as Record<string, number>;
@@ -102,19 +131,40 @@ export async function analizEt() {
   const yatirimAlan = bos();
   const yerelToplam = bos();
 
-  for (const { aktor } of aktorler) {
+  for (const x of aktorler) {
+    const { aktor } = x;
     const rol = rolu(aktor.data.kategori);
+    const no = aktorNo(x);
+    listeye("t:kurum", no);
+    if (aktor.data.kategori === "girisim") listeye("t:girisim", no);
     for (const alan of aktor.data.alanlar) {
       yerelToplam[alan]++;
-      for (const s of aktor.data.kapsamlar) sehirMatrisi[s][alan]++;
-      if (rol) rolMatrisi[rol][alan]++;
+      listeye(`a:${alan}`, no);
+      for (const s of aktor.data.kapsamlar) {
+        sehirMatrisi[s][alan]++;
+        listeye(`sa:${s}:${alan}`, no);
+      }
+      if (rol) {
+        rolMatrisi[rol][alan]++;
+        listeye(`ra:${rol}:${alan}`, no);
+      }
     }
   }
-  for (const k of yurtdisi) for (const alan of k.data.alanlar) yurtdisiAlan[alan]++;
+  for (const k of yurtdisi) {
+    listeye("t:yurtdisi", disNo(k));
+    for (const alan of k.data.alanlar) {
+      yurtdisiAlan[alan]++;
+      listeye(`yd:${alan}`, disNo(k));
+    }
+  }
   // Yatırımın alanı: yatırımı alan kurumların alanları
   for (const y of yatirimlar) {
     const alanSet = new Set(y.data.aktorler.flatMap((id) => aktorBilgi.get(id)?.aktor.data.alanlar ?? []));
-    for (const alan of alanSet) yatirimAlan[alan]++;
+    listeye("t:yatirim", yatNo(y));
+    for (const alan of alanSet) {
+      yatirimAlan[alan]++;
+      listeye(`ya:${alan}`, yatNo(y));
+    }
   }
 
   const alanSatirlari = alanlar
@@ -145,6 +195,7 @@ export async function analizEt() {
         baslik: `${a.ad}: teknoloji transferi fırsatı`,
         metin: `${arastirma} araştırma merkezine karşılık yalnızca ${girisim} girişim var. Merkezlerden spin-off çıkarmaya ve kuluçka programına yönlendirmeye uygun alan.`,
         puan: 60 + arastirma * 4 - girisim * 3,
+        listeler: [{ etiket: "Araştırma merkezleri", anahtar: `ra:arastirma:${a.id}` }, { etiket: "Girişimler", anahtar: `ra:girisim:${a.id}` }],
       });
     }
     // 2. Girişim yoğun, yatırım kaydı az: finansman açığı
@@ -154,6 +205,7 @@ export async function analizEt() {
         baslik: `${a.ad}: finansman açığı`,
         metin: `${girisim} girişime karşılık bu alanda ${a.yatirim} yatırım kaydı var. Yatırımcı buluşmaları, melek ağları ve hibe eşleştirmesi için öncelikli alan.`,
         puan: 55 + girisim * 3 - a.yatirim * 5,
+        listeler: [{ etiket: "Girişimler", anahtar: `ra:girisim:${a.id}` }, { etiket: "Yatırım kayıtları", anahtar: `ya:${a.id}` }],
       });
     }
     // 3. Dünyada payı belirgin şekilde yüksek, Türkiye'de düşük: küresel trend, yerel boşluk
@@ -165,6 +217,7 @@ export async function analizEt() {
         baslik: `${a.ad}: küresel trend, yerel boşluk`,
         metin: `Yurt dışı kayıtlarının %${disPay}'i bu alanda, Türkiye kayıtlarının ise %${yerelPay}'i. Dünyada hızla büyüyen bir alan; yerel girişim ve iş birliği için açık alan.`,
         puan: 50 + (disPay - yerelPay) * 2,
+        listeler: [{ etiket: "Yurt dışı kayıtları", anahtar: `yd:${a.id}` }, { etiket: "Türkiye kayıtları", anahtar: `a:${a.id}` }],
       });
     }
     // 4. Tek şehre bağımlılık
@@ -176,6 +229,7 @@ export async function analizEt() {
         baslik: `${a.ad}: ${enCok.ad}'da yoğunlaşma`,
         metin: `Bu alandaki kayıtların %${yuzde(enCok.n, sehirToplam)}'i ${enCok.ad}'da. Diğer şehirlerde aynı alana yönelik çağrı ve programlar boşluğu doldurabilir.`,
         puan: 40 + yuzde(enCok.n, sehirToplam) / 2,
+        listeler: SEHIRLER.map((s) => ({ etiket: s.ad, anahtar: `sa:${s.id}:${a.id}` })),
       });
     }
     // 5. Girişim var ama destek (kamu/platform) yok
@@ -185,6 +239,7 @@ export async function analizEt() {
         baslik: `${a.ad}: destek mekanizması eksik`,
         metin: `${girisim} girişim var ama bu alana odaklanan kamu kurumu, küme ya da platform kaydı yok. Sektörel ağ veya hızlandırıcı kurulabilir.`,
         puan: 45 + girisim * 2,
+        listeler: [{ etiket: "Girişimler", anahtar: `ra:girisim:${a.id}` }],
       });
     }
     // 6. Sanayi talebi var, girişim arzı yok: kurumsal açık inovasyon fırsatı
@@ -194,6 +249,7 @@ export async function analizEt() {
         baslik: `${a.ad}: açık inovasyon fırsatı`,
         metin: `${sanayi} KOBİ/şirket bu alanda çalışıyor, girişim sayısı ${girisim}. Sanayinin problemlerini girişimlerle eşleştiren bir açık inovasyon çağrısı (ör. Askıda problem) değerli olur.`,
         puan: 45 + sanayi * 2,
+        listeler: [{ etiket: "KOBİ ve şirketler", anahtar: `ra:sanayi:${a.id}` }, { etiket: "Girişimler", anahtar: `ra:girisim:${a.id}` }],
       });
     }
     // 7. Güçlü alan: her rolde temsil ve yatırım
@@ -204,6 +260,7 @@ export async function analizEt() {
         baslik: `${a.ad}: olgun ekosistem`,
         metin: `${doluRol}/${ROLLER.length} kurum türünde temsil ve ${a.yatirim} yatırım kaydı var. Ölçeklenme, ihracat ve uluslararası iş birliği aşamasına uygun.`,
         puan: 30 + doluRol * 3 + a.yatirim,
+        listeler: [...ROLLER.map((r) => ({ etiket: r.ad, anahtar: `ra:${r.id}:${a.id}` })), { etiket: "Yatırım kayıtları", anahtar: `ya:${a.id}` }],
       });
     }
     // 8. Neredeyse boş alan
@@ -213,6 +270,7 @@ export async function analizEt() {
         baslik: `${a.ad}: beyaz alan`,
         metin: `Haritada bu alanda yalnızca ${a.toplam} kurum var. Ya gerçekten boş bir alan ya da veri eksik; iki durumda da öncelikli tarama gerektirir.`,
         puan: 35,
+        listeler: [{ etiket: "Kurumlar", anahtar: `a:${a.id}` }],
       });
     }
   }
@@ -220,6 +278,12 @@ export async function analizEt() {
   // Şehir düzeyi: girişim başına kuluçka kapasitesi
   const sehirOzetleri = SEHIRLER.map((s) => {
     const burada = aktorler.filter((x) => (x.aktor.data.kapsamlar as readonly string[]).includes(s.id));
+    for (const x of burada) {
+      listeye(`s:${s.id}:toplam`, aktorNo(x));
+      const r = rolu(x.aktor.data.kategori);
+      if (r) listeye(`s:${s.id}:${r}`, aktorNo(x));
+    }
+    for (const y of yatirimlar) if ((y.data.kapsamlar as readonly string[]).includes(s.id)) listeye(`s:${s.id}:yatirim`, yatNo(y));
     const say = (rol: RolId) => burada.filter((x) => rolu(x.aktor.data.kategori) === rol).length;
     return {
       ...s,
@@ -238,13 +302,22 @@ export async function analizEt() {
         baslik: `${s.ad}: kuluçka kapasitesi boşta`,
         metin: `${s.kulucka} teknopark/TEKMER'e karşılık ${s.girisim} sürdürülebilirlik girişimi kayıtlı. Bu kuluçka altyapısı yeşil girişim çağrılarıyla doldurulabilir.`,
         puan: 50 + (s.kulucka - s.girisim),
+        listeler: [{ etiket: "Teknopark ve TEKMER'ler", anahtar: `s:${s.id}:kulucka` }, { etiket: "Girişimler", anahtar: `s:${s.id}:girisim` }],
       });
     }
   }
 
   // --- Yurt dışı: kıta × alan, ülkeler, Türkiye–dünya karşılaştırması ---------------------------------
   const kitaMatrisi = Object.fromEntries(KITALAR.map((k) => [k, bos()])) as Record<string, Record<string, number>>;
-  for (const k of yurtdisi) for (const alan of k.data.alanlar) kitaMatrisi[k.data.kita][alan]++;
+  for (const k of yurtdisi) {
+    listeye(`k:${k.data.kita}:toplam`, disNo(k));
+    listeye(`k:${k.data.kita}:${k.data.tur}`, disNo(k));
+    listeye(`u:${k.data.ulke}`, disNo(k));
+    for (const alan of k.data.alanlar) {
+      kitaMatrisi[k.data.kita][alan]++;
+      listeye(`ka:${k.data.kita}:${alan}`, disNo(k));
+    }
+  }
   const kitaOzetleri = KITALAR.map((k) => {
     const burada = yurtdisi.filter((x) => x.data.kita === k);
     return {
@@ -282,6 +355,7 @@ export async function analizEt() {
         baslik: `${a.ad}: yurt dışında model girişimler var`,
         metin: `Yurt dışında bu alanda ${disGirisim} girişim kayıtlı, Türkiye'de ${a.rol.girisim}. Örnekler: ${ornekler}. Yerel uyarlama ya da ortaklık fırsatı.`,
         puan: 48 + disGirisim * 2 - a.rol.girisim * 3,
+        listeler: [{ etiket: "Yurt dışı kayıtları", anahtar: `yd:${a.id}` }, { etiket: "Türkiye'deki girişimler", anahtar: `ra:girisim:${a.id}` }],
       });
     }
   }
@@ -368,6 +442,8 @@ export async function analizEt() {
     yatirimTuruSayilari,
     enAktifYatirimcilar,
     isbirligiTuruSayilari,
+    varliklar,
+    listeler,
   };
 }
 

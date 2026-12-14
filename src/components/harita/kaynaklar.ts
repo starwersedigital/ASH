@@ -21,19 +21,24 @@ import {
   getUniversiteler,
   getYatirimlar,
   getYatirimTurleri,
+  getYurtDisi,
+  getAlanlar,
   idSozlugu,
   kayitYolu,
   takvimAramaMetni,
   yatirimAramaMetni,
   type Kategori,
 } from "../../lib/content";
-import type { Bolge, HaritaGorunumu } from "../../lib/bolgeler";
+import { KITALAR, type Bolge, type HaritaGorunumu } from "../../lib/bolgeler";
 import type { Dil } from "../../lib/dil";
 import { yol } from "../../lib/yol";
+import { searchKey } from "../../lib/text";
 import AkademisyenDetay from "../detay/AkademisyenDetay.astro";
 import AktorDetay from "../detay/AktorDetay.astro";
 import TakvimDetay from "../detay/TakvimDetay.astro";
 import YatirimDetay from "../detay/YatirimDetay.astro";
+import YurtDisiDetay from "../detay/YurtDisiDetay.astro";
+import { metinler } from "../../i18n";
 
 export interface HaritaDugumu {
   /** Haritada benzersiz: "<kaynak>:<kayıt id>" */
@@ -157,4 +162,50 @@ export async function haritaDugumleri(dil: Dil, bolge: HaritaGorunumu): Promise<
   return (await Promise.all(HARITA_KAYNAKLARI.map((kaynak) => kaynak(dil))))
     .flat()
     .filter((dugum) => bolge === "tumu" || dugum.bolgeler.includes(bolge));
+}
+
+/**
+ * Yurt dışı haritası: dilimler kıtalar (kategori "kita-<kıta>", renk --c-kita-<kıta>), bir kıta seçilince
+ * ülkelere göre dilimlenir. Kıtalar kategoriler.yaml'da olmadığı için sözde kategori olarak üretilir.
+ */
+export async function yurtDisiHaritasi(dil: Dil): Promise<{ kategoriler: Kategori[]; dugumler: HaritaDugumu[] }> {
+  const [kayitlar, alanlar] = await Promise.all([getYurtDisi(), getAlanlar(dil)]);
+  const t = metinler(dil).yurtDisi;
+  const alanAdi = new Map(alanlar.map((a) => [a.id, a.data.ad]));
+  const kategoriler = KITALAR.map(
+    (k, i) =>
+      ({
+        id: `kita-${k}`,
+        collection: "kategoriler",
+        data: { ad: t.kitalar[k], kisaAd: t.kitalar[k], sira: i + 1, yol: "yurt-disi" },
+      }) as unknown as Kategori,
+  );
+  const ulkeSirasi = (kita: string) => {
+    const sayac = new Map<string, number>();
+    for (const k of kayitlar.filter((x) => x.data.kita === kita)) sayac.set(k.data.ulke, (sayac.get(k.data.ulke) ?? 0) + 1);
+    return [...sayac.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "tr")).map(([u]) => u);
+  };
+  const siralar = new Map(KITALAR.map((k) => [k, ulkeSirasi(k)]));
+  const dugumler = kayitlar.map((kayit): HaritaDugumu => {
+    const d = kayit.data;
+    return {
+      id: `yurtdisi:${kayit.id}`,
+      bolgeler: [],
+      kategori: `kita-${d.kita}`,
+      ad: d.ad,
+      aramaMetni: searchKey(d.ad, d.ulke, d.sehir, d.rol, kayit.body, d.etiketler, d.alanlar.map((a) => alanAdi.get(a) ?? a)),
+      altGrup: { id: `${d.kita}:${d.ulke}`, etiket: d.ulke, sira: siralar.get(d.kita)!.indexOf(d.ulke) },
+      detay: {
+        Bilesen: YurtDisiDetay,
+        props: {
+          kayit,
+          kategoriId: `kita-${d.kita}`,
+          kitaAdi: t.kitalar[d.kita],
+          alanAdlari: d.alanlar.map((a) => alanAdi.get(a) ?? a),
+          sayfaYolu: yol(`/yurt-disi/#${kayit.id}`, dil),
+        },
+      },
+    };
+  });
+  return { kategoriler, dugumler };
 }

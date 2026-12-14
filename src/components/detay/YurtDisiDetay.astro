@@ -1,0 +1,34 @@
+---
+// Yurt dışı kaydının harita panelindeki detayı: tür, ülke/şehir, açıklama, alanlar, etiketler, web sitesi.
+import type { YurtDisiKaydi } from "../../lib/content";
+import { metinler } from "../../i18n";
+import { sayfaDili } from "../../lib/yol";
+import DetayKabuk from "./DetayKabuk.astro";
+
+interface Props {
+  kayit: YurtDisiKaydi;
+  kategoriId: string;
+  kitaAdi: string;
+  alanAdlari: string[];
+  sayfaYolu: string;
+  baslikSeviyesi?: "h1" | "h2" | "h3";
+}
+const { kayit, kategoriId, kitaAdi, alanAdlari, sayfaYolu, baslikSeviyesi } = Astro.props;
+const d = kayit.data;
+const t = metinler(sayfaDili(Astro.url));
+---
+
+<DetayKabuk
+  kategoriId={kategoriId}
+  kategoriAdi={`${kitaAdi} · ${t.yurtDisi.turler[d.tur]}`}
+  baslik={d.ad}
+  baslikYolu={sayfaYolu}
+  altBaslik={[d.sehir, d.ulke].filter(Boolean).join(", ")}
+  baslikSeviyesi={baslikSeviyesi}
+>
+  {d.rol && <p class="sub">{d.rol}</p>}
+  {kayit.body && <p class="aciklama">{kayit.body}</p>}
+  {alanAdlari.length > 0 && <p class="sub">{alanAdlari.join(" · ")}</p>}
+  {d.etiketler.length > 0 && <p class="sub">{d.etiketler.join(" · ")}</p>}
+  {d.web && <p class="src"><a href={d.web} target="_blank" rel="noopener">{t.yurtDisi.web} ↗</a></p>}
+</DetayKabuk>

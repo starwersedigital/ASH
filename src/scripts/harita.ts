@@ -51,7 +51,8 @@ function kur(root: HTMLElement) {
       n.classList.toggle("gizli", gizli);
       n.classList.toggle("dim", !gizli && !matchesQuery(n.dataset.search ?? "", sorgu));
     }
-    vurgula((vurguluDilim = null)); // görünüm değişince eski dilimin vurgusu kalmasın
+    if (odakDilim) odakla(null); // görünüm değişince eski dilimin odağı ve vurgusu kalmasın
+    vurgula((vurguluDilim = null));
     etiketiKonumla();
   }
 
@@ -91,7 +92,7 @@ function kur(root: HTMLElement) {
   const svg = root.querySelector("svg")!;
   let vurguluDilim: string | null = null;
   svg.addEventListener("pointerover", (e) => {
-    if (e.pointerType !== "mouse") return;
+    if (e.pointerType !== "mouse" || odakDilim) return;
     const hedef = (e.target as Element).closest<SVGGElement>(".dilim, .node");
     const kategoride = root.dataset.gorunum === "kategori";
     const dilim = !hedef
@@ -101,7 +102,97 @@ function kur(root: HTMLElement) {
         : (hedef.dataset.dilim ?? null);
     if (dilim !== vurguluDilim) vurgula((vurguluDilim = dilim));
   });
-  svg.addEventListener("pointerleave", () => vurgula((vurguluDilim = null)));
+  svg.addEventListener("pointerleave", () => vurgula((vurguluDilim = odakDilim)));
+
+  /*
+    Dilim odağı: bir dilime (alanına ya da etiketine) tıklanınca yalnızca o dilim ve noktaları kalır,
+    görünüm (viewBox) o dilimi kaplayacak şekilde yakınlaşır. Aynı dilime, boş bir yere, "Tüm harita"
+    düğmesine tıklamak ya da Esc eski hale döndürür. Oran korunur ki SVG'nin yüksekliği zıplamasın.
+  */
+  const ilkKutu = svg.getAttribute("viewBox")!.split(/\s+/).map(Number) as [number, number, number, number];
+  const odakCik = root.querySelector<HTMLButtonElement>("[data-odak-cik]");
+  let odakDilim: string | null = null;
+  let kutuSimdi = [...ilkKutu];
+  let animasyon = 0;
+
+  function kutuyaGit(hedef: number[]) {
+    cancelAnimationFrame(animasyon);
+    const bas = [...kutuSimdi];
+    const t0 = performance.now();
+    const sure = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 450;
+    const adim = (t: number) => {
+      const p = sure ? Math.min(1, (t - t0) / sure) : 1;
+      const e = 1 - (1 - p) ** 3;
+      kutuSimdi = bas.map((v, i) => v + (hedef[i] - v) * e);
+      svg.setAttribute("viewBox", kutuSimdi.map((v) => v.toFixed(1)).join(" "));
+      if (p < 1) animasyon = requestAnimationFrame(adim);
+    };
+    animasyon = requestAnimationFrame(adim);
+  }
+
+  function odakla(dilim: string | null) {
+    odakDilim = dilim;
+    const kategoride = root.dataset.gorunum === "kategori";
+    const acik = gorunumler.find((g) => g.matches("g.acik"));
+    root.toggleAttribute("data-odak", !!dilim);
+    if (odakCik) odakCik.hidden = !dilim;
+    for (const d of root.querySelectorAll<SVGGElement>(".dilim")) {
+      d.classList.toggle("odak-disi", !!dilim && !(d.dataset.dilim === dilim && acik?.contains(d)));
+    }
+    for (const n of nodes) {
+      const nDilim = kategoride ? n.dataset.dilimKategori : n.dataset.dilimGenel;
+      n.classList.toggle("odak-disi", !!dilim && nDilim !== dilim);
+    }
+    vurgula((vurguluDilim = dilim));
+    const g = dilim ? acik?.querySelector<SVGGElement>(`.dilim[data-dilim="${CSS.escape(dilim)}"]`) : null;
+    if (!g) {
+      kutuyaGit(ilkKutu);
+      return;
+    }
+    // Kutu: dilimin etiket alanı + dilimdeki noktalar (kategori görünümünde noktalar --dx/--dy kadar kaymış)
+    const b = g.getBBox();
+    let [x0, y0, x1, y1] = [b.x, b.y, b.x + b.width, b.y + b.height];
+    for (const n of nodes) {
+      if (n.classList.contains("odak-disi") || n.classList.contains("gizli")) continue;
+      const c = n.querySelector("circle")!;
+      const cx = Number(c.getAttribute("cx")) + (kategoride ? Number(n.dataset.dx) : 0);
+      const cy = Number(c.getAttribute("cy")) + (kategoride ? Number(n.dataset.dy) : 0);
+      [x0, y0, x1, y1] = [Math.min(x0, cx - 12), Math.min(y0, cy - 12), Math.max(x1, cx + 12), Math.max(y1, cy + 12)];
+    }
+    const pay = 24;
+    let [x, y, w, h] = [x0 - pay, y0 - pay, x1 - x0 + pay * 2, y1 - y0 + pay * 2];
+    const oran = ilkKutu[2] / ilkKutu[3];
+    if (w / h < oran) {
+      const yeniW = h * oran;
+      x -= (yeniW - w) / 2;
+      w = yeniW;
+    } else {
+      const yeniH = w / oran;
+      y -= (yeniH - h) / 2;
+      h = yeniH;
+    }
+    kutuyaGit([x, y, w, h]);
+  }
+
+  svg.addEventListener("click", (e) => {
+    const hedef = e.target as Element;
+    if (hedef.closest(".node")) return; // düğüm tıklaması seçim yapar
+    const dilim = hedef.closest<SVGGElement>(".dilim")?.dataset.dilim ?? null;
+    if (dilim) {
+      e.stopPropagation(); // harita büyütme tıklamasına dönüşmesin
+      odakla(dilim === odakDilim ? null : dilim);
+    } else if (odakDilim) {
+      e.stopPropagation();
+      odakla(null);
+    }
+  });
+  odakCik?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    odakla(null);
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && odakDilim) odakla(null);
+  });
 
   /** Seçili düğümün ad etiketi; düğüm o anki görünümde yoksa gizlenir (panel olduğu gibi kalır). */
   function etiketiKonumla() {

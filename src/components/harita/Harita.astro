@@ -21,21 +21,26 @@ import AskidaKutusu from "../AskidaKutusu.astro";
 import FiltreCipleri from "../FiltreCipleri.astro";
 import { DURUMLAR, type Durum } from "../../scripts/ekip";
 import { haritaYerlesimi, HARITA_VIEWBOX, YOGUN_HALKA, type DilimGirdisi, type HalkaAyari, type Yerlesim } from "../../lib/harita-yerlesim";
-import { haritaDugumleri, type HaritaDugumu } from "./kaynaklar";
+import { haritaDugumleri, yurtDisiHaritasi, type HaritaDugumu } from "./kaynaklar";
 import { metinler } from "../../i18n";
 import { HARITA_GORUNUMLERI, type HaritaGorunumu } from "../../lib/bolgeler";
 import { bolgeYolu, sayfaDili, yol } from "../../lib/yol";
 
 interface Props {
-  bolge?: HaritaGorunumu;
+  /** "yurtdisi": dilimler kıtalar, alt dilimler ülkeler (kaynaklar.ts → yurtDisiHaritasi) */
+  bolge?: HaritaGorunumu | "yurtdisi";
 }
 
 const { bolge = "ankara" } = Astro.props;
 const dil = sayfaDili(Astro.url);
 const t = metinler(dil);
-const [kategoriler, dugumler] = await Promise.all([getKategoriler(dil), haritaDugumleri(dil, bolge)]);
-const bolgeAdi = t.harita[bolge];
-const MERKEZ_YAZILARI: Record<HaritaGorunumu, string> = {
+const yurtdisi = bolge === "yurtdisi";
+const [kategoriler, dugumler] = yurtdisi
+  ? await yurtDisiHaritasi(dil).then((y) => [y.kategoriler, y.dugumler] as const)
+  : await Promise.all([getKategoriler(dil), haritaDugumleri(dil, bolge)]);
+const bolgeAdi = yurtdisi ? t.menu.yurtDisi : t.harita[bolge];
+const MERKEZ_YAZILARI: Record<HaritaGorunumu | "yurtdisi", string> = {
+  yurtdisi: dil === "tr" ? "DÜNYA" : "WORLD",
   tumu: t.harita.merkezTumu,
   ankara: t.harita.merkezAnkara,
   istanbul: t.harita.merkezIstanbul,
@@ -147,7 +152,7 @@ const SATIR_ARALIGI = 16;
       {HARITA_GORUNUMLERI.map((b) => (
         <a href={bolgeYolu(b, dil)} data-sehir-sec={b === "tumu" ? "" : b} aria-current={bolge === b ? "page" : undefined}>{t.harita[b]}</a>
       ))}
-      <a href={yol("/yurt-disi/", dil)}>{t.menu.yurtDisi}</a>
+      <a href={yol("/yurt-disi/", dil)} aria-current={yurtdisi ? "page" : undefined}>{t.menu.yurtDisi}</a>
     </nav>
     <FiltreCipleri
       etiket={t.filtre.kategoriFiltresi}
@@ -172,6 +177,7 @@ const SATIR_ARALIGI = 16;
 
   <div class="izgara">
     <div class="kutu" title={t.harita.buyut}>
+      <button type="button" class="odak-cik" data-odak-cik hidden>← {dil === "tr" ? "Tüm harita" : "Whole map"}</button>
       <button type="button" class="buyut" data-harita-buyut data-buyut={t.harita.buyut} data-kucult={t.harita.kucult} aria-pressed="false">⤢ {t.harita.buyut}</button>
       <svg viewBox={HARITA_VIEWBOX} role="group" aria-label={t.harita.svg(bolgeAdi)}>
         {yerlesim.halkalar.map((r) => <circle class="halka" cx={merkez.x} cy={merkez.y} r={r} />)}
@@ -302,6 +308,15 @@ const SATIR_ARALIGI = 16;
     background: var(--surface); color: var(--ink); font: 600 12px var(--f-body); cursor: pointer;
   }
   .buyut:hover { border-color: var(--accent); color: var(--accent); }
+  .odak-cik {
+    position: absolute; top: 10px; left: 10px; z-index: 2;
+    padding: 5px 10px; border: 1px solid var(--accent); border-radius: var(--r-md);
+    background: var(--surface); color: var(--accent); font: 600 12px var(--f-body); cursor: pointer;
+  }
+  /* Dilim odağı: diğer dilimler ve noktaları kaybolur (scripts/harita.ts → odakla) */
+  .harita :global(.dilim) { cursor: pointer; transition: opacity .3s; }
+  .harita[data-odak] :global(.odak-disi) { opacity: 0 !important; pointer-events: none; }
+  .harita[data-odak] .dilim-cizgi, .harita[data-odak] .merkez, .harita[data-odak] .merkez-bilgi, .harita[data-odak] .merkez-yazi, .harita[data-odak] .secim-etiket { opacity: 0 !important; }
   /* Büyük görünüm: harita ekranı kaplar, detay paneli sağda kalır; Esc ya da düğme ile küçülür */
   .harita[data-buyuk] .izgara {
     position: fixed; inset: 0; z-index: 100; margin: 0; padding: 16px;
@@ -462,7 +477,7 @@ const SATIR_ARALIGI = 16;
     });
     kutu.addEventListener("click", (e) => {
       const hedef = e.target as Element;
-      if (kok.hasAttribute("data-buyuk") || hedef.closest(".node, .dilim, .lejant, a, button")) return;
+      if (kok.hasAttribute("data-buyuk") || kok.hasAttribute("data-odak") || hedef.closest(".node, .dilim, .lejant, a, button")) return;
       ayarla(true);
     });
     document.addEventListener("keydown", (e) => {
