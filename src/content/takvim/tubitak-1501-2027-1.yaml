@@ -2,9 +2,9 @@ ad: TÜBİTAK 1501 Sanayi Ar-Ge Projeleri Destekleme 2027/1
 tur: destek
 duzenleyen: Türkiye'de yerleşik sermaye şirketleri
 kapsamlar: [ankara, istanbul, izmir, turkiye]
-baslangic: 2027-01-01
-bitis: 2027-01-01
-durumNotu: Ocak 2027'de açılması bekleniyor
-aciklama: "TEYDEB'in temel programı: şirketlerin sanayi Ar-Ge projelerine hibe; yılda iki çağrı (Ocak ve Temmuz), başvurular PRODİS'ten. 2026/1 çağrısı 30 Mart'ta kapanmıştı; 2027/1 son tarihi henüz açıklanmadı."
+baslangic: 2027-01-05
+bitis: 2027-03-31
+durumNotu: Tahmini tarih
+aciklama: "TEYDEB'in temel programı: şirketlerin sanayi Ar-Ge projelerine hibe; yılda iki çağrı (Ocak ve Temmuz), başvurular PRODİS'ten. 2026/1 çağrısı 30 Mart'ta kapanmıştı; 2027/1 son tarihi henüz açıklanmadı; takvimdeki aralık (5 Ocak – 31 Mart 2027) geçen yılın düzenine göre tahmindir."
 kaynak: https://tubitak.gov.tr/tr/destekler/sanayi/ulusal-destek-programlari
 aktorler: [tubitak]

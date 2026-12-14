@@ -5,6 +5,7 @@ kapsamlar: [ankara, istanbul, izmir, turkiye]
 baslangic: 2027-01-25
 bitis: 2027-02-12
 yillik: true
+durumNotu: Tahmini tarih
 aciklama: "Erken aşama teknoloji girişimlerine şirket kuruluşu ve ilk faaliyetler için destek; 2026-2 çağrısından itibaren 1812 BiGG Yatırım modeliyle BiGG Fonu şirketin %3 payı karşılığında 1.350.000 TL yatırım yapıyor. Tarihler TÜBİTAK'ın planlanan 2. aşama takvimidir; 1. aşama son tarihlerini her uygulayıcı kuruluş ayrıca belirler."
 kaynak: https://www.yildizteknopark.com.tr/duyurular/tubitak-bigg-yatirim-programinin-2026-2-cagrisi-acildi.html
 aktorler: [tubitak]

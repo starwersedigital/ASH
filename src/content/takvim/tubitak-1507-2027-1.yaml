@@ -2,9 +2,9 @@ ad: TÜBİTAK 1507 KOBİ Ar-Ge Başlangıç Destek 2027/1
 tur: destek
 duzenleyen: KOBİ ölçekli sermaye şirketleri
 kapsamlar: [ankara, istanbul, izmir, turkiye]
-baslangic: 2027-01-01
-bitis: 2027-01-01
-durumNotu: Ocak 2027'de açılması bekleniyor
-aciklama: "KOBİ'lerin ilk Ar-Ge projelerine %75 hibe; proje bütçesi 3,5 milyon TL'ye, süre 18 aya kadar. 2026/2 çağrısı 25 Kasım 2026'da kapandı; 2027/1 son tarihi henüz açıklanmadı. 1501 ve 1507 birlikte çağrı başına en çok 2 öneri."
+baslangic: 2027-01-05
+bitis: 2027-03-31
+durumNotu: Tahmini tarih
+aciklama: "KOBİ'lerin ilk Ar-Ge projelerine %75 hibe; proje bütçesi 3,5 milyon TL'ye, süre 18 aya kadar. 2026/2 çağrısı 25 Kasım 2026'da kapandı; 2027/1 son tarihi henüz açıklanmadı; takvimdeki aralık (5 Ocak – 31 Mart 2027) geçen yılın düzenine göre tahmindir. 1501 ve 1507 birlikte çağrı başına en çok 2 öneri."
 kaynak: https://tubitak.gov.tr/tr/destekler/destek/sanayi/ulusal-destek-programlari/cagri-1507-kobi-ar-ge-baslangic-destek-programi-2026-yili-2-cagrisi-acildi
 aktorler: [tubitak]
