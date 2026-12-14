@@ -1,5 +1,6 @@
 """python manage.py test  (yerelde SQLite; sunucuda aynı testler PostgreSQL ile de çalışır)"""
 
+import io
 import json
 import re
 
@@ -392,3 +393,42 @@ class IklimVerisiTesti(TestCase):
         with mock.patch.object(iklim, "_indir", side_effect=OSError("ağ yok")), self.assertLogs("takip.iklim", "ERROR"):
             veri = self.client.get("/api/iklim/").json()
         self.assertEqual(veri, {"sicaklik": None, "co2": None, "su": None})
+
+
+@override_settings(SITE_URL="https://harita.ornek")
+class EpostaSablonTesti(TestCase):
+    """templates/eposta/*: her e-posta HTML + düz metin; bağlantı ikisinde de doğru."""
+
+    def setUp(self):
+        cache.clear()
+
+    def test_giris_epostasi_html_ve_duz_metin(self):
+        get_user_model().objects.create(username="uye@ornek.com", email="uye@ornek.com", first_name="Ayşe")
+        json_istek(self.client, "post", "/api/giris/", {"eposta": "uye@ornek.com"})
+        m = mail.outbox[-1]
+        html, tur = m.alternatives[0]
+        self.assertEqual(tur, "text/html")
+        baglanti = re.search(r"https://harita\.ornek/takip/\?giris=\S+", m.body).group(0)
+        self.assertIn(f'href="{baglanti}"', html)
+        self.assertIn("Merhaba Ayşe", m.body)
+        self.assertIn("Merhaba Ayşe", html)
+        self.assertIn("netzero-tekmer-logo.png", html)
+        self.assertIn("30 dakika", m.body)
+
+    def test_ekip_ekle_davet_hos_geldin_gonderir(self):
+        from django.core.management import call_command
+
+        call_command("ekip_ekle", "yeni@ornek.com", "--ad", "Ali", "--davet", stdout=io.StringIO())
+        m = mail.outbox[-1]
+        self.assertEqual(m.to, ["yeni@ornek.com"])
+        self.assertIn("hoş geldiniz", m.subject)
+        self.assertIn("https://harita.ornek/takip/", m.body)
+        self.assertIn("yeni@ornek.com", m.alternatives[0][0])
+        self.assertNotIn("yönetim paneli", m.body.lower())  # yönetici değil
+
+    def test_eposta_dene_komutu(self):
+        from django.core.management import call_command
+
+        call_command("eposta_dene", "deneme@ornek.com", stdout=io.StringIO())
+        self.assertEqual(len(mail.outbox), 2)
+        self.assertTrue(all(m.alternatives for m in mail.outbox))

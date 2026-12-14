@@ -1,0 +1,13 @@
+Merhaba{% if ad %} {{ ad }}{% endif %},
+
+Sürdürülebilirlik Ekosistemi Haritası ekibine eklendiniz. Takip terminalinde kurum ve firmalarla iletişim durumunu, notları ve etiketleri ekipçe tutuyoruz.
+
+Ekip girişi: {{ takip_url }}
+Kullanıcı adı: {{ eposta }}
+Parola: yöneticinizin size ayrıca ilettiği parola. Parolanız yoksa giriş sayfasındaki "e-postama giriş bağlantısı gönder" ile tek kullanımlık bağlantı isteyin.
+{% if yonetici %}Yönetim paneli: {{ admin_url }}
+{% endif %}
+Haritanın herkese açık sayfaları: {{ site_url }}/
+
+--
+NetZero TEKMER · Sürdürülebilirlik Ekosistemi Haritası

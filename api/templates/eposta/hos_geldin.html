@@ -1,0 +1,18 @@
+{% extends "eposta/_taban.html" %}
+{% block icerik %}
+<p style="margin:0 0 14px;">Merhaba{% if ad %} {{ ad }}{% endif %},</p>
+<p style="margin:0 0 16px;"><b>Sürdürülebilirlik Ekosistemi Haritası</b> ekibine eklendiniz. Takip terminalinde kurum ve firmalarla iletişim durumunu, notları ve etiketleri ekipçe tutuyoruz; Excel ile toplu firma da yükleyebilirsiniz.</p>
+<table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 20px;"><tr>
+  <td style="background:#17805d;border-radius:6px;">
+    <a href="{{ takip_url }}" style="display:inline-block;padding:12px 22px;color:#ffffff;font-weight:600;text-decoration:none;">Ekip girişine git</a>
+  </td>
+</tr></table>
+<p style="margin:0 0 6px;font-weight:600;">Nasıl giriş yapılır?</p>
+<ul style="margin:0 0 18px;padding-left:20px;">
+  <li style="margin:0 0 6px;"><b>Kullanıcı adı:</b> {{ eposta }}</li>
+  <li style="margin:0 0 6px;"><b>Parola:</b> yöneticinizin size ayrıca ilettiği parola. Giriş yaptıktan sonra tarayıcınız 90 gün oturumu açık tutar.</li>
+  <li style="margin:0 0 6px;">Parolanız yoksa ya da unuttuysanız giriş sayfasındaki <i>"e-postama giriş bağlantısı gönder"</i> ile e-postanıza tek kullanımlık bağlantı isteyin.</li>
+  {% if yonetici %}<li style="margin:0 0 6px;">Yönetici olarak ayrıca <a href="{{ admin_url }}" style="color:#17805d;">yönetim paneline</a> de girebilirsiniz.</li>{% endif %}
+</ul>
+<p style="margin:0;font-size:13px;color:#4b5a55;">Haritanın herkese açık sayfaları: <a href="{{ site_url }}/" style="color:#17805d;">{{ site_url }}</a></p>
+{% endblock %}

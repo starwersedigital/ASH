@@ -163,7 +163,9 @@ Sunucuda ekip yönetimi:
 ```sh
 ssh root@harita-sunucu
 cd /opt/harita/deploy
-docker compose exec api python manage.py ekip_ekle ad.soyad@ornek.com --ad "Ad Soyad"   # --yonetici, --cikar
+docker compose exec api python manage.py ekip_ekle ad.soyad@ornek.com --ad "Ad Soyad"   # --yonetici, --cikar, --davet (hoş geldiniz e-postası)
+docker compose exec api python manage.py giris_baglantisi ad.soyad@ornek.com              # elle iletilecek giriş bağlantısı
+docker compose exec api python manage.py eposta_dene siz@ornek.com                        # e-posta şablonlarını dener
 docker compose exec api python manage.py changepassword ad.soyad@ornek.com              # yönetim paneli parolası
 ```
 

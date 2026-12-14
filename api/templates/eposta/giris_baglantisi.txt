@@ -1,0 +1,11 @@
+Merhaba{% if ad %} {{ ad }}{% endif %},
+
+Sürdürülebilirlik Ekosistemi Haritası ekip girişi için bağlantınız:
+
+{{ baglanti }}
+
+Bağlantı {{ dakika }} dakika geçerlidir ve bir kez kullanılabilir. Bu isteği siz yapmadıysanız e-postayı yok sayabilirsiniz.
+
+--
+NetZero TEKMER · Sürdürülebilirlik Ekosistemi Haritası
+{{ site_url }}/

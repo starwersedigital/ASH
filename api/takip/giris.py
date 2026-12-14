@@ -18,7 +18,8 @@ from django.conf import settings
 from django.contrib.auth import get_user_model
 from django.core import signing
 from django.core.cache import cache
-from django.core.mail import send_mail
+
+from . import eposta as eposta_modulu
 
 log = logging.getLogger(__name__)
 
@@ -57,16 +58,10 @@ def baglanti_gonder(eposta: str) -> None:
         return
     baglanti = baglanti_uret(kullanici)
     dakika = settings.GIRIS_BAGLANTISI_SURESI // 60
-    send_mail(
-        subject="Sürdürülebilirlik Ekosistemi Haritası · ekip girişi",
-        message=(
-            f"Merhaba{(' ' + kullanici.first_name) if kullanici.first_name else ''},\n\n"
-            f"Sürdürülebilirlik Ekosistemi Haritası ekip girişi için bağlantınız:\n\n{baglanti}\n\n"
-            f"Bağlantı {dakika} dakika geçerlidir ve bir kez kullanılabilir. Bu isteği siz yapmadıysanız "
-            "e-postayı yok sayabilirsiniz.\n"
-        ),
-        from_email=settings.DEFAULT_FROM_EMAIL,
-        recipient_list=[eposta],
+    eposta_modulu.gonder(
+        "giris_baglantisi",
+        eposta,
+        {"ad": kullanici.first_name, "baglanti": baglanti, "dakika": dakika},
     )
 
 

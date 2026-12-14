@@ -1,0 +1,13 @@
+{% extends "eposta/_taban.html" %}
+{% block icerik %}
+<p style="margin:0 0 14px;">Merhaba{% if ad %} {{ ad }}{% endif %},</p>
+<p style="margin:0 0 20px;">Ekip girişi için bağlantınız hazır. Aşağıdaki düğmeye tıklayınca takip terminali açılır ve oturumunuz başlar.</p>
+<table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 20px;"><tr>
+  <td style="background:#17805d;border-radius:6px;">
+    <a href="{{ baglanti }}" style="display:inline-block;padding:12px 22px;color:#ffffff;font-weight:600;text-decoration:none;">Giriş yap</a>
+  </td>
+</tr></table>
+<p style="margin:0 0 8px;font-size:13px;color:#4b5a55;">Bağlantı <b>{{ dakika }} dakika</b> geçerlidir ve <b>bir kez</b> kullanılabilir. Düğme çalışmazsa bu adresi tarayıcınıza yapıştırın:</p>
+<p style="margin:0 0 18px;font-size:12px;word-break:break-all;"><a href="{{ baglanti }}" style="color:#17805d;">{{ baglanti }}</a></p>
+<p style="margin:0;font-size:13px;color:#4b5a55;">Bu isteği siz yapmadıysanız e-postayı yok sayabilirsiniz; hesabınızda bir değişiklik olmaz.</p>
+{% endblock %}
