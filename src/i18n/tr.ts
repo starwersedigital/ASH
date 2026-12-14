@@ -195,6 +195,7 @@ export const tr = {
 
   askida: {
     baslik: "Askıda problem",
+    numara: "Askıda problem {n}",
     ozet: "Çözülmesini beklediğimiz bir problem var. Fikriniz ya da çözümünüz varsa dosya olarak gönderin.",
     yok: "Şu an askıda problem yok. Yakında yeni bir problem paylaşacağız.",
     sonTarih: "Son gönderim",

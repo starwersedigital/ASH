@@ -22,6 +22,7 @@ const t = metinler(dil).askida;
 
   <template data-askida-sablon>
     <article class="problem">
+      <p class="numara" data-p-numara></p>
       <h3 data-p-baslik></h3>
       <p class="tarih" data-p-tarih hidden></p>
       <p class="metin" data-p-metin></p>
@@ -63,6 +64,7 @@ const t = metinler(dil).askida;
         for (const p of problemler) {
           const el = sablon.content.firstElementChild!.cloneNode(true) as HTMLElement;
           const $ = <T extends HTMLElement = HTMLElement>(s: string) => el.querySelector<T>(s)!;
+          $("[data-p-numara]").textContent = t.numara.replace("{n}", String(p.id));
           $("[data-p-baslik]").textContent = p.baslik;
           if (p.son_tarih) {
             const tarih = new Intl.DateTimeFormat(yerel, { day: "numeric", month: "long", year: "numeric" }).format(new Date(`${p.son_tarih}T00:00:00`));
@@ -148,6 +150,7 @@ const t = metinler(dil).askida;
   .askida :global(.problem) { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); display: grid; gap: 6px; }
   .askida :global(.problem:first-child) { border-top: 0; padding-top: 0; }
   .askida :global(h3) { margin: 0; font: 600 15px var(--f-body); }
+  .askida :global(.numara) { margin: 0 0 2px; font: 700 11.5px var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
   .askida :global(.tarih) { margin: 0; font: 500 12px var(--f-mono); color: var(--muted); }
   .askida :global(.metin) { margin: 0; font-size: 14px; white-space: pre-line; }
   .askida :global(.devami) { justify-self: start; padding: 0; border: 0; background: none; color: var(--accent); font-size: 13px; text-decoration: underline; cursor: pointer; }

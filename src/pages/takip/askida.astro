@@ -70,7 +70,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
     const yeni = p.cozumler.filter((c) => !c.incelendi).length;
     kart.append(
       el("div", { className: "baslik" },
-        el("h3", {}, p.baslik),
+        el("h3", {}, `Askıda problem ${p.id}: ${p.baslik}`),
         el("span", { className: `rozet ${p.acik ? "yesil" : ""}` }, durum),
         el("span", { className: "rozet" }, `${p.cozumler.length} çözüm${yeni ? ` · ${yeni} yeni` : ""}`),
       ),

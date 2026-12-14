@@ -196,6 +196,7 @@ export const en: Metinler = {
 
   askida: {
     baslik: "Open problem",
+    numara: "Open problem {n}",
     ozet: "There is a problem we would like to see solved. If you have an idea or a solution, send it as a file.",
     yok: "There is no open problem right now. We will share a new one soon.",
     sonTarih: "Deadline",
