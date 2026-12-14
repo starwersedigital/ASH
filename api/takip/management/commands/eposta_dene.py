@@ -18,6 +18,7 @@ from takip import eposta
 ORNEK = {
     "giris_baglantisi": {"ad": "", "baglanti": None, "dakika": 30},
     "hos_geldin": {"ad": "", "eposta": None, "yonetici": True},
+    "parola_bilgisi": {"ad": "", "eposta": None, "parola": "ORNEK-PAROLA-12345"},
 }
 
 

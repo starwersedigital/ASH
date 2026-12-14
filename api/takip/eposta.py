@@ -14,10 +14,12 @@ from django.template.loader import render_to_string
 SABLONLAR = {
     "giris_baglantisi": "Sürdürülebilirlik Ekosistemi Haritası · ekip girişi",
     "hos_geldin": "Sürdürülebilirlik Ekosistemi Haritası ekibine hoş geldiniz",
+    "parola_bilgisi": "Sürdürülebilirlik Ekosistemi Haritası · giriş bilgileriniz",
 }
 ONIZLEMELER = {
     "giris_baglantisi": "Ekip girişi bağlantınız: tek kullanımlık, kısa süreli.",
     "hos_geldin": "Takip terminaline nasıl gireceğiniz bu e-postada.",
+    "parola_bilgisi": "Ekip girişi için kullanıcı adınız ve parolanız.",
 }
 
 

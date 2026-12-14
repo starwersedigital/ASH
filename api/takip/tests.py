@@ -430,5 +430,5 @@ class EpostaSablonTesti(TestCase):
         from django.core.management import call_command
 
         call_command("eposta_dene", "deneme@ornek.com", stdout=io.StringIO())
-        self.assertEqual(len(mail.outbox), 2)
+        self.assertEqual(len(mail.outbox), 3)
         self.assertTrue(all(m.alternatives for m in mail.outbox))

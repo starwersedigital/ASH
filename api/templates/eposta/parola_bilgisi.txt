@@ -1,0 +1,14 @@
+Merhaba{% if ad %} {{ ad }}{% endif %},
+
+Sürdürülebilirlik Ekosistemi Haritası ekip girişi için hesap bilgileriniz:
+
+Kullanıcı adı: {{ eposta }}
+Parola: {{ parola }}
+
+Ekip girişi: {{ takip_url }}
+
+Parola büyük/küçük harfe duyarlıdır; tireler parolanın parçasıdır. Bu e-postayı başkasıyla paylaşmayın. Parolanızı unutursanız giriş sayfasındaki "e-postama giriş bağlantısı gönder" ile girebilirsiniz.
+
+--
+NetZero TEKMER · Sürdürülebilirlik Ekosistemi Haritası
+{{ site_url }}/

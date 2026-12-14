@@ -1,0 +1,18 @@
+{% extends "eposta/_taban.html" %}
+{% block icerik %}
+<p style="margin:0 0 14px;">Merhaba{% if ad %} {{ ad }}{% endif %},</p>
+<p style="margin:0 0 16px;">Sürdürülebilirlik Ekosistemi Haritası ekip girişi için hesap bilgileriniz:</p>
+<table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 20px;border:1px solid #dfe5e2;border-radius:8px;background:#f7faf8;">
+  <tr><td style="padding:12px 16px 4px;font-size:13px;color:#4b5a55;">Kullanıcı adı</td></tr>
+  <tr><td style="padding:0 16px 10px;font-size:15px;font-weight:600;">{{ eposta }}</td></tr>
+  <tr><td style="padding:4px 16px 4px;font-size:13px;color:#4b5a55;">Parola</td></tr>
+  <tr><td style="padding:0 16px 14px;font:600 17px Menlo,Consolas,monospace;letter-spacing:.5px;">{{ parola }}</td></tr>
+</table>
+<table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 20px;"><tr>
+  <td style="background:#17805d;border-radius:6px;">
+    <a href="{{ takip_url }}" style="display:inline-block;padding:12px 22px;color:#ffffff;font-weight:600;text-decoration:none;">Ekip girişine git</a>
+  </td>
+</tr></table>
+<p style="margin:0 0 8px;font-size:13px;color:#4b5a55;">Parola büyük/küçük harfe duyarlıdır; tireler parolanın parçasıdır. Giriş yaptıktan sonra tarayıcınız 90 gün oturumu açık tutar.</p>
+<p style="margin:0;font-size:13px;color:#4b5a55;">Güvenliğiniz için bu e-postayı başkasıyla paylaşmayın. Parolanızı unutursanız giriş sayfasındaki <i>"e-postama giriş bağlantısı gönder"</i> ile girebilirsiniz.</p>
+{% endblock %}
