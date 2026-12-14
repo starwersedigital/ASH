@@ -62,3 +62,12 @@ a { color: var(--accent); }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* Bütün arama kutuları yeşil çerçeveli (üst şerit/e-posta yeşili; koyu temada okunur yeşil) */
+input[type="search"] {
+  border: 2px solid light-dark(#0f5c43, #5cc0a2) !important;
+}
+input[type="search"]:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px light-dark(#0f5c4333, #5cc0a244);
+}
