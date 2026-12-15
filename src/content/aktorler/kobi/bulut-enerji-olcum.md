@@ -9,6 +9,9 @@ etiketler:
   - "uzaktan sayaç okuma"
   - "Konya Teknokent"
 kaynak: https://bulutenerji.com
+seviye: 2
+seviyeGerekce: "Isı pay ölçer firması; ~10-49 çalışan"
+seviyeTahmini: true
 ---
 
 Merkezi ısıtmalı binalar için ısı pay ölçer, kalorimetre ve uzaktan sayaç okuma sistemleri sunan firma; "yaktığın kadar öde" yaklaşımıyla enerji israfını azaltmayı hedefliyor.

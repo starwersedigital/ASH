@@ -9,6 +9,9 @@ etiketler:
   - "enerji depolama"
   - "şarj istasyonu"
 kaynak: https://worldgreenstore.com
+seviye: 1
+seviyeGerekce: "Depolama ve şarj geliştirme"
+seviyeTahmini: true
 ---
 
 Enerji depolama sistemleri, batarya yönetim sistemleri ve yenilenebilir enerjiyle entegre şarj istasyonları geliştiriyor.

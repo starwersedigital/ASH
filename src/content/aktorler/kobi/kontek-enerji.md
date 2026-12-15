@@ -9,6 +9,8 @@ etiketler:
   - "Solar Alliance"
   - "GENSED üyesi"
 kaynak: https://kontekenerji.com.tr/
+seviye: 3
+seviyeGerekce: "~180 çalışan (LinkedIn)"
 ---
 
 1994'ten beri enerji sektöründeki İzmir firması; çatı GES ve mini YEKA saha projelerinde EPC ve yatırımcı, bayi ağı 'Solar Alliance' ile Türkiye geneline yayılıyor.

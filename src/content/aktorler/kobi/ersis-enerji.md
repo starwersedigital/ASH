@@ -9,6 +9,9 @@ etiketler:
   - "proje yönetimi"
   - "GENSED üyesi"
 kaynak: https://www.ersisenerji.com.tr/
+seviye: 2
+seviyeGerekce: "Mühendislik/müşavirlik firması; ~10-49 çalışan"
+seviyeTahmini: true
 ---
 
 Güneş, rüzgâr, jeotermal, biyokütle ve biyogaz santralleri için mühendislik, müşavirlik, proje geliştirme, denetim ve yapım hizmeti veren Ankara firması.

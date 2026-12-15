@@ -9,6 +9,9 @@ etiketler:
   - "hidrojen depolama"
   - "İTÜ ARI Teknokent"
 kaynak: https://anadoluarge.com.tr/
+seviye: 1
+seviyeGerekce: "2020 kuruluş, Ar-Ge odaklı"
+seviyeTahmini: true
 ---
 
 2020'de kurulan şirket jeotermal enerji, hidrojen enerjisi ve depolama ile ileri malzeme teknolojilerinde Ar-Ge çözümleri geliştiriyor.

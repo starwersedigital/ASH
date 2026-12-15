@@ -10,6 +10,9 @@ etiketler:
   - "miselyum"
   - "biyolojik ambalaj"
 kaynak: https://www.sabah.com.tr/ekonomi/cop31de-12-turk-girisimi-sahneye-cikti-7705595
+seviye: 1
+seviyeGerekce: "Miselyum ambalaj, COP31 girişim sahnesi"
+seviyeTahmini: true
 ---
 
 Miselyum biyokompozitlerden biyolojik ambalaj üretiyor.

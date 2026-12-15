@@ -8,6 +8,9 @@ etiketler:
   - "enerji tahmini"
   - "İTÜ ARI Teknokent"
 kaynak: https://algopoly.com/
+seviye: 2
+seviyeGerekce: "Enerji tahmin yazılımı; ~11-50 çalışan (LinkedIn)"
+seviyeTahmini: true
 ---
 
 Makine öğrenmesiyle rüzgâr ve güneş santrallerinin üretimini ve elektrik talebini tahmin ederek enerji şirketleri, portföy yöneticileri ve şebeke operatörlerine analiz sunuyor.

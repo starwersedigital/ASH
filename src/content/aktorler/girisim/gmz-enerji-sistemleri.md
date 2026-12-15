@@ -9,6 +9,8 @@ etiketler:
   - "hidrojen enerjisi"
   - "TÜBİTAK BiGG"
 kaynak: https://gmzenerji.com/
+seviye: 1
+seviyeGerekce: "BiGG hibesiyle kuruldu"
 ---
 
 TÜBİTAK 1512 BiGG hibesiyle kurulan firma, hidrojen enerjisi ve yakıt hücresi sistemleri ile bunların alt bileşenlerini geliştiriyor.

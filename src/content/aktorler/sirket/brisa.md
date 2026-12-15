@@ -9,6 +9,8 @@ etiketler:
   - sürdürülebilir malzeme
   - elektrikli araç lastiği
 kaynak: https://www.brisa.com.tr
+seviye: 2
+seviyeGerekce: "~2.800 çalışan (Sabancı-Bridgestone)"
 ---
 
 Sabancı Holding ve Bridgestone ortaklığındaki lastik üreticisi; sürdürülebilir hammadde kullanımı, elektrikli araçlara özel lastikler ve üretimde emisyon azaltımı üzerine çalışır.

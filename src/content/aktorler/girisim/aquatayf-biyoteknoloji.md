@@ -9,6 +9,9 @@ etiketler:
   - "biyolojik arıtma"
   - "İTÜ ARI Teknokent"
 kaynak: https://aquatayf.com/
+seviye: 2
+seviyeGerekce: "2018 BiGG kuruluşu, arıtma kiti satışta"
+seviyeTahmini: true
 ---
 
 2018'de TÜBİTAK BiGG desteğiyle kurulan girişim, Anadolu'dan izole edilen mikroplardan endüstriyel enzimler geliştiriyor; atıksu sistemlerinde organik atığı parçalayan biyolojik arıtma kiti sunuyor.

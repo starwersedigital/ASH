@@ -9,6 +9,9 @@ etiketler:
   - "yeşil bina"
   - "danışmanlık"
 kaynak: https://ekodenge.com
+seviye: 2
+seviyeGerekce: "1996'dan beri danışmanlık; ~11-50 çalışan (LinkedIn)"
+seviyeTahmini: true
 ---
 
 1996'dan beri çevre yönetimi, yeşil bina, enerji verimliliği ve sürdürülebilirlik alanlarında mühendislik ve danışmanlık hizmeti veriyor.

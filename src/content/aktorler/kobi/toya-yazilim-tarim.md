@@ -8,6 +8,9 @@ etiketler:
   - yenilenebilir enerji
   - dijital tarım
 kaynak: https://ostimteknopark.com.tr/tr/firmalar-119
+seviye: 1
+seviyeGerekce: "Teknopark yazılım firması; <10 çalışan"
+seviyeTahmini: true
 ---
 
 OSTİM Teknopark portföyü; akıllı sulama, yenilenebilir enerji entegrasyonu ve tarımsal üretim verimliliği için yazılım çözümleri.

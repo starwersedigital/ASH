@@ -8,6 +8,9 @@ etiketler:
   - "sanitasyon"
   - "Entertech iklim girişimleri"
 kaynak: https://www.paradergi.com.tr/sektorler/2026/05/22/turk-savunma-sanayinin-muhtesem-gucu
+seviye: 1
+seviyeGerekce: "Prototip mobil tuvalet kabini"
+seviyeTahmini: true
 ---
 
 Gri su ve idrarı patentli reaktörle dezenfektana dönüştüren, şebekeden bağımsız güneş enerjili mobil tuvalet kabini geliştiriyor; tuvaletlerde %60 su geri kazanımı hedefliyor.

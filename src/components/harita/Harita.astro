@@ -121,6 +121,10 @@ if (bolge === "tumu") {
     if (b) n.ucuncuGrup = { id: b, etiket: t.harita[b], sira: HARITA_GORUNUMLERI.indexOf(b) };
   }
 }
+// Şehir haritalarında üçüncü kademe: girişim aşaması, KOBİ/şirket büyüklüğü (diğer kategorilerde alan dilimi yakınlaşır)
+if (!yurtdisi && bolge !== "tumu" && bolge !== "turkiye") {
+  for (const n of dugumler) if (n.seviyeGrubu) n.ucuncuGrup = n.seviyeGrubu;
+}
 if (kademeli) {
   const ulkeler = new Map<string, { ad: string; kita: string; dugumler: HaritaDugumu[] }>();
   for (const n of dugumler) {

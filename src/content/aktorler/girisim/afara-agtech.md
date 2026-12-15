@@ -8,6 +8,8 @@ etiketler:
   - "TrueZero"
   - "tarım robotu"
 kaynak: https://afara.com.tr/
+seviye: 2
+seviyeGerekce: "Patentli robot, 2023 kitle fonlaması yatırımı"
 ---
 
 Modüler elektrikli tarım robotları geliştiriyor.

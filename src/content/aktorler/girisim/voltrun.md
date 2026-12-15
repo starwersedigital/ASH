@@ -8,6 +8,9 @@ etiketler:
   - elektrikli araç şarjı
   - şarj ağı
 kaynak: https://voltrun.com
+seviye: 2
+seviyeGerekce: "Şarj ağı kurup işletiyor"
+seviyeTahmini: true
 ---
 
 Elektrikli araçlar için şarj istasyonu ağı kuran ve işleten girişim.

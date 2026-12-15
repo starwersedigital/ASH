@@ -9,6 +9,9 @@ etiketler:
   - "düşük karbonlu üretim"
   - "danışmanlık"
 kaynak: https://co2notr.com
+seviye: 2
+seviyeGerekce: "CO2Notr ile danışmanlık hizmeti veriyor"
+seviyeTahmini: true
 ---
 
 CO2Notr markasıyla işletmelerin karbon yönetimini optimize eden, düşük karbonlu üretime geçişi destekleyen teknoloji ve danışmanlık hizmetleri veriyor.

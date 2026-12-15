@@ -8,6 +8,9 @@ etiketler:
   - "3B baskı biyokompozit"
   - "HSBC Sürdürülebilir Büyüme"
 kaynak: https://factoryofus.com/
+seviye: 1
+seviyeGerekce: "Biyokompozit 3B baskı, küçük ölçek"
+seviyeTahmini: true
 ---
 
 Tarımsal atıklardan elde edilenler dahil tamamen geri dönüştürülebilir biyokompozitleri 3B baskıyla ürünlere dönüştüren tasarım ve üretim girişimi.

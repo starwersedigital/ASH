@@ -9,6 +9,9 @@ etiketler:
   - "silisyum anot"
   - "Bilkent Cyberpark"
 kaynak: https://beebatteryaviation.com/
+seviye: 2
+seviyeGerekce: "Amprius distribütörlüğü, üretim görüşmeleri"
+seviyeTahmini: true
 ---
 
 Ar-Ge merkezi Bilkent Cyberpark'ta bulunan, yüksek enerji yoğunluklu silisyum anotlu bataryalar üzerine çalışan firma; Amprius'un Türkiye distribütörü ve ortağı olarak yerli batarya üretimi görüşmeleri yürütüyor.

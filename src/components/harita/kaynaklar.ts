@@ -39,6 +39,7 @@ import TakvimDetay from "../detay/TakvimDetay.astro";
 import YatirimDetay from "../detay/YatirimDetay.astro";
 import YurtDisiDetay from "../detay/YurtDisiDetay.astro";
 import { metinler } from "../../i18n";
+import { seviyeEtiketi } from "../../lib/seviye";
 
 export interface HaritaDugumu {
   /** Haritada benzersiz: "<kaynak>:<kayıt id>" */
@@ -54,6 +55,8 @@ export interface HaritaDugumu {
   altGrup?: { id: string; etiket: string; sira: number };
   /** Üçüncü kademe (yalnızca yurt dışı: kıta → ülke → tür): ülke seçilince girdiği dilim */
   ucuncuGrup?: { id: string; etiket: string; sira: number };
+  /** Girişim aşaması / KOBİ-şirket büyüklüğü: şehir haritalarında alan dilimine tıklanınca açılan kademe */
+  seviyeGrubu?: { id: string; etiket: string; sira: number };
   /** Şehir (Türkiye) ya da ülke (yurt dışı): harita altındaki listede gösterilir ve süzülür */
   yer?: string;
   detay: { Bilesen: AstroComponentFactory; props: Record<string, unknown> };
@@ -100,6 +103,10 @@ const aktorler: HaritaKaynagi = async (dil) =>
           oneCikan: aktor.data.oneCikan,
           yer: aktorIli(aktor.data.kapsamlar, aktor.data.konum),
           altGrup: { id: birincil.id, etiket: birincil.data.ad, sira: birincil.data.sira },
+          seviyeGrubu: (() => {
+            const e = seviyeEtiketi(kategori.id, aktor.data.seviye, dil);
+            return e ? { id: `seviye-${e.seviye}`, etiket: `${e.seviye} · ${e.ad}`, sira: e.seviye } : undefined;
+          })(),
           detay: { Bilesen: AktorDetay, props: { aktor, kategori, sayfaYolu: aktorYolu(kategori, aktor, dil), ozet: true } },
         };
       }),

@@ -9,6 +9,9 @@ etiketler:
   - "döngüsel ekonomi"
   - "ODTÜ Teknokent"
 kaynak: https://gte.com.tr
+seviye: 1
+seviyeGerekce: "Karbon danışmanlığı; <10 çalışan"
+seviyeTahmini: true
 ---
 
 Sanayi, şehirler ve enerji sektörüne düşük karbon stratejisi, kaynak verimliliği, döngüsel ekonomi, iklim uyumu ve karbon denkleştirme danışmanlığı veren sürdürülebilirlik firması.

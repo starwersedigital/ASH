@@ -9,6 +9,9 @@ etiketler:
   - "ARI GO Greentech"
   - "iklim riski"
 kaynak: https://www.sabah.com.tr/ekonomi/cop31de-12-turk-girisimi-sahneye-cikti-7705595
+seviye: 2
+seviyeGerekce: "İklim risk platformu pazarda, COP31 vitrini"
+seviyeTahmini: true
 ---
 
 Fiziksel iklim risklerini analiz edip skorlayan platform.

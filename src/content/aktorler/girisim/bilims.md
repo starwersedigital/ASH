@@ -9,6 +9,9 @@ etiketler:
   - "mekatronik"
   - "yenilenebilir enerji"
 kaynak: http://www.bilims.com/
+seviye: 2
+seviyeGerekce: "Elektronik/yazılım altyapısı satan KOBİ"
+seviyeTahmini: true
 ---
 
 Yenilenebilir enerji kaynakları ve çeşitli mekatronik sistemler için elektronik ve yazılım altyapıları geliştiriyor.

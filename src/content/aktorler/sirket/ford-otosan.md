@@ -9,6 +9,8 @@ etiketler:
   - elektrikli araç
   - batarya montajı
 kaynak: https://www.fordotosan.com.tr
+seviye: 3
+seviyeGerekce: "~20.000+ çalışan; Koç-Ford"
 ---
 
 Koç Holding ve Ford ortaklığı; Kocaeli fabrikalarında elektrikli E-Transit dahil ticari araç ve batarya montajı yapar.

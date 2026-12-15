@@ -9,6 +9,9 @@ etiketler:
   - "kentsel tarım"
   - "Hacettepe Teknokent"
 kaynak: https://plantelab.com
+seviye: 1
+seviyeGerekce: "Topraksız tarım IoT çözümü erken aşamada"
+seviyeTahmini: true
 ---
 
 Şehir içinde pestisitsiz topraksız tarım için sensör, otomatik besin dozlama ve IoT yazılım çözümleri geliştiren girişim; topraksız tarımın %90'a varan su verimliliği sağladığını belirtiyor.

@@ -9,6 +9,9 @@ etiketler:
   - "taşkın"
   - "ODTÜ Teknokent"
 kaynak: https://bilimsu.com.tr
+seviye: 1
+seviyeGerekce: "Hidrolik modelleme firması; <10 çalışan"
+seviyeTahmini: true
 ---
 
 Hidrolik mühendisliğinde bilgisayar benzetimleri yapan firma; dolusavak, balık geçidi, taşkın ve baraj güvenliği analizleri yürütüyor, SELBIL taşkın modelleme yazılımını geliştirdi.

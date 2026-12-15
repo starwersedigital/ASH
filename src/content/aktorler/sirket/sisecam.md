@@ -9,6 +9,8 @@ etiketler:
   - kimyasallar
   - cam geri dönüşümü
 kaynak: https://www.sisecam.com
+seviye: 3
+seviyeGerekce: "~24.000 çalışan; çok uluslu grup"
 ---
 
 Cam ve kimyasal üreticisi; enerji yoğun cam üretiminde emisyon azaltımı, cam kırığı geri dönüşümü ve yenilenebilir enerji yatırımları yürütür.

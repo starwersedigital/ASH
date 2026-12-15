@@ -244,6 +244,10 @@ const aktorler = defineCollection({
       .optional(),
     // Boş liste "kaynaklarda firma bulunamadı" anlamına gelir; alanın hiç olmaması "bu bilgi bu aktör için geçerli değil".
     firmalar: z.array(z.string()).optional(),
+    // Girişimde aşama (1 erken · 2 gelişen · 3 büyüyen), KOBİ ve şirkette büyüklük (lib/seviye.ts)
+    seviye: z.union([z.literal(1), z.literal(2), z.literal(3)]).optional(),
+    seviyeGerekce: z.string().optional(),
+    seviyeTahmini: z.boolean().default(false),
   }),
 });
 

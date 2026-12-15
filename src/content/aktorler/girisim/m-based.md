@@ -9,6 +9,8 @@ etiketler:
   - döngüsel ekonomi
   - mantar derisi
 kisiler: Görkem Gökoğlu (CEO)
+seviye: 2
+seviyeGerekce: "2026'da yaklaşık 700 bin dolar seed yatırım"
 ---
 
 Mantar miselinden moda, tekstil ve otomotiv döşemesi için FOMES adlı vegan deri alternatifi üretiyor; 2026'da ODTÜ 70. Yıl GSYF ve Elemental Ventures'tan yaklaşık 700 bin dolar seed yatırım aldı.

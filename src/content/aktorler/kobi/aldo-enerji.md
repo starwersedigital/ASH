@@ -9,6 +9,9 @@ etiketler:
   - "güneş yatırımcısı"
   - "GENSED üyesi"
 kaynak: https://www.aldoenerji.com/tr
+seviye: 2
+seviyeGerekce: "180 MW EPC; ~10-49 çalışan tahmini"
+seviyeTahmini: true
 ---
 
 Güneş ve rüzgâr santrallerini fizibiliteden devreye almaya anahtar teslim kuran Mersin merkezli EPC ve yatırımcı; 180 MW iş tamamladığını belirtiyor.

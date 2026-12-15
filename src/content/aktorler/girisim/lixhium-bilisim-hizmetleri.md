@@ -9,6 +9,8 @@ etiketler:
   - "rota planlama"
   - "EV uygulaması"
 kaynak: https://lixhium.com
+seviye: 2
+seviyeGerekce: "150 binden fazla kullanıcılı canlı platform"
 ---
 
 Elektrikli araç sürücülerinin tüm markaların şarj istasyonlarını bulmasını, rota planlamasını ve ödeme yapmasını sağlayan, 150.000'den fazla kullanıcılı tarafsız mobilite platformu.

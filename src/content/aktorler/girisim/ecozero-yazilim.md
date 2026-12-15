@@ -9,6 +9,9 @@ etiketler:
   - "yazılım"
   - "danışmanlık"
 kaynak: https://ecozero.com.tr
+seviye: 2
+seviyeGerekce: "Yazılım ve danışmanlık hizmeti satıyor"
+seviyeTahmini: true
 ---
 
 Sürdürülebilirlik süreçleri için yazılım, danışmanlık ve raporlama çözümleri sunuyor.

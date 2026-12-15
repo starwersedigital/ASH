@@ -8,6 +8,9 @@ etiketler:
   - "su ve atıksu teknolojileri"
   - "Yıldız Teknopark"
 kaynak: https://okotek.com.tr/
+seviye: 1
+seviyeGerekce: "Arıtma teknolojisi firması; <10 çalışan"
+seviyeTahmini: true
 ---
 
 Su ve atıksu alanında membran, iyon değiştirici, MBR ve adapte bakteri kültürleri gibi teknolojilerle arıtma optimizasyonu, atıksu geri kazanımı ve biyogaz verimi artırma hizmeti veriyor.

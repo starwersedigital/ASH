@@ -9,6 +9,8 @@ etiketler:
   - "orman yangını"
   - "Teknopark Ankara"
 kaynak: https://macrosorb.com.tr
+seviye: 1
+seviyeGerekce: "2026'da yeni kuruldu"
 ---
 
 2026'da kurulan; yağ ve akaryakıt döküntüleri için absorban ve bariyerler (SORB XT) ile orman yangınlarına karşı söndürme, soğutma ve alev geciktirme ürünü ALAZBOAN'ı geliştiren çevre teknolojisi şirketi.

@@ -9,6 +9,9 @@ etiketler:
   - "TSRS/CSRD"
   - "İTÜ ARI Teknokent"
 kaynak: https://www.saspera.com/en
+seviye: 2
+seviyeGerekce: "Sürdürülebilirlik platformu müşterilere sunuluyor"
+seviyeTahmini: true
 ---
 
 Karbon, ESG, su ve taksonomi verisini tek platformda toplayıp yapay zekâ desteğiyle TSRS, CSRD ve AB Taksonomisi uyumlu, denetime hazır raporlara dönüştüren sürdürülebilirlik platformu geliştiriyor.

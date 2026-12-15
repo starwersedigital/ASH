@@ -9,6 +9,9 @@ etiketler:
   - "TOPCon"
   - "GENSED üyesi"
 kaynak: https://daxlerenergy.com/
+seviye: 1
+seviyeGerekce: "~250-500 çalışan tahmini"
+seviyeTahmini: true
 ---
 
 Endüstriyel ve Derya ortak girişimi güneş paneli üreticisi; Konya'da 1 GW kapasiteyle MBB, SMBB ve TOPCon paneller üretiyor.

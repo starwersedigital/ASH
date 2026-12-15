@@ -9,6 +9,9 @@ etiketler:
   - "otomasyon"
   - "tarım makinesi"
 kaynak: https://hextechgreen.com/
+seviye: 1
+seviyeGerekce: "Otomatik fide makinesi geliştirme"
+seviyeTahmini: true
 ---
 
 Fideleri insan müdahalesi olmadan yöneten, tam otomatik akıllı fide yetiştirme makinesi geliştiriyor.

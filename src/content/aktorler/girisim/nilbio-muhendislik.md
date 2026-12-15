@@ -9,6 +9,9 @@ etiketler:
   - "biyogaz"
   - "biyokömür"
 kaynak: https://nilbio.com.tr/
+seviye: 2
+seviyeGerekce: "Biyogaz ve kompost çözümleri sunuyor"
+seviyeTahmini: true
 ---
 
 Organik atık yönetimi ve biyorafineri yaklaşımıyla biyogaz, kompost ve biyokömür üretim çözümleri sunuyor.

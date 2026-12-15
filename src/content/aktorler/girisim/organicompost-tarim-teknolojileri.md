@@ -9,6 +9,9 @@ etiketler:
   - "gıda atığı"
   - "yerli üretim"
 kaynak: https://www.orcomtech.com
+seviye: 2
+seviyeGerekce: "Kompost makineleri üretilip satılıyor"
+seviyeTahmini: true
 ---
 
 Gıda atıklarını 24 saatte kompost olarak geri dönüştüren, tamamen yerli üretim endüstriyel ve ev tipi kompost makineleri üretiyor.

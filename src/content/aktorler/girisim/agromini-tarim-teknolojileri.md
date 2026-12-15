@@ -9,6 +9,8 @@ etiketler:
   - "IoT"
   - "yapay zekâ"
 kaynak: https://agromini.com.tr
+seviye: 2
+seviyeGerekce: "TARS GSYF yatırımı, ürün pazarda"
 ---
 
 25 yıllık deneyimle yapay zekâ ve IoT destekli akıllı tarım teknolojileri geliştiriyor.

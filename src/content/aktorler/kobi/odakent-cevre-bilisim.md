@@ -9,6 +9,9 @@ etiketler:
   - "altyapı yönetimi"
   - "İTÜ ARI Teknokent"
 kaynak: https://www.odakent.com.tr/
+seviye: 2
+seviyeGerekce: "CBS yazılım firması; ~10-49 çalışan"
+seviyeTahmini: true
 ---
 
 Akıllı harita (CBS) tabanlı ürünlerle çevre, şehir ve altyapı yönetimi için kurumsal çözümler geliştiren Ar-Ge firması.

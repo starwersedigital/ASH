@@ -12,6 +12,7 @@ import { alanSayilari, getAktorGruplari, kategoriBasligi, type AktorGrubu } from
 import { dilParametresi, DILLER } from "../../../lib/dil";
 import { sayfaDili } from "../../../lib/yol";
 import { metinler } from "../../../i18n";
+import { seviyeEtiketi } from "../../../lib/seviye";
 
 export const getStaticPaths = (async () => {
   const yollar = await Promise.all(
@@ -33,6 +34,10 @@ const k = kategori.data;
 const baslik = kategoriBasligi(kategori);
 // Tek alanlı kategoride çip anlamsız; en az iki farklı alan varsa gösterilir
 const alanlar = await alanSayilari(aktorler, dil);
+// Girişimde aşama, KOBİ ve şirkette büyüklük çipleri (lib/seviye.ts)
+const seviyeler = [1, 2, 3]
+  .map((s) => ({ s, e: seviyeEtiketi(kategori.id, s, dil), sayi: aktorler.filter((a) => a.data.seviye === s).length }))
+  .filter((x) => x.e && x.sayi > 0);
 ---
 
 <BaseLayout title={baslik} description={k.aciklama}>
@@ -49,6 +54,17 @@ const alanlar = await alanSayilari(aktorler, dil);
         bagli="sehir"
         tumuSayi={aktorler.length}
         secenekler={alanlar.map(({ alan, sayi }) => ({ deger: alan.id, ad: alan.data.ad, sayi }))}
+      />
+    )}
+
+    {seviyeler.length > 0 && (
+      <FiltreCipleri
+        etiket={seviyeler[0].e!.olcut}
+        baslik={seviyeler[0].e!.olcut}
+        parametre="seviye"
+        bagli="sehir"
+        tumuSayi={aktorler.length}
+        secenekler={seviyeler.map((x) => ({ deger: String(x.s), ad: `${x.s} · ${x.e!.ad}`, sayi: x.sayi }))}
       />
     )}
 

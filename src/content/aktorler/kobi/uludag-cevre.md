@@ -9,6 +9,9 @@ etiketler:
   - "çevre görevlisi"
   - "ULUTEK"
 kaynak: https://uludagcevre.com
+seviye: 1
+seviyeGerekce: "Bursa çevre danışmanlığı; <10 çalışan"
+seviyeTahmini: true
 ---
 
 Bursa'da çevre danışmanlığı, çevre görevlisi eğitimi ve yönetim sistemleri hizmeti veren firma; ULUTEK "Teknolojinin En'leri" ödüllerinde Dış Kaynaklı Proje kategorisinde ödüllendirildi.

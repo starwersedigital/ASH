@@ -9,6 +9,9 @@ etiketler:
   - "elektrolizör"
   - "yakıt hücresi"
 kaynak: https://ionmembranes.com
+seviye: 1
+seviyeGerekce: "Membran üretimi, erken aşama"
+seviyeTahmini: true
 ---
 
 Batarya, elektrolizör, yakıt hücresi ve elektrodiyaliz sistemleri için iyon değişim membranları ve seperatörler üretiyor.

@@ -8,6 +8,9 @@ etiketler:
   - "enerji yönetimi"
   - "İTÜ ARI Teknokent"
 kaynak: https://apollo.eco/
+seviye: 2
+seviyeGerekce: "Enerji platformu pazarda, kurumsal müşteriler"
+seviyeTahmini: true
 ---
 
 Tesislerin enerji verisini tek platformda birleştirip yapay zekâyla maliyetleri optimize eden, verimliliği artıran ve karbon salımını izleyen enerji zekâsı platformu geliştiriyor.

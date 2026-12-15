@@ -9,6 +9,8 @@ etiketler:
   - "hassas ilaçlama"
   - "GOSB Teknopark"
 kaynak: https://robio.co
+seviye: 1
+seviyeGerekce: "2023 kuruluş, otonom robot geliştiriyor"
 ---
 
 2023'te kurulan şirket tarım ve gıda üretimi için hassas ilaçlama ve otonom sürüş yapabilen, yapay zekâ destekli tam otonom mobil robotlar geliştiriyor.

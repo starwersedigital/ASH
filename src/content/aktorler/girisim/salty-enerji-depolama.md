@@ -8,6 +8,9 @@ etiketler:
   - "batarya enerji depolama"
   - "BESS"
 kaynak: https://www.teknoparkizmir.com.tr/en/companies
+seviye: 1
+seviyeGerekce: "Teknopark İzmir'de enerji depolama Ar-Ge"
+seviyeTahmini: true
 ---
 
 Batarya tabanlı enerji depolama sistemleri geliştiren Teknopark İzmir firması.

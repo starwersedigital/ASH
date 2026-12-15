@@ -7,6 +7,9 @@ alanlar: [biyoteknoloji-malzeme, tarim-gida]
 etiketler:
   - "COP31"
   - "TrueZero"
+seviye: 1
+seviyeGerekce: "Biyoteknoloji Ar-Ge girişimi"
+seviyeTahmini: true
 ---
 
 Bağışıklığı güçlendirip antibiyotik kullanımını azaltan biyo-programlanmış beslenme çözümleri geliştiren biyoteknoloji Ar-Ge girişimi.

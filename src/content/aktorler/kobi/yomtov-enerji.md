@@ -9,6 +9,9 @@ etiketler:
   - "solar carport"
   - "GENSED üyesi"
 kaynak: https://www.yomtovenergy.com/
+seviye: 1
+seviyeGerekce: "İzmir GES firması; <10 çalışan"
+seviyeTahmini: true
 ---
 
 2017'de kurulan İzmir firması; 20'den fazla projede 10 MW üzeri anahtar teslim GES devreye aldı, solar carport ve AC şarj istasyonu da kuruyor.

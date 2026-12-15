@@ -9,6 +9,9 @@ etiketler:
   - "LED"
   - "enerji tasarrufu"
 kaynak: https://solistechnology.net/
+seviye: 2
+seviyeGerekce: "Tarımsal aydınlatma ürünleri pazarda"
+seviyeTahmini: true
 ---
 
 Bitki türüne ve gelişim evresine göre optimize edilmiş, verimi artırıp enerji tasarrufu sağlayan tarımsal aydınlatma sistemleri geliştiriyor.

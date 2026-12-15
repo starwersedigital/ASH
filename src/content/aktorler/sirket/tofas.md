@@ -8,6 +8,8 @@ etiketler:
   - otomotiv
   - elektrikli araç
 kaynak: https://www.tofas.com.tr
+seviye: 2
+seviyeGerekce: "~6.000-8.000 çalışan; Koç-Stellantis"
 ---
 
 Koç ve Stellantis ortaklığındaki Bursa'daki otomobil üreticisi; elektrikli ve hibrit dönüşüm ile üretimde enerji ve karbon azaltımı çalışmaları yürütüyor.

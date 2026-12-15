@@ -9,6 +9,9 @@ etiketler:
   - "zararlı tahmini"
   - "derin öğrenme"
 kaynak: https://www.gorsentam.com
+seviye: 2
+seviyeGerekce: "Patentli istasyon satışta"
+seviyeTahmini: true
 ---
 
 Patentli G-AGRISTATION istasyonuyla iklim verilerini ve tuzak görüntülerini derin öğrenmeyle işleyip üreticiye ne zaman ve hangi ilacı kullanacağını bildiren erken uyarı sistemi sunuyor.

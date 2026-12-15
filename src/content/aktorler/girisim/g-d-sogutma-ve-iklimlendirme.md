@@ -9,6 +9,8 @@ etiketler:
   - "adsorpsiyonlu soğutma"
   - "Entertech iklim girişimleri"
 kaynak: https://www.aa.com.tr/tr/bilim-teknoloji/fabrikalarin-atik-isisiyla-calisan-sogutma-cihazi-gelistirildi/3500495
+seviye: 1
+seviyeGerekce: "Seri üretim 2027 hedefi"
 ---
 
 GTÜ'den Doç. Dr. Gamze Gediz İliş'in kurduğu girişim, fabrikaların atık ısısını yapay zekâ kontrollü adsorpsiyonlu soğutucuyla soğuk suya dönüştürüyor; seri üretimi 2027'de hedefliyor.

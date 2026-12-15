@@ -8,6 +8,9 @@ etiketler:
   - "rüzgâr enerjisi"
   - "yazılım"
 kaynak: https://www.teknoparkizmir.com.tr/en/companies
+seviye: 2
+seviyeGerekce: "2014'ten beri küçük danışmanlık ve yazılım firması"
+seviyeTahmini: true
 ---
 
 2014'te akademisyen ve mühendislerce kurulan Üstün Enerji'nin markası olarak rüzgâr enerjisi piyasası için danışmanlık ve yazılım geliştiriyor.

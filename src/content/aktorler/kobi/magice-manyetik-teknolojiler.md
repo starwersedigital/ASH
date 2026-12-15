@@ -9,6 +9,9 @@ etiketler:
   - "kalıcı mıknatıs"
   - "Hacettepe Teknokent"
 kaynak: https://www.magice.com.tr
+seviye: 1
+seviyeGerekce: "Manyetik malzeme Ar-Ge; <10 çalışan"
+seviyeTahmini: true
 ---
 
 Kalıcı mıknatıslar, manyetik soğutma ve termoelektrik teknolojileri ile stratejik malzeme üretimi üzerine tasarım, üretim ve Ar-Ge yürüten firma.

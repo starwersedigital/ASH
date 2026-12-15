@@ -9,6 +9,9 @@ etiketler:
   - "atık su"
   - "mobil sistem"
 kaynak: https://hydrolyx.com
+seviye: 1
+seviyeGerekce: "Atıksudan hidrojen, erken aşama"
+seviyeTahmini: true
 ---
 
 Atık sudan yeşil hidrojen üreten mobil ve endüstriyel geri dönüşüm sistemleri üretiyor.

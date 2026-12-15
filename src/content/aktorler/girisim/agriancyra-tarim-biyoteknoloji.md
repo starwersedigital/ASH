@@ -9,6 +9,9 @@ etiketler:
   - "bitki koruma"
   - "Ankara Üniversitesi Teknokent"
 kaynak: https://agriancyra.com/
+seviye: 2
+seviyeGerekce: "2019'dan beri danışmanlık ve üretim hizmeti"
+seviyeTahmini: true
 ---
 
 2019'da "Sonsuza Dek Tarım" mottosuyla Ankara'da kurulan; bitkisel ve hayvansal üretim, bitki koruma, böcek yetiştirme ve Ar-Ge danışmanlığı yapan tarım biyoteknolojisi firması.

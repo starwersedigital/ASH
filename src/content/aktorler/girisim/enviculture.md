@@ -8,6 +8,9 @@ etiketler:
   - "biyobozunur gübre kaplaması"
   - "İTÜ ARI Teknokent"
 kaynak: https://firmalar.ariteknokent.com.tr/companies/enviculture-tarim-teknolojileri-sanayi-ve-ticaret-anonim-sirketi
+seviye: 1
+seviyeGerekce: "Kontrollü salınımlı gübre geliştirme"
+seviyeTahmini: true
 ---
 
 Atık bazlı biyomalzemelerle biyobozunur kaplamalı, mikroplastik içermeyen kontrollü salınımlı gübre geliştiriyor; ürün AB'nin 2028 plastik kaplama kurallarına uyumlu.

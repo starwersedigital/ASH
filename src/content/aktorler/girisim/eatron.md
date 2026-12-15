@@ -8,6 +8,9 @@ etiketler:
   - "batarya yönetim yazılımı"
   - "İTÜ ARI Teknokent"
 kaynak: https://eatron.com/
+seviye: 3
+seviyeGerekce: "Büyük yatırım, Birleşik Krallık/Türkiye, 100+ çalışan"
+seviyeTahmini: true
 ---
 
 Araç ve batarya üreticileri için bataryaların performansını, güvenliğini ve ömrünü artıran akıllı batarya yönetim yazılımları geliştiriyor.

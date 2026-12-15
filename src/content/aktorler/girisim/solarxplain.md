@@ -9,6 +9,9 @@ etiketler:
   - "sektörel medya"
   - "dijitalleşme"
 kaynak: https://www.solarxplain.com
+seviye: 2
+seviyeGerekce: "Yazılım ve medya hizmetleri sunuyor"
+seviyeTahmini: true
 ---
 
 Güneş enerjisi sektörüne özel yazılım çözümleri geliştiren ve sektöre dijital medya altyapısı sunan teknoloji ve medya girişimi.

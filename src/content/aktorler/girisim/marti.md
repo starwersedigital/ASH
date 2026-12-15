@@ -9,6 +9,8 @@ etiketler:
   - e-bisiklet
   - mikromobilite
 kaynak: https://www.marti.tech/
+seviye: 3
+seviyeGerekce: "2023'te SPAC ile ABD'de halka açıldı"
 ---
 
 Elektrikli scooter, bisiklet ve moped paylaşımıyla başlayıp yolculuk paylaşımına genişleyen İstanbul merkezli mikromobilite şirketi; 2023'te SPAC birleşmesiyle ABD'de halka açıldı.

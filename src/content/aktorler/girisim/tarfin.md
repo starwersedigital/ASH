@@ -8,6 +8,8 @@ etiketler:
   - tarım finansmanı
   - çiftçi
 kaynak: https://www.tarfin.com
+seviye: 3
+seviyeGerekce: "Büyük yatırımlar almış, binlerce çiftçiye hizmet"
 ---
 
 Çiftçilere tohum, gübre ve ilaç gibi tarımsal girdileri vadeli ödeme imkânıyla sunan tarım-finans girişimi; küçük üreticinin finansmana erişimini kolaylaştırır.

@@ -8,6 +8,9 @@ etiketler:
   - "katot malzemesi"
   - "lityum iyon"
 kaynak: https://www.teknoparkizmir.com.tr/en/companies
+seviye: 1
+seviyeGerekce: "Katot malzeme Ar-Ge; YEO ortak yatırımı"
+seviyeTahmini: true
 ---
 
 Batarya katot malzemeleri geliştiren Teknopark İzmir girişimi; YEO Teknoloji ortak olarak yatırım yaptı.

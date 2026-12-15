@@ -9,6 +9,9 @@ etiketler:
   - "Li-ion batarya geri dönüşümü"
   - "değerli metal"
 kaynak: https://demcore.com
+seviye: 1
+seviyeGerekce: "Geri dönüşüm teknolojisi geliştirme"
+seviyeTahmini: true
 ---
 
 Elektronik atık, lityum-iyon batarya ve değerli metal hurdaları için geri dönüşüm teknolojileri geliştiriyor.

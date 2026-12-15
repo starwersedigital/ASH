@@ -9,6 +9,9 @@ etiketler:
   - "barkod"
   - "puan sistemi"
 kaynak: https://wastelog.co
+seviye: 2
+seviyeGerekce: "Geri dönüşüm uygulaması kurumlarca kullanılıyor"
+seviyeTahmini: true
 ---
 
 Kurum ve bireylerin geri dönüşüm süreçlerini barkod okutma ve puan kazanma sistemiyle dijitalleştiriyor.

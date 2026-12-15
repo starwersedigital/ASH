@@ -9,6 +9,9 @@ etiketler:
   - "entegre tesis"
   - "gıda güvenliği"
 kaynak: https://www.ziseagro.com/
+seviye: 2
+seviyeGerekce: "Topraksız tarım tesisleri kuruyor"
+seviyeTahmini: true
 ---
 
 Değişen iklim koşullarında kitlesel gıda üretimi için entegre topraksız tarım tesisleri kuruyor.

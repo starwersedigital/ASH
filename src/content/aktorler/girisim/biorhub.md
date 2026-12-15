@@ -8,6 +8,9 @@ etiketler:
   - "mikrobiyal tarım çözümleri"
   - "Ege Teknopark"
 kaynak: https://biorhub.com/
+seviye: 1
+seviyeGerekce: "Mikrobiyal çözümler, erken aşama"
+seviyeTahmini: true
 ---
 
 Bitki, toprak ve üretimi tek bir ekosistem olarak ele alıp sürdürülebilir tarım için bağlama özgü mikrobiyal ve biyolojik çözümler geliştiren biyoteknoloji girişimi.

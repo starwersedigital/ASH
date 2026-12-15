@@ -8,6 +8,9 @@ etiketler:
   - "TrueZero"
   - "yeşil dönüşüm"
   - "yapay zekâ"
+seviye: 1
+seviyeGerekce: "Bilgi sınırlı; erken aşama"
+seviyeTahmini: true
 ---
 
 Yeşil dönüşüm ve yapay zekâ uygulamaları geliştiriyor.

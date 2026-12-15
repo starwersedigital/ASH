@@ -9,6 +9,8 @@ etiketler:
   - karbon azaltım
 kisiler: Doğan Çiçek (CTO · Hacettepe Üniversitesi Kimya Mühendisliği, CO2 emisyon proses tasarımı)
 kaynak: https://someco2.com
+seviye: 1
+seviyeGerekce: "2021 kuruluş, Horizon Europe projesinde Ar-Ge"
 ---
 
 2021'de Hacettepe Üniversitesi ekosisteminden çıkan girişim, fabrika bacalarındaki CO2'yi metanol gibi yeşil yakıtlara dönüştürüyor; 9,1 milyon euroluk Horizon Europe FLARE projesinin ortağı.

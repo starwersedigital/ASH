@@ -8,6 +8,7 @@ import Tags from "../Tags.astro";
 import DetayKabuk from "./DetayKabuk.astro";
 import { metinler } from "../../i18n";
 import { sayfaDili } from "../../lib/yol";
+import { seviyeEtiketi } from "../../lib/seviye";
 
 interface Props {
   aktor: Aktor;
@@ -28,6 +29,7 @@ const dil = sayfaDili(Astro.url);
 const t = metinler(dil);
 const { Content } = await render(aktor);
 const alanlar = await aktorAlanlari(aktor, dil);
+const seviye = seviyeEtiketi(kategori.id, d.seviye, dil);
 ---
 
 <DetayKabuk
@@ -42,9 +44,19 @@ const alanlar = await aktorAlanlari(aktor, dil);
 >
   <div class="aciklama"><Content /></div>
 
-  {(alanlar.length > 0 || (!ozet && (d.uzmanlik || d.surdurulebilirlik))) && (
+  {(alanlar.length > 0 || seviye || (!ozet && (d.uzmanlik || d.surdurulebilirlik))) && (
     <dl class="kv">
       {alanlar.length > 0 && <><dt>{t.aktor.alan}</dt><dd><AlanBaglantilari aktor={aktor} /></dd></>}
+      {seviye && (
+        <>
+          <dt>{seviye.olcut}</dt>
+          <dd class="seviye" title={seviye.aciklama}>
+            <span class="puan" aria-label={`${seviye.seviye}/3`}>{[1, 2, 3].map((i) => <i class:list={{ dolu: i <= seviye.seviye }}></i>)}</span>
+            <b>{seviye.seviye} · {seviye.ad}</b> <span class="sub">({seviye.aciklama})</span>
+            {d.seviyeGerekce && <span class="sub"> · {d.seviyeGerekce}{d.seviyeTahmini && (dil === "tr" ? " · tahmini" : " · estimated")}</span>}
+          </dd>
+        </>
+      )}
       {!ozet && d.uzmanlik && <><dt>{t.aktor.uzmanlik}</dt><dd>{d.uzmanlik}</dd></>}
       {!ozet && d.surdurulebilirlik && <><dt>{t.aktor.surdurulebilirlik}</dt><dd>{d.surdurulebilirlik}</dd></>}
     </dl>
@@ -102,6 +114,9 @@ const alanlar = await aktorAlanlari(aktor, dil);
 </DetayKabuk>
 
 <style>
+  .seviye .puan { display: inline-flex; gap: 3px; margin-right: 6px; vertical-align: middle; }
+  .seviye .puan i { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--accent); }
+  .seviye .puan i.dolu { background: var(--accent); }
   .yonetim { list-style: none; padding: 0; margin: 8px 0 4px; display: grid; gap: 10px; }
   .yonetim li { border-left: 2px solid var(--line); padding-left: 10px; font-size: 13.5px; }
   .yonetim b { font-weight: 600; }

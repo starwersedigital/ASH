@@ -9,6 +9,9 @@ etiketler:
   - "endüstriyel simbiyoz"
   - "malzeme Ar-Ge"
 kaynak: https://maviprizma.com
+seviye: 2
+seviyeGerekce: "Danışmanlık hizmetleri sunuyor, küçük ekip"
+seviyeTahmini: true
 ---
 
 İşletmelere döngüsel ekonomi iş modeli kurulumu, malzeme Ar-Ge ve endüstriyel simbiyoz alanlarında uçtan uca danışmanlık veriyor.

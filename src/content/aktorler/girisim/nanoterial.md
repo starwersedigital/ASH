@@ -9,6 +9,9 @@ etiketler:
   - "lantanit geri kazanımı"
   - "yerli teknoloji"
 kaynak: https://nanoterial.com
+seviye: 1
+seviyeGerekce: "Lantanit geri dönüşümü Ar-Ge aşamasında"
+seviyeTahmini: true
 ---
 
 Elektronik, enerji ve otomotivde kritik olan lantanitleri (Nd, Sm, Dy) yerli teknolojilerle geri dönüştürerek sanayiye kazandırıyor.

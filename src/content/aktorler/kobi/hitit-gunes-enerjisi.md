@@ -8,6 +8,9 @@ etiketler:
   - "güneş enerjisi"
   - "GES"
 kaynak: https://www.teknoparkizmir.com.tr/en/companies
+seviye: 1
+seviyeGerekce: "Teknopark Ar-Ge firması; <10 çalışan"
+seviyeTahmini: true
 ---
 
 Güneş enerjisi sistemleri üzerine Ar-Ge yapan Teknopark İzmir firması.

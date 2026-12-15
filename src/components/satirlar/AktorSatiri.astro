@@ -10,6 +10,7 @@ import ExternalLink from "../ExternalLink.astro";
 import Tags from "../Tags.astro";
 import { metinler } from "../../i18n";
 import { sayfaDili } from "../../lib/yol";
+import { seviyeEtiketi } from "../../lib/seviye";
 
 interface Props {
   aktor: Aktor;
@@ -22,6 +23,7 @@ const t = metinler(dil);
 const { Content } = await render(aktor);
 const alanlar = await aktorAlanlari(aktor, dil);
 const sayfaYolu = aktorYolu(kategori, aktor, dil);
+const seviye = seviyeEtiketi(kategori.id, d.seviye, dil);
 ---
 
 <li
@@ -30,6 +32,7 @@ const sayfaYolu = aktorYolu(kategori, aktor, dil);
   data-facet-kategori={kategori.id}
   data-facet-sehir={aktor.data.kapsamlar.join(" ")}
   data-facet-alan={birincilAlanId(aktor)}
+  data-facet-seviye={d.seviye}
   data-search={aktorAramaMetni(aktor, alanlar)}
   data-ekip-kayit={takipKimligi("aktor", aktor.id)}
   data-ekip-ad={d.ad}
@@ -39,12 +42,14 @@ const sayfaYolu = aktorYolu(kategori, aktor, dil);
   <details>
     <summary>
       <span class="ad">{d.ad}</span>
+      {seviye && <span class="seviye-rozet" title={`${seviye.olcut}: ${seviye.ad} (${seviye.aciklama})${d.seviyeTahmini ? (dil === "tr" ? " · tahmini" : " · estimated") : ""}`}>{seviye.olcut.slice(0, 1)}{seviye.seviye}</span>}
       <span class="ekip-ozet" data-ekip-ozet hidden></span>
       <span class="etiketler"><Tags etiketler={d.etiketler} /></span>
     </summary>
     <div class="icerik">
       <p class="konum">{d.konum}</p>
       <div class="aciklama"><Content /></div>
+      {seviye && <p class="ek"><b>{seviye.olcut}:</b> {seviye.seviye}/3 · {seviye.ad} ({seviye.aciklama}){d.seviyeGerekce && ` · ${d.seviyeGerekce}`}{d.seviyeTahmini && (dil === "tr" ? " · tahmini" : " · estimated")}</p>}
       {d.kisiler && <p class="ek"><b>{t.aktor.kisi}</b> {d.kisiler}</p>}
       {d.surdurulebilirlik && <p class="ek"><b>{t.aktor.surdurulebilirlikSatir}</b> {d.surdurulebilirlik}</p>}
       <div class="alt">
@@ -58,6 +63,7 @@ const sayfaYolu = aktorYolu(kategori, aktor, dil);
 </li>
 
 <style>
+  .seviye-rozet { font: 600 10.5px var(--f-mono); padding: 0 5px; border-radius: var(--r-sm); border: 1px solid var(--line); color: var(--muted); margin-left: 6px; flex: none; }
   .aktor { border-bottom: 1px solid var(--line); }
   .aktor:last-child { border-bottom: none; }
 

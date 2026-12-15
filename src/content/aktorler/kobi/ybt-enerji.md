@@ -9,6 +9,9 @@ etiketler:
   - "lisans danışmanlığı"
   - "GENSED üyesi"
 kaynak: https://www.ybtenerji.com/
+seviye: 1
+seviyeGerekce: "Santral yatırım şirketi; <10 çalışan"
+seviyeTahmini: true
 ---
 
 2010'dan beri projelerini kendi geliştirip finanse ettiği hidroelektrik ve güneş santralleri işleten Ankara'lı yenilenebilir enerji yatırım şirketi.

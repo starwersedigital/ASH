@@ -9,6 +9,9 @@ etiketler:
   - "tarımsal sulama"
   - "GENSED üyesi"
 kaynak: https://entegresolar.com/
+seviye: 2
+seviyeGerekce: "11 şubeli EPC markası; ~10-49 çalışan"
+seviyeTahmini: true
 ---
 
 2019'da Entegre Grup iştiraki olarak kurulan GES EPC markası; iki yılda 11 şubeye ulaştı, konut, sanayi, tarımsal sulama ve otoparklar için güneş sistemleri kuruyor.
