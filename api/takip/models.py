@@ -163,3 +163,24 @@ class Cozum(models.Model):
 
     def __str__(self):
         return f"{self.ad} → {self.problem}"
+
+
+class Iletisim(models.Model):
+    """
+    Site kaydının iletişim bilgisi (aktor:<id>, akademisyen:<id>, yurtdisi:<id>). Yalnızca ekip görür:
+    statik siteye hiç girmez, giriş yapmış ekip üyesine /api/iletisim/'den verilir.
+    """
+
+    kayit = models.CharField(max_length=200, primary_key=True)
+    eposta = models.CharField(max_length=500, blank=True)
+    telefon = models.CharField(max_length=200, blank=True)
+    kaynak = models.URLField(max_length=500, blank=True, help_text="Bilginin alındığı sayfa")
+    elle = models.BooleanField(default=False, help_text="Ekip elle düzeltti; toplu yükleme üzerine yazmaz")
+    guncellendi = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        verbose_name = "iletişim bilgisi"
+        verbose_name_plural = "iletişim bilgileri"
+
+    def __str__(self):
+        return self.kayit

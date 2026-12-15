@@ -2,7 +2,7 @@
 
 from django.contrib import admin
 
-from .models import AskidaProblem, Cozum, Firma, FirmaNotu, Gecmis, KayitNotu, KayitTakip
+from .models import AskidaProblem, Cozum, Firma, FirmaNotu, Gecmis, KayitNotu, KayitTakip, Iletisim
 
 
 @admin.register(Firma)
@@ -52,3 +52,9 @@ class CozumAdmin(admin.ModelAdmin):
     search_fields = ("ad", "eposta", "kurum", "aciklama")
     exclude = ("dosya",)
     readonly_fields = ("problem", "ad", "eposta", "kurum", "aciklama", "dosya_adi", "dosya_turu", "boyut", "ip", "gonderildi")
+
+
+@admin.register(Iletisim)
+class IletisimAdmin(admin.ModelAdmin):
+    list_display = ("kayit", "eposta", "telefon", "elle", "guncellendi")
+    search_fields = ("kayit", "eposta", "telefon")

@@ -293,3 +293,14 @@ export function yoklamaBaslat(fn: () => Promise<void>, aralikMs = 15_000): () =>
   document.addEventListener("visibilitychange", () => void (document.hidden || tur()));
   return () => void tur();
 }
+
+/** Kayıtların iletişim bilgileri (yalnızca ekip; giriş yoksa 401) */
+export interface IletisimBilgisi {
+  eposta: string;
+  telefon: string;
+  kaynak: string;
+  elle: boolean;
+}
+export const iletisimBilgileri = () => istek<Record<string, IletisimBilgisi>>("GET", "/iletisim/");
+export const iletisimGuncelle = (kayit: string, eposta: string, telefon: string) =>
+  istek<IletisimBilgisi>("PUT", `/iletisim/${encodeURIComponent(kayit)}/`, { eposta, telefon });

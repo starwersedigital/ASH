@@ -19,6 +19,7 @@ const t = metinler(sayfaDili(Astro.url));
 ---
 
 <DetayKabuk
+  iletisim={`yurtdisi:${kayit.id}`}
   kategoriId={kategoriId}
   kategoriAdi={`${kitaAdi} · ${t.yurtDisi.turler[d.tur]}`}
   baslik={d.ad}

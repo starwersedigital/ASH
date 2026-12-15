@@ -8,4 +8,6 @@ import { ekipOturumuOlabilir } from "./api";
 if (ekipOturumuOlabilir()) {
   if (document.querySelector("[data-ekip-kayit]")) void import("./ekip-panel");
   if (document.querySelector("[data-ekip-harita]")) void import("./ekip-harita");
+  // İletişim bilgileri (e-posta, telefon) yalnızca ekipte: harita paneli dinamik dolduğu için haritada da yüklenir
+  if (document.querySelector("[data-iletisim], [data-harita]")) void import("./ekip-iletisim");
 }

@@ -23,6 +23,7 @@ const { Content } = await render(akademisyen);
 ---
 
 <DetayKabuk
+  iletisim={`akademisyen:${akademisyen.id}`}
   kategoriId={kategori.id}
   kategoriAdi={kategori.data.ad}
   baslik={akademisyenTamAdi(akademisyen)}
