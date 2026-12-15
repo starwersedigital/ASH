@@ -9,6 +9,8 @@ etiketler:
   - "elektrikli otomobil"
   - "iklim nötr araç projesi"
 web: https://www.polestar.com
+carpici: "2021'de, emisyonları dengelemek yerine üretimden tamamen silerek 2030'a kadar tamamen iklim nötr bir otomobil üretmeyi hedefleyen Polestar 0 projesini başlattı."
+carpiciKaynak: https://www.polestar.com/us/news/striving-for-zero-the-2030-climate-neutral-car-plan/
 ---
 
 Elektrikli otomobil üreticisi; araçların yaşam döngüsü karbon ayak izini yayımlaması ve iklim nötr araç projesiyle tanınır.

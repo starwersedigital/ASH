@@ -9,6 +9,8 @@ etiketler:
   - "çatı GES"
   - "ısı pompası"
 web: https://www.zolar.de
+carpici: "Mayıs 2022'de Energy Impact Partners ve GIC liderliğinde 100 milyon €'luk Seri C turu kapattı."
+carpiciKaynak: https://techcrunch.com/2022/05/19/zolar-series-c-solar-demand/
 ---
 
 Evler için çatı güneş sistemi, batarya ve ısı pompasını çevrim içi planlayıp kuran Alman girişimi.

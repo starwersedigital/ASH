@@ -7,6 +7,8 @@ alanlar: [finans, karbon-iklim]
 etiketler:
   - "iklim girişim sermayesi"
 web: https://lowercarbon.com
+carpici: "Ağustos 2021'de dışarıdan ilk kez sermaye kabul ederek yalnızca birkaç günde 800 milyon $ topladı."
+carpiciKaynak: https://agfundernews.com/lowercarbon-capital-raises-800m-chris-sacca
 ---
 
 Karbon giderimi, temiz enerji ve gıda teknolojileri gibi alanlarda iklim girişimlerine yatırım yapan girişim sermayesi fonu.

@@ -9,6 +9,8 @@ etiketler:
   - "inovasyon merkezleri ağı"
   - "girişimcilik"
 web: https://afrilabs.com
+carpici: "2025 itibarıyla 53 Afrika ülkesinde 500'ü aşkın teknoloji ve inovasyon merkezini tek ağda topladı."
+carpiciKaynak: https://afrilabsgathering.com/wp-content/uploads/2025/05/AAG-2025-Sponsorship-Brochure-Kenya.pdf
 ---
 
 Afrika genelindeki teknoloji ve inovasyon merkezlerini birbirine bağlayan ağ; girişimcilik ve iş birliği programları yürütür.

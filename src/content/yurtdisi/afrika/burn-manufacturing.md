@@ -9,6 +9,8 @@ etiketler:
   - "temiz pişirme"
   - "verimli ocak"
 web: https://burnstoves.com
+carpici: "Ekim 2024 itibarıyla Afrika'da 5 milyondan fazla temiz ocak dağıtarak 25 milyon kişiye ulaştığını ve 26 milyon ton CO2 salımını önlediğini açıkladı."
+carpiciKaynak: https://www.burnstoves.com/media/newsroom/burn-secures-us-15-million-investment-from-the-european-investment-bank-to-scale-electric-cooking-in-east-africa
 ---
 
 Odun kömürü tüketimini ve iç ortam hava kirliliğini azaltan verimli ocaklar üreten şirket; karbon kredisiyle finanse edilir.

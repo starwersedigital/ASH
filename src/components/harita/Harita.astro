@@ -98,12 +98,23 @@ for (const { yerlesim: ky } of kategoriGorunumleri) {
 */
 const ulkeGorunumleri: { anahtar: string; ad: string; kita: string; girdiler: DilimGirdisi[]; yerlesim: Yerlesim }[] = [];
 const fark3 = new Map<string, { dx: number; dy: number; dilim: string }>();
-if (yurtdisi) {
+// Türkiye haritası da kademeli: kategori → alan → şehir (üçüncü kademe düğümün ilk şehri)
+const kademeli = yurtdisi || bolge === "tumu";
+if (bolge === "tumu") {
+  for (const n of dugumler) {
+    const b = n.bolgeler[0];
+    if (b) n.ucuncuGrup = { id: b, etiket: t.harita[b], sira: HARITA_GORUNUMLERI.indexOf(b) };
+  }
+}
+if (kademeli) {
   const ulkeler = new Map<string, { ad: string; kita: string; dugumler: HaritaDugumu[] }>();
   for (const n of dugumler) {
-    if (!n.altGrup || !n.ucuncuGrup) continue;
-    if (!ulkeler.has(n.altGrup.id)) ulkeler.set(n.altGrup.id, { ad: n.altGrup.etiket, kita: n.kategori, dugumler: [] });
-    ulkeler.get(n.altGrup.id)!.dugumler.push(n);
+    if (!n.ucuncuGrup) continue;
+    // Anahtar kategori + alt grup: Türkiye'de aynı alan birden çok kategoride geçer
+    const ag = n.altGrup ?? { id: n.kategori, etiket: kategoriler.find((k) => k.id === n.kategori)?.data.ad ?? n.kategori };
+    const anahtar = `${n.kategori}|${ag.id}`;
+    if (!ulkeler.has(anahtar)) ulkeler.set(anahtar, { ad: ag.etiket, kita: n.kategori, dugumler: [] });
+    ulkeler.get(anahtar)!.dugumler.push(n);
   }
   for (const [anahtar, u] of ulkeler) {
     const gruplar = new Map<string, DilimGirdisi & { sira: number }>();
@@ -113,7 +124,7 @@ if (yurtdisi) {
       gruplar.get(g.id)!.dugumIdleri.push(n.id);
     }
     const girdiler = [...gruplar.values()].sort((a, b) => a.sira - b.sira);
-    const uy = haritaYerlesimi(girdiler, KATEGORI_HALKASI);
+    const uy = haritaYerlesimi(girdiler, u.dugumler.length > 60 ? YOGUN_KATEGORI_HALKASI : KATEGORI_HALKASI);
     ulkeGorunumleri.push({ anahtar: `ulke:${anahtar}`, ad: u.ad, kita: u.kita, girdiler, yerlesim: uy });
     for (const q of uy.dugumler) {
       const p = yerlesim.dugumler.find((d) => d.id === q.id)!;
@@ -186,7 +197,7 @@ const gorunumler: GorunumCizimi[] = [
 const SATIR_ARALIGI = 16;
 ---
 
-<div class="harita" data-yogun={yogun ? "" : undefined} data-kademeli={yurtdisi ? "" : undefined} data-tum-yazi={dil === "tr" ? "Tüm dünya" : "Whole world"} data-harita data-gorunum="genel" data-varsayilan={varsayilan} data-merkez-x={merkez.x}>
+<div class="harita" data-yogun={yogun ? "" : undefined} data-kademeli={kademeli ? "" : undefined} data-tum-yazi={yurtdisi ? (dil === "tr" ? "Tüm dünya" : "Whole world") : dil === "tr" ? "Tüm Türkiye" : "All Türkiye"} data-harita data-gorunum="genel" data-varsayilan={varsayilan} data-merkez-x={merkez.x}>
   <div class="araclar">
     <nav class="bolge-secici" aria-label={t.harita.bolgeSecici}>
       {HARITA_GORUNUMLERI.map((b) => (
@@ -417,6 +428,9 @@ const SATIR_ARALIGI = 16;
   .harita[data-gorunum="kategori"] .node { transform: translate(calc(var(--dx) * 1px), calc(var(--dy) * 1px)); }
   /* Başka kategorinin düğümü: görünmez ve Tab ile ulaşılamaz */
   .node.gizli { opacity: 0; visibility: hidden; }
+  /* Üçüncü kademede (ülke / şehir) düğüm az; Türkiye haritasının küçük noktaları büyür */
+  .harita[data-kademe3] .nokta { r: 7px; }
+  .harita[data-kademe3] .vurus { r: 11px; }
 
   /*
     Fareyle üzerine gelinen dilim (scripts/harita.ts, .vurgulu): alanı hafifçe renklenip büyür,

@@ -9,6 +9,8 @@ etiketler:
   - "yeşil tahvil"
   - "standart"
 web: https://www.climatebonds.net
+carpici: "İzlediği küresel yeşil tahvil ihracının toplam hacmi 2024'ün ilk çeyreğinde 3 trilyon $'ı aştı."
+carpiciKaynak: https://www.climatebonds.net/news-events/blog/record-start-year-sustainable-debt
 ---
 
 Yeşil tahvil piyasası için Climate Bonds Standard ve sertifikasyonunu geliştiren uluslararası kuruluş.

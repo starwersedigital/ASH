@@ -9,6 +9,8 @@ etiketler:
   - "hane atığı toplama"
   - "geri dönüşüm teşviki"
 web: https://wecyclers.com
+carpici: "2019'da 220.000 € değerindeki Kral Baudouin Afrika Kalkınma Ödülü'nü kazandı; 2012'den bu yana Lagos'ta yaklaşık 5.000 ton atık topladı."
+carpiciKaynak: https://www.environewsnigeria.com/nigerias-wecyclers-wins-e220000-prize-in-waste-management/
 ---
 
 Lagos'ta hanelerden geri dönüştürülebilir atığı toplayıp karşılığında ödül veren girişim.

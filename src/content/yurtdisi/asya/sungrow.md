@@ -9,6 +9,8 @@ etiketler:
   - "evirici"
   - "batarya depolama"
 web: https://www.sungrowpower.com
+carpici: "2025'te 143 GW evirici ve 43 GWh enerji depolama sevkiyatı yaptı; S&P Global 2025 sevkiyatlarına göre dünyanın 1 numaralı güneş eviricisi tedarikçisi seçti."
+carpiciKaynak: https://taiyangnews.info/business/sungrow-fy-2025-financial-results
 ---
 
 Güneş evirici ve enerji depolama sistemleri alanında dünyanın en büyük üreticilerinden.

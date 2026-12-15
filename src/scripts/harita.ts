@@ -70,6 +70,7 @@ function kur(root: HTMLElement) {
   function ulkeyeGir(ulke: string) {
     if (odakDilim) odakla(null);
     ulkeOdak = ulke;
+    root.toggleAttribute("data-kademe3", true);
     for (const n of nodes) {
       if (n.classList.contains("gizli")) continue;
       if (n.dataset.dilimKategori !== ulke || n.dataset.dx3 === undefined) {
@@ -85,7 +86,7 @@ function kur(root: HTMLElement) {
       n.style.setProperty("--dx", n.dataset.dx!);
       n.style.setProperty("--dy", n.dataset.dy!);
     }
-    for (const g of gorunumler) g.classList.toggle("acik", g.dataset.gorunumAnahtari === `ulke:${ulke}`);
+    for (const g of gorunumler) g.classList.toggle("acik", g.dataset.gorunumAnahtari === `ulke:${seciliKategori}|${ulke}`);
     vurgula((vurguluDilim = null));
     etiketiKonumla();
     geriDugmesi();
@@ -93,6 +94,7 @@ function kur(root: HTMLElement) {
 
   function ulkedenCik(yeniden = true) {
     ulkeOdak = null;
+    root.removeAttribute("data-kademe3");
     for (const n of nodes) {
       n.classList.remove("ulke-disi");
       if (n.dataset.dx0 === undefined) continue;
@@ -246,7 +248,7 @@ function kur(root: HTMLElement) {
         kategoriSec(dilim); // kıta → ülkeleri
         suz();
         adresiGuncelle(kategoriParam, seciliKategori || null);
-      } else ulkeyeGir(dilim); // ülke → türleri
+      } else ulkeyeGir(dilim); // ülke → türleri (Türkiye: alan → şehirler)
     } else if (dilim) {
       e.stopPropagation(); // harita büyütme tıklamasına dönüşmesin
       odakla(dilim === odakDilim ? null : dilim);
