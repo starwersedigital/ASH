@@ -1,0 +1,741 @@
+# Düzenli yayımlanan sürdürülebilirlik, iklim, enerji ve yeşil finans raporları (/raporlar/).
+# kapsam: dunya | turkiye | ankara | istanbul | izmir · siklik: yillik | alti-aylik | ceyreklik | aylik | cok-yillik
+# Derleme: Aralık 2026
+
+
+- id: unep-emisyon-acigi-raporu
+  ad: "Emisyon Açığı Raporu (Emissions Gap Report)"
+  yayinci: "BM Çevre Programı (UNEP)"
+  kapsam: dunya
+  siklik: yillik
+  yayinAyi: "Ekim, Kasım"
+  sonSayi: "2026"
+  alanlar: [karbon-iklim, politika]
+  ozet: "Ülkelerin taahhüt ettiği emisyon azaltımları ile 1,5°C ve 2°C hedefleri için gereken azaltımlar arasındaki farkı ölçer; her COP öncesi referans alınan temel rapordur."
+  carpici: "2026 raporuna göre ısınmayı 1,5°C'yi aşmadan sınırlama şansı kaybedildi; küresel sera gazı emisyonları 2025'te yaklaşık 58,4 milyar ton CO2e oldu."
+  web: https://www.unep.org/en/publication-series/emissions-gap-report
+
+- id: iea-dunya-enerji-gorunumu
+  ad: "Dünya Enerji Görünümü (World Energy Outlook)"
+  yayinci: "Uluslararası Enerji Ajansı (IEA)"
+  kapsam: dunya
+  siklik: yillik
+  yayinAyi: "Ekim, Kasım"
+  sonSayi: "2026"
+  alanlar: [enerji, karbon-iklim, politika]
+  ozet: "Küresel enerji arzı, talebi, yatırımları ve emisyonları için farklı politika senaryolarıyla 2050'ye uzanan projeksiyonlar sunan, alanın en çok atıf alan yıllık raporudur."
+  carpici: "WEO 2026'ya göre elektriğin nihai enerji tüketimindeki payı bugünkü yaklaşık %23'ten tüm senaryolarda %30'a çıkıyor; önümüzdeki on yılda en az 25 milyon km yeni iletim hattı gerekiyor."
+  web: https://www.iea.org/reports/world-energy-outlook-2026
+
+- id: ccpi-iklim-degisikligi-performans-endeksi
+  ad: "İklim Değişikliği Performans Endeksi (CCPI)"
+  yayinci: "Germanwatch, NewClimate Institute, CAN"
+  kapsam: dunya
+  siklik: yillik
+  yayinAyi: "Kasım (COP sırasında)"
+  sonSayi: "CCPI 2027 (Kasım 2026)"
+  alanlar: [karbon-iklim, enerji, politika]
+  ozet: "Küresel emisyonların %90'ından fazlasını oluşturan 64 ülke ve AB'nin iklim performansını emisyon, yenilenebilir enerji, enerji kullanımı ve iklim politikası başlıklarında puanlayıp sıralar."
+  carpici: "CCPI 2027'de Türkiye 53. oldu (bir önceki yıl 52.) ve 'çok düşük' performans grubunda yer aldı; iklim politikası kategorisinde 59. sırada."
+  web: https://ccpi.org/country/tur/
+
+- id: kuresel-karbon-butcesi
+  ad: "Küresel Karbon Bütçesi (Global Carbon Budget)"
+  yayinci: "Global Carbon Project"
+  kapsam: dunya
+  siklik: yillik
+  yayinAyi: "Kasım"
+  sonSayi: "2026"
+  alanlar: [karbon-iklim]
+  ozet: "Fosil yakıt ve arazi kullanımı kaynaklı CO2 emisyonlarını, okyanus ve kara yutaklarını ve 1,5°C için kalan karbon bütçesini her yıl hesaplayan bilimsel değerlendirmedir."
+  carpici: "2026'da fosil CO2 emisyonlarının %0,4 düşerek 38,2 milyar tona inmesi bekleniyor; ancak 1,5°C için kalan bütçe (150 GtCO2) mevcut hızla 4 yıldan kısa sürede tükenecek."
+  web: https://globalcarbonbudget.org/
+
+- id: ember-kuresel-elektrik-incelemesi
+  ad: "Küresel Elektrik İncelemesi (Global Electricity Review)"
+  yayinci: "Ember"
+  kapsam: dunya
+  siklik: yillik
+  yayinAyi: "Nisan"
+  sonSayi: "2026"
+  alanlar: [enerji, karbon-iklim]
+  ozet: "Dünyanın elektrik üretim karışımını ülke ve kaynak bazında açık veriyle izleyerek yenilenebilir enerjinin fosil yakıtları ne hızla ikame ettiğini gösterir."
+  carpici: "2025'te yenilenebilir kaynaklar (%33,8) son 100 yılda ilk kez küresel elektrik üretiminde kömürü (%33,0) geçti; güneş tek başına talep artışının %75'ini karşıladı."
+  web: https://ember-energy.org/latest-insights/global-electricity-review-2026/
+
+- id: bnef-enerji-donusumu-yatirim-egilimleri
+  ad: "Enerji Dönüşümü Yatırım Eğilimleri (Energy Transition Investment Trends)"
+  yayinci: "BloombergNEF"
+  kapsam: dunya
+  siklik: yillik
+  yayinAyi: "Ocak"
+  sonSayi: "2026"
+  alanlar: [finans, enerji, girisim-yatirim]
+  ozet: "Yenilenebilir enerji, elektrikli ulaşım, şebeke, depolama ve diğer düşük karbonlu teknolojilere yapılan küresel yatırımı ülke ve sektör bazında ölçer."
+  carpici: "Küresel enerji dönüşümü yatırımı 2025'te %8 artışla rekor 2,3 trilyon dolara ulaştı ve ilk kez fosil yakıt yatırımlarını geride bıraktı."
+  web: https://about.bnef.com/energy-transition-investment/
+
+- id: sdsn-surdurulebilir-kalkinma-raporu
+  ad: "Sürdürülebilir Kalkınma Raporu ve SKA Endeksi (Sustainable Development Report)"
+  yayinci: "BM Sürdürülebilir Kalkınma Çözümleri Ağı (SDSN)"
+  kapsam: dunya
+  siklik: yillik
+  yayinAyi: "Haziran"
+  sonSayi: "2026"
+  alanlar: [politika]
+  ozet: "BM üye ülkelerinin 17 Sürdürülebilir Kalkınma Amacı'na ilerlemesini SKA Endeksi ile puanlayıp sıralar."
+  carpici: "2026 SKA Endeksi'nde Türkiye 70,2 puanla 169 ülke arasında 77. sırada; Avrupa SKA raporunda ise 35 ülke arasında sonuncu."
+  web: https://dashboards.sdgindex.org/
+
+- id: irena-yenilenebilir-kapasite-istatistikleri
+  ad: "Yenilenebilir Kapasite İstatistikleri (Renewable Capacity Statistics)"
+  yayinci: "Uluslararası Yenilenebilir Enerji Ajansı (IRENA)"
+  kapsam: dunya
+  siklik: yillik
+  yayinAyi: "Mart"
+  sonSayi: "2026"
+  alanlar: [enerji]
+  ozet: "Ülke ve teknoloji bazında kurulu yenilenebilir enerji kapasitesini ve yıllık eklemeleri raporlayan resmi küresel istatistik derlemesidir."
+  carpici: "Dünya 2025'te rekor 692 GW yenilenebilir kapasite ekledi; toplam kapasite 5.149 GW'a, yeni kapasitedeki yenilenebilir payı %85,6'ya ulaştı."
+  web: https://www.irena.org/News/pressreleases/2026/Apr/Near-700-GW-Surge-in-2025-Proves-Renewable-Energy-Resilience
+
+- id: wmo-kuresel-iklimin-durumu
+  ad: "Küresel İklimin Durumu (State of the Global Climate)"
+  yayinci: "Dünya Meteoroloji Örgütü (WMO)"
+  kapsam: dunya
+  siklik: yillik
+  yayinAyi: "Mart"
+  sonSayi: "2025 (Mart 2026)"
+  alanlar: [karbon-iklim, su]
+  ozet: "Sıcaklık, sera gazı yoğunlukları, okyanus ısısı, deniz seviyesi ve buzullar gibi temel iklim göstergelerini ve yılın aşırı hava olaylarını belgeleyen resmi BM raporudur."
+  carpici: "2015-2025 dönemi kayıtlardaki en sıcak 11 yıl oldu; 2025 sanayi öncesine göre yaklaşık 1,43°C daha sıcaktı ve deniz seviyesi 1993'e göre ~11 cm yükseldi."
+  web: https://wmo.int/publication-series/state-of-global-climate
+
+- id: copernicus-kuresel-iklim-ozetleri
+  ad: "Küresel İklim Öne Çıkanları (Global Climate Highlights)"
+  yayinci: "Copernicus İklim Değişikliği Servisi (C3S) / ECMWF"
+  kapsam: dunya
+  siklik: yillik
+  yayinAyi: "Ocak"
+  sonSayi: "2025 (Ocak 2026)"
+  alanlar: [karbon-iklim]
+  ozet: "Bir önceki yılın küresel sıcaklık, sera gazı ve aşırı hava verilerini ERA5 yeniden analiz verisiyle ilk açıklayan Avrupa kaynaklı yıllık iklim bültenidir (ayrıca aylık iklim bültenleri yayımlanır)."
+  carpici: "2025, sanayi öncesine göre 1,47°C ile kayıtlardaki üçüncü en sıcak yıl oldu; 2023-2025 üç yıllık ortalaması ilk kez 1,5°C'yi aştı."
+  web: https://climate.copernicus.eu/global-climate-highlights-2025
+
+- id: lancet-countdown-saglik-ve-iklim
+  ad: "Lancet Countdown: Sağlık ve İklim Değişikliği Raporu"
+  yayinci: "The Lancet / Lancet Countdown (UCL, DSÖ iş birliğiyle)"
+  kapsam: dunya
+  siklik: yillik
+  yayinAyi: "Ekim"
+  sonSayi: "2026"
+  alanlar: [karbon-iklim, politika]
+  ozet: "İklim değişikliğinin sağlık üzerindeki etkilerini sıcak hava ölümlerinden hastalık yayılımına kadar 50'yi aşkın göstergeyle izleyen bilimsel rapordur."
+  carpici: "2026 raporu, sıcakla bağlantılı ölümlerin %70'inden fazlasını ilk kez insan kaynaklı iklim değişikliğine bağladı; fosil yakıtlar hâlâ küresel enerjinin %80,7'sini sağlıyor."
+  web: https://lancetcountdown.org/2026-report/
+
+- id: cpi-iklim-finansmani-kuresel-gorunum
+  ad: "İklim Finansmanının Küresel Görünümü (Global Landscape of Climate Finance)"
+  yayinci: "Climate Policy Initiative (CPI)"
+  kapsam: dunya
+  siklik: yillik
+  yayinAyi: "Haziran, Ekim/Kasım (sayıdan sayıya değişir)"
+  sonSayi: "2026"
+  alanlar: [finans, karbon-iklim]
+  ozet: "Kamu ve özel kaynaklardan iklim azaltım ve uyum faaliyetlerine akan finansmanı kaynak, araç, sektör ve bölge bazında izleyen en kapsamlı küresel veri setidir."
+  carpici: "Küresel iklim finansmanı 2024'te ilk kez 2 trilyon doları aştı; ancak büyüme yavaşlıyor ve 2035'e kadar yılda en az 6,2 trilyon dolar gerekiyor."
+  web: https://www.climatepolicyinitiative.org/the-programs/climate-finance-tracking/
+
+- id: currence-sightline-iklim-teknolojisi-yatirim-raporu
+  ad: "İklim Teknolojisi Yatırım ve İnovasyon Raporu (eski Sightline Climate / CTVC)"
+  yayinci: "Currence (eski adıyla Sightline Climate)"
+  kapsam: dunya
+  siklik: alti-aylik
+  yayinAyi: "Ocak, Temmuz"
+  sonSayi: "H1 2026 (Temmuz 2026)"
+  alanlar: [girisim-yatirim, finans]
+  ozet: "İklim teknolojisi girişimlerine yapılan risk sermayesi, proje finansmanı ve çıkış işlemlerini sektör ve aşama bazında izleyen yarıyıllık yatırım raporudur."
+  carpici: "İklim teknolojisi risk sermayesi yatırımı 2026'nın ilk yarısında yıllık %55 artışla 26,1 milyar dolara ulaştı; fonların %34'ü düşük karbonlu veri merkezi geliştiricilerine gitti."
+  web: https://www.currence.ai/
+
+- id: circularity-gap-raporu
+  ad: "Döngüsellik Açığı Raporu (Circularity Gap Report)"
+  yayinci: "Circle Economy (Deloitte ile)"
+  kapsam: dunya
+  siklik: yillik
+  yayinAyi: "Ocak, Nisan"
+  sonSayi: "2026"
+  alanlar: [dongusel-ekonomi]
+  ozet: "Küresel ekonomiye giren malzemelerin ne kadarının döngüsel kaynaklardan geldiğini ölçerek dünyanın doğrusal ekonomiden ne kadar uzak olduğunu gösterir."
+  carpici: "Küresel döngüsellik oranı %6,9'a geriledi (2018'de %9,1); 2026 raporuna göre doğrusal ekonominin yarattığı değer kaybı yılda 25,4 trilyon avro, yani küresel GSYH'nin %31'i."
+  web: https://circularity-gap.world/
+
+- id: wef-kuresel-riskler-raporu
+  ad: "Küresel Riskler Raporu (Global Risks Report)"
+  yayinci: "Dünya Ekonomik Forumu (WEF)"
+  kapsam: dunya
+  siklik: yillik
+  yayinAyi: "Ocak"
+  sonSayi: "2026"
+  alanlar: [karbon-iklim, biyocesitlilik, politika]
+  ozet: "1.300'ü aşkın uzmanın görüşüyle kısa ve uzun vadeli küresel riskleri sıralar; iklim ve doğa risklerinin iş dünyasının gündemindeki yerini gösterir."
+  carpici: "2026 raporunda 10 yıllık ufukta en büyük üç risk aşırı hava olayları, biyoçeşitlilik kaybı ve Dünya sistemlerindeki kritik değişimler oldu."
+  web: https://www.weforum.org/publications/global-risks-report-2026
+
+- id: wwf-yasayan-gezegen-raporu
+  ad: "Yaşayan Gezegen Raporu (Living Planet Report)"
+  yayinci: "WWF ve Londra Zooloji Derneği (ZSL)"
+  kapsam: dunya
+  siklik: cok-yillik
+  yayinAyi: "Ekim (iki yılda bir)"
+  sonSayi: "2026"
+  alanlar: [biyocesitlilik]
+  ozet: "Yaşayan Gezegen Endeksi ile dünya genelinde izlenen omurgalı yaban hayatı popülasyonlarındaki değişimi ölçen iki yıllık amiral rapordur; WWF-Türkiye Türkçe özetini yayımlar."
+  carpici: "İzlenen yaban hayatı popülasyonları 1970-2022 arasında ortalama %73 azaldı; en sert düşüş %85 ile tatlı su ekosistemlerinde."
+  web: https://www.worldwildlife.org/publications/2026-living-planet-report/
+
+- id: ren21-yenilenebilir-kuresel-durum-raporu
+  ad: "Yenilenebilir Enerji Küresel Durum Raporu (Renewables Global Status Report, GSR)"
+  yayinci: "REN21"
+  kapsam: dunya
+  siklik: yillik
+  yayinAyi: "Haziran"
+  sonSayi: "2025 (2026'da yerine 'Renewables-Based Economy Tracker' yayımlandı)"
+  alanlar: [enerji, politika]
+  ozet: "2005'ten beri yenilenebilir enerji piyasalarını, yatırımları ve politikalarını küresel ölçekte belgeleyen raporlar dizisidir; 2026'da yenilenebilir temelli ekonomi izleyicisine evrildi."
+  web: https://www.ren21.net/reports/global-status-report/
+
+- id: unep-uyum-acigi-raporu
+  ad: "Uyum Açığı Raporu (Adaptation Gap Report)"
+  yayinci: "BM Çevre Programı (UNEP)"
+  kapsam: dunya
+  siklik: yillik
+  yayinAyi: "Kasım"
+  sonSayi: "2026"
+  alanlar: [karbon-iklim, finans, politika]
+  ozet: "Ülkelerin iklim değişikliğine uyum planlamasını, uygulamasını ve uyum finansmanı ihtiyacı ile mevcut akışlar arasındaki farkı değerlendirir."
+  carpici: "Gelişmekte olan ülkelerin 2035'e kadar yılda 305 milyar dolar uyum finansmanına ihtiyacı varken 2024'teki uluslararası kamu uyum finansmanı yalnızca 28-32 milyar dolar oldu."
+  web: https://www.unep.org/en/publication-series/adaptation-gap-report
+
+- id: iea-dunya-enerji-yatirimi
+  ad: "Dünya Enerji Yatırımı (World Energy Investment)"
+  yayinci: "Uluslararası Enerji Ajansı (IEA)"
+  kapsam: dunya
+  siklik: yillik
+  yayinAyi: "Mayıs, Haziran"
+  sonSayi: "2026"
+  alanlar: [finans, enerji]
+  ozet: "Temiz enerji ve fosil yakıtlara yapılan küresel yatırımları sektör, bölge ve finansman kaynağı bazında izleyen yıllık rapordur."
+  carpici: "2026'da küresel enerji yatırımının 3,4 trilyon dolara ulaşması ve bunun 2,2 trilyon dolarının temiz enerjiye gitmesi bekleniyor; bu fosil yakıt yatırımının neredeyse iki katı."
+  web: https://www.iea.org/reports/world-energy-investment-2026
+
+- id: iea-yenilenebilir-enerji-raporu
+  ad: "Yenilenebilir Enerji Raporu (Renewables)"
+  yayinci: "Uluslararası Enerji Ajansı (IEA)"
+  kapsam: dunya
+  siklik: yillik
+  yayinAyi: "Ekim, Kasım"
+  sonSayi: "2026"
+  alanlar: [enerji]
+  ozet: "Yenilenebilir elektrik, ısı ve ulaşım yakıtları için ülke bazında beş-altı yıllık piyasa projeksiyonları sunan IEA'nın temel yenilenebilir enerji analizidir."
+  carpici: "Renewables 2026'ya göre dünya 2026-2031 arasında yaklaşık 4.800 GW yenilenebilir kapasite ekleyecek; ancak 2026'da yıllık eklemeler 21 yıllık rekor serisinin ardından %11 düşüşle 733 GW'a inecek."
+  web: https://www.iea.org/reports/renewables-2026
+
+- id: ei-dunya-enerji-istatistik-incelemesi
+  ad: "Dünya Enerjisi İstatistiksel İncelemesi (Statistical Review of World Energy)"
+  yayinci: "Energy Institute (KPMG, Kearney ve Ember ile; eski BP Statistical Review)"
+  kapsam: dunya
+  siklik: yillik
+  yayinAyi: "Haziran"
+  sonSayi: "2026"
+  alanlar: [enerji, karbon-iklim]
+  ozet: "1952'den beri ülke bazında enerji arzı, tüketimi, üretimi ve enerji kaynaklı emisyon verilerini sunan, Türkiye verilerini de içeren temel küresel enerji istatistik kaynağıdır."
+  carpici: "2025'te küresel enerji arzı ilk kez 600 EJ'yi aştı ve yenilenebilir enerji, durgunluk dışı bir yılda ilk kez enerji arzı artışının en büyük kaynağı oldu."
+  web: https://www.energyinst.org/statistical-review
+
+- id: dunya-bankasi-karbon-fiyatlandirma
+  ad: "Karbon Fiyatlandırmasının Durumu ve Eğilimleri (State and Trends of Carbon Pricing)"
+  yayinci: "Dünya Bankası"
+  kapsam: dunya
+  siklik: yillik
+  yayinAyi: "Mayıs, Haziran"
+  sonSayi: "2026"
+  alanlar: [karbon-iklim, finans, politika]
+  ozet: "Dünyadaki karbon vergileri ve emisyon ticaret sistemlerinin kapsamını, fiyatlarını ve gelirlerini izler; Türkiye ETS'si ve AB SKDM için önemli bir bağlam sağlar."
+  carpici: "Nisan 2026 itibarıyla 87 karbon fiyatlandırma aracı küresel emisyonların %29'unu kapsıyor; karbon fiyatlandırma gelirleri 2025'te 107 milyar doları aştı."
+  web: https://www.worldbank.org/en/publication/state-and-trends-of-carbon-pricing
+
+- id: icap-emisyon-ticareti-durum-raporu
+  ad: "Dünyada Emisyon Ticareti: ICAP Durum Raporu (Emissions Trading Worldwide)"
+  yayinci: "Uluslararası Karbon Eylem Ortaklığı (ICAP)"
+  kapsam: dunya
+  siklik: yillik
+  yayinAyi: "Nisan"
+  sonSayi: "2026"
+  alanlar: [karbon-iklim, politika, finans]
+  ozet: "Yürürlükteki, geliştirilmekte olan ve değerlendirilen tüm emisyon ticaret sistemlerini ülke bilgi kartlarıyla özetler; Türkiye'nin kurmakta olduğu ETS de raporda yer alır."
+  carpici: "2026 itibarıyla dünyada 41 emisyon ticaret sistemi yürürlükte ve küresel sera gazı emisyonlarının %26'sını kapsıyor."
+  web: https://icapcarbonaction.com/en/publications/emissions-trading-worldwide-icap-status-report-2026
+
+- id: bm-ska-raporu
+  ad: "Sürdürülebilir Kalkınma Amaçları Raporu (The Sustainable Development Goals Report)"
+  yayinci: "Birleşmiş Milletler (UN DESA)"
+  kapsam: dunya
+  siklik: yillik
+  yayinAyi: "Temmuz"
+  sonSayi: "2026"
+  alanlar: [politika]
+  ozet: "BM Genel Sekreterliği'nin 17 SKA'ya yönelik küresel ilerlemeyi resmi göstergelerle değerlendirdiği yıllık durum raporudur."
+  carpici: "Verisi olan 139 SKA hedefinin yalnızca %15'i yolunda; %36'sı yolunda veya orta düzeyde ilerliyor, %15'i ise 2015 seviyesinin gerisine düştü."
+  web: https://unstats.un.org/sdgs/report/2026/
+
+- id: eea-avrupa-egilimler-ve-projeksiyonlar
+  ad: "Avrupa'da Eğilimler ve Projeksiyonlar (Trends and Projections in Europe)"
+  yayinci: "Avrupa Çevre Ajansı (EEA)"
+  kapsam: dunya
+  siklik: yillik
+  yayinAyi: "Ekim, Kasım"
+  sonSayi: "2026"
+  alanlar: [karbon-iklim, enerji, politika]
+  ozet: "AB'nin ve üye ülkelerin sera gazı, yenilenebilir enerji ve enerji verimliliği hedeflerine ilerlemesini izleyen yıllık değerlendirmedir; Türkiye'nin AB uyum süreci için kıyas noktasıdır."
+  carpici: "AB'nin net sera gazı emisyonları 2025'te %1,6 azalarak 1990 seviyesinin %39 altına indi; mevcut ve planlanan önlemlerle 2030'da %54 azaltım öngörülüyor (hedef %55)."
+  web: https://www.eea.europa.eu/en/analysis/publications/trends-and-projections-in-europe-2026
+
+- id: wmo-sera-gazi-bulteni
+  ad: "Sera Gazı Bülteni (Greenhouse Gas Bulletin)"
+  yayinci: "Dünya Meteoroloji Örgütü (WMO)"
+  kapsam: dunya
+  siklik: yillik
+  yayinAyi: "Ekim, Kasım"
+  sonSayi: "Sayı 22 (Ekim 2026)"
+  alanlar: [karbon-iklim]
+  ozet: "Küresel Atmosfer İzleme ağının ölçümlerine dayanarak atmosferdeki CO2, metan ve diyazot monoksit yoğunluklarını raporlar."
+  carpici: "Atmosferdeki küresel ortalama CO2 yoğunluğu 2025'te 426,8 ppm ile yeni rekor kırdı; bu sanayi öncesi seviyenin %153'ü."
+  web: https://wmo.int/publication-series/greenhouse-gas-bulletin
+
+- id: net-zero-stocktake
+  ad: "Net Sıfır Değerlendirmesi (Net Zero Stocktake)"
+  yayinci: "Net Zero Tracker (NewClimate Institute, Oxford Net Zero, ECIU, Data-Driven EnviroLab)"
+  kapsam: dunya
+  siklik: yillik
+  yayinAyi: "Kasım"
+  sonSayi: "2026"
+  alanlar: [karbon-iklim, politika, finans]
+  ozet: "Ülkelerin, bölgelerin, şehirlerin ve en büyük halka açık şirketlerin net sıfır hedeflerini ve bu hedeflerin kalitesini izleyen küresel değerlendirmedir."
+  carpici: "Takip edilen 4.062 hükümet ve şirketin %47'sinin net sıfır hedefi var; büyük halka açık şirketlerde bu oran %64, ancak yalnızca %11'i asgari kalite ölçütlerini karşılıyor."
+  web: https://zerotracker.net/analysis/net-zero-stocktake-2026
+
+- id: climate-action-tracker-kuresel-guncelleme
+  ad: "Climate Action Tracker Isınma Projeksiyonları Küresel Güncellemesi"
+  yayinci: "Climate Action Tracker (Climate Analytics, NewClimate Institute)"
+  kapsam: dunya
+  siklik: yillik
+  yayinAyi: "Kasım (COP sırasında); ülke değerlendirmeleri yıl içinde güncellenir"
+  sonSayi: "Kasım 2026"
+  alanlar: [karbon-iklim, politika]
+  ozet: "Mevcut politikalar ve taahhütlerle 2100'de dünyanın ne kadar ısınacağını hesaplar ve Türkiye dahil ülkelerin iklim politikalarını Paris uyumuna göre derecelendirir."
+  carpici: "Kasım 2026 güncellemesine göre mevcut politikalarla dünya 2100'de 2,7°C ısınmaya gidiyor; uzun vadeli ısınmanın 2030 civarında 1,5°C'yi aşması bekleniyor."
+  web: https://climateactiontracker.org/publications/
+
+- id: ab-iklim-eylemi-ilerleme-raporu
+  ad: "AB İklim Eylemi İlerleme Raporu (EU Climate Action Progress Report)"
+  yayinci: "Avrupa Komisyonu"
+  kapsam: dunya
+  siklik: yillik
+  yayinAyi: "Ekim, Kasım"
+  sonSayi: "2026"
+  alanlar: [karbon-iklim, politika]
+  ozet: "AB'nin 2030 ve 2040 iklim hedeflerine ilerlemesini, AB ETS ve emisyon paylaşımı sektörlerindeki gelişmeleri resmi olarak değerlendirir."
+  carpici: "AB'nin 2030 hedefine ulaşması için 2026-2030 arasında emisyonlarını her yıl ortalama 153 milyon ton CO2e azaltması gerekiyor; AB ETS1 doğrulanmış emisyonları 2025'te %2 düştü."
+  web: https://climate.ec.europa.eu/areas-action/climate-strategies-targets/progress-climate-action/eu-climate-action-progress-report-2026_en
+
+- id: ipcc-degerlendirme-raporlari
+  ad: "IPCC Değerlendirme Raporları (Assessment Reports – AR7 döngüsü)"
+  yayinci: "Hükümetlerarası İklim Değişikliği Paneli (IPCC)"
+  kapsam: dunya
+  siklik: cok-yillik
+  yayinAyi: "Döngüye bağlı (6-8 yılda bir; AR7 çalışma grubu raporları 2028-2029 bekleniyor)"
+  sonSayi: "AR6 Sentez Raporu (2023); AR7 hazırlanıyor"
+  alanlar: [karbon-iklim, politika]
+  ozet: "İklim değişikliğinin bilimsel temelini, etkilerini ve azaltım seçeneklerini dünya bilim insanlarının katkısıyla değerlendiren ve hükümetlerce onaylanan en yetkin bilimsel rapor dizisidir."
+  carpici: "AR7 çalışma grubu raporlarının takvimi Aralık 2026 itibarıyla hâlâ kesinleşmedi; tüm seçenekler WG I onayını 2028 baharına koyuyor."
+  web: https://www.ipcc.ch/assessment-report/ar7/
+
+- id: germanwatch-iklim-risk-endeksi
+  ad: "İklim Risk Endeksi (Climate Risk Index, CRI)"
+  yayinci: "Germanwatch"
+  kapsam: dunya
+  siklik: yillik
+  yayinAyi: "Kasım (COP sırasında)"
+  sonSayi: "CRI 2027 (Kasım 2026)"
+  alanlar: [karbon-iklim, politika]
+  ozet: "Aşırı hava olaylarının ülkelerde yol açtığı can kaybı, etkilenen nüfus ve ekonomik kayıpları 1990'ların ortasından bu yana sıralayan endekstir."
+  carpici: "CRI 2027'ye göre 1996-2025 döneminde aşırı hava olaylarından en çok etkilenen ülkeler Dominika, Myanmar ve Honduras oldu."
+  web: https://www.germanwatch.org/en/untertyp-publikationen/indices
+
+- id: iea-kuresel-ev-gorunumu
+  ad: "Küresel Elektrikli Araç Görünümü (Global EV Outlook)"
+  yayinci: "Uluslararası Enerji Ajansı (IEA)"
+  kapsam: dunya
+  siklik: yillik
+  yayinAyi: "Mayıs"
+  sonSayi: "2026"
+  alanlar: [sehir-ulasim, enerji]
+  ozet: "Elektrikli araç satışlarını, şarj altyapısını, batarya tedarik zincirini ve politikaları ülke bazında izleyerek ulaşımın elektrifikasyonunu değerlendirir."
+  carpici: "2025'te dünyada 20 milyonu aşkın elektrikli otomobil satıldı; yeni otomobillerin dörtte biri elektrikliydi."
+  web: https://www.iea.org/reports/global-ev-outlook-2026
+
+- id: cdp-iklim-raporlari
+  ad: "CDP Çevresel Beyan Sonuçları ve A Listesi"
+  yayinci: "CDP"
+  kapsam: dunya
+  siklik: yillik
+  yayinAyi: "Kasım, Aralık (puanlar); yıl içinde tematik raporlar"
+  sonSayi: "2025 döngüsü (2026 puanları Aralık 2026'da)"
+  alanlar: [karbon-iklim, su, finans]
+  ozet: "Yatırımcı talebiyle şirketlerin iklim, su ve orman verilerini toplayıp puanlayan küresel beyan sistemidir; Türkiye'den de her yıl yüzlerce şirket yanıt verir ve Türkiye raporu ayrıca yayımlanır."
+  carpici: "2025 döngüsünde 22.100'ü aşkın şirket dahil 23.100'den fazla kurum CDP üzerinden çevresel veri beyan etti; 877 şirket A Listesi'ne girdi."
+  web: https://www.cdp.net/en/research
+
+
+- id: tuik-sera-gazi-emisyon-istatistikleri
+  ad: "Sera Gazı Emisyon İstatistikleri"
+  yayinci: "Türkiye İstatistik Kurumu (TÜİK)"
+  kapsam: turkiye
+  siklik: yillik
+  yayinAyi: "Mart, Nisan"
+  sonSayi: "1990-2024 (2026)"
+  alanlar: [karbon-iklim]
+  ozet: "Türkiye'nin resmi sera gazı envanterinin sektör (enerji, sanayi, tarım, atık) ve gaz bazında özetlendiği, iki yıl gecikmeli yayımlanan resmi istatistik bültenidir."
+  carpici: "Türkiye'nin toplam sera gazı emisyonu 2024'te bir önceki yıla göre %5,3 artarak 584,5 milyon ton CO2 eşdeğerine ulaştı; kişi başına 6,8 ton."
+  web: https://data.tuik.gov.tr/Kategori/GetKategori?p=cevre-ve-enerji-103
+
+- id: turkiye-ulusal-envanter-raporu-nid
+  ad: "Türkiye Ulusal Sera Gazı Envanter Raporu (NIR/NID)"
+  yayinci: "TÜİK ve Çevre, Şehircilik ve İklim Değişikliği Bakanlığı (UNFCCC'ye sunulur)"
+  kapsam: turkiye
+  siklik: yillik
+  yayinAyi: "Nisan (15 Nisan'a kadar)"
+  sonSayi: "1990-2024 (Nisan 2026)"
+  alanlar: [karbon-iklim, politika]
+  ozet: "BM İklim Sözleşmesi kapsamında her yıl sunulan, emisyon hesaplama yöntemlerini, faktörlerini ve ortak raporlama tablolarını içeren ayrıntılı teknik envanter belgesidir."
+  web: https://unfccc.int/sites/default/files/resource/TUR_NID_2026.pdf
+
+- id: mgm-turkiye-iklim-degerlendirmesi
+  ad: "Türkiye Yıllık İklim Değerlendirmesi"
+  yayinci: "Meteoroloji Genel Müdürlüğü (MGM)"
+  kapsam: turkiye
+  siklik: yillik
+  yayinAyi: "Ocak, Şubat (ayrıca aylık ve mevsimlik değerlendirmeler)"
+  sonSayi: "2025"
+  alanlar: [karbon-iklim, su, tarim-gida]
+  ozet: "Türkiye'nin yıllık sıcaklık ve yağış anomalilerini, kuraklığı ve ekstrem hava olaylarını 1991-2020 normallerine göre değerlendiren resmi iklim raporudur."
+  carpici: "2025'te Türkiye'nin ortalama sıcaklığı 15,1°C ile son 55 yılın en sıcak beşinci yılı oldu; yağış normalin %27,6 altında kalarak son 61 yılın en kurak yılı yaşandı ve 1.011 ekstrem hava olayı kaydedildi."
+  web: https://www.mgm.gov.tr/iklim/iklim-degerlendirmeleri.aspx
+
+- id: etkb-ulusal-enerji-denge-tablolari
+  ad: "Ulusal Enerji Denge Tabloları"
+  yayinci: "Enerji ve Tabii Kaynaklar Bakanlığı (EİGM)"
+  kapsam: turkiye
+  siklik: yillik
+  sonSayi: "2025"
+  alanlar: [enerji]
+  ozet: "Türkiye'nin birincil enerji üretimi, ithalatı, dönüşümü ve sektörel nihai tüketimini kaynak bazında 1972'den bu yana veren resmi enerji dengesidir; aynı sayfada yıllık Enerji Yatırımları raporu ve haftalık Enerji İstatistik Bülteni de yer alır."
+  web: https://enerji.gov.tr/eigm-raporlari
+
+- id: epdk-elektrik-piyasasi-sektor-raporu
+  ad: "Elektrik Piyasası Sektör Raporu (yıllık ve aylık)"
+  yayinci: "Enerji Piyasası Düzenleme Kurumu (EPDK)"
+  kapsam: turkiye
+  siklik: aylik
+  yayinAyi: "Aylık raporlar her ay; yıllık rapor yıl ortasında"
+  sonSayi: "Yıllık: 2025; aylık: 2026"
+  alanlar: [enerji]
+  ozet: "Kurulu güç, kaynak bazında üretim, tüketim, lisanslı/lisanssız yenilenebilir kapasite ve piyasa fiyatlarını içeren resmi elektrik piyasası raporudur (doğal gaz, petrol ve LPG için de ayrı sektör raporları yayımlanır)."
+  web: https://www.epdk.gov.tr/Detay/Icerik/3-0-24/elektrikyillik-sektor-raporu
+
+- id: teias-elektrik-uretim-iletim-istatistikleri
+  ad: "Türkiye Elektrik Üretim-İletim İstatistikleri"
+  yayinci: "Türkiye Elektrik İletim A.Ş. (TEİAŞ)"
+  kapsam: turkiye
+  siklik: yillik
+  alanlar: [enerji]
+  sonSayi: "2025"
+  ozet: "Kaynaklara göre kurulu güç, üretim, tüketim, puant yük ve iletim şebekesine ilişkin uzun dönemli resmi elektrik istatistiklerini sunar."
+  web: https://www.teias.gov.tr/turkiye-elektrik-uretim-iletim-istatistikleri
+
+- id: ember-turkiye-elektrik-gorunumu
+  ad: "Türkiye Elektrik Görünümü"
+  yayinci: "Ember"
+  kapsam: turkiye
+  siklik: yillik
+  yayinAyi: "Mart, Nisan"
+  sonSayi: "2026 (2025 verisi)"
+  alanlar: [enerji, karbon-iklim]
+  ozet: "Türkiye'nin elektrik üretim karışımını, rüzgar-güneş büyümesini ve kömür/gaz bağımlılığını açık veriyle analiz eden Türkçe yıllık rapordur."
+  carpici: "2025'te rüzgar ve güneş Türkiye elektriğinin %22'sini üretti; güneşin payı 2022'deki %4,7'den %10,5'e çıktı, ancak kömür %34 ile en büyük kaynak olmayı sürdürdü."
+  web: https://ember-energy.org/tr/analizler/turkiye-elektrik-gorunumu-2026/
+
+- id: tureb-ruzgar-enerjisi-istatistik-raporu
+  ad: "Türkiye Rüzgar Enerjisi İstatistik Raporu"
+  yayinci: "Türkiye Rüzgar Enerjisi Birliği (TÜREB)"
+  kapsam: turkiye
+  siklik: alti-aylik
+  yayinAyi: "Ocak/Şubat, Temmuz/Ağustos"
+  sonSayi: "Temmuz 2026"
+  alanlar: [enerji]
+  ozet: "İşletmedeki, inşa halindeki ve önlisanslı rüzgar santrallerini il, firma ve türbin üreticisi bazında listeleyen altı aylık sektör istatistiğidir."
+  carpici: "Haziran 2026 sonu itibarıyla Türkiye'nin rüzgar kurulu gücü 16.231 MWm'ye ulaştı; rüzgar ilk yarıda elektrik üretiminin %13,5'ini karşıladı ve 4,5 GW inşa halinde."
+  web: https://tureb.tr/
+
+- id: startups-watch-turkiye-startup-yatirimlari
+  ad: "Türkiye Startup Yatırımları Raporu"
+  yayinci: "startups.watch"
+  kapsam: turkiye
+  siklik: ceyreklik
+  yayinAyi: "Ocak, Nisan, Temmuz, Ekim (yıllık rapor Ocak-Mart)"
+  sonSayi: "Q3 2026 (Ekim 2026)"
+  alanlar: [girisim-yatirim]
+  ozet: "Türkiye'deki ve yurt dışındaki Türk kurucuların girişimlerine yapılan yatırımları tur, sektör ve yatırımcı bazında izleyen çeyreklik ekosistem raporudur."
+  carpici: "2026'nın ilk dokuz ayında Türkiye'deki girişimler 114 turda 274 milyon dolar topladı; yurt dışında şirket kuran Türk kurucular ise 1,3 milyar dolar aldı."
+  web: https://startups.watch/
+
+- id: startupcentrum-ceyreklik-raporlar
+  ad: "StartupCentrum Türkiye Girişim Ekosistemi Raporları"
+  yayinci: "StartupCentrum"
+  kapsam: turkiye
+  siklik: ceyreklik
+  sonSayi: "Q3 2026"
+  alanlar: [girisim-yatirim]
+  ozet: "Türkiye girişim ekosistemindeki yatırım turlarını, aşama ve dikey bazında çeyreklik olarak raporlar; yeşil/iklim girişimlerine akan sermayeyi izlemek için kıyas sağlar."
+  carpici: "2026'nın üçüncü çeyreğinde 24 turda 92,5 milyon dolar yatırım yapıldı; bu 2020'den beri en düşük çeyreklik tur sayısı."
+  web: https://startupcentrum.com/tr/raporlar
+
+- id: turkiye-cevre-durum-raporu
+  ad: "Türkiye Çevre Durum Raporu"
+  yayinci: "Çevre, Şehircilik ve İklim Değişikliği Bakanlığı (ÇED, İzin ve Denetim Genel Müdürlüğü)"
+  kapsam: turkiye
+  siklik: cok-yillik
+  yayinAyi: "Dört yılda bir (il çevre durum raporları her yıl)"
+  sonSayi: "7. Rapor (2025; 2020-2023 dönemi)"
+  alanlar: [karbon-iklim, su, dongusel-ekonomi, biyocesitlilik, politika]
+  ozet: "Hava, iklim değişikliği, su, atık, kimyasallar, biyoçeşitlilik ve arazi kullanımı başlıklarında Türkiye çevresinin durumunu resmi verilerle ortaya koyan kapsamlı ulusal rapordur; 81 il için ayrıca yıllık İl Çevre Durum Raporları yayımlanır."
+  carpici: "7. rapora göre Özel Çevre Koruma Bölgeleri ülke yüzölçümünün %4,9'unu, 4.034 doğal sit alanı ise %3,5'ini oluşturuyor."
+  web: https://ced.csb.gov.tr/turkiye-cevre-durum-raporu-82673
+
+- id: tuik-atik-istatistikleri
+  ad: "Atık İstatistikleri (Belediye ve sanayi atıkları)"
+  yayinci: "Türkiye İstatistik Kurumu (TÜİK)"
+  kapsam: turkiye
+  siklik: cok-yillik
+  yayinAyi: "Kasım (iki yılda bir)"
+  sonSayi: "2024 (Kasım 2025)"
+  alanlar: [dongusel-ekonomi]
+  ozet: "Belediyelerin topladığı atık miktarını, bertaraf/geri kazanım yöntemlerini ve imalat, maden ve termik santral atıklarını il bazında raporlayan resmi istatistiktir (su ve atık su istatistikleri de aynı kategoride iki yılda bir yayımlanır)."
+  carpici: "2024'te Türkiye'de 42,2 milyon tonu tehlikeli olmak üzere 120 milyon ton atık oluştu; belediyeler kişi başı günde ortalama 1,09 kg atık topladı."
+  web: https://data.tuik.gov.tr/Kategori/GetKategori?p=cevre-ve-enerji-103
+
+- id: tuik-surdurulebilir-kalkinma-gostergeleri
+  ad: "Sürdürülebilir Kalkınma Göstergeleri"
+  yayinci: "Türkiye İstatistik Kurumu (TÜİK)"
+  kapsam: turkiye
+  siklik: yillik
+  sonSayi: "Yıllık bülten ve SKA web portalı (sürekli güncellenir)"
+  alanlar: [politika]
+  ozet: "BM 2030 Gündemi'ndeki 17 SKA'ya ilişkin Türkiye göstergelerini ilgili kurumlardan derleyerek resmi olarak yayımlar ve izlenmesini sağlar."
+  web: https://sdg.tuik.gov.tr/
+
+- id: shura-bulten-ve-enerji-donusumu-gorunumu
+  ad: "SHURA Bülteni ve Türkiye Enerji Dönüşümü Görünümü"
+  yayinci: "SHURA Enerji Dönüşümü Merkezi (Sabancı Üniversitesi)"
+  kapsam: turkiye
+  siklik: ceyreklik
+  yayinAyi: "Ocak, Nisan, Temmuz, Ekim (bülten); Ocak'ta yıllık değerlendirme toplantısı"
+  sonSayi: "Bülten Sayı 31 (Temmuz-Eylül 2026); Görünüm 2025 (Nisan 2026)"
+  alanlar: [enerji, politika]
+  ozet: "Türkiye'nin elektrik sistemi, yenilenebilir kapasite, enerji verimliliği ve politika gelişmelerini çeyreklik olarak özetler; SHURASTAT veri serisi ve yıllık Enerji Dönüşümü Görünümü ile desteklenir."
+  web: https://shura.org.tr/shura-bultenleri/
+
+- id: cat-turkiye-ulke-degerlendirmesi
+  ad: "Climate Action Tracker Türkiye Ülke Değerlendirmesi"
+  yayinci: "Climate Action Tracker (Climate Analytics, NewClimate Institute)"
+  kapsam: turkiye
+  siklik: yillik
+  sonSayi: "16 Eylül 2026"
+  alanlar: [karbon-iklim, politika]
+  ozet: "Türkiye'nin ulusal katkı beyanı (NDC), politikaları, net sıfır hedefi ve iklim finansmanını Paris Anlaşması'nın 1,5°C hedefiyle uyumuna göre derecelendirir."
+  carpici: "Eylül 2026 güncellemesinde Türkiye'nin genel iklim notu 'Kritik derecede yetersiz' (Critically insufficient) olarak belirlendi."
+  web: https://climateactiontracker.org/countries/turkey/
+
+- id: tskb-aylik-enerji-bulteni
+  ad: "Aylık Enerji Bülteni"
+  yayinci: "TSKB Ekonomik Araştırmalar"
+  kapsam: turkiye
+  siklik: aylik
+  sonSayi: "Sayı 100 (Eylül 2026) ve sonrası"
+  alanlar: [enerji, finans]
+  ozet: "Türkiye elektrik üretimi, kaynak dağılımı, kurulu güç ve piyasa takas fiyatlarını aylık olarak özetleyen, sürdürülebilir enerji yatırımcıları için yaygın başvuru kaynağıdır."
+  carpici: "Eylül 2026 itibarıyla Türkiye'nin toplam kurulu gücü 127.074 MW'a ulaştı; Şubat 2026'da yenilenebilir santrallerin kurulu güçteki payı %62,6 idi."
+  web: https://www.tskb.com.tr/arastirma-raporlari/ekonomik-arastirmalar/enerji-bulteni
+
+- id: iklim-haber-konda-iklim-algisi
+  ad: "Türkiye'de İklim Değişikliği Algısı Araştırması"
+  yayinci: "İklim Haber ve KONDA Araştırma"
+  kapsam: turkiye
+  siklik: yillik
+  yayinAyi: "Ocak, Şubat"
+  sonSayi: "8. yıl (Şubat 2026)"
+  alanlar: [karbon-iklim, politika]
+  ozet: "2018'den beri yüz yüze görüşmelerle Türkiye toplumunun iklim değişikliğine dair farkındalığını, endişesini ve politika tercihlerini ölçen tek uzun soluklu kamuoyu araştırmasıdır."
+  carpici: "8. yıl sonuçlarına göre her 10 kişiden 9'u iklim değişikliğinin var olduğunu söylüyor; ancak %54'ü 2025'te kabul edilen İklim Kanunu hakkında yeterli bilgisi olmadığını belirtiyor."
+  web: https://www.iklimhaber.org/yeni-arastirma-turkiyede-her-10-kisiden-9u-iklim-degisikligi-var-diyor/
+
+- id: bist-surdurulebilirlik-endeksi
+  ad: "BIST Sürdürülebilirlik Endeksi Dönem Sonuçları"
+  yayinci: "Borsa İstanbul"
+  kapsam: turkiye
+  siklik: yillik
+  yayinAyi: "Ekim (Kasım-Ekim dönemi için bileşenler ilan edilir)"
+  sonSayi: "Kasım 2026 - Ekim 2027 dönemi"
+  alanlar: [finans]
+  ozet: "LSEG (Refinitiv) sürdürülebilirlik notu 50 ve üzeri olan Borsa İstanbul şirketlerini yılda bir kez belirleyerek halka açık şirketlerin ESG performansını görünür kılar."
+  web: https://borsaistanbul.com/tr/sayfa/165/bist-surdurulebilirlik-endeksleri
+
+- id: skd-reporting-matters-turkiye
+  ad: "Reporting Matters Türkiye"
+  yayinci: "SKD Türkiye (İş Dünyası ve Sürdürülebilir Kalkınma Derneği), PwC Türkiye iş birliğiyle"
+  kapsam: turkiye
+  siklik: yillik
+  yayinAyi: "Eylül (sayıdan sayıya değişir)"
+  sonSayi: "9. sayı – Reporting Matters Türkiye 2025 (Eylül 2026)"
+  alanlar: [finans, politika]
+  ozet: "WBCSD yöntemiyle SKD Türkiye üyesi şirketlerin sürdürülebilirlik raporlarını inceleyerek Türk iş dünyasının raporlama kalitesini ve TSRS'ye uyumunu değerlendirir."
+  carpici: "İncelenen 84 şirketin sürdürülebilirlik raporlarında bağımsız dış güvence oranı bir yılda %48'den %71'e yükseldi; çift önemlilik kullanımı üç yılda %15'ten %60'a çıktı."
+  web: https://www.skdturkiye.org/en/our-services/reporting-matters/
+
+- id: turkiye-iki-yillik-seffaflik-raporu
+  ad: "Türkiye İki Yıllık Şeffaflık Raporu ve Ulusal Bildirim (BTR / NC)"
+  yayinci: "Çevre, Şehircilik ve İklim Değişikliği Bakanlığı – İklim Değişikliği Başkanlığı (UNFCCC'ye sunulur)"
+  kapsam: turkiye
+  siklik: cok-yillik
+  yayinAyi: "İki yılda bir (Aralık sonu son tarih)"
+  sonSayi: "2. BTR ve 9. Ulusal Bildirim (Ekim 2026)"
+  alanlar: [karbon-iklim, politika, finans]
+  ozet: "Paris Anlaşması'nın şeffaflık çerçevesinde Türkiye'nin emisyonlarını, NDC'ye ilerlemesini, azaltım politikalarını ve aldığı/verdiği iklim finansmanını raporladığı resmi belgedir."
+  web: https://unfccc.int/second-biennial-transparency-reports
+
+- id: iklim-degisikligi-baskanligi-faaliyet-raporu
+  ad: "İklim Değişikliği Başkanlığı İdare Faaliyet Raporu"
+  yayinci: "İklim Değişikliği Başkanlığı (ÇŞİDB)"
+  kapsam: turkiye
+  siklik: yillik
+  yayinAyi: "Şubat, Mart"
+  sonSayi: "2025"
+  alanlar: [karbon-iklim, politika]
+  ozet: "Türkiye'nin iklim politikasından sorumlu kurumun ETS hazırlıkları, iklim kanunu uygulaması, uyum ve emisyon azaltım projelerindeki yıllık faaliyetlerini ve hedeflerini raporlar."
+  web: https://iklim.gov.tr/
+
+- id: il-cevre-durum-raporu-ankara
+  ad: "Ankara İli Çevre Durum Raporu"
+  yayinci: "Ankara Valiliği – Çevre, Şehircilik ve İklim Değişikliği İl Müdürlüğü"
+  kapsam: ankara
+  siklik: yillik
+  yayinAyi: "Eylül-Kasım (bir önceki yıl verileriyle)"
+  sonSayi: "2025 (Ekim 2026)"
+  alanlar: [karbon-iklim, su, dongusel-ekonomi, biyocesitlilik, sehir-ulasim]
+  ozet: "Ankara'nın hava kalitesi, su kaynakları, atık yönetimi, arazi kullanımı ve biyoçeşitliliğine ilişkin resmi il verilerini her yıl derleyen rapordur."
+  web: https://ced.csb.gov.tr/2025-yili-il-cevre-durum-raporlari-114988
+
+- id: il-cevre-durum-raporu-istanbul
+  ad: "İstanbul İli Çevre Durum Raporu"
+  yayinci: "İstanbul Valiliği – Çevre, Şehircilik ve İklim Değişikliği İl Müdürlüğü"
+  kapsam: istanbul
+  siklik: yillik
+  yayinAyi: "Eylül-Kasım (bir önceki yıl verileriyle)"
+  sonSayi: "2025 (Kasım 2026)"
+  alanlar: [karbon-iklim, su, dongusel-ekonomi, biyocesitlilik, sehir-ulasim]
+  ozet: "İstanbul'un hava kalitesi, su, atık, gürültü, arazi kullanımı ve doğa koruma göstergelerini resmi kaynaklardan her yıl bir araya getiren il raporudur."
+  web: https://ced.csb.gov.tr/2025-yili-il-cevre-durum-raporlari-114988
+
+- id: il-cevre-durum-raporu-izmir
+  ad: "İzmir İli Çevre Durum Raporu"
+  yayinci: "İzmir Valiliği – Çevre, Şehircilik ve İklim Değişikliği İl Müdürlüğü"
+  kapsam: izmir
+  siklik: yillik
+  yayinAyi: "Eylül-Kasım (bir önceki yıl verileriyle)"
+  sonSayi: "2025 (Bakanlık listesinde yer alıyor; PDF bağlantısı Aralık 2026 itibarıyla henüz eklenmemiş)"
+  alanlar: [karbon-iklim, su, dongusel-ekonomi, biyocesitlilik, sehir-ulasim]
+  ozet: "İzmir'in hava kalitesi, körfez ve su kaynakları, atık yönetimi ve doğal alanlarına ilişkin resmi il verilerini yıllık olarak derleyen rapordur."
+  web: https://ced.csb.gov.tr/il-cevre-durum-raporlari-i-82671
+
+- id: cmo-istanbul-cevre-durum-raporu
+  ad: "İstanbul Çevre Durum Raporu (ÇMO)"
+  yayinci: "TMMOB Çevre Mühendisleri Odası İstanbul Şubesi"
+  kapsam: istanbul
+  siklik: yillik
+  yayinAyi: "Haziran (5 Haziran Dünya Çevre Günü)"
+  sonSayi: "2026"
+  alanlar: [su, biyocesitlilik, dongusel-ekonomi, sehir-ulasim]
+  ozet: "Meslek odası bakış açısıyla İstanbul'un su havzaları, ormanları, hava kalitesi ve atık sorunlarını her yıl Dünya Çevre Günü'nde kamuoyuyla paylaşan bağımsız değerlendirmedir."
+  carpici: "2026 raporuna göre İstanbul'da günlük ortalama su tüketimi 2021'deki 2,94 milyon m³'ten 2025'te 3,21 milyon m³'e çıktı; Kuzey Marmara Otoyolu tek başına yaklaşık 1.465 hektar ormanı yok etti."
+  web: https://www.cmo.org.tr/istanbul-cevre-durumu-raporunu-acikladik-202606041753
+
+- id: izmir-bb-gri-surdurulebilirlik-raporu
+  ad: "İzmir Büyükşehir Belediyesi GRI Kurumsal Sürdürülebilirlik Raporu"
+  yayinci: "İzmir Büyükşehir Belediyesi"
+  kapsam: izmir
+  siklik: yillik
+  yayinAyi: "Eylül"
+  sonSayi: "2025 verileri (Eylül 2026, 2. sayı)"
+  alanlar: [karbon-iklim, sehir-ulasim, politika]
+  ozet: "Türkiye'de büyükşehir düzeyinde GRI standartlarında hazırlanan ilk kurumsal sürdürülebilirlik raporudur; belediyenin çevresel, sosyal ve yönetişim performansını ve hedeflerini izler."
+  carpici: "2. raporda belediyenin sürdürülebilirlik odaklı 206 projesinin etkileri izleniyor; İzmir SECAP'ına göre kent emisyonlarının %39,1'i ulaşımdan kaynaklanıyor."
+  web: https://basinhaberleri.izmir.bel.tr/tr/Haberler/1/62164
+
+- id: pwc-turkiye-gunes-enerjisi-sektoru
+  ad: "Dünyada ve Türkiye'de Güneş Enerjisi Sektörü"
+  yayinci: "PwC Türkiye"
+  kapsam: turkiye
+  siklik: cok-yillik
+  yayinAyi: "Düzensiz (yaklaşık iki yılda bir; Mart 2024, Eylül 2026)"
+  sonSayi: "Eylül 2026"
+  alanlar: [enerji, finans]
+  ozet: "Türkiye güneş enerjisi pazarının kurulu gücünü, lisanssız üretimi, yerli panel-hücre üretimini ve 2035 hedeflerine giden yatırım ihtiyacını küresel eğilimlerle birlikte analiz eder."
+  carpici: "Haziran 2026 itibarıyla Türkiye'nin güneş kurulu gücü 27,1 GW'a ulaştı ve bunun 24,3 GW'ı lisanssız santrallerden oluşuyor."
+  web: https://www.pwc.com.tr/dunyada-ve-turkiyede-gunes-enerjisi-sektoru
+
+- id: istanbul-karbon-zirvesi-sonuc-raporu
+  ad: "İstanbul Karbon Zirvesi Sonuç Raporu"
+  yayinci: "İstanbul Karbon Zirvesi"
+  kapsam: turkiye
+  siklik: yillik
+  yayinAyi: "Mayıs-Haziran (zirve sonrası)"
+  sonSayi: "11. Zirve (Mayıs 2026)"
+  alanlar: [karbon-iklim, finans, politika]
+  ozet: "Karbonsuzlaşma, karbon piyasaları, Türkiye ETS'si ve iklim teknolojileri üzerine kamu, iş dünyası ve uzmanların tartışmalarını ve önerilerini her yıl derleyen sonuç raporudur."
+  web: https://www.karbonzirvesi.com/
+
+- id: thhp-kara-rapor
+  ad: "Kara Rapor: Hava Kirliliği ve Sağlık Etkileri"
+  yayinci: "Temiz Hava Hakkı Platformu (THHP)"
+  kapsam: turkiye
+  siklik: yillik
+  yayinAyi: "Ekim, Kasım"
+  sonSayi: "Kara Rapor 2025 (2024 verileri)"
+  alanlar: [karbon-iklim, sehir-ulasim, enerji]
+  ozet: "Bakanlık istasyon verileriyle 81 ilin PM10, PM2,5, NO2 ve SO2 düzeylerini DSÖ kılavuz değerleriyle karşılaştırıp hava kirliliğinin sağlık ve ekonomik maliyetini hesaplayan bağımsız yıllık rapordur."
+  carpici: "Kara Rapor 2025'e göre 2024'te hiçbir ilin yıllık ortalama hava kalitesi DSÖ kılavuz değerlerine göre temiz değildi; PM2,5 kirliliğinin ekonomik faturası yılda yaklaşık 138 milyar dolar (GSYH'nin %10'u)."
+  web: https://temizhavahakki.org/kara-rapor-2025/
+
+- id: ogm-turkiye-orman-varligi
+  ad: "Türkiye Orman Varlığı ve OGM Faaliyet Raporu"
+  yayinci: "Orman Genel Müdürlüğü (OGM)"
+  kapsam: turkiye
+  siklik: yillik
+  yayinAyi: "Şubat-Nisan"
+  sonSayi: "2025"
+  alanlar: [biyocesitlilik, karbon-iklim]
+  ozet: "Türkiye'nin orman alanını, ağaç serveti ve artımını, ağaçlandırma ve orman yangını verilerini yıllık olarak raporlayan resmi kaynaktır; ormanların karbon yutak kapasitesini izlemek için temel veridir."
+  carpici: "2025 itibarıyla Türkiye'nin orman alanı 23,38 milyon hektar (ülke yüzölçümünün yaklaşık %30'u); aynı yıl 3.224 yangında 81.473 hektar orman zarar gördü."
+  web: https://www.ogm.gov.tr/tr/e-kutuphane/resmi-istatistikler

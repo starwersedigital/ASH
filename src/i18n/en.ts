@@ -27,6 +27,7 @@ export const en: Metinler = {
     netzero: "NetZero TEKMER",
     yurtDisi: "International",
     duzenlemeler: "Regulations",
+    raporlar: "Reports",
     tumu: "All",
   },
 

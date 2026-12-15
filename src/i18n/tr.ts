@@ -26,6 +26,7 @@ export const tr = {
     netzero: "NetZero TEKMER",
     yurtDisi: "Yurt Dışı",
     duzenlemeler: "Düzenlemeler",
+    raporlar: "Raporlar",
     tumu: "Tümü",
   },
 

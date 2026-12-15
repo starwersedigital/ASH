@@ -148,6 +148,23 @@ const yatirimOzetleri = defineCollection({
   }),
 });
 
+/** Düzenli yayımlanan raporlar (/raporlar/) */
+const raporlar = defineCollection({
+  loader: file("src/content/raporlar.yaml"),
+  schema: z.object({
+    ad: z.string(),
+    yayinci: z.string(),
+    kapsam: z.enum(["dunya", "turkiye", "ankara", "istanbul", "izmir"]),
+    siklik: z.enum(["yillik", "alti-aylik", "ceyreklik", "aylik", "cok-yillik"]),
+    yayinAyi: z.string().optional(),
+    sonSayi: z.string(),
+    alanlar: z.array(z.string()).default([]),
+    ozet: z.string(),
+    carpici: z.string().optional(),
+    web: z.url(),
+  }),
+});
+
 /** Ana sayfadaki sayı şeridinin elle girilen değerleri (hesaplananlar kodda). */
 const oneCikanSayilar = defineCollection({
   loader: file("src/content/one-cikan-sayilar.yaml"),
@@ -509,6 +526,7 @@ export const collections = {
   alanlar,
   sektorYatirimlari,
   yatirimOzetleri,
+  raporlar,
   oneCikanSayilar,
   sayfalar,
   aktorler,

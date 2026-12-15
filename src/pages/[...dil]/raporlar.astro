@@ -1,0 +1,130 @@
+---
+/*
+  Düzenli yayımlanan raporlar (src/content/raporlar.yaml): Türkiye, şehirler ve dünya.
+  Kapsam, sıklık ve alan çipleriyle süzülür; her grup ada göre sıralı.
+*/
+import { getCollection } from "astro:content";
+import FiltreCipleri from "../../components/FiltreCipleri.astro";
+import PageHeader from "../../components/PageHeader.astro";
+import SearchBox from "../../components/SearchBox.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { dilYollari } from "../../lib/dil";
+import { searchKey } from "../../lib/text";
+import { sayfaDili } from "../../lib/yol";
+
+export const getStaticPaths = dilYollari;
+const dil = sayfaDili(Astro.url);
+const tr = dil === "tr";
+
+const KAPSAMLAR = { turkiye: tr ? "Türkiye" : "Türkiye", ankara: "Ankara", istanbul: tr ? "İstanbul" : "Istanbul", izmir: "İzmir", dunya: tr ? "Dünya" : "Global" } as const;
+const SIKLIKLAR = {
+  yillik: tr ? "Yıllık" : "Annual",
+  "alti-aylik": tr ? "Altı ayda bir" : "Semi-annual",
+  ceyreklik: tr ? "Çeyreklik" : "Quarterly",
+  aylik: tr ? "Aylık" : "Monthly",
+  "cok-yillik": tr ? "Birkaç yılda bir" : "Multi-year",
+} as const;
+const ALANLAR: Record<string, string> = {
+  "karbon-iklim": tr ? "Karbon ve iklim" : "Carbon & climate",
+  enerji: tr ? "Enerji" : "Energy",
+  "dongusel-ekonomi": tr ? "Döngüsel ekonomi" : "Circular economy",
+  su: tr ? "Su" : "Water",
+  "tarim-gida": tr ? "Tarım ve gıda" : "Agriculture & food",
+  finans: tr ? "Yeşil finans" : "Green finance",
+  "girisim-yatirim": tr ? "Girişim ve yatırım" : "Startups & investment",
+  politika: tr ? "Politika" : "Policy",
+  biyocesitlilik: tr ? "Biyoçeşitlilik" : "Biodiversity",
+  "sehir-ulasim": tr ? "Şehir ve ulaşım" : "Cities & mobility",
+};
+
+const raporlar = (await getCollection("raporlar")).sort((a, b) => a.data.ad.localeCompare(b.data.ad, "tr"));
+const baslik = tr ? "Düzenli raporlar" : "Periodic reports";
+const ozet = tr
+  ? "Sürdürülebilirlik, iklim, enerji ve yeşil finans alanında düzenli yayımlanan raporlar: ne ölçtükleri, ne sıklıkla ve hangi ayda çıktıkları, son sayılarından çarpıcı bir bulgu."
+  : "Regularly published reports on sustainability, climate, energy and green finance: what they measure, how often and when they come out, and a striking finding from the latest edition.";
+---
+
+<BaseLayout title={baslik} description={ozet}>
+  <div data-filter-root>
+    <PageHeader baslik={baslik} ust={`${raporlar.length} ${tr ? "rapor" : "reports"}`} lede={ozet}>
+      <SearchBox etiket={tr ? "Raporlarda ara" : "Search reports"} placeholder={tr ? "Ara: emisyon, IEA, TÜİK…" : "Search: emissions, IEA…"} />
+    </PageHeader>
+
+    <FiltreCipleri
+      etiket={tr ? "Kapsam" : "Scope"}
+      baslik={tr ? "Kapsam" : "Scope"}
+      parametre="kapsam"
+      tumuSayi={raporlar.length}
+      secenekler={Object.entries(KAPSAMLAR).map(([k, ad]) => ({ deger: k, ad, sayi: raporlar.filter((r) => r.data.kapsam === k).length })).filter((s) => s.sayi > 0)}
+    />
+    <FiltreCipleri
+      etiket={tr ? "Sıklık" : "Frequency"}
+      baslik={tr ? "Sıklık" : "Frequency"}
+      parametre="siklik"
+      bagli="kapsam"
+      tumuSayi={raporlar.length}
+      secenekler={Object.entries(SIKLIKLAR).map(([k, ad]) => ({ deger: k, ad, sayi: raporlar.filter((r) => r.data.siklik === k).length })).filter((s) => s.sayi > 0)}
+    />
+    <FiltreCipleri
+      etiket={tr ? "Alan" : "Field"}
+      baslik={tr ? "Alan" : "Field"}
+      parametre="alan"
+      bagli="kapsam"
+      tumuSayi={raporlar.length}
+      secenekler={Object.entries(ALANLAR).map(([k, ad]) => ({ deger: k, ad, sayi: raporlar.filter((r) => r.data.alanlar.includes(k)).length })).filter((s) => s.sayi > 0)}
+    />
+
+    {Object.entries(KAPSAMLAR).map(([kapsam, ad]) => {
+      const grup = raporlar.filter((r) => r.data.kapsam === kapsam);
+      return grup.length > 0 && (
+        <section class="grup" data-filter-group>
+          <h2>{ad} <small data-filter-grup-sayi>{grup.length}</small></h2>
+          <ul class="liste">
+            {grup.map(({ id, data: r }) => (
+              <li
+                id={id}
+                class="satir kayit-hedefi"
+                data-filter-item
+                data-facet-kapsam={r.kapsam}
+                data-facet-siklik={r.siklik}
+                data-facet-alan={r.alanlar.join(" ")}
+                data-search={searchKey(r.ad, r.yayinci, r.ozet, r.carpici ?? "", r.alanlar.map((a) => ALANLAR[a] ?? a))}
+              >
+                <span class="siklik">
+                  {SIKLIKLAR[r.siklik]}
+                  {r.yayinAyi && <small>{r.yayinAyi}</small>}
+                </span>
+                <div>
+                  <b><a href={r.web} target="_blank" rel="noopener">{r.ad} ↗</a></b>
+                  <span class="sub"> · {r.yayinci} · {tr ? "son sayı" : "latest"} {r.sonSayi}</span>
+                  <p class="ozet">{r.ozet}</p>
+                  {r.carpici && <p class="carpici">★ {r.carpici}</p>}
+                  <div class="etiketler">{r.alanlar.map((a) => <span>{ALANLAR[a] ?? a}</span>)}</div>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      );
+    })}
+    <p class="empty" data-filter-empty hidden>{tr ? "Eşleşen rapor yok." : "No matching reports."}</p>
+  </div>
+</BaseLayout>
+
+<style>
+  .grup { margin-top: 26px; }
+  h2 { font: 700 20px var(--f-display); margin: 0 0 8px; }
+  h2 small { font: 500 12px var(--f-mono); color: var(--muted); margin-left: 6px; }
+  .liste { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .satir { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  @media (max-width: 560px) { .satir { grid-template-columns: 1fr; gap: 4px; } }
+  .siklik { font: 600 12px var(--f-mono); color: var(--accent); display: grid; align-content: start; }
+  .siklik small { font-weight: 400; color: var(--muted); }
+  .satir b a { color: var(--ink); text-decoration: none; }
+  .satir b a:hover { text-decoration: underline; }
+  .sub { font-size: 13px; color: var(--muted); }
+  .ozet { margin: 4px 0 0; font-size: 14px; }
+  .carpici { margin: 4px 0 0; font-size: 13.5px; color: var(--warn); }
+  .etiketler { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+  .etiketler span { font-size: 11.5px; padding: 1px 7px; border: 1px solid var(--line); border-radius: var(--r-pill); color: var(--muted); }
+</style>
