@@ -4,6 +4,11 @@
 
 {% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | {{ site_title|default:_('Django site admin') }}{% endblock %}
 
+{% block extrahead %}{{ block.super }}
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+{% endblock %}
+
 {% block extrastyle %}{{ block.super }}
 <style>
   /* NetZero TEKMER renkleri (Django'nun mavi-sarı varsayılanı yerine) */
