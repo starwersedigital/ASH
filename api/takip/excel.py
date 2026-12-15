@@ -26,6 +26,7 @@ SABLON_SUTUNLARI = [
     ("faaliyet", "Faaliyet"),
     ("cozum_alani", "Çözüm alanı"),
     ("eposta", "E-posta"),
+    ("telefon", "Telefon"),
     ("kisi", "Kişi"),
     ("sehir", "Şehir"),
     ("web", "Web"),
@@ -33,7 +34,21 @@ SABLON_SUTUNLARI = [
     ("etiketler", "Etiketler"),
 ]
 # Şablonun Liste sütunu: yazılışın başı yeter ("COP31'e katılanlar" → cop31, "Sanayi Kuruluşları" → sanayi)
-LISTE_ONEKLERI = (("sanayi", "sanayi"), ("cop", "cop31"), ("true", "truezero"))
+LISTE_ONEKLERI = (("sanayi", "sanayi"), ("cop", "cop31"), ("true", "truezero"), ("diger", "diger"), ("diğer", "diger"))
+# Serbest biçimli Excel: başlık adlarından sütun tahmini (ilk eşleşen kazanır)
+GENEL_BASLIKLAR = {
+    "ad": ("firma", "şirket", "sirket", "kurum", "ad", "unvan", "ünvan", "isim", "name", "company", "girişim"),
+    "faaliyet": ("faaliyet", "açıklama", "aciklama", "tanım", "ne yapıyor", "hakkında", "description", "sektör", "sektor", "alan"),
+    "cozum_alani": ("çözüm", "cozum", "ürün", "urun", "hizmet", "solution"),
+    "eposta": ("e-posta", "eposta", "mail", "email"),
+    "telefon": ("telefon", "tel", "gsm", "phone", "cep"),
+    "kisi": ("kişi", "kisi", "yetkili", "iletişim kişisi", "contact"),
+    "sehir": ("şehir", "sehir", "il", "konum", "adres", "city", "lokasyon"),
+    "web": ("web", "site", "internet", "url"),
+    "ek_bilgi": ("not", "ek bilgi", "açıklama 2", "notlar", "comment"),
+    "liste": ("liste",),
+    "etiketler": ("etiket",),
+}
 EN_FAZLA_SATIR = 5000
 
 
@@ -131,7 +146,7 @@ def _truezero(sayfa):
         }
 
 
-def _sablon(sayfa):
+def _sablon(sayfa, varsayilan_liste: str | None = None):
     satirlar = list(sayfa.iter_rows(values_only=True))
     if not satirlar:
         return
@@ -144,9 +159,9 @@ def _sablon(sayfa):
         if not al("ad"):
             continue
         yazilan = re.sub(r"[^a-z0-9]", "", _kucuk(al("liste")))
-        liste = next((d for onek, d in LISTE_ONEKLERI if yazilan.startswith(onek)), None)
+        liste = next((d for onek, d in LISTE_ONEKLERI if yazilan.startswith(onek)), None) if yazilan else varsayilan_liste
         if liste is None:
-            raise GecersizVeri(f'{n}. satır: liste "{al("liste")}" tanınmadı (sanayi, cop31 ya da truezero olmalı).')
+            raise GecersizVeri(f'{n}. satır: liste "{al("liste")}" tanınmadı (sanayi, cop31, truezero ya da diger olmalı).')
         satir = {alan: al(alan) for alan, _ in SABLON_SUTUNLARI if alan != "etiketler"}
         satir["liste"] = liste
         etiketler = [e for e in re.split(r"[,\s]+", al("etiketler")) if e]
@@ -155,7 +170,38 @@ def _sablon(sayfa):
         yield satir
 
 
-def firmalari_oku(dosya: bytes) -> list[dict]:
+def _genel(sayfa, varsayilan_liste: str):
+    """Tanınmayan sayfa: ilk 10 satırda başlık satırını bul, sütunları başlık adlarından eşle."""
+    satirlar = list(sayfa.iter_rows(values_only=True))
+    for bi, baslik in enumerate(satirlar[:10]):
+        adlar = [_kucuk(_temiz(b)) for b in baslik]
+        sutun: dict[str, int] = {}
+        for alan, kelimeler in GENEL_BASLIKLAR.items():
+            for i, ad in enumerate(adlar):
+                if ad and i not in sutun.values() and any(ad == k or ad.startswith(k) for k in kelimeler):
+                    sutun[alan] = i
+                    break
+        if "ad" not in sutun:
+            continue
+        for v in satirlar[bi + 1 :]:
+            al = lambda alan: _temiz(v[sutun[alan]]) if alan in sutun and sutun[alan] < len(v) else ""  # noqa: E731
+            if not al("ad"):
+                continue
+            satir = {alan: al(alan) for alan in sutun if alan not in ("liste", "etiketler")}
+            yazilan = re.sub(r"[^a-zğüşıöç0-9]", "", _kucuk(al("liste")))
+            satir["liste"] = next((d for onek, d in LISTE_ONEKLERI if yazilan.startswith(onek)), varsayilan_liste)
+            if not satir.get("eposta"):
+                m = EPOSTA.search(" ".join(str(x or "") for x in v))
+                if m:
+                    satir["eposta"] = m.group(0)
+            etiketler = [e for e in re.split(r"[,\s]+", al("etiketler")) if e]
+            if etiketler:
+                satir["etiketler"] = etiketler
+            yield satir
+        return
+
+
+def firmalari_oku(dosya: bytes, varsayilan_liste: str | None = None) -> list[dict]:
     """Excel dosyasının içeriğinden firma listesi; tanınmayan dosyada GecersizVeri."""
     try:
         kitap = load_workbook(io.BytesIO(dosya), read_only=True, data_only=True)
@@ -166,14 +212,18 @@ def firmalari_oku(dosya: bytes) -> list[dict]:
 
     firmalar: list[dict] = []
     if (s := bul(_kucuk(SABLON_SAYFASI))) is not None:
-        firmalar.extend(_sablon(s))
+        firmalar.extend(_sablon(s, varsayilan_liste or "diger"))
     for onek, okuyucu in (("sanayi", _sanayi), ("cop31", _cop31), ("truezero", _truezero)):
         if (s := bul(onek)) is not None:
             firmalar.extend(okuyucu(s))
+    if not firmalar:
+        # Serbest biçimli Excel (her sayfa): firma adı sütunu olan her sayfa okunur; liste seçilmediyse "diger"
+        for ad in kitap.sheetnames:
+            firmalar.extend(_genel(kitap[ad], varsayilan_liste or "diger"))
     kitap.close()
     if not firmalar:
         raise GecersizVeri(
-            'Dosyada firma bulunamadı. Şablondaki "Firmalar" sayfasını ya da Sanayi / COP31 / TrueZero sayfalarını kullanın.'
+            'Dosyada firma bulunamadı. İlk satırda "Firma" (ya da "Şirket", "Kurum", "Ad") başlıklı bir sütun olmalı.'
         )
     if len(firmalar) > EN_FAZLA_SATIR:
         raise GecersizVeri(f"Bir seferde en çok {EN_FAZLA_SATIR} firma yüklenebilir.")
@@ -194,10 +244,10 @@ def sablon_uret() -> bytes:
     sayfa.append([ad for _, ad in SABLON_SUTUNLARI])
     for hucre in sayfa[1]:
         hucre.font = Font(bold=True)
-    secim = DataValidation(type="list", formula1='"sanayi,cop31,truezero"', allow_blank=False)
+    secim = DataValidation(type="list", formula1='"sanayi,cop31,truezero,diger"', allow_blank=False)
     sayfa.add_data_validation(secim)
     secim.add("A2:A5000")
-    for sutun, genislik in zip("ABCDEFGHIJ", (12, 32, 28, 20, 28, 22, 14, 24, 30, 20)):
+    for sutun, genislik in zip("ABCDEFGHIJK", (12, 32, 28, 20, 28, 18, 22, 14, 24, 30, 20)):
         sayfa.column_dimensions[sutun].width = genislik
     sayfa.freeze_panes = "A2"
 
@@ -206,14 +256,16 @@ def sablon_uret() -> bytes:
     for satir in (
         ["Firmaları ilk sayfaya (Firmalar) yazın; bu sayfa yüklenmez."],
         [],
-        ["Liste", "sanayi, cop31 ya da truezero (açılır listeden seçin)."],
+        ["Liste", "sanayi, cop31, truezero ya da diger (açılır listeden seçin; boşsa diger)."],
+        ["Sınıflandırma", "Kategori, alan, il, aşama/büyüklük ve tek cümlelik özet otomatik önerilir; emin olunamayanlar yüklemeden önce sorulur."],
+        ["Serbest Excel", "Şablon şart değil: ilk satırında Firma/Şirket/Kurum başlıklı sütun olan her Excel okunur (E-posta, Telefon, Şehir, Web, Açıklama sütunları tanınır)."],
         ["Firma", "Zorunlu. Aynı listede aynı ad varsa yeni kayıt açılmaz, boş olmayan bilgiler güncellenir."],
         ["Etiketler", "Virgülle ayırın (ör. yatirimci, cop32). Var olan etiketlere eklenir, silinmez."],
         ["Durum, sorumlu, notlar", "Excel'le değişmez; ekip bunları takip ekranında girer."],
         [],
         ["Örnek satır:"],
         [ad for _, ad in SABLON_SUTUNLARI],
-        ["cop31", "Örnek Enerji A.Ş.", "Güneş enerjisi", "Depolama", "info@ornek.com", "Ad Soyad", "Ankara", "ornek.com", "", "yatirimci"],
+        ["cop31", "Örnek Enerji A.Ş.", "Güneş enerjisi", "Depolama", "info@ornek.com", "0312 000 00 00", "Ad Soyad", "Ankara", "ornek.com", "", "yatirimci"],
     ):
         aciklama.append(satir)
     aciklama.column_dimensions["A"].width = 24

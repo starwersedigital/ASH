@@ -53,7 +53,7 @@ export interface GecmisKaydi {
   kim: string | null;
   zaman: string;
 }
-export type ListeAdi = "sanayi" | "cop31" | "truezero";
+export type ListeAdi = "sanayi" | "cop31" | "truezero" | "diger";
 /** Bir site kaydına bağlı Excel firması (özet) */
 export interface BagliFirma {
   id: number;
@@ -76,6 +76,12 @@ export interface Firma extends Omit<Takip, "kayit"> {
   sehir: string | null;
   web: string | null;
   ek_bilgi: string | null;
+  telefon?: string | null;
+  /** Sınıflandırma: sitenin kategori ve alan kimlikleri, seviye (1–3), tek cümlelik özet */
+  kategori?: string | null;
+  alanlar?: string[];
+  seviye?: number | null;
+  ozet?: string | null;
   /** Eşleştiği site kaydı ("aktor:<id>") */
   kayit: string | null;
 }
@@ -93,14 +99,30 @@ export interface FirmaListesi {
   notSayilari: Record<string, number>;
 }
 /** Excel toplu yüklemesinin özeti (deneme=true iken hiçbir şey kaydedilmemiştir) */
+/** Sunucunun otomatik önerisi (api/takip/siniflandir.py); `sorular` ekibe sorulacak alanlar */
+export interface Siniflandirma {
+  kategori: string;
+  alanlar: string[];
+  sehir: string;
+  seviye: number | null;
+  ozet: string;
+  eposta: string;
+  telefon: string;
+  sorular: ("kategori" | "alanlar" | "sehir" | "seviye" | "ozet" | "eposta" | "telefon")[];
+}
 export interface YuklemeOzeti {
   toplam: number;
   eklenen: string[];
   guncellenen: string[];
   ayni: number;
+  siniflandirma: (Siniflandirma & { ad: string; liste: string; faaliyet: string; web: string })[];
 }
+/** Ekibin cevapladığı sınıflandırma */
+export type SiniflandirmaCevabi = Partial<Pick<Siniflandirma, "kategori" | "alanlar" | "sehir" | "seviye" | "ozet" | "eposta" | "telefon">>;
 /** Firmanın Excel'den gelen, ekipçe düzenlenebilen bilgileri */
-export type FirmaBilgisi = Partial<Pick<Firma, "liste" | "ad" | "faaliyet" | "cozum_alani" | "eposta" | "kisi" | "sehir" | "web" | "ek_bilgi">>;
+export type FirmaBilgisi = Partial<
+  Pick<Firma, "liste" | "ad" | "faaliyet" | "cozum_alani" | "eposta" | "telefon" | "kisi" | "sehir" | "web" | "ek_bilgi" | "kategori" | "alanlar" | "seviye" | "ozet">
+>;
 export interface FirmaAkisi {
   notlar: FirmaNotu[];
   kayitNotlari: KayitNotu[];
@@ -259,11 +281,15 @@ export const firmaGuncelle = (id: number, degisiklik: TakipDegisikligi & FirmaBi
 /** Firmayı notlarıyla siler; kimin sildiği geçmişte kalır */
 export const firmaSil = (id: number) => istek<void>("DELETE", `/firmalar/${id}/`);
 /** Excel'den toplu yükleme. deneme=true: yalnızca ne olacağını söyler, kaydetmez. */
-export function firmaExcelYukle(dosya: File, deneme: boolean) {
+export function firmaExcelYukle(dosya: File, deneme: boolean, secenek: { liste?: string; duzeltmeler?: Record<string, SiniflandirmaCevabi> } = {}) {
   const form = new FormData();
   form.append("dosya", dosya);
+  if (secenek.liste) form.append("liste", secenek.liste);
+  if (secenek.duzeltmeler) form.append("duzeltmeler", JSON.stringify(secenek.duzeltmeler));
   return istek<YuklemeOzeti>("POST", `/firmalar/yukle/${deneme ? "?deneme=1" : ""}`, form);
 }
+/** Tek firma için sınıflandırma önerisi (kaydetmez) */
+export const firmaSiniflandir = (bilgi: FirmaBilgisi) => istek<Siniflandirma>("POST", "/firmalar/siniflandir/", bilgi);
 /** Boş yükleme şablonu (.xlsx); giriş gerektirir, bağlantı olarak kullanılır */
 export const FIRMA_SABLONU_ADRESI = `${API}/firmalar/sablon/`;
 export const firmaAkisi = (id: number) => istek<FirmaAkisi>("GET", `/firmalar/${id}/akis/`);

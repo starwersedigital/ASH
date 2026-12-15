@@ -8,10 +8,16 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { HATIRLATMALAR } from "../scripts/ekip";
 import { FIRMA_SABLONU_ADRESI } from "../scripts/api";
-import { getTakipKayitlari } from "../lib/content";
+import { getAlanlar, getKategoriler, getTakipKayitlari } from "../lib/content";
 
 const siteKayitlari = await getTakipKayitlari("tr");
 const siteKayitlariJson = JSON.stringify(siteKayitlari).replace(/</g, "\\u003c");
+// Sınıflandırma sorularının seçenekleri (kategori ve alan kimlikleri api/takip/siniflandir.py ile aynı)
+const SINIF_KATEGORILERI = ["girisim", "kobi", "sirket", "teknopark", "tekmer", "arastirma", "kamu", "platform", "topluluk", "yatirim", "destek"];
+const sinifSecenekleri = JSON.stringify({
+  kategoriler: (await getKategoriler("tr")).filter((k) => SINIF_KATEGORILERI.includes(k.id)).map((k) => ({ id: k.id, ad: k.data.ad })),
+  alanlar: (await getAlanlar("tr")).map((a) => ({ id: a.id, ad: a.data.ad })),
+}).replace(/</g, "\\u003c");
 ---
 
 <BaseLayout title="Takip terminali" description="Ekip içi iletişim takibi." tekDil noindex>
@@ -50,6 +56,13 @@ const siteKayitlariJson = JSON.stringify(siteKayitlari).replace(/</g, "\\u003c")
         <input class="f-ara" type="search" placeholder="Firma ya da etiket ara: cop31, güneş, İzmir…" aria-label="Ara" />
         <div class="islemler">
           <button type="button" class="yeni-ac">+ Firma ekle</button>
+          <select class="excel-liste" aria-label="Excel'deki firmaların listesi" title="Liste sütunu olmayan Excel'de firmalar bu listeye girer">
+            <option value="">Liste: Excel'deki / Diğer</option>
+            <option value="sanayi">Sanayi</option>
+            <option value="cop31">COP31</option>
+            <option value="truezero">TrueZero</option>
+            <option value="diger">Diğer (haritaya aday)</option>
+          </select>
           <button type="button" class="excel-ac">Excel yükle</button>
           <input type="file" class="excel-dosya" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden />
           <a class="sablon" href={FIRMA_SABLONU_ADRESI}>Şablon</a>
@@ -87,13 +100,18 @@ const siteKayitlariJson = JSON.stringify(siteKayitlari).replace(/</g, "\\u003c")
           <option value="sanayi">Sanayi Kuruluşları</option>
           <option value="cop31">COP31'e katılanlar</option>
           <option value="truezero">TrueZero'ya katılanlar</option>
+          <option value="diger">Diğer (haritaya aday)</option>
         </select>
         <input name="ad" required placeholder="Firma adı" aria-label="Firma adı" />
-        <input name="faaliyet" placeholder="Faaliyet alanı" aria-label="Faaliyet alanı" />
+        <input name="faaliyet" placeholder="Ne yapıyor? (faaliyet)" aria-label="Faaliyet alanı" />
+        <input name="web" placeholder="Web sitesi" aria-label="Web sitesi" />
         <input name="eposta" type="email" placeholder="E-posta" aria-label="E-posta" />
+        <input name="telefon" placeholder="Telefon" aria-label="Telefon" />
         <input name="sehir" placeholder="Şehir" aria-label="Şehir" />
-        <button type="submit">Ekle</button>
+        <button type="submit">Sınıflandır ve ekle</button>
       </form>
+      {/* Sınıflandırma soruları (tek firma ve Excel): scripts/siniflandirma-sorulari.ts */}
+      <div class="sinif" aria-live="polite"></div>
 
       {/* Excel toplu yükleme: önce önizleme (hiçbir şey kaydedilmez), onaylanınca yükleme */}
       <section class="yukleme" hidden aria-live="polite">
@@ -178,10 +196,12 @@ const siteKayitlariJson = JSON.stringify(siteKayitlari).replace(/</g, "\\u003c")
     </dialog>
   </section>
   <script type="application/json" id="site-kayitlari" set:html={siteKayitlariJson} />
+  <script type="application/json" id="sinif-secenekleri" set:html={sinifSecenekleri} />
 </BaseLayout>
 
 <script>
   import * as api from "../scripts/api";
+  import { sorulariSor, type Secenekler } from "../scripts/siniflandirma-sorulari";
   import type { Firma } from "../scripts/api";
   import {
     alanAdi,
@@ -200,7 +220,8 @@ const siteKayitlariJson = JSON.stringify(siteKayitlari).replace(/</g, "\\u003c")
   import { adaylariHazirla, eslesmeOner } from "../lib/ad-eslestirme";
   import type { TakipKaydi } from "../lib/content";
 
-  const LISTELER: Record<Firma["liste"], string> = { sanayi: "Sanayi", cop31: "COP31", truezero: "TrueZero" };
+  const LISTELER: Record<Firma["liste"], string> = { sanayi: "Sanayi", cop31: "COP31", truezero: "TrueZero", diger: "Diğer" };
+  const sinifSecenekleri = JSON.parse(document.getElementById("sinif-secenekleri")?.textContent ?? "{}") as Secenekler;
 
   const kok = document.querySelector<HTMLElement>(".takip")!;
   const $ = <T extends Element = HTMLElement>(s: string) => kok.querySelector<T>(s)!;
@@ -296,7 +317,7 @@ const siteKayitlariJson = JSON.stringify(siteKayitlari).replace(/</g, "\\u003c")
     function ciz() {
       // Etiket (ticker) çipleri: sayılar diğer filtrelere göre; seçilince yalnızca o etiketliler
       const etiketKapsami = suzulmus(true);
-      const tickerlar = [...new Set([...(["sanayi", "cop31", "truezero"] as const).filter((l) => firmalar.some((f) => f.liste === l)), ...tumEtiketler()])];
+      const tickerlar = [...new Set([...(["sanayi", "cop31", "truezero", "diger"] as const).filter((l) => firmalar.some((f) => f.liste === l)), ...tumEtiketler()])];
       $(".etiket-cipleri").innerHTML =
         `<button type="button" data-etiket="" aria-pressed="${!etiketFiltresi}">Tüm etiketler <b>${etiketKapsami.length}</b></button>` +
         tickerlar
@@ -598,6 +619,8 @@ const siteKayitlariJson = JSON.stringify(siteKayitlari).replace(/</g, "\\u003c")
 
     // Excel toplu yükleme: dosya seçilince önizleme, onaylanınca yükleme
     let yuklenecek: File | null = null;
+    let onizleme: api.YuklemeOzeti | null = null;
+    let duzeltmeler: Record<string, api.SiniflandirmaCevabi> | undefined;
     const yuklemeyiKapat = () => {
       yuklenecek = null;
       $<HTMLInputElement>(".excel-dosya").value = "";
@@ -611,6 +634,13 @@ const siteKayitlariJson = JSON.stringify(siteKayitlari).replace(/</g, "\\u003c")
       const liste = (baslik: string, adlar: string[]) =>
         adlar.length ? `<p><b>${baslik}</b> ${adlar.slice(0, 50).map(kacis).join(", ")}${adlar.length > 50 ? ` … (+${adlar.length - 50})` : ""}</p>` : "";
       $(".yukleme-liste").innerHTML = liste("Eklenecek:", o.eklenen) + liste("Güncellenecek:", o.guncellenen) || "<p>Değişiklik yok.</p>";
+      // Yeni firmaların otomatik sınıflandırması: kaçında soru var
+      const sorulu = (o.siniflandirma ?? []).filter((x) => x.sorular.length).length;
+      if (deneme && o.siniflandirma?.length) {
+        $(".yukleme-ozet").textContent += duzeltmeler
+          ? " Sınıflandırma soruları yanıtlandı."
+          : ` Yeni firmalar otomatik sınıflandırıldı${sorulu ? `; ${sorulu} firmada emin olunamayan ya da eksik bilgi var, yüklemeden önce sorulacak` : ""}.`;
+      }
       goster(".yukleme-onayla", deneme && o.eklenen.length + o.guncellenen.length > 0);
       $(".yukleme-vazgec").textContent = deneme ? "Vazgeç" : "Kapat";
       goster(".yukleme", true);
@@ -620,8 +650,10 @@ const siteKayitlariJson = JSON.stringify(siteKayitlari).replace(/</g, "\\u003c")
       const dosya = (e.target as HTMLInputElement).files?.[0];
       if (!dosya) return;
       yuklenecek = dosya;
+      duzeltmeler = undefined;
       try {
-        ozetiYaz(await api.firmaExcelYukle(dosya, true), true);
+        onizleme = await api.firmaExcelYukle(dosya, true, { liste: $<HTMLSelectElement>(".excel-liste").value });
+        ozetiYaz(onizleme, true);
       } catch (err) {
         yuklemeyiKapat();
         hata(err);
@@ -629,8 +661,22 @@ const siteKayitlariJson = JSON.stringify(siteKayitlari).replace(/</g, "\\u003c")
     });
     $(".yukleme-onayla").addEventListener("click", async () => {
       if (!yuklenecek) return;
+      // Önce sorular (gerekirse tek tek), sonra cevaplarla yükleme
+      if (!duzeltmeler && onizleme?.siniflandirma?.length) {
+        goster(".yukleme", false);
+        const cevap = await sorulariSor(
+          $(".sinif"),
+          onizleme.siniflandirma.map((x) => ({ ad: x.ad, faaliyet: x.faaliyet, web: x.web, oneri: x })),
+          sinifSecenekleri,
+        );
+        goster(".yukleme", true);
+        if (!cevap) return;
+        duzeltmeler = cevap;
+      }
       try {
-        ozetiYaz(await api.firmaExcelYukle(yuklenecek, false), false);
+        ozetiYaz(await api.firmaExcelYukle(yuklenecek, false, { liste: $<HTMLSelectElement>(".excel-liste").value, duzeltmeler }), false);
+        onizleme = null;
+        duzeltmeler = undefined;
         yuklenecek = null;
         await yukle(true);
       } catch (err) {
@@ -671,9 +717,15 @@ const siteKayitlariJson = JSON.stringify(siteKayitlari).replace(/</g, "\\u003c")
     $(".yeni").addEventListener("submit", async (e) => {
       e.preventDefault();
       const form = e.target as HTMLFormElement;
-      const v = Object.fromEntries([...new FormData(form)].map(([k, d]) => [k, String(d).trim() || null]));
+      const v: api.FirmaBilgisi = Object.fromEntries([...new FormData(form)].map(([k, d]) => [k, String(d).trim() || null]));
       try {
-        await api.firmaEkle(v);
+        // Otomatik sınıflandırma; emin olunamayan/eksik bilgiler sorulur (e-posta, telefon, özet dahil)
+        const oneri = await api.firmaSiniflandir(v);
+        goster(".yeni", false);
+        const cevap = await sorulariSor($(".sinif"), [{ ad: v.ad ?? "", faaliyet: v.faaliyet ?? "", web: v.web ?? "", oneri }], sinifSecenekleri);
+        if (!cevap) return goster(".yeni", true);
+        const c = cevap[v.ad ?? ""] ?? {};
+        await api.firmaEkle({ ...v, ...c, eposta: c.eposta || null, telefon: c.telefon || null, sehir: c.sehir || null, ozet: c.ozet || null });
       } catch (err) {
         return hata(err);
       }
@@ -686,7 +738,7 @@ const siteKayitlariJson = JSON.stringify(siteKayitlari).replace(/</g, "\\u003c")
     $(".csv").addEventListener("click", () => {
       const sutunlar: [keyof Firma, string][] = [
         ["liste", "Liste"], ["ad", "Firma"], ["faaliyet", "Faaliyet"], ["cozum_alani", "Çözüm alanı"], ["sehir", "Şehir"],
-        ["eposta", "E-posta"], ["kisi", "Kişi"], ["web", "Web"], ["durum", "Durum"], ["sorumlu", "Sorumlu"],
+        ["eposta", "E-posta"], ["telefon", "Telefon"], ["kisi", "Kişi"], ["web", "Web"], ["kategori", "Kategori"], ["alanlar", "Alanlar"], ["seviye", "Seviye"], ["ozet", "Özet"], ["durum", "Durum"], ["sorumlu", "Sorumlu"],
         ["sonraki_tarih", "Sonraki tarih"], ["sonraki_adim", "Sonraki adım"], ["etiketler", "Etiketler"], ["kayit", "Sitede"],
         ["guncelleyen", "Son güncelleyen"], ["guncellendi", "Son güncelleme"], ["ek_bilgi", "Ek bilgi"],
       ];
@@ -695,6 +747,7 @@ const siteKayitlariJson = JSON.stringify(siteKayitlari).replace(/</g, "\\u003c")
         : k === "liste" ? LISTELER[f.liste]
         : k === "sonraki_tarih" ? (f.sonraki_tarih ? gun(f.sonraki_tarih) : "")
         : k === "etiketler" ? (f.etiketler ?? []).join(", ")
+        : k === "alanlar" ? (f.alanlar ?? []).join(", ")
         : k === "kayit" ? (f.kayit ? (siteKaydi.get(f.kayit)?.ad ?? f.kayit) : "")
         : f[k];
       csvIndir(
@@ -820,6 +873,21 @@ const siteKayitlariJson = JSON.stringify(siteKayitlari).replace(/</g, "\\u003c")
   .takip .etiket-onerileri button { padding: 1px 8px; font: 500 11px var(--f-mono); border-radius: var(--r-pill); }
   .takip .sonraki-formu .genis { grid-column: 1 / -1; }
   .takip .sablon { align-self: center; font: 500 12px var(--f-mono); color: var(--accent); }
+  .takip .sinif-kart { display: grid; gap: 10px; padding: 14px 16px; border: 1px solid var(--accent); border-radius: var(--r-md); background: var(--surface); margin: 10px 0; }
+  .takip .sinif-kart h3 { margin: 0; font-size: 18px; }
+  .takip .sinif-ust { margin: 0; font: 600 12px var(--f-mono); color: var(--muted); }
+  .takip .sinif-ust span { color: var(--warn); }
+  .takip .sinif-faaliyet { margin: 0; font-size: 13.5px; color: var(--muted); }
+  .takip .sinif-alanlar { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+  .takip .sinif-alanlar label, .takip .sinif-alanlar fieldset { display: grid; gap: 4px; font-size: 12.5px; color: var(--muted); padding: 6px; border-radius: var(--r-sm); border: 1px solid transparent; }
+  .takip .sinif-alanlar fieldset { grid-column: 1 / -1; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); margin: 0; }
+  .takip .sinif-alanlar .kutu { display: flex; gap: 6px; align-items: center; color: var(--ink); padding: 0; }
+  .takip .sinif-alanlar .genis { grid-column: 1 / -1; }
+  .takip .sinif-alanlar .soru { border-color: var(--warn); background: color-mix(in srgb, var(--warn) 8%, transparent); }
+  .takip .sinif-alanlar .soru::before { content: "Soru: "; font-weight: 600; color: var(--warn); }
+  .takip .sinif-alanlar [hidden] { display: none; }
+  .takip .sinif-dugmeler { display: flex; flex-wrap: wrap; gap: 8px; }
+  .takip .sinif-dugmeler .birincil { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
   .takip .yukleme { display: grid; gap: 8px; padding: 12px 14px; border: 1px dashed var(--accent); border-radius: var(--r-md); background: var(--soft); }
   .takip .yukleme p { margin: 0; }
   .takip .yukleme-liste p { margin: 4px 0; font-size: 13px; }

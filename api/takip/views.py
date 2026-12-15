@@ -18,7 +18,7 @@ from django.http import HttpResponse, JsonResponse
 from django.views.decorators.csrf import ensure_csrf_cookie
 from django.views.decorators.http import require_http_methods
 
-from . import excel, giris, iklim, services
+from . import excel, giris, iklim, services, siniflandir
 from .models import Firma, FirmaNotu, Gecmis, KayitNotu, KayitTakip
 from .services import GecersizVeri
 
@@ -106,6 +106,11 @@ def firma_json(f: Firma) -> dict:
         "sehir": f.sehir,
         "web": f.web,
         "ek_bilgi": f.ek_bilgi,
+        "telefon": f.telefon,
+        "kategori": f.kategori,
+        "alanlar": f.alanlar,
+        "seviye": f.seviye,
+        "ozet": f.ozet,
         "durum": f.durum,
         "sorumlu": f.sorumlu,
         "sonraki_adim": f.sonraki_adim,
@@ -313,9 +318,23 @@ def firma_excel_yukle(request):
         raise GecersizVeri("Excel dosyası seçin.")
     if dosya.size > EXCEL_SINIRI:
         raise GecersizVeri("Dosya en çok 10 MB olabilir.")
-    satirlar = excel.firmalari_oku(dosya.read())
-    ozet = services.firmalari_ice_aktar(satirlar, _ben(request), deneme=request.GET.get("deneme") == "1")
+    satirlar = excel.firmalari_oku(dosya.read(), varsayilan_liste=request.POST.get("liste") or None)
+    try:
+        duzeltmeler = json.loads(request.POST.get("duzeltmeler") or "{}")
+    except ValueError as e:
+        raise GecersizVeri("Sınıflandırma cevapları okunamadı.") from e
+    ozet = services.firmalari_ice_aktar(satirlar, _ben(request), deneme=request.GET.get("deneme") == "1", duzeltmeler=duzeltmeler)
     return JsonResponse(ozet)
+
+
+@ekip_gerekli
+@require_http_methods(["POST"])
+def firma_siniflandir(request):
+    """Tek firma için öneri: kategori, alanlar, il, seviye, tek cümlelik özet ve sorulacaklar. Kaydetmez."""
+    veri = _govde(request)
+    if not isinstance(veri.get("ad"), str) or not veri["ad"].strip():
+        raise GecersizVeri("Firma adı gerekli.")
+    return JsonResponse(siniflandir.siniflandir({k: v for k, v in veri.items() if isinstance(v, str)}))
 
 
 @ekip_gerekli

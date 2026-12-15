@@ -17,7 +17,7 @@ export type AkisOgesi =
   | { tur: "not"; id: number; yazar: string; metin: string; zaman: string; kaynak?: string; silinebilir: boolean }
   | { tur: "degisiklik"; alan: string; eski: string | null; yeni: string | null; kim: string | null; zaman: string; kaynak?: string };
 
-export const LISTE_ADLARI: Record<BagliFirma["liste"], string> = { sanayi: "Sanayi", cop31: "COP31", truezero: "TrueZero" };
+export const LISTE_ADLARI: Record<BagliFirma["liste"], string> = { sanayi: "Sanayi", cop31: "COP31", truezero: "TrueZero", diger: "Diğer" };
 const VARSAYILAN: Durum = "gecilecek";
 /** Ekipten biri değiştirince diğer ekranlara yansıma süresi */
 const YOKLAMA_ARALIGI = 15_000;

@@ -26,6 +26,7 @@ urlpatterns = [
     path("firmalar/", views.firmalar),
     path("firmalar/yukle/", views.firma_excel_yukle),
     path("firmalar/sablon/", views.firma_sablonu),
+    path("firmalar/siniflandir/", views.firma_siniflandir),
     path("firmalar/<int:firma_id>/", views.firma_guncelle),
     path("firmalar/<int:firma_id>/akis/", views.firma_akisi),
     path("firmalar/<int:firma_id>/notlar/", views.firma_notu_ekle),

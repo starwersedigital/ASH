@@ -27,6 +27,7 @@ class Liste(models.TextChoices):
     SANAYI = "sanayi", "Sanayi Kuruluşları"
     COP31 = "cop31", "COP31'e katılanlar"
     TRUEZERO = "truezero", "TrueZero'ya katılanlar"
+    DIGER = "diger", "Diğer (haritaya aday)"
 
 
 class TakipAlanlari(models.Model):
@@ -57,6 +58,13 @@ class Firma(TakipAlanlari):
     sehir = models.CharField(max_length=200, blank=True, null=True)
     web = models.CharField(max_length=500, blank=True, null=True)
     ek_bilgi = models.TextField(blank=True, null=True)
+    telefon = models.CharField(max_length=100, blank=True, null=True)
+    # Sınıflandırma (siniflandir.py önerir, ekip onaylar): sitenin kategori/alan kimlikleri
+    kategori = models.CharField(max_length=40, blank=True, null=True)
+    alanlar = models.JSONField(default=list, blank=True)
+    # Girişimde aşama, KOBİ/şirkette büyüklük (1–3)
+    seviye = models.PositiveSmallIntegerField(blank=True, null=True)
+    ozet = models.TextField(blank=True, null=True)
     # Eşleştiği site kaydı ("aktor:<id>")
     kayit = models.CharField(max_length=200, blank=True, null=True, db_index=True)
 

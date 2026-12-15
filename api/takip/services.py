@@ -21,6 +21,7 @@ from django.contrib.auth import get_user_model
 from django.db import transaction
 from django.db.models import Count, Max
 
+from . import siniflandir
 from .models import Durum, Firma, FirmaNotu, Gecmis, KayitNotu, KayitTakip, Liste, TakipAlanlari
 
 ESITLENEN = TakipAlanlari.ESITLENEN
@@ -194,17 +195,50 @@ def firma_guncelle(firma_id: int, degisiklik: dict, kim: str) -> Firma:
     return f
 
 
-FIRMA_BILGILERI = ("liste", "ad", "faaliyet", "cozum_alani", "eposta", "kisi", "sehir", "web", "ek_bilgi")
+FIRMA_BILGILERI = ("liste", "ad", "faaliyet", "cozum_alani", "eposta", "telefon", "kisi", "sehir", "web", "ek_bilgi", "kategori", "ozet")
+# Metin olmayan sınıflandırma alanları (ayrı doğrulanır)
+SINIF_ALANLARI = ("alanlar", "seviye")
 
 
 def firma_bilgileri(veri: dict) -> dict:
-    """Firmanın Excel'den gelen bilgilerinden (ad, e-posta…) gönderilenleri doğrular."""
+    """Firmanın bilgilerinden (ad, e-posta, kategori, alanlar…) gönderilenleri doğrular."""
     bilgi = {a: _metin_ya_da_bos(veri[a]) for a in FIRMA_BILGILERI if a in veri}
     if "liste" in bilgi and bilgi["liste"] not in Liste.values:
         raise GecersizVeri("Geçersiz liste.")
     if "ad" in bilgi and not bilgi["ad"]:
         raise GecersizVeri("Firma adı gerekli.")
+    if bilgi.get("kategori") and bilgi["kategori"] not in siniflandir.KATEGORILER:
+        raise GecersizVeri("Geçersiz kategori.")
+    if "alanlar" in veri:
+        alanlar = veri["alanlar"] or []
+        if not isinstance(alanlar, list) or any(a not in siniflandir.ALANLAR for a in alanlar):
+            raise GecersizVeri("Geçersiz alan.")
+        bilgi["alanlar"] = alanlar[:3]
+    if "seviye" in veri:
+        sv = veri["seviye"]
+        if sv in ("", None):
+            bilgi["seviye"] = None
+        elif isinstance(sv, (int, str)) and str(sv) in ("1", "2", "3"):
+            bilgi["seviye"] = int(sv)
+        else:
+            raise GecersizVeri("Seviye 1, 2 ya da 3 olmalı.")
     return bilgi
+
+
+def siniflandirmayi_uygula(bilgi: dict, duzeltme: dict | None = None) -> tuple[dict, dict]:
+    """
+    Yeni firmanın boş sınıflandırma alanlarını otomatik öneriyle doldurur; ekibin cevapları (duzeltme) önce gelir.
+    Dönen: (kaydedilecek bilgi, öneri).
+    """
+    oneri = siniflandir.siniflandir(bilgi)
+    cevap = firma_bilgileri(duzeltme or {})
+    sonuc = dict(bilgi)
+    for alan in ("kategori", "alanlar", "seviye", "ozet", "eposta", "telefon", "sehir"):
+        if alan in cevap:
+            sonuc[alan] = cevap[alan]
+        elif not sonuc.get(alan) and oneri.get(alan):
+            sonuc[alan] = oneri[alan]
+    return sonuc, oneri
 
 
 def _ayni_ad_var(liste: str, ad: str, haric: int | None = None) -> bool:
@@ -212,7 +246,7 @@ def _ayni_ad_var(liste: str, ad: str, haric: int | None = None) -> bool:
 
 
 def firma_olustur(veri: dict, kim: str) -> Firma:
-    bilgi = {a: None for a in FIRMA_BILGILERI} | firma_bilgileri(veri)
+    bilgi, _ = siniflandirmayi_uygula({a: None for a in FIRMA_BILGILERI} | firma_bilgileri(veri))
     if not bilgi["liste"] or not bilgi["ad"]:
         raise GecersizVeri("Liste ve firma adı gerekli.")
     if _ayni_ad_var(bilgi["liste"], bilgi["ad"]):
@@ -242,13 +276,16 @@ def firma_sil(firma_id: int, kim: str) -> None:
     f.delete()
 
 
-def firmalari_ice_aktar(satirlar: list[dict], kim: str, deneme: bool = False) -> dict:
+def firmalari_ice_aktar(satirlar: list[dict], kim: str, deneme: bool = False, duzeltmeler: dict | None = None) -> dict:
     """
     Excel'den okunan firmaları yükler (excel.firmalari_oku çıktısı). Yeni firmalar eklenir; var olanların
     yalnızca dolu gelen bilgileri güncellenir ve yeni etiketleri eklenir. Ekibin girdiği durum, sorumlu,
     sonraki adım ve notlara dokunulmaz. deneme=True: hiçbir şey kaydedilmez, yalnızca özet döner.
+    Yeni firmalar otomatik sınıflandırılır (siniflandir.py); öneriler ve sorulacaklar ozet["siniflandirma"]'da.
+    duzeltmeler: {firma adı: {kategori, alanlar, seviye, ozet, eposta, telefon, sehir}}, ekibin cevapları.
     """
-    ozet = {"toplam": len(satirlar), "eklenen": [], "guncellenen": [], "ayni": 0}
+    ozet = {"toplam": len(satirlar), "eklenen": [], "guncellenen": [], "ayni": 0, "siniflandirma": []}
+    duzeltmeler = duzeltmeler if isinstance(duzeltmeler, dict) else {}
     with transaction.atomic():
         for s in satirlar:
             bilgi = firma_bilgileri({a: s.get(a) for a in FIRMA_BILGILERI})
@@ -258,8 +295,12 @@ def firmalari_ice_aktar(satirlar: list[dict], kim: str, deneme: bool = False) ->
             f = Firma.objects.filter(liste=bilgi["liste"], ad=bilgi["ad"]).first()
             if f is None:
                 durum = s.get("durum") if s.get("durum") in Durum.values else Durum.GECILECEK
-                Firma.objects.create(**({a: None for a in FIRMA_BILGILERI} | bilgi), durum=durum, etiketler=etiketler, guncelleyen=kim)
+                kayit, oneri = siniflandirmayi_uygula({a: None for a in FIRMA_BILGILERI} | bilgi, duzeltmeler.get(bilgi["ad"]))
+                Firma.objects.create(**kayit, durum=durum, etiketler=etiketler, guncelleyen=kim)
                 ozet["eklenen"].append(bilgi["ad"])
+                ozet["siniflandirma"].append(
+                    {"ad": bilgi["ad"], "liste": bilgi["liste"], "faaliyet": bilgi.get("faaliyet") or "", "web": bilgi.get("web") or "", **oneri}
+                )
                 continue
             degisen = {a: d for a, d in bilgi.items() if d is not None and getattr(f, a) != d}
             yeni_etiketler = sorted(set(f.etiketler) | set(etiketler))
