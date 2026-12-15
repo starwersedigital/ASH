@@ -56,6 +56,7 @@ function kur(root: HTMLElement) {
     vurgula((vurguluDilim = null));
     etiketiKonumla();
     geriDugmesi();
+    listeyiGuncelle();
   }
 
   /*
@@ -90,6 +91,7 @@ function kur(root: HTMLElement) {
     vurgula((vurguluDilim = null));
     etiketiKonumla();
     geriDugmesi();
+    listeyiGuncelle();
   }
 
   function ulkedenCik(yeniden = true) {
@@ -208,6 +210,7 @@ function kur(root: HTMLElement) {
       n.classList.toggle("odak-disi", !!dilim && nDilim !== dilim);
     }
     vurgula((vurguluDilim = dilim));
+    listeyiGuncelle();
     const g = dilim ? acik?.querySelector<SVGGElement>(`.dilim[data-dilim="${CSS.escape(dilim)}"]`) : null;
     if (!g) {
       kutuyaGit(ilkKutu);
@@ -313,6 +316,55 @@ function kur(root: HTMLElement) {
       sorgu = searchKey(ara.value);
       suz();
       adresiGuncelle("ara", ara.value.trim() || null);
+    });
+  }
+
+  /*
+    Harita altındaki liste: o an haritada görünen (gizli, odak dışı ya da aramayla soluk olmayan) kayıtlar.
+    Hiçbir süzme yokken (genel görünüm, arama yok) gizlenir. Şehir/ülke seçicisi görünen kayıtlardan dolar.
+  */
+  const liste = root.querySelector<HTMLElement>("[data-harita-liste]");
+  const listeOgeleri = liste ? [...liste.querySelectorAll<HTMLLIElement>("[data-hl-id]")] : [];
+  const yerSecici = liste?.querySelector<HTMLSelectElement>("[data-hl-yer]");
+  const dahaDugmesi = liste?.querySelector<HTMLButtonElement>("[data-hl-daha]");
+  let tumunuGoster = false;
+  const LISTE_SINIRI = 60;
+  function listeyiGuncelle() {
+    if (!liste || !yerSecici) return;
+    const gorunen = new Set(
+      nodes.filter((n) => !n.classList.contains("gizli") && !n.classList.contains("odak-disi") && !n.classList.contains("dim")).map((n) => n.dataset.id),
+    );
+    const suzulu = !!seciliKategori || !!sorgu || !!odakDilim || root.hasAttribute("data-kademe3");
+    liste.hidden = !suzulu;
+    if (!suzulu) return;
+    // Seçicinin seçenekleri: görünen kayıtların yerleri (çoktan aza)
+    const sayac = new Map<string, number>();
+    for (const li of listeOgeleri) if (gorunen.has(li.dataset.hlId) && li.dataset.yer) sayac.set(li.dataset.yer, (sayac.get(li.dataset.yer) ?? 0) + 1);
+    const secili = sayac.has(yerSecici.value) ? yerSecici.value : "";
+    const ilk = yerSecici.options[0];
+    yerSecici.replaceChildren(
+      ilk,
+      ...[...sayac.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "tr")).map(([y, n]) => new Option(`${y} (${n})`, y)),
+    );
+    yerSecici.value = secili;
+    let n = 0;
+    for (const li of listeOgeleri) {
+      const goster = gorunen.has(li.dataset.hlId) && (!secili || li.dataset.yer === secili);
+      li.hidden = !goster || (!tumunuGoster && n >= LISTE_SINIRI);
+      if (goster) n++;
+    }
+    liste.querySelector("[data-hl-sayi]")!.textContent = `${n} kayıt`;
+    if (dahaDugmesi) dahaDugmesi.hidden = tumunuGoster || n <= LISTE_SINIRI;
+  }
+  yerSecici?.addEventListener("change", listeyiGuncelle);
+  dahaDugmesi?.addEventListener("click", () => {
+    tumunuGoster = true;
+    listeyiGuncelle();
+  });
+  for (const li of listeOgeleri) {
+    li.querySelector("button")!.addEventListener("click", () => {
+      sec(li.dataset.hlId!);
+      svg.scrollIntoView({ behavior: "smooth", block: "center" });
     });
   }
 

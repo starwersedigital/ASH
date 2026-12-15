@@ -52,6 +52,18 @@ const merkezYazi = MERKEZ_YAZILARI[bolge];
 const yogun = bolge === "tumu";
 const aktifKategoriler = kategoriler.filter((k) => dugumler.some((n) => n.kategori === k.id));
 
+// Diğer şehirler haritası: kategori görünümünün dilimleri il, üçüncü kademe alan (kategori → il → alan)
+if (bolge === "turkiye") {
+  const ilSayaci = new Map<string, number>();
+  for (const n of dugumler) if (n.yer) ilSayaci.set(n.yer, (ilSayaci.get(n.yer) ?? 0) + 1);
+  const ilSirasi = [...ilSayaci.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "tr")).map(([il]) => il);
+  for (const n of dugumler) {
+    if (!n.yer) continue;
+    n.ucuncuGrup = n.altGrup;
+    n.altGrup = { id: `il:${n.yer}`, etiket: n.yer, sira: ilSirasi.indexOf(n.yer) };
+  }
+}
+
 const yerlesim = haritaYerlesimi(
   aktifKategoriler.map((k) => ({
     anahtar: k.id,
@@ -98,8 +110,9 @@ for (const { yerlesim: ky } of kategoriGorunumleri) {
 */
 const ulkeGorunumleri: { anahtar: string; ad: string; kita: string; girdiler: DilimGirdisi[]; yerlesim: Yerlesim }[] = [];
 const fark3 = new Map<string, { dx: number; dy: number; dilim: string }>();
-// Türkiye haritası da kademeli: kategori → alan → şehir (üçüncü kademe düğümün ilk şehri)
-const kademeli = yurtdisi || bolge === "tumu";
+// Türkiye haritası da kademeli: kategori → alan → şehir (üçüncü kademe düğümün ilk şehri).
+// Diğer şehirler haritası: kategori → il → alan (il dilimleri hangi şehirlerde ne olduğunu gösterir).
+const kademeli = yurtdisi || bolge === "tumu" || bolge === "turkiye";
 if (bolge === "tumu") {
   for (const n of dugumler) {
     const b = n.bolgeler[0];
@@ -323,6 +336,28 @@ const SATIR_ARALIGI = 16;
     </div>
   </div>
 
+  {/* Haritada süzülen kayıtların listesi (kategori, dilim, ülke/şehir kademesi ya da arama seçiliyken açılır) */}
+  <section class="harita-liste" data-harita-liste hidden>
+    <div class="hl-ust">
+      <b data-hl-sayi></b>
+      <select data-hl-yer aria-label={yurtdisi ? (dil === "tr" ? "Ülke" : "Country") : dil === "tr" ? "Şehir" : "City"}>
+        <option value="">{yurtdisi ? (dil === "tr" ? "Tüm ülkeler" : "All countries") : dil === "tr" ? "Tüm şehirler" : "All cities"}</option>
+      </select>
+    </div>
+    <ul data-hl-ogeler>
+      {[...dugumler].sort((a, b) => a.ad.localeCompare(b.ad, dil)).map((n) => (
+        <li data-hl-id={n.id} data-yer={n.yer ?? ""} hidden>
+          <button type="button" style={`--c:var(--c-${n.kategori})`}>
+            <i></i>
+            <span>{n.ad}</span>
+            <small>{[kategoriler.find((k) => k.id === n.kategori)?.data.kisaAd, n.yer].filter(Boolean).join(" · ")}</small>
+          </button>
+        </li>
+      ))}
+    </ul>
+    <button type="button" class="hl-daha" data-hl-daha hidden>{dil === "tr" ? "Tümünü göster" : "Show all"}</button>
+  </section>
+
   {dugumler.map(({ id, detay: { Bilesen, props } }) => (
     <template id={`detay:${id}`}>
       <Bilesen {...props} baslikSeviyesi="h2" />
@@ -331,6 +366,18 @@ const SATIR_ARALIGI = 16;
 </div>
 
 <style>
+  .harita-liste { margin-top: 16px; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+  .hl-ust { display: flex; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+  .hl-ust b { font: 600 14px var(--f-body); }
+  .hl-ust select { font: 13px var(--f-body); padding: 5px 8px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--bg); color: var(--ink); }
+  .harita-liste ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 2px 14px; }
+  .harita-liste li button { width: 100%; display: grid; grid-template-columns: 10px 1fr; gap: 0 8px; align-items: baseline; text-align: left; padding: 5px 6px; border: 0; border-radius: var(--r-sm); background: none; color: var(--ink); cursor: pointer; }
+  .harita-liste li button:hover { background: var(--soft); }
+  .harita-liste li i { width: 8px; height: 8px; border-radius: 50%; background: var(--c); align-self: center; }
+  .harita-liste li span { font: 500 13.5px var(--f-body); }
+  .harita-liste li small { grid-column: 2; color: var(--muted); font-size: 11.5px; }
+  .hl-daha { margin-top: 8px; padding: 5px 12px; border: 1px solid var(--line); border-radius: var(--r-md); background: none; color: var(--ink); cursor: pointer; font-size: 13px; }
+
   .araclar { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; justify-content: space-between; margin: 0 0 14px; }
   .araclar :global(.chips) { margin: 0; }
   .bolge-secici { display: flex; gap: 4px; padding: 3px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--soft); }

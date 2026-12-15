@@ -54,6 +54,8 @@ export interface HaritaDugumu {
   altGrup?: { id: string; etiket: string; sira: number };
   /** Üçüncü kademe (yalnızca yurt dışı: kıta → ülke → tür): ülke seçilince girdiği dilim */
   ucuncuGrup?: { id: string; etiket: string; sira: number };
+  /** Şehir (Türkiye) ya da ülke (yurt dışı): harita altındaki listede gösterilir ve süzülür */
+  yer?: string;
   detay: { Bilesen: AstroComponentFactory; props: Record<string, unknown> };
 }
 
@@ -72,6 +74,17 @@ async function kategoriBul(id: string, dil: Dil): Promise<Kategori> {
   return kategori;
 }
 
+const SEHIR_ADLARI: Record<string, string> = { ankara: "Ankara", istanbul: "İstanbul", izmir: "İzmir" };
+const IL_DUZELT: Record<string, string> = { Afyon: "Afyonkarahisar" };
+/** Kurumun ili: tek büyükşehir kapsamındaysa o şehir, değilse konumun son parçası ("Gebze, Kocaeli" → Kocaeli) */
+export function aktorIli(kapsamlar: readonly string[], konum: string): string {
+  const sehirler = kapsamlar.filter((k) => SEHIR_ADLARI[k]);
+  if (sehirler.length === 1 && !kapsamlar.includes("turkiye")) return SEHIR_ADLARI[sehirler[0]];
+  const son = konum.split(",").at(-1)!.trim();
+  if (!son || /çevrim|türkiye|\(/i.test(son)) return sehirler.length === 1 ? SEHIR_ADLARI[sehirler[0]] : "Türkiye geneli";
+  return IL_DUZELT[son] ?? son;
+}
+
 const aktorler: HaritaKaynagi = async (dil) =>
   Promise.all(
     (await getAktorGruplari(dil)).flatMap(({ kategori, aktorler }) =>
@@ -85,6 +98,7 @@ const aktorler: HaritaKaynagi = async (dil) =>
           ad: aktor.data.ad,
           aramaMetni: aktorAramaMetni(aktor, alanlar),
           oneCikan: aktor.data.oneCikan,
+          yer: aktorIli(aktor.data.kapsamlar, aktor.data.konum),
           altGrup: { id: birincil.id, etiket: birincil.data.ad, sira: birincil.data.sira },
           detay: { Bilesen: AktorDetay, props: { aktor, kategori, sayfaYolu: aktorYolu(kategori, aktor, dil), ozet: true } },
         };
@@ -107,6 +121,7 @@ const akademisyenler: HaritaKaynagi = async (dil) => {
       ad: akademisyen.data.ad,
       aramaMetni: akademisyenAramaMetni(akademisyen, universite),
       altGrup: { id: universite.id, etiket: universite.data.ad, sira: universite.data.sira },
+      yer: universite.data.kapsamlar.length === 1 ? SEHIR_ADLARI[universite.data.kapsamlar[0]] : undefined,
       detay: {
         Bilesen: AkademisyenDetay,
         props: { akademisyen, universite, kategori, sayfaYolu: kayitYolu(kategori, akademisyen.id, dil) },
@@ -197,6 +212,7 @@ export async function yurtDisiHaritasi(dil: Dil): Promise<{ kategoriler: Kategor
       ad: d.ad,
       aramaMetni: searchKey(d.ad, d.ulke, d.sehir, d.rol, kayit.body, d.etiketler, d.alanlar.map((a) => alanAdi.get(a) ?? a)),
       altGrup: { id: `${d.kita}:${d.ulke}`, etiket: d.ulke, sira: siralar.get(d.kita)!.indexOf(d.ulke) },
+      yer: d.ulke,
       ucuncuGrup: { id: d.tur, etiket: t.turler[d.tur], sira: ["girisim", "kurulus", "kisi"].indexOf(d.tur) },
       detay: {
         Bilesen: YurtDisiDetay,
