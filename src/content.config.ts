@@ -453,6 +453,10 @@ const yurtdisi = defineCollection({
     etiketler: z.array(z.string()).default([]),
     web: z.url().optional(),
     kaynak: z.url().optional(),
+    /** En çarpıcı başarı/olay, tek cümle, yıl ve sayıyla (ör. "2024'te 1 milyar $ yatırım aldı") */
+    carpici: z.string().optional(),
+    /** Çarpıcı bilginin kaynağı */
+    carpiciKaynak: z.url().optional(),
   }),
 });
 

@@ -52,6 +52,8 @@ export interface HaritaDugumu {
   oneCikan?: boolean;
   /** Kategori görünümünde girdiği dilim. Yoksa kategorinin tamamı tek dilimdir. */
   altGrup?: { id: string; etiket: string; sira: number };
+  /** Üçüncü kademe (yalnızca yurt dışı: kıta → ülke → tür): ülke seçilince girdiği dilim */
+  ucuncuGrup?: { id: string; etiket: string; sira: number };
   detay: { Bilesen: AstroComponentFactory; props: Record<string, unknown> };
 }
 
@@ -195,6 +197,7 @@ export async function yurtDisiHaritasi(dil: Dil): Promise<{ kategoriler: Kategor
       ad: d.ad,
       aramaMetni: searchKey(d.ad, d.ulke, d.sehir, d.rol, kayit.body, d.etiketler, d.alanlar.map((a) => alanAdi.get(a) ?? a)),
       altGrup: { id: `${d.kita}:${d.ulke}`, etiket: d.ulke, sira: siralar.get(d.kita)!.indexOf(d.ulke) },
+      ucuncuGrup: { id: d.tur, etiket: t.turler[d.tur], sira: ["girisim", "kurulus", "kisi"].indexOf(d.tur) },
       detay: {
         Bilesen: YurtDisiDetay,
         props: {

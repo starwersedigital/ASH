@@ -91,6 +91,7 @@ export const en: Metinler = {
     turFiltresi: "Type",
     kitalar: { avrupa: "Europe", asya: "Asia", "kuzey-amerika": "North America", "guney-amerika": "South America", afrika: "Africa", avustralya: "Australia & Oceania" },
     turler: { kisi: "Person", kurulus: "Organisation", girisim: "Start-up" },
+    kaynak: "Source",
     web: "Website",
     ulke: "countries",
   },

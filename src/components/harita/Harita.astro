@@ -91,6 +91,36 @@ for (const { yerlesim: ky } of kategoriGorunumleri) {
     fark.set(q.id, { dx: Math.round((q.x - p.x) * 10) / 10, dy: Math.round((q.y - p.y) * 10) / 10, dilim: q.anahtar });
   }
 }
+/*
+  Yurt dışı haritasında üçüncü kademe: kategori görünümünde (bir kıtanın ülkeleri) bir ülke dilimine
+  tıklanınca yalnızca o ülkenin kayıtları kalır ve türe (girişim / kuruluş / kişi) göre dilimlenir.
+  Her ülke için ayrı yerleşim; düğümün bu görünümdeki farkı data-dx3/dy3, dilimi data-dilim-ulke.
+*/
+const ulkeGorunumleri: { anahtar: string; ad: string; kita: string; girdiler: DilimGirdisi[]; yerlesim: Yerlesim }[] = [];
+const fark3 = new Map<string, { dx: number; dy: number; dilim: string }>();
+if (yurtdisi) {
+  const ulkeler = new Map<string, { ad: string; kita: string; dugumler: HaritaDugumu[] }>();
+  for (const n of dugumler) {
+    if (!n.altGrup || !n.ucuncuGrup) continue;
+    if (!ulkeler.has(n.altGrup.id)) ulkeler.set(n.altGrup.id, { ad: n.altGrup.etiket, kita: n.kategori, dugumler: [] });
+    ulkeler.get(n.altGrup.id)!.dugumler.push(n);
+  }
+  for (const [anahtar, u] of ulkeler) {
+    const gruplar = new Map<string, DilimGirdisi & { sira: number }>();
+    for (const n of u.dugumler) {
+      const g = n.ucuncuGrup!;
+      if (!gruplar.has(g.id)) gruplar.set(g.id, { anahtar: g.id, etiket: g.etiket, sira: g.sira, dugumIdleri: [] });
+      gruplar.get(g.id)!.dugumIdleri.push(n.id);
+    }
+    const girdiler = [...gruplar.values()].sort((a, b) => a.sira - b.sira);
+    const uy = haritaYerlesimi(girdiler, KATEGORI_HALKASI);
+    ulkeGorunumleri.push({ anahtar: `ulke:${anahtar}`, ad: u.ad, kita: u.kita, girdiler, yerlesim: uy });
+    for (const q of uy.dugumler) {
+      const p = yerlesim.dugumler.find((d) => d.id === q.id)!;
+      fark3.set(q.id, { dx: Math.round((q.x - p.x) * 10) / 10, dy: Math.round((q.y - p.y) * 10) / 10, dilim: q.anahtar });
+    }
+  }
+}
 const sayi = (kategori: string) => dugumler.filter((n) => n.kategori === kategori).length;
 const varsayilan = (dugumler.find((n) => n.oneCikan) ?? dugumler[0])?.id;
 const { merkez } = yerlesim;
@@ -142,11 +172,21 @@ const gorunumler: GorunumCizimi[] = [
       return { ...d, satirlar: satirlara(g.etiket, d.etiket.hiza), ad: g.etiket, sayi: g.dugumIdleri.length };
     }),
   })),
+  ...ulkeGorunumleri.map(({ anahtar, ad, kita, girdiler, yerlesim: uy }) => ({
+    anahtar,
+    merkezYazi: ad,
+    birim: t.birim.kayit(2),
+    renk: `--c-${kita}`,
+    dilimler: uy.dilimler.map((d, i) => {
+      const g = girdiler[i]!;
+      return { ...d, satirlar: satirlara(g.etiket, d.etiket.hiza), ad: g.etiket, sayi: g.dugumIdleri.length };
+    }),
+  })),
 ];
 const SATIR_ARALIGI = 16;
 ---
 
-<div class="harita" data-yogun={yogun ? "" : undefined} data-harita data-gorunum="genel" data-varsayilan={varsayilan} data-merkez-x={merkez.x}>
+<div class="harita" data-yogun={yogun ? "" : undefined} data-kademeli={yurtdisi ? "" : undefined} data-tum-yazi={dil === "tr" ? "Tüm dünya" : "Whole world"} data-harita data-gorunum="genel" data-varsayilan={varsayilan} data-merkez-x={merkez.x}>
   <div class="araclar">
     <nav class="bolge-secici" aria-label={t.harita.bolgeSecici}>
       {HARITA_GORUNUMLERI.map((b) => (
@@ -235,6 +275,9 @@ const SATIR_ARALIGI = 16;
               data-dy={dy}
               data-dilim-genel={p.anahtar}
               data-dilim-kategori={dilim}
+              data-dx3={fark3.get(p.id)?.dx}
+              data-dy3={fark3.get(p.id)?.dy}
+              data-dilim-ulke={fark3.get(p.id)?.dilim}
               style={`--c:var(--c-${n.kategori}); --dx:${dx}; --dy:${dy}`}
             >
               <circle class="vurus" cx={p.x} cy={p.y} r={yogun ? 6 : 11} />

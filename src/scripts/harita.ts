@@ -43,6 +43,7 @@ function kur(root: HTMLElement) {
   };
 
   function suz() {
+    if (ulkeOdak) ulkedenCik(false);
     for (const chip of chips) chip.setAttribute("aria-pressed", String((chip.dataset.deger ?? "") === seciliKategori));
     root.dataset.gorunum = seciliKategori ? "kategori" : "genel";
     for (const g of gorunumler) g.classList.toggle("acik", g.dataset.gorunumAnahtari === seciliKategori);
@@ -54,6 +55,67 @@ function kur(root: HTMLElement) {
     if (odakDilim) odakla(null); // görünüm değişince eski dilimin odağı ve vurgusu kalmasın
     vurgula((vurguluDilim = null));
     etiketiKonumla();
+    geriDugmesi();
+  }
+
+  /*
+    Kademeli harita (yurt dışı: kıta → ülke → tür). Genel görünümde kıta dilimine tıklamak o kıtayı
+    (kategori görünümü: ülke dilimleri) açar; orada bir ülke dilimine tıklamak yalnızca o ülkenin
+    kayıtlarını türe göre dilimlenmiş gösterir. Ülke görünümü kategori görünümünün üstüne kurulur:
+    düğümlerin --dx/--dy'si ve dilimKategori'si geçici olarak ülke görünümündekilerle değiştirilir.
+  */
+  const kademeli = root.hasAttribute("data-kademeli");
+  let ulkeOdak: string | null = null;
+
+  function ulkeyeGir(ulke: string) {
+    if (odakDilim) odakla(null);
+    ulkeOdak = ulke;
+    for (const n of nodes) {
+      if (n.classList.contains("gizli")) continue;
+      if (n.dataset.dilimKategori !== ulke || n.dataset.dx3 === undefined) {
+        n.classList.add("gizli", "ulke-disi");
+        continue;
+      }
+      n.dataset.dx0 = n.dataset.dx;
+      n.dataset.dy0 = n.dataset.dy;
+      n.dataset.dilim0 = n.dataset.dilimKategori;
+      n.dataset.dx = n.dataset.dx3;
+      n.dataset.dy = n.dataset.dy3;
+      n.dataset.dilimKategori = n.dataset.dilimUlke;
+      n.style.setProperty("--dx", n.dataset.dx!);
+      n.style.setProperty("--dy", n.dataset.dy!);
+    }
+    for (const g of gorunumler) g.classList.toggle("acik", g.dataset.gorunumAnahtari === `ulke:${ulke}`);
+    vurgula((vurguluDilim = null));
+    etiketiKonumla();
+    geriDugmesi();
+  }
+
+  function ulkedenCik(yeniden = true) {
+    ulkeOdak = null;
+    for (const n of nodes) {
+      n.classList.remove("ulke-disi");
+      if (n.dataset.dx0 === undefined) continue;
+      n.dataset.dx = n.dataset.dx0;
+      n.dataset.dy = n.dataset.dy0;
+      n.dataset.dilimKategori = n.dataset.dilim0;
+      n.style.setProperty("--dx", n.dataset.dx!);
+      n.style.setProperty("--dy", n.dataset.dy!);
+      delete n.dataset.dx0;
+      delete n.dataset.dy0;
+      delete n.dataset.dilim0;
+    }
+    if (yeniden) suz();
+  }
+
+  /** "←" düğmesi bir üst kademeye döner: dilim odağı → ülke → kıta → tüm harita. */
+  function geriDugmesi() {
+    if (!odakCik) return;
+    const kita = chips.find((c) => c.dataset.deger === seciliKategori)?.dataset.ad ?? "";
+    const yazi = odakDilim ? null : ulkeOdak ? kita : kademeli && seciliKategori ? root.dataset.tumYazi : null;
+    odakCik.hidden = !odakDilim && !yazi;
+    if (!odakCik.dataset.ilk) odakCik.dataset.ilk = odakCik.textContent ?? "";
+    odakCik.textContent = yazi ? `← ${yazi}` : odakCik.dataset.ilk;
   }
 
   /** Açık görünümde verilen dilimi ve noktalarını vurgular; null vurguyu kaldırır. */
@@ -135,7 +197,7 @@ function kur(root: HTMLElement) {
     const kategoride = root.dataset.gorunum === "kategori";
     const acik = gorunumler.find((g) => g.matches("g.acik"));
     root.toggleAttribute("data-odak", !!dilim);
-    if (odakCik) odakCik.hidden = !dilim;
+    geriDugmesi();
     for (const d of root.querySelectorAll<SVGGElement>(".dilim")) {
       d.classList.toggle("odak-disi", !!dilim && !(d.dataset.dilim === dilim && acik?.contains(d)));
     }
@@ -178,7 +240,14 @@ function kur(root: HTMLElement) {
     const hedef = e.target as Element;
     if (hedef.closest(".node")) return; // düğüm tıklaması seçim yapar
     const dilim = hedef.closest<SVGGElement>(".dilim")?.dataset.dilim ?? null;
-    if (dilim) {
+    if (dilim && kademeli && !odakDilim && !ulkeOdak) {
+      e.stopPropagation();
+      if (root.dataset.gorunum === "genel") {
+        kategoriSec(dilim); // kıta → ülkeleri
+        suz();
+        adresiGuncelle(kategoriParam, seciliKategori || null);
+      } else ulkeyeGir(dilim); // ülke → türleri
+    } else if (dilim) {
       e.stopPropagation(); // harita büyütme tıklamasına dönüşmesin
       odakla(dilim === odakDilim ? null : dilim);
     } else if (odakDilim) {
@@ -186,12 +255,21 @@ function kur(root: HTMLElement) {
       odakla(null);
     }
   });
+  const yukari = () => {
+    if (odakDilim) odakla(null);
+    else if (ulkeOdak) ulkedenCik();
+    else if (kademeli && seciliKategori) {
+      kategoriSec("");
+      suz();
+      adresiGuncelle(kategoriParam, null);
+    }
+  };
   odakCik?.addEventListener("click", (e) => {
     e.stopPropagation();
-    odakla(null);
+    yukari();
   });
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && odakDilim) odakla(null);
+    if (e.key === "Escape" && (odakDilim || ulkeOdak)) yukari();
   });
 
   /** Seçili düğümün ad etiketi; düğüm o anki görünümde yoksa gizlenir (panel olduğu gibi kalır). */

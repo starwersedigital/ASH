@@ -39,7 +39,7 @@ const t = metinler(dil);
   {baslik && <span class="baslik" aria-hidden="true">{baslik}</span>}
   <Cip basili={true} sayi={tumuSayi} data-filter-chip data-deger="">{tumuAd ?? t.ortak.tumu}</Cip>
   {secenekler.map((s) => (
-    <Cip basili={false} renk={s.renk} sayi={s.sayi} data-filter-chip data-deger={s.deger}>{s.ad}</Cip>
+    <Cip basili={false} renk={s.renk} sayi={s.sayi} data-filter-chip data-deger={s.deger} data-ad={s.ad}>{s.ad}</Cip>
   ))}
 </div>
 

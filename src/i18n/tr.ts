@@ -90,6 +90,7 @@ export const tr = {
     turFiltresi: "Tür",
     kitalar: { avrupa: "Avrupa", asya: "Asya", "kuzey-amerika": "Kuzey Amerika", "guney-amerika": "Güney Amerika", afrika: "Afrika", avustralya: "Avustralya ve Okyanusya" },
     turler: { kisi: "Kişi", kurulus: "Kuruluş", girisim: "Girişim" },
+    kaynak: "Kaynak",
     web: "Web",
     ulke: "ülke",
   },

@@ -27,6 +27,7 @@ const t = metinler(sayfaDili(Astro.url)).yurtDisi;
     <b>{d.ad}</b>{d.rol && <span class="sub"> · {d.rol}</span>}
     <div class="sub">
       {kayit.body}
+      {d.carpici && <span class="carpici"> ★ {d.carpici}</span>}
       {d.web && <a href={d.web} target="_blank" rel="noopener">{t.web} ↗</a>}
       {d.kaynak && <ExternalLink href={d.kaynak} />}
     </div>
@@ -51,6 +52,7 @@ const t = metinler(sayfaDili(Astro.url)).yurtDisi;
   .tur.girisim { color: var(--c-girisim, var(--accent)); }
   b { font-weight: 600; }
   .sub a { margin-left: 6px; }
+  .carpici { display: block; margin-top: 3px; color: var(--ink); }
   .etiketler { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
   .etiketler span { font: 500 11px var(--f-mono); padding: 1px 7px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); }
 </style>
