@@ -13,6 +13,7 @@ import { getSayfa, getYatirimlar, getYatirimTurleri } from "../../lib/content";
 import { dilYollari } from "../../lib/dil";
 import { sayfaDili } from "../../lib/yol";
 import { metinler } from "../../i18n";
+import { BOLGELER } from "../../lib/bolgeler";
 
 export const getStaticPaths = dilYollari;
 const dil = sayfaDili(Astro.url);
@@ -22,6 +23,22 @@ const [sayfa, yatirimlar, turler] = await Promise.all([getSayfa("yatirimlar", di
 const turById = new Map(turler.map((t) => [t.id, t]));
 const { Content } = await render(sayfa);
 const { baslik, ozet, istatistikler, grafik } = sayfa.data;
+
+/*
+  Sayfanın istatistik kartları ve sektör grafiği Ankara Kalkınma Ajansı'nın 2025 Ankara raporundan gelir;
+  yalnızca Ankara seçiliyken gösterilir. Diğer seçimlerde aynı yerde kayıtlardan hesaplanan özet çıkar:
+  kayıt sayısı ve yatırım türlerine göre dağılım.
+*/
+const kapsamlar = ["", ...BOLGELER] as const;
+const ozetler = kapsamlar.map((k) => {
+  const burada = k ? yatirimlar.filter((y) => (y.data.kapsamlar as readonly string[]).includes(k)) : yatirimlar;
+  const turSayilari = turler
+    .map((tr) => ({ ad: tr.data.ad, n: burada.filter((y) => y.data.tur === tr.id).length }))
+    .filter((x) => x.n > 0)
+    .sort((a, b) => b.n - a.n);
+  const yatirimcilar = new Set(burada.map((y) => y.data.yatirimci)).size;
+  return { kapsam: k, toplam: burada.length, yatirimcilar, turSayilari, enCok: Math.max(1, ...turSayilari.map((x) => x.n)) };
+});
 ---
 
 <BaseLayout title={baslik} description={ozet}>
@@ -30,11 +47,25 @@ const { baslik, ozet, istatistikler, grafik } = sayfa.data;
   {ozet && <p class="lede ozet">{ozet}</p>}
 
   {(istatistikler || grafik) && (
-    <div class="ust">
+    <div class="ust" data-yatirim-ozet="ankara" hidden>
+      <p class="ozet-etiket">{dil === "tr" ? "Ankara · 2025 (Ankara Kalkınma Ajansı raporu)" : "Ankara · 2025 (Ankara Development Agency report)"}</p>
       {istatistikler && <IstatistikKartlari istatistikler={istatistikler} />}
       {grafik && <SektorGrafigi {...grafik} />}
     </div>
   )}
+  {ozetler.map((o) => (
+    <div class="ust hesap" data-yatirim-ozet={o.kapsam ? `kayit-${o.kapsam}` : "kayit-"} hidden>
+      <div class="kartlar">
+        <div><b>{o.toplam}</b><span>{dil === "tr" ? "yatırım kaydı" : "investment records"}</span></div>
+        <div><b>{o.yatirimcilar}</b><span>{dil === "tr" ? "farklı yatırımcı" : "investors"}</span></div>
+      </div>
+      <ul class="tur-cubuklari">
+        {o.turSayilari.map((x) => (
+          <li><span>{x.ad}</span><i style={`--w:${(x.n / o.enCok) * 100}%`}></i><b>{x.n}</b></li>
+        ))}
+      </ul>
+    </div>
+  ))}
 
   <div data-filter-root class="liste-alani">
     <SehirCipleri kapsamlar={yatirimlar.map((y) => y.data.kapsamlar)} />
@@ -60,6 +91,17 @@ const { baslik, ozet, istatistikler, grafik } = sayfa.data;
 </BaseLayout>
 
 <style>
+  .ozet-etiket { margin: 0 0 6px; font: 600 12px var(--f-mono); color: var(--muted); letter-spacing: .04em; }
+  .hesap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 16px; align-items: start; }
+  @media (max-width: 760px) { .hesap { grid-template-columns: 1fr; } }
+  .kartlar { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .kartlar div { padding: 12px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); display: grid; }
+  .kartlar b { font: 800 28px var(--f-display); color: var(--accent); }
+  .kartlar span { font-size: 12.5px; color: var(--muted); }
+  .tur-cubuklari { list-style: none; margin: 0; padding: 12px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); display: grid; gap: 6px; }
+  .tur-cubuklari li { display: grid; grid-template-columns: minmax(0, 170px) 1fr 28px; gap: 8px; align-items: center; font-size: 13px; }
+  .tur-cubuklari i { display: block; height: 10px; width: var(--w); background: var(--c-yatirim); border-radius: 3px; }
+  .tur-cubuklari b { text-align: right; }
   .ozet { margin: 14px 0 20px; max-width: 72ch; }
   .ust { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 24px; align-items: start; }
   @media (max-width: 860px) { .ust { grid-template-columns: 1fr; } }
@@ -67,3 +109,18 @@ const { baslik, ozet, istatistikler, grafik } = sayfa.data;
   .araclar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: start; gap: 0 16px; }
   .liste { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
 </style>
+
+<script>
+  // Seçili şehre göre üstteki özet: Ankara'da AKA raporu, diğerlerinde kayıtlardan hesaplanan özet
+  const kok = document.querySelector<HTMLElement>("[data-filter-root]");
+  const goster = () => {
+    const secili = kok?.querySelector<HTMLElement>('[data-filter-facet="sehir"] [data-filter-chip][aria-pressed="true"]')?.dataset.deger ?? "";
+    const raporVar = !!document.querySelector('[data-yatirim-ozet="ankara"]');
+    const hedef = secili === "ankara" && raporVar ? "ankara" : `kayit-${secili}`;
+    document.querySelectorAll<HTMLElement>("[data-yatirim-ozet]").forEach((b) => (b.hidden = b.dataset.yatirimOzet !== hedef));
+  };
+  kok?.addEventListener("click", (e) => {
+    if ((e.target as Element).closest("[data-filter-chip]")) requestAnimationFrame(goster);
+  });
+  requestAnimationFrame(goster);
+</script>
