@@ -37,6 +37,9 @@ const alternatifler = Astro.site && !tekDil ? DILLER.map((d) => ({ dil: d, href:
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    <link rel="icon" type="image/png" sizes="32x32" href={`${import.meta.env.BASE_URL}favicon-32.png`} />
+    <link rel="icon" type="image/png" sizes="192x192" href={`${import.meta.env.BASE_URL}favicon-192.png`} />
+    <link rel="apple-touch-icon" href={`${import.meta.env.BASE_URL}apple-touch-icon.png`} />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
     {alternatifler.map((a) => <link rel="alternate" hreflang={a.dil} href={a.href} />)}
     <script is:inline>
