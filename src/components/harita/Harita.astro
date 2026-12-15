@@ -64,18 +64,8 @@ if (bolge === "turkiye") {
   }
 }
 
-// Şehir haritaları (Ankara, İstanbul, İzmir): Türkiye'deki gibi kategori → ilçe → alan. İlçesi bilinmeyenler
-// "Merkez / belirtilmemiş" diliminde; kurum olmayan düğümler (akademisyen, takvim…) eski dilimlerinde kalır.
-if (bolge === "ankara" || bolge === "istanbul" || bolge === "izmir") {
-  const ilceSayaci = new Map<string, number>();
-  for (const n of dugumler) if (n.ilce !== undefined && n.bolgeler.length === 1) ilceSayaci.set(n.ilce, (ilceSayaci.get(n.ilce) ?? 0) + 1);
-  const sira = [...ilceSayaci.entries()].sort((a, b) => (a[0] === "") !== (b[0] === "") ? (a[0] === "" ? 1 : -1) : b[1] - a[1] || a[0].localeCompare(b[0], "tr")).map(([x]) => x);
-  for (const n of dugumler) {
-    if (n.ilce === undefined || n.bolgeler.length !== 1) continue;
-    n.ucuncuGrup = n.altGrup;
-    n.altGrup = { id: `ilce:${n.ilce || "-"}`, etiket: n.ilce || (dil === "tr" ? "İlçe belirtilmemiş" : "District unknown"), sira: sira.indexOf(n.ilce) };
-  }
-}
+// Şehir haritaları (Ankara, İstanbul, İzmir): ilçe kademesi yok; kategoriye tıklayınca doğrudan alan dilimleri gelir
+// (kategori → alan). Kurumların ilçesi (kaynaklar.ts `ilce`) yine hesaplanır, ileride süzgeç için kullanılabilir.
 
 const yerlesim = haritaYerlesimi(
   aktifKategoriler.map((k) => ({

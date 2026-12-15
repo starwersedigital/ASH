@@ -226,6 +226,19 @@ const istemciVerisi = JSON.stringify({ v: v.varliklar, l: v.listeler, b: bulgula
         </p>
         <div class="ag-kap">
           <div class="ag-cizim">
+          <label class="ag-yer">Yer
+            <select data-ag-yer>
+              <option value="">Tümü ({v.ag.length} düğüm)</option>
+              <optgroup label="Türkiye">
+                {v.agYerleri.filter((y) => !y.id.startsWith("ulke:")).map((y) => <option value={y.id}>{`Yalnızca ${y.ad} (${y.n})`}</option>)}
+              </optgroup>
+              {v.agYerleri.some((y) => y.id.startsWith("ulke:")) && (
+                <optgroup label="Yurt dışı">
+                  {v.agYerleri.filter((y) => y.id.startsWith("ulke:")).map((y) => <option value={y.id}>{`Yalnızca ${y.ad} (${y.n})`}</option>)}
+                </optgroup>
+              )}
+            </select>
+          </label>
           <button type="button" class="ag-geri" data-ag-geri hidden>← Tüm ağ</button>
           <svg viewBox="0 0 1000 640" role="img" aria-label="Kurumlar arası ilişkiler ağı" data-ag>
             <g class="kenarlar">
@@ -237,7 +250,7 @@ const istemciVerisi = JSON.stringify({ v: v.varliklar, l: v.listeler, b: bulgula
             </g>
             <g class="dugumler">
               {v.ag.map((d) => (
-                <g class="dugum" data-id={d.id} transform={`translate(${d.x} ${d.y})`}>
+                <g class="dugum" data-id={d.id} data-yer={d.yerler.join(" ")} transform={`translate(${d.x} ${d.y})`}>
                   <title>{`${d.ad} · ${d.derece} bağlantı`}</title>
                   <circle r={yaricap(d.derece)} fill={renk(d)} />
                   <text class:list={[{ ikincil: !etiketli.has(d.id) }]} y={-yaricap(d.derece) - 4} text-anchor="middle">{d.ad.length > 26 ? `${d.ad.slice(0, 25)}…` : d.ad}</text>
@@ -396,7 +409,7 @@ const istemciVerisi = JSON.stringify({ v: v.varliklar, l: v.listeler, b: bulgula
       const m = g.getAttribute("transform")!.match(/translate\(([-\d.]+) ([-\d.]+)\)/)!;
       return [g.dataset.id!, [Number(m[1]), Number(m[2])] as const];
     }));
-    const TAM = [0, 0, 1000, 640];
+    let TAM = [0, 0, 1000, 640];
     let kutu = [...TAM];
     let anim = 0;
     const kutuyaGit = (hedef: number[]) => {
@@ -427,6 +440,22 @@ const istemciVerisi = JSON.stringify({ v: v.varliklar, l: v.listeler, b: bulgula
       for (const g of dugumler) g.classList.toggle("vurgu", komsu.has(g.dataset.id!));
       return komsu;
     };
+    // Verilen düğümleri ağın en-boy oranında içine alan görünüm kutusu
+    const kutuHesapla = (idler: Iterable<string>, min = 240) => {
+      const ks = [...idler].map((d) => konum.get(d)!).filter(Boolean);
+      if (!ks.length) return [0, 0, 1000, 640];
+      const xs = ks.map((k) => k[0]);
+      const ys = ks.map((k) => k[1]);
+      const [x0, y0, x1, y1] = [Math.min(...xs) - 60, Math.min(...ys) - 40, Math.max(...xs) + 60, Math.max(...ys) + 30];
+      let w = Math.max(x1 - x0, min);
+      let h = Math.max(y1 - y0, min * 0.64);
+      const oran = 640 / 1000;
+      if (h / w > oran) w = h / oran;
+      else h = w * oran;
+      const cx = (x0 + x1) / 2;
+      const cy = (y0 + y1) / 2;
+      return [cx - w / 2, cy - h / 2, w, h];
+    };
     const ad = (d: string) => svg.querySelector(`.dugum[data-id="${CSS.escape(d)}"] title`)?.textContent?.split(" · ")[0] ?? d;
 
     let secili: string | null = null;
@@ -436,29 +465,45 @@ const istemciVerisi = JSON.stringify({ v: v.varliklar, l: v.listeler, b: bulgula
       svg.toggleAttribute("data-odak", Boolean(id));
       geri.hidden = !id;
       if (!id) {
-        bilgi.textContent = "Bir düğüm seçin.";
+        if (!svg.hasAttribute("data-yer-suz")) bilgi.textContent = "Bir düğüm seçin.";
         kutuyaGit(TAM);
         return;
       }
       for (const g of dugumler) g.classList.toggle("merkez", g.dataset.id === id);
       const digerleri = [...komsu].filter((d) => d !== id).map(ad);
       bilgi.textContent = `${ad(id)} → ${digerleri.length} bağlantı: ${digerleri.join(", ")}`;
-      // Yakınlaşma kutusu: seçilen düğüm ve komşuları, ağın en-boy oranında
-      const xs = [...komsu].map((d) => konum.get(d)![0]);
-      const ys = [...komsu].map((d) => konum.get(d)![1]);
-      let [x0, y0, x1, y1] = [Math.min(...xs) - 60, Math.min(...ys) - 40, Math.max(...xs) + 60, Math.max(...ys) + 30];
-      let w = Math.max(x1 - x0, 240);
-      let h = Math.max(y1 - y0, 240 * 0.64);
-      const oran = 640 / 1000;
-      if (h / w > oran) w = h / oran;
-      else h = w * oran;
-      const cx = (x0 + x1) / 2;
-      const cy = (y0 + y1) / 2;
-      kutuyaGit([cx - w / 2, cy - h / 2, w, h]);
+      // Yakınlaşma kutusu: seçilen düğüm ve komşuları
+      kutuyaGit(kutuHesapla(komsu));
     };
+
+    // Yer süzgeci: yalnızca o şehrin/ülkenin düğümleri, aralarındaki ve dışarıyla kurdukları bağlar kalır;
+    // dışarıdaki uçlar soluk gösterilir. Görünüm kalan düğümlere yakınlaşır.
+    const yerSecici = document.querySelector<HTMLSelectElement>("[data-ag-yer]");
+    const yerSec = (yer: string) => {
+      if (secili) sec(null);
+      svg.toggleAttribute("data-yer-suz", Boolean(yer));
+      const cekirdek = new Set(dugumler.filter((g) => yer && (g.dataset.yer ?? "").split(" ").includes(yer)).map((g) => g.dataset.id!));
+      const gorunur = new Set(cekirdek);
+      for (const k of kenarlar) {
+        const ic = cekirdek.has(k.dataset.a!) || cekirdek.has(k.dataset.b!);
+        k.classList.toggle("yer-ici", ic);
+        if (ic) gorunur.add(k.dataset.a!).add(k.dataset.b!);
+      }
+      for (const g of dugumler) {
+        g.classList.toggle("yer-ici", cekirdek.has(g.dataset.id!));
+        g.classList.toggle("yer-komsu", !cekirdek.has(g.dataset.id!) && gorunur.has(g.dataset.id!));
+      }
+      TAM = yer ? kutuHesapla(gorunur, 320) : [0, 0, 1000, 640];
+      kutuyaGit(TAM);
+      bilgi.textContent = yer
+        ? `${yerSecici?.selectedOptions[0]?.textContent?.replace(/^Yalnızca /, "") ?? ""}: ${cekirdek.size} düğüm, dışarıyla bağlarıyla birlikte ${gorunur.size}. Bir düğüm seçin.`
+        : "Bir düğüm seçin.";
+    };
+    yerSecici?.addEventListener("change", () => yerSec(yerSecici.value));
     svg.addEventListener("click", (e) => {
       const g = (e.target as Element).closest<SVGGElement>(".dugum");
       if (g && secili && !g.classList.contains("vurgu")) return; // gizli düğüm
+      if (g && svg.hasAttribute("data-yer-suz") && !g.matches(".yer-ici, .yer-komsu")) return; // süzgeç dışı
       sec(g && g.dataset.id !== secili ? g.dataset.id! : null);
     });
     geri.addEventListener("click", () => sec(null));
@@ -567,7 +612,14 @@ const istemciVerisi = JSON.stringify({ v: v.varliklar, l: v.listeler, b: bulgula
   svg[data-odak] .dugum circle { stroke-width: calc(1.5px * var(--olcek, 1)); }
   svg[data-odak] .kenarlar line.vurgu { stroke-width: calc(2px * var(--olcek, 1)); }
   .ag-cizim { position: relative; }
-  .ag-geri { position: absolute; top: 8px; left: 8px; z-index: 1; padding: 4px 10px; border: 1px solid var(--amber); background: var(--z); color: var(--amber); font: 600 12px var(--f-mono); cursor: pointer; }
+  /* Yer süzgeci */
+  svg[data-yer-suz] .dugum:not(.yer-ici):not(.yer-komsu), svg[data-yer-suz] .kenarlar line:not(.yer-ici) { opacity: 0; pointer-events: none; }
+  svg[data-yer-suz]:not([data-secim]) .dugum.yer-komsu { opacity: .45; }
+  svg[data-yer-suz] .dugum.yer-ici text.ikincil { display: block; }
+  svg[data-yer-suz] .kenarlar line { stroke-width: calc(1px * var(--olcek, 1)); }
+  .ag-yer { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; color: var(--s); font-size: 12px; }
+  .ag-yer select { background: var(--z); color: var(--y); border: 1px solid var(--c); padding: 4px 8px; font: 12px var(--f-mono); }
+  .ag-geri { position: absolute; top: 44px; left: 8px; z-index: 1; padding: 4px 10px; border: 1px solid var(--amber); background: var(--z); color: var(--amber); font: 600 12px var(--f-mono); cursor: pointer; }
 
   /* Tıklanabilir sayılar ve bulgular */
   [data-liste] { cursor: pointer; }

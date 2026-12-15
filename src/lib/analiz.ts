@@ -72,6 +72,8 @@ export interface AgDugumu {
   kategori?: string;
   derece: number;
   yol?: string;
+  /** Süzgeç için yer anahtarları: şehir kapsamları (ankara, istanbul…) ya da `ulke:Almanya` */
+  yerler: string[];
   x: number;
   y: number;
 }
@@ -367,17 +369,38 @@ export async function analizEt() {
   const kenarlar: AgKenari[] = [];
   const kenarAnahtari = new Set<string>();
   const universiteAd = new Map(universiteler.map((u) => [u.id, u.data.ad]));
+  const universiteYeri = new Map(universiteler.map((u) => [u.id, [...u.data.kapsamlar] as string[]]));
+  // Haritada olmayan taraflar: adı yurt dışı rehberindeki bir kayda uyuyorsa ülkesi bilinir
+  const sade = (s: string) => s.toLocaleLowerCase("tr").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+  const yurtDisiAdlari = yurtdisi.map((d) => ({ ad: sade(d.data.ad), ulke: d.data.ulke })).filter((d) => d.ad.length >= 4);
+  // Rehberde olmayan ama yabancı olduğu bilinen taraflar
+  const BILINEN_YABANCILAR: [RegExp, string][] = [
+    [/^macaristan/i, "Macaristan"],
+    [/farasis/i, "Çin"],
+    [/emirates nbd/i, "BAE"],
+    [/ppf grubu/i, "Çekya"],
+    [/digital realty/i, "ABD"],
+    [/dünya bankası|nato diana/i, "Uluslararası"],
+    [/^ab ipa|avrupa birliği|horizon/i, "Avrupa Birliği"],
+  ];
+  const disUlkesi = (ad: string) => {
+    const bilinen = BILINEN_YABANCILAR.find(([r]) => r.test(ad));
+    if (bilinen) return bilinen[1];
+    const s = sade(ad);
+    return yurtDisiAdlari.find((d) => d.ad === s || (s.length >= 6 && (` ${s} `.includes(` ${d.ad} `) || ` ${d.ad} `.includes(` ${s} `))))?.ulke;
+  };
 
   const dugum = (id: string): string => {
     if (!dugumler.has(id)) {
       const [tur, anahtar] = id.split(":", 2) as [AgDugumu["tur"], string];
       if (tur === "kurum") {
         const x = aktorBilgi.get(anahtar)!;
-        dugumler.set(id, { id, ad: x.aktor.data.ad, tur, kategori: x.kategori.id, derece: 0, yol: aktorYolu(x.kategori, x.aktor, DIL) });
+        dugumler.set(id, { id, ad: x.aktor.data.ad, tur, kategori: x.kategori.id, derece: 0, yol: aktorYolu(x.kategori, x.aktor, DIL), yerler: [...x.aktor.data.kapsamlar] });
       } else if (tur === "universite") {
-        dugumler.set(id, { id, ad: universiteAd.get(anahtar) ?? anahtar, tur, derece: 0, yol: `/akademisyenler/?universite=${anahtar}` });
+        dugumler.set(id, { id, ad: universiteAd.get(anahtar) ?? anahtar, tur, derece: 0, yol: `/akademisyenler/?universite=${anahtar}`, yerler: universiteYeri.get(anahtar) ?? [] });
       } else {
-        dugumler.set(id, { id, ad: anahtar, tur, derece: 0 });
+        const ulke = disUlkesi(anahtar);
+        dugumler.set(id, { id, ad: anahtar, tur, derece: 0, yerler: ulke ? [`ulke:${ulke}`] : [] });
       }
     }
     return id;
@@ -407,6 +430,16 @@ export async function analizEt() {
 
   const ag = yerlestir([...dugumler.values()], kenarlar);
   const enBagli = [...ag].sort((a, b) => b.derece - a.derece).slice(0, 12);
+  // Ağ süzgecinin seçenekleri: şehirler, sonra ağda düğümü olan ülkeler (düğüm sayısıyla)
+  const yerSayisi = new Map<string, number>();
+  for (const d of ag) for (const y of d.yerler) yerSayisi.set(y, (yerSayisi.get(y) ?? 0) + 1);
+  const agYerleri = [
+    ...SEHIRLER.filter((s) => yerSayisi.has(s.id)).map((s) => ({ id: s.id, ad: s.ad, n: yerSayisi.get(s.id)! })),
+    ...[...yerSayisi]
+      .filter(([y]) => y.startsWith("ulke:"))
+      .map(([y, n]) => ({ id: y, ad: y.slice(5), n }))
+      .sort((a, b) => a.ad.localeCompare(b.ad, "tr")),
+  ];
 
   // --- Yatırım akışı -------------------------------------------------------------------------------
   const yatirimTuruSayilari = yatirimTurleri
@@ -439,6 +472,7 @@ export async function analizEt() {
     ag,
     kenarlar,
     enBagli,
+    agYerleri,
     yatirimTuruSayilari,
     enAktifYatirimcilar,
     isbirligiTuruSayilari,
