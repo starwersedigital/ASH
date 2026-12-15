@@ -364,10 +364,24 @@ function kur(root: HTMLElement) {
     tumunuGoster = true;
     listeyiGuncelle();
   });
+  // Listedeki kayda tıklayınca kartı listenin içinde, satırın hemen altında açılır (yeniden tıklayınca kapanır);
+  // haritada da seçilir ama sayfa yukarı kaymaz.
   for (const li of listeOgeleri) {
-    li.querySelector("button")!.addEventListener("click", () => {
+    const dugme = li.querySelector("button")!;
+    dugme.addEventListener("click", () => {
+      const acik = li.querySelector(".hl-kart");
+      for (const k of liste!.querySelectorAll(".hl-kart")) k.remove();
+      for (const b of liste!.querySelectorAll("[data-hl-id] > button")) b.setAttribute("aria-expanded", "false");
+      if (acik) return;
+      const sablon = document.getElementById(`detay:${li.dataset.hlId}`);
+      if (!(sablon instanceof HTMLTemplateElement)) return;
+      const kart = document.createElement("div");
+      kart.className = "hl-kart";
+      kart.append(sablon.content.cloneNode(true));
+      durumlariGuncelle(kart);
+      li.append(kart);
+      dugme.setAttribute("aria-expanded", "true");
       sec(li.dataset.hlId!);
-      svg.scrollIntoView({ behavior: "smooth", block: "center" });
     });
   }
 

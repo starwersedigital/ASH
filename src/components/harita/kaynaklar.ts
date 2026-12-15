@@ -40,6 +40,7 @@ import YatirimDetay from "../detay/YatirimDetay.astro";
 import YurtDisiDetay from "../detay/YurtDisiDetay.astro";
 import { metinler } from "../../i18n";
 import { seviyeEtiketi } from "../../lib/seviye";
+import { ilceBul } from "../../lib/ilceler";
 
 export interface HaritaDugumu {
   /** Haritada benzersiz: "<kaynak>:<kayıt id>" */
@@ -55,6 +56,8 @@ export interface HaritaDugumu {
   altGrup?: { id: string; etiket: string; sira: number };
   /** Üçüncü kademe (yalnızca yurt dışı: kıta → ülke → tür): ülke seçilince girdiği dilim */
   ucuncuGrup?: { id: string; etiket: string; sira: number };
+  /** Şehir haritalarında ilçe kademesi: ilçe adı, bulunamadıysa "" (yalnızca tek şehirli kurumlarda) */
+  ilce?: string;
   /** Girişim aşaması / KOBİ-şirket büyüklüğü: şehir haritalarında alan dilimine tıklanınca açılan kademe */
   seviyeGrubu?: { id: string; etiket: string; sira: number };
   /** Şehir (Türkiye) ya da ülke (yurt dışı): harita altındaki listede gösterilir ve süzülür */
@@ -102,6 +105,7 @@ const aktorler: HaritaKaynagi = async (dil) =>
           aramaMetni: aktorAramaMetni(aktor, alanlar),
           oneCikan: aktor.data.oneCikan,
           yer: aktorIli(aktor.data.kapsamlar, aktor.data.konum),
+          ilce: aktor.data.kapsamlar.length === 1 && SEHIR_ADLARI[aktor.data.kapsamlar[0]] ? (ilceBul(aktor.data.konum, aktor.data.kapsamlar[0]) ?? "") : undefined,
           altGrup: { id: birincil.id, etiket: birincil.data.ad, sira: birincil.data.sira },
           seviyeGrubu: (() => {
             const e = seviyeEtiketi(kategori.id, aktor.data.seviye, dil);
