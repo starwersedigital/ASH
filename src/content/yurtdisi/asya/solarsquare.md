@@ -10,6 +10,8 @@ etiketler:
   - "konut"
 web: https://www.solarsquare.in/
 kaynak: https://seedtable.com/companies/country/india/cleantech
+kategori: girisim
+seviye: 2
 ---
 
 Hindistan'da konutlara anahtar teslim çatı güneş enerjisi kuran ve finansman sunan girişim.

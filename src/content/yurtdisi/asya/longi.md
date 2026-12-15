@@ -11,6 +11,8 @@ etiketler:
 web: https://www.longi.com/en/
 carpici: "Nisan 2025'te NREL onaylı %34,85 verimle kristal silisyum-perovskit tandem güneş hücresinde dünya rekorunu yeniden kırdı."
 carpiciKaynak: https://www.longi.com/en/news/silicon-perovskite-tandem-solar-cells-new-world-efficiency/
+kategori: sirket
+seviye: 3
 ---
 
 Monokristal silisyum güneş hücresi ve modülünde dünyanın en büyük üreticilerinden.

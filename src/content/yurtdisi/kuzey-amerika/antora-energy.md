@@ -11,6 +11,8 @@ etiketler:
 web: https://antora.energy
 carpici: "Temmuz 2026'da 550 milyon $'lık Seri C turu kapattı; toplam finansmanı yaklaşık 1 milyar $'a ulaştı."
 carpiciKaynak: https://www.canarymedia.com/articles/climatetech-finance/antora-550m-heat-batteries
+kategori: girisim
+seviye: 3
 ---
 
 Karbon bloklarda ısı depolayan termal batarya sistemleriyle ağır sanayinin ısı ve elektrik ihtiyacını karbonsuzlaştıran girişim.

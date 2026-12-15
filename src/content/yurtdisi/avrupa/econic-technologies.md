@@ -11,6 +11,8 @@ etiketler:
   - "poliüretan"
 web: https://econic-technologies.com/
 kaynak: https://www.eit.europa.eu/news-events/news/eight-eit-community-innovators-listed-2026-global-cleantech-100
+kategori: girisim
+seviye: 2
 ---
 
 CO₂'yi poliüretan ve diğer polimerlerin yapısına bağlayan katalizörler geliştirerek petrol bazlı girdiyi azaltan İngiliz şirketi.

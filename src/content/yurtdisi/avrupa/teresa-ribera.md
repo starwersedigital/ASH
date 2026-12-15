@@ -12,6 +12,7 @@ etiketler:
 kaynak: https://en.wikipedia.org/wiki/Teresa_Ribera
 carpici: "2018–2024'te İspanya Ekolojik Dönüşüm Bakanı olduktan sonra 1 Aralık 2024'te AB Komisyonu'nun birinci icra başkan yardımcısı oldu."
 carpiciKaynak: https://commission.europa.eu/about/organisation/college-commissioners/teresa-ribera_en
+kategori: kamu
 ---
 
 AB'nin yeşil dönüşüm ve rekabet politikasını yöneten, Temiz Sanayi Mutabakatı'nın koordinasyonunu üstlenen İspanyol siyasetçi.

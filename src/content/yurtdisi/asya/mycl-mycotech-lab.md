@@ -10,6 +10,8 @@ etiketler:
   - "mantar derisi"
 web: https://myclglobal.com/
 kaynak: https://earthshotprize.org/winners-finalists/
+kategori: girisim
+seviye: 1
 ---
 
 Mantar miselyumundan deri alternatifi ve biyomalzemeler üreten Endonezyalı biyoteknoloji girişimi.

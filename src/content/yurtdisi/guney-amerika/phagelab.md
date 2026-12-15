@@ -10,6 +10,8 @@ etiketler:
   - "antibiyotik alternatifi"
 web: https://phage-lab.com/
 kaynak: https://www.daluscapital.com/mapping-the-future-the-2026-latam-climate-innovation-startup-radar
+kategori: girisim
+seviye: 2
 ---
 
 Hayvancılık ve su ürünlerinde antibiyotiklere alternatif olarak bakteriyofaj tabanlı çözümler geliştiren Şilili biyoteknoloji girişimi.

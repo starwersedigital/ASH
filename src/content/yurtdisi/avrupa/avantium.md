@@ -11,6 +11,8 @@ etiketler:
   - "bitki bazlı kimyasal"
 web: https://www.avantium.com/
 kaynak: https://cleantech.com/the-global-cleantech-100/
+kategori: sirket
+seviye: 1
 ---
 
 Bitki şekerlerinden PET'e alternatif, geri dönüştürülebilir biyoplastik PEF ve yenilenebilir kimyasallar geliştiren Hollandalı şirket.

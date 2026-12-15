@@ -10,6 +10,8 @@ etiketler:
   - "hava kirliliği"
 web: https://www.chakr.in/
 kaynak: https://businessconnectindia.in/top-indian-climate-tech-startups-2026/
+kategori: girisim
+seviye: 2
 ---
 
 Dizel jeneratörlerin is emisyonunu yakalayıp mürekkep ve boyaya dönüştüren cihazlar geliştiren Hint girişimi.

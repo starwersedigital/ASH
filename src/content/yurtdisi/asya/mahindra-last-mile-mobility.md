@@ -11,6 +11,8 @@ etiketler:
   - "Earthshot"
 web: https://mahindralastmilemobility.com/
 kaynak: https://earthshotprize.org/winners-finalists/
+kategori: sirket
+seviye: 1
 ---
 
 Hindistan'da elektrikli üç ve dört tekerli hafif ticari araçlarla son kilometre taşımacılığını elektriklendiren Mahindra şirketi; 2026 Earthshot Ödülü kazananı.

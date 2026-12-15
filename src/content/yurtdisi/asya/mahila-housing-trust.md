@@ -11,6 +11,7 @@ etiketler:
   - "iklim uyumu"
 web: https://www.mahilahousingtrust.org/
 kaynak: https://earthshotprize.org/winners-finalists/
+kategori: topluluk
 ---
 
 Kent yoksulu kadınların konut, serin çatı ve iklim uyumu çözümlerine erişmesini sağlayan Ahmedabad merkezli kuruluş.

@@ -10,6 +10,8 @@ etiketler:
   - "kabarcık perdesi"
 web: https://thegreatbubblebarrier.com/
 kaynak: https://earthshotprize.org/winners-finalists/
+kategori: girisim
+seviye: 2
 ---
 
 Nehir tabanından verilen hava kabarcıklarıyla plastikleri kıyıya yönlendirip denize ulaşmadan toplayan Hollandalı girişim.

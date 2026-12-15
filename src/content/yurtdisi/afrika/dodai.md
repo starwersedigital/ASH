@@ -10,6 +10,8 @@ etiketler:
   - "batarya değişimi"
 web: https://dodai.co/
 kaynak: https://african.business/2025/10/innov-africa-deals/africas-20-most-promising-startups-to-watch-in-2025
+kategori: girisim
+seviye: 2
 ---
 
 Etiyopya'da elektrikli iki ve üç tekerli araç üreten ve batarya değişim ağı kuran girişim.

@@ -10,6 +10,8 @@ etiketler:
   - "performans"
 web: https://www.ultraviolette.com/
 kaynak: https://seedtable.com/companies/country/india/cleantech
+kategori: girisim
+seviye: 2
 ---
 
 Yüksek performanslı elektrikli motosikletler tasarlayıp üreten Bengalurulu girişim.

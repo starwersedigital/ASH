@@ -10,6 +10,7 @@ etiketler:
   - "Earthshot"
 web: https://www.sacredheadwaters.org/
 kaynak: https://earthshotprize.org/winners-finalists/
+kategori: topluluk
 ---
 
 Ekvador ve Peru'daki Amazon kaynak sularını yerli halkların öncülüğünde petrol ve madenciliğe karşı korumayı amaçlayan ittifak.

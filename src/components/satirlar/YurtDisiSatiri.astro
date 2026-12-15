@@ -4,15 +4,20 @@ import { yurtDisiAramaMetni, type YurtDisiKaydi } from "../../lib/content";
 import { metinler } from "../../i18n";
 import { sayfaDili } from "../../lib/yol";
 import ExternalLink from "../ExternalLink.astro";
+import { seviyeEtiketi } from "../../lib/seviye";
 
 interface Props {
   kayit: YurtDisiKaydi;
+  /** Kategori adı (kategoriler.yaml); verilmezse eski tür adı */
+  kategoriAdi?: string;
   /** Başka bir listede (ör. yatırımlar) şehir çipiyle süzülsün diye verilen değer */
   sehir?: string;
 }
-const { kayit, sehir } = Astro.props;
+const { kayit, sehir, kategoriAdi } = Astro.props;
 const d = kayit.data;
-const t = metinler(sayfaDili(Astro.url)).yurtDisi;
+const dil = sayfaDili(Astro.url);
+const t = metinler(dil).yurtDisi;
+const seviye = seviyeEtiketi(d.kategori, d.seviye, dil);
 ---
 
 <li
@@ -20,12 +25,14 @@ const t = metinler(sayfaDili(Astro.url)).yurtDisi;
   class="satir kayit-hedefi"
   data-filter-item
   data-facet-kita={d.kita}
-  data-facet-tur={d.tur}
+  data-facet-tur={d.kategori}
+  data-facet-ulke={d.ulke.replaceAll(" ", "_")}
+  data-facet-seviye={d.seviye}
   data-facet-sehir={sehir}
   data-search={yurtDisiAramaMetni(kayit)}
 >
   <span class="ulke">{d.ulke}{d.sehir && <small>{d.sehir}</small>}</span>
-  <span class:list={["tur", d.tur]}>{t.turler[d.tur]}</span>
+  <span class="tur" style={`color: var(--c-${d.kategori}, var(--accent))`}>{kategoriAdi ?? t.turler[d.tur]}{seviye && <small title={seviye.aciklama}> · {seviye.olcut} {seviye.seviye}</small>}</span>
   <div>
     <b>{d.ad}</b>{d.rol && <span class="sub"> · {d.rol}</span>}
     <div class="sub">

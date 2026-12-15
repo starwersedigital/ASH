@@ -11,6 +11,7 @@ etiketler:
   - "Earthshot"
 web: https://www.polepolefoundation.org/
 kaynak: https://earthshotprize.org/winners-finalists/
+kategori: topluluk
 ---
 
 Kahuzi-Biega Milli Parkı çevresinde topluluk temelli koruma ve ağaçlandırmayla doğu ova gorillerini koruyan kuruluş.

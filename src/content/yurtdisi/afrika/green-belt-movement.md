@@ -11,6 +11,7 @@ etiketler:
 web: https://www.greenbeltmovement.org/
 carpici: "Kurucusu Wangari Maathai 2004'te Nobel Barış Ödülü'nü alan ilk Afrikalı kadın oldu; hareket Kenya'da 51 milyondan fazla ağaç dikti."
 carpiciKaynak: https://en.wikipedia.org/wiki/Green_Belt_Movement
+kategori: topluluk
 ---
 
 Nobel Barış Ödüllü Wangari Maathai'nin 1977'de kurduğu, kadın toplulukları eliyle on milyonlarca ağaç diken hareket.

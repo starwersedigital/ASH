@@ -11,6 +11,8 @@ etiketler:
   - "viski yan ürünü"
 web: https://www.mialgae.com/
 kaynak: https://earthshotprize.org/winners-finalists/
+kategori: girisim
+seviye: 2
 ---
 
 Viski damıtımevi yan ürünlerini besin olarak kullanıp yem sektörü için omega-3 açısından zengin mikroalg üreten İskoç girişimi.

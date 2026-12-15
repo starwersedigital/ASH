@@ -10,6 +10,8 @@ etiketler:
   - "elektrokimya"
 web: https://www.mangrovelithium.com/
 kaynak: https://www.marsdd.com/media-centre/canada-maintains-nine-cleantech-firms-on-the-2026-global-cleantech-100/
+kategori: girisim
+seviye: 2
 ---
 
 Lityumu batarya kalitesinde hidroksite elektrokimyasal yöntemle rafine eden Vancouverlı şirket.

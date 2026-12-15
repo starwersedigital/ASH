@@ -10,6 +10,8 @@ etiketler:
   - "marka derecelendirme"
 web: https://goodonyou.eco/
 kaynak: https://climatesalad.com/climate-tech-companies-australia-new-zealand
+kategori: girisim
+seviye: 2
 ---
 
 Moda markalarını çevre, insan ve hayvan üzerindeki etkilerine göre derecelendiren tüketici platformu.

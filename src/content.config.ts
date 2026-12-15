@@ -274,7 +274,9 @@ const takvim = defineCollection({
       ad: z.string(),
       tur: z.enum(["etkinlik", "destek"]),
       duzenleyen: z.string(),
-      kapsamlar: z.array(z.enum(BOLGELER)).min(1).default(["ankara"]),
+      // "yurtdisi": Türkiye dışındaki etkinlik ve çağrılar (ülkesi `ulke`'de); haritada gösterilmez
+      kapsamlar: z.array(z.enum([...BOLGELER, "yurtdisi"])).min(1).default(["ankara"]),
+      ulke: z.string().optional(),
       baslangic: z.coerce.date(),
       bitis: z.coerce.date(),
       yillik: z.boolean().default(false),
@@ -483,6 +485,10 @@ const yurtdisi = defineCollection({
   schema: z.object({
     ad: z.string(),
     tur: z.enum(["kisi", "kurulus", "girisim"]),
+    /** Sitenin kategorisi (kategoriler.yaml): girişim, KOBİ, şirket, akademisyen, kamu… Türkiye kayıtlarıyla aynı ayrım */
+    kategori: idIn("kategoriler"),
+    /** Girişimde aşama, KOBİ/şirkette büyüklük (lib/seviye.ts) */
+    seviye: z.union([z.literal(1), z.literal(2), z.literal(3)]).optional(),
     kita: z.enum(KITALAR),
     ulke: z.string(),
     sehir: z.string().optional(),

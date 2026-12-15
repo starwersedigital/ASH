@@ -9,6 +9,8 @@ etiketler:
   - "uzun süreli depolama"
 web: https://vflowtech.com/
 kaynak: https://tracxn.com/d/explore/renewable-energy-tech-startups-in-southeast-asia/__iw7Kq9THJd8cL14skmKULYezG8UuY4HKpBBuR8j5TrM/companies
+kategori: girisim
+seviye: 1
 ---
 
 Düşük maliyetli vanadyum redoks akış bataryaları geliştiren Singapurlu enerji depolama girişimi.

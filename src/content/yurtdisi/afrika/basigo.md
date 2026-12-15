@@ -11,6 +11,8 @@ etiketler:
 web: https://www.basigo.com
 carpici: "2024'te Africa50 liderliğinde yaklaşık 42 milyon $'lık A serisi yatırım aldı; 2026 başında Nairobi ve Kigali'de 134 elektrikli otobüsle günde 20.000 yolcu taşıyordu."
 carpiciKaynak: https://www.semafor.com/article/03/18/2026/kenyas-electric-bus-startup-basigo-ramps-up-inter-city-expansion
+kategori: girisim
+seviye: 2
 ---
 
 Doğu Afrika'da toplu taşıma işletmecilerine elektrikli otobüsleri kullandıkça öde batarya modeliyle sunan girişim.

@@ -11,6 +11,7 @@ etiketler:
   - "Earthshot"
 web: https://y2y.net/
 kaynak: https://earthshotprize.org/winners-finalists/
+kategori: topluluk
 ---
 
 Yellowstone'dan Yukon'a uzanan 3.400 km'lik dağ ekosistemini birbirine bağlı tutmak için çalışan Kanada-ABD ortak koruma girişimi.

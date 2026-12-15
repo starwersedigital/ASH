@@ -10,6 +10,8 @@ etiketler:
   - "karbon takibi"
 web: https://www.agriwebb.com/
 kaynak: https://www.smartcompany.com.au/startupsmart/samsara-eco-to-amber-electric-39-climate-tech-startups-tipped-next-aussie-unicorns/
+kategori: girisim
+seviye: 3
 ---
 
 Hayvancılık işletmeleri için sürü, mera ve karbon verisini yöneten dijital çiftlik yazılımı.

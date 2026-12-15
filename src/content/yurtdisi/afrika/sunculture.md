@@ -11,6 +11,8 @@ etiketler:
 web: https://sunculture.io
 carpici: "Nisan 2024'te Reed Hastings ve Eric Schmidt'in de katıldığı 27,5 milyon $'lık B serisi yatırım turunu fazla taleple kapattı."
 carpiciKaynak: https://techpoint.africa/news/sunculture-raises-funding-expand-solar-irrigation/
+kategori: girisim
+seviye: 3
 ---
 
 Küçük çiftçilere kullandıkça öde modeliyle güneş enerjili sulama sistemleri sunan girişim.

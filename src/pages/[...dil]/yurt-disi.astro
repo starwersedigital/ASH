@@ -10,7 +10,8 @@ import SearchBox from "../../components/SearchBox.astro";
 import YurtDisiSatiri from "../../components/satirlar/YurtDisiSatiri.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { KITALAR } from "../../lib/bolgeler";
-import { getYurtDisi } from "../../lib/content";
+import { getKategoriler, getYurtDisi } from "../../lib/content";
+import ListeAnalizi from "../../components/ListeAnalizi.astro";
 import { dilYollari } from "../../lib/dil";
 import { sayfaDili } from "../../lib/yol";
 import { metinler } from "../../i18n";
@@ -21,7 +22,9 @@ const t = metinler(dil);
 const y = t.yurtDisi;
 
 const kayitlar = await getYurtDisi();
-const TURLER = ["kurulus", "girisim", "kisi"] as const;
+// Kayıtlar Türkiye'dekiyle aynı kategorilere ayrılır (girişim, KOBİ, şirket, akademisyen, kamu…)
+const kategoriler = (await getKategoriler(dil)).filter((k) => kayitlar.some((x) => x.data.kategori === k.id));
+const kategoriAdi = new Map(kategoriler.map((k) => [k.id, k.data.ad]));
 const ulkeSayisi = new Set(kayitlar.map((k) => k.data.ulke)).size;
 ---
 
@@ -40,12 +43,21 @@ const ulkeSayisi = new Set(kayitlar.map((k) => k.data.ulke)).size;
       secenekler={KITALAR.map((k) => ({ deger: k, ad: y.kitalar[k], sayi: kayitlar.filter((x) => x.data.kita === k).length })).filter((s) => s.sayi > 0)}
     />
     <FiltreCipleri
-      etiket={y.turFiltresi}
-      baslik={y.turFiltresi}
+      etiket={dil === "tr" ? "Kategori" : "Category"}
+      baslik={dil === "tr" ? "Kategori" : "Category"}
       parametre="tur"
       bagli="kita"
       tumuSayi={kayitlar.length}
-      secenekler={TURLER.map((k) => ({ deger: k, ad: y.turler[k], sayi: kayitlar.filter((x) => x.data.tur === k).length })).filter((s) => s.sayi > 0)}
+      secenekler={kategoriler.map((k) => ({ deger: k.id, ad: k.data.ad, renk: `--c-${k.id}`, sayi: kayitlar.filter((x) => x.data.kategori === k.id).length }))}
+    />
+
+    <ListeAnalizi
+      baslik={dil === "tr" ? "Genel bakış" : "Overview"}
+      boyutlar={[
+        { facet: "tur", baslik: dil === "tr" ? "Kategoriye göre" : "By category", adlar: Object.fromEntries(kategoriAdi), sinir: 10 },
+        { facet: "ulke", baslik: dil === "tr" ? "Ülkeye göre" : "By country", sinir: 10 },
+        { facet: "kita", baslik: dil === "tr" ? "Kıtaya göre" : "By continent", adlar: y.kitalar as unknown as Record<string, string> },
+      ]}
     />
 
     {KITALAR.map((kita) => {
@@ -53,7 +65,7 @@ const ulkeSayisi = new Set(kayitlar.map((k) => k.data.ulke)).size;
       return grup.length > 0 && (
         <section class="kita" data-filter-group>
           <h2>{y.kitalar[kita]} <small data-filter-grup-sayi>{grup.length}</small></h2>
-          <ul class="liste">{grup.map((k) => <YurtDisiSatiri kayit={k} />)}</ul>
+          <ul class="liste">{grup.map((k) => <YurtDisiSatiri kayit={k} kategoriAdi={kategoriAdi.get(k.data.kategori)} />)}</ul>
         </section>
       );
     })}

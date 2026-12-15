@@ -11,6 +11,7 @@ etiketler:
 web: https://www.greenafricayouth.org/
 carpici: "Atıkların açıkta yakılmasını önleyen topluluk temelli geri dönüşüm modeliyle 2024'te Earthshot Ödülü'nün \"Havamızı Temizle\" kategorisini ve 1 milyon £'luk ödülü kazandı."
 carpiciKaynak: https://www.edie.net/earthshot-prize-solar-powered-fridges-and-waste-heat-recycling-innovations-among-2024-winners/
+kategori: topluluk
 ---
 
 Gana'da atıkları kaynağında ayrıştırıp kompost ve geri dönüşüme yönlendirerek açık yakmayı ve hava kirliliğini azaltan gençlik kuruluşu.

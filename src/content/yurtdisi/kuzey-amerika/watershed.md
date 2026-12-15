@@ -11,6 +11,8 @@ etiketler:
 web: https://watershed.com
 carpici: "Şubat 2024'te 1,8 milyar $ değerlemeyle 100 milyon $'lık Seri C turu kapatarak dünyanın en değerli iklim yazılımı şirketi oldu."
 carpiciKaynak: https://www.esgtoday.com/corporate-climate-platform-watershed-raises-100-million/
+kategori: girisim
+seviye: 3
 ---
 
 Şirketlerin emisyonlarını ölçen, raporlayan ve azaltım planı çıkaran karbon muhasebesi platformu.

@@ -9,6 +9,8 @@ etiketler:
   - "endüstriyel su"
 web: https://www.hydroleap.com/
 kaynak: https://techcollectivesea.com/2025/10/23/southeast-asia-green-tech-climate-action/
+kategori: girisim
+seviye: 1
 ---
 
 Sanayi, petrol-gaz ve veri merkezleri için kimyasal kullanmayan elektrokimyasal su arıtma teknolojisi geliştiren girişim.

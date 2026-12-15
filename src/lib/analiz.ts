@@ -343,10 +343,10 @@ export async function analizEt() {
 
   // Dünyada girişim ağırlıklı alan, Türkiye'de girişimi zayıf: model alınacak örnekler
   for (const a of alanSatirlari) {
-    const disGirisim = yurtdisi.filter((x) => x.data.tur === "girisim" && x.data.alanlar.includes(a.id)).length;
+    const disGirisim = yurtdisi.filter((x) => x.data.kategori === "girisim" && x.data.alanlar.includes(a.id)).length;
     if (disGirisim >= 4 && a.rol.girisim <= 3) {
       const ornekler = yurtdisi
-        .filter((x) => x.data.tur === "girisim" && x.data.alanlar.includes(a.id))
+        .filter((x) => x.data.kategori === "girisim" && x.data.alanlar.includes(a.id))
         .slice(0, 3)
         .map((x) => `${x.data.ad} (${x.data.ulke})`)
         .join(", ");

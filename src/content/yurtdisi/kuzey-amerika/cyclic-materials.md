@@ -10,6 +10,8 @@ etiketler:
   - "mıknatıs"
 web: https://cyclicmaterials.earth/
 kaynak: https://www.marsdd.com/media-centre/canada-maintains-nine-cleantech-firms-on-the-2026-global-cleantech-100/
+kategori: girisim
+seviye: 3
 ---
 
 Elektrikli motor ve elektronik atıklardaki mıknatıslardan nadir toprak elementlerini geri kazanan Kanadalı girişim.

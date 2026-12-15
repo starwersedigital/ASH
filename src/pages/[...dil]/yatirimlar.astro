@@ -35,7 +35,7 @@ const YURT_DISI_YATIRIMCILAR = [
   "copenhagen-infrastructure-partners", "ebrd", "norrsken", "rockstart", "rwanda-green-fund",
   "ara-ake", "arena", "fundo-amazonia", "bndes",
 ];
-const yurtDisiYatirimcilar = yurtDisi.filter((k) => YURT_DISI_YATIRIMCILAR.includes(k.id));
+const yurtDisiYatirimcilar = yurtDisi.filter((k) => k.data.kategori === "yatirim" || YURT_DISI_YATIRIMCILAR.includes(k.id));
 /** Kaynaklı özetlerin anahtarı → şehir çipinin değeri ("" = Türkiye, "turkiye" = Diğer şehirler) */
 const CIP_DEGERI: Record<string, string> = { turkiye: "", istanbul: "istanbul", izmir: "izmir", diger: "turkiye", yurtdisi: "yurtdisi" };
 const kaynakli = new Map(kaynakliOzetler.map((o) => [CIP_DEGERI[o.id] ?? o.id, o.data]));
@@ -145,7 +145,7 @@ const ozetler = kapsamlar.map((k) => {
     </div>
     <ul class="liste">
       {yatirimlar.map((y) => <YatirimSatiri yatirim={y} tur={turById.get(y.data.tur)!} />)}
-      {yurtDisiYatirimcilar.map((k) => <YurtDisiSatiri kayit={k} sehir="yurtdisi" />)}
+      {yurtDisiYatirimcilar.map((k) => <YurtDisiSatiri kayit={k} sehir="yurtdisi" kategoriAdi={dil === "tr" ? "Yatırımcı / fon" : "Investor / fund"} />)}
     </ul>
     <p class="empty" data-filter-empty hidden>{t.yatirimlar.bos}</p>
   </div>

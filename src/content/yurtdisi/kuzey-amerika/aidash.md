@@ -11,6 +11,8 @@ etiketler:
   - "şebeke dayanıklılığı"
 web: https://www.aidash.com/
 kaynak: https://www.innovationzero.com/exhibitor-press-releases/cleantech-group-announces-2026-global-cleantech-100
+kategori: girisim
+seviye: 3
 ---
 
 Uydu görüntüsü ve yapay zekâ ile elektrik hatları çevresindeki bitki örtüsü ve iklim risklerini yöneten girişim.

@@ -29,7 +29,7 @@ const dil = sayfaDili(Astro.url);
   <time datetime={isoGun(d.baslangic)}>{tarihAraligi(d.baslangic, d.bitis, dil)}</time>
   <TakvimDurumu kayit={kayit} />
   <div>
-    <b>{d.ad}</b> <span class="sub">· {kategori.data.ad}</span>
+    <b>{d.ad}</b> <span class="sub">· {kategori.data.ad}{d.ulke && ` · ${d.ulke}`}</span>
     <div class="sub">
       {d.duzenleyen}. {d.aciklama}
       {d.kaynak && <ExternalLink href={d.kaynak} />}

@@ -143,12 +143,13 @@ const akademisyenler: HaritaKaynagi = async (dil) => {
 
 const takvim: HaritaKaynagi = async (dil) => {
   const [liste, kategoriler] = await Promise.all([getTakvim(dil), getKategoriler(dil).then(idSozlugu)]);
-  return liste.map((kayit) => {
+  // Yurt dışı etkinlikler Türkiye haritalarında gösterilmez
+  return liste.filter((kayit) => !(kayit.data.kapsamlar as string[]).includes("yurtdisi")).map((kayit) => {
     const kategori = kategoriler.get(kayit.data.tur);
     if (!kategori) throw new Error(`Harita: takvim türü "${kayit.data.tur}" kategoriler.yaml'da yok.`);
     return {
       id: `takvim:${kayit.id}`,
-      bolgeler: kayit.data.kapsamlar,
+      bolgeler: kayit.data.kapsamlar as HaritaBolgesi[],
       kategori: kategori.id,
       ad: kayit.data.ad,
       aramaMetni: takvimAramaMetni(kayit),
@@ -197,7 +198,7 @@ export async function haritaDugumleri(dil: Dil, bolge: HaritaGorunumu): Promise<
  * ülkelere göre dilimlenir. Kıtalar kategoriler.yaml'da olmadığı için sözde kategori olarak üretilir.
  */
 export async function yurtDisiHaritasi(dil: Dil): Promise<{ kategoriler: Kategori[]; dugumler: HaritaDugumu[] }> {
-  const [kayitlar, alanlar] = await Promise.all([getYurtDisi(), getAlanlar(dil)]);
+  const [kayitlar, alanlar, siteKategorileri] = await Promise.all([getYurtDisi(), getAlanlar(dil), getKategoriler(dil).then(idSozlugu)]);
   const t = metinler(dil).yurtDisi;
   const alanAdi = new Map(alanlar.map((a) => [a.id, a.data.ad]));
   const kategoriler = KITALAR.map(
@@ -224,13 +225,14 @@ export async function yurtDisiHaritasi(dil: Dil): Promise<{ kategoriler: Kategor
       aramaMetni: searchKey(d.ad, d.ulke, d.sehir, d.rol, kayit.body, d.etiketler, d.alanlar.map((a) => alanAdi.get(a) ?? a)),
       altGrup: { id: `${d.kita}:${d.ulke}`, etiket: d.ulke, sira: siralar.get(d.kita)!.indexOf(d.ulke) },
       yer: d.ulke,
-      ucuncuGrup: { id: d.tur, etiket: t.turler[d.tur], sira: ["girisim", "kurulus", "kisi"].indexOf(d.tur) },
+      ucuncuGrup: { id: d.kategori, etiket: siteKategorileri.get(d.kategori)?.data.ad ?? d.kategori, sira: siteKategorileri.get(d.kategori)?.data.sira ?? 99 },
       detay: {
         Bilesen: YurtDisiDetay,
         props: {
           kayit,
           kategoriId: `kita-${d.kita}`,
           kitaAdi: t.kitalar[d.kita],
+          kategoriAdi: siteKategorileri.get(d.kategori)?.data.ad ?? d.kategori,
           alanAdlari: d.alanlar.map((a) => alanAdi.get(a) ?? a),
           sayfaYolu: yol(`/yurt-disi/#${kayit.id}`, dil),
         },

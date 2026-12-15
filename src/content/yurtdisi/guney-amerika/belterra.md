@@ -11,6 +11,8 @@ etiketler:
   - "Earthshot"
 web: https://www.belterra.com.br/
 kaynak: https://earthshotprize.org/winners-finalists/
+kategori: girisim
+seviye: 2
 ---
 
 Bozulmuş meraları küçük çiftçilerle tarımsal ormancılık sistemlerine dönüştürerek Amazon ve Atlantik Ormanı'nı restore eden Brezilya girişimi.

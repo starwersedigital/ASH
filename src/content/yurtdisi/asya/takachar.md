@@ -11,6 +11,8 @@ etiketler:
 web: https://www.takachar.com/
 carpici: "Tarım atığını yakmak yerine yakıt ve gübreye dönüştüren taşınabilir makinesiyle 2021'de ilk Earthshot Ödülü'nün \"Havamızı Temizle\" kategorisini kazandı."
 carpiciKaynak: https://earthshotprize.org/winners-finalists/takachar/
+kategori: girisim
+seviye: 1
 ---
 
 Anız ve orman atıklarını oksijensiz kavurma (torrefaksiyon) ile tarlada biyokömür ve gübreye çeviren MIT kökenli girişim.

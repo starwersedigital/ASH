@@ -9,6 +9,8 @@ etiketler:
   - "şarj ağı"
 web: https://www.karmholding.com/karmcharge
 kaynak: https://au-startups.com/sectors/climatetech
+kategori: girisim
+seviye: 1
 ---
 
 Mısır'da elektrikli araç şarj istasyonu ağı kuran girişim.

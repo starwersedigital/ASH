@@ -11,6 +11,8 @@ etiketler:
 web: https://www.gogoro.com
 carpici: "2024'te 2.600 noktadaki 12.000'i aşkın GoStation istasyonunda toplam 650 milyonu aşan batarya değişimi gerçekleştirdi ve Frost & Sullivan'ın Yılın Küresel Şirketi ödülünü aldı."
 carpiciKaynak: https://www.gogoro.com/news/frostandsullivan/
+kategori: girisim
+seviye: 3
 ---
 
 Elektrikli skuterler için yaygın batarya değişim istasyonu ağı kuran Tayvanlı şirket.

@@ -10,6 +10,8 @@ etiketler:
   - "PET"
 web: https://www.kaltani.com/
 kaynak: https://startuplist.africa/industry/cleantech
+kategori: girisim
+seviye: 2
 ---
 
 Lagos'ta plastik atığı toplayıp işleyerek geri dönüştürülmüş hammaddeye çeviren girişim.

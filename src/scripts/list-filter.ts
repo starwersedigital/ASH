@@ -80,7 +80,9 @@ function setup(root: HTMLElement) {
 
   const cipler = (g: CipGrubu) => [...g.facet.querySelectorAll<HTMLButtonElement>("[data-filter-chip]")];
   const degerler = (item: HTMLElement, param: string) => (item.getAttribute(`data-facet-${param}`) ?? "").split(" ");
-  const eslesir = (item: HTMLElement, g: CipGrubu) => !g.secili || degerler(item, g.param).includes(g.secili);
+  // Şehirde "Tümü" Türkiye demektir: yalnızca yurt dışı olan öğeler (sehir="yurtdisi") orada görünmez
+  const eslesir = (item: HTMLElement, g: CipGrubu) =>
+    !g.secili ? !(g.param === "sehir" && degerler(item, "sehir").join() === "yurtdisi") : degerler(item, g.param).includes(g.secili);
 
   /** Grubun bağlı olduğu üst gruplar, en yakından başlayarak (ör. alan → kategori → şehir) */
   const ustler = (g: CipGrubu): CipGrubu[] => {

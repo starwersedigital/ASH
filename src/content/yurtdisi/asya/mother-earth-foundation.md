@@ -11,6 +11,7 @@ etiketler:
   - "Earthshot"
 web: https://motherearthphil.org/
 kaynak: https://earthshotprize.org/winners-finalists/
+kategori: topluluk
 ---
 
 Filipinler'de belediyelerle sıfır atık programları kuran ve kaynağında ayrıştırmayı yaygınlaştıran sivil toplum kuruluşu.

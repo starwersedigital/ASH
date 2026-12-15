@@ -11,6 +11,7 @@ etiketler:
   - "orman koruma"
 web: https://thetenurefacility.org/
 kaynak: https://earthshotprize.org/winners-finalists/
+kategori: destek
 ---
 
 Yerli halklar ve yerel toplulukların arazi ve orman haklarını güvence altına almalarını finanse eden uluslararası fon.

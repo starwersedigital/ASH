@@ -11,6 +11,8 @@ etiketler:
 web: https://www.suncable.energy/
 carpici: "Ağustos 2024'te yaklaşık 20 milyar A$'lık AAPowerLink projesi için federal çevre onayı aldı; proje 4.300 km'lik denizaltı kablosuyla Singapur'a güneş elektriği taşımayı öngörüyor."
 carpiciKaynak: https://www.abc.net.au/news/2024-08-21/suncable-receives-environmental-approval-for-power-link-project/104250094
+kategori: girisim
+seviye: 3
 ---
 
 Kuzey Avustralya'daki dev güneş santrallerinden Darwin'e ve denizaltı kablosuyla Singapur'a elektrik taşımayı hedefleyen Australia–Asia PowerLink projesinin geliştiricisi.

@@ -10,6 +10,8 @@ etiketler:
   - "elektroliz"
 web: https://www.equatic.tech/
 kaynak: https://earthshotprize.org/winners-finalists/
+kategori: girisim
+seviye: 2
 ---
 
 Deniz suyunu elektrolizle işleyip CO₂'yi kalıcı mineral olarak bağlayan ve yan ürün olarak hidrojen üreten UCLA kökenli girişim.

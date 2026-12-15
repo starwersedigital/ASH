@@ -10,6 +10,8 @@ etiketler:
   - "ağaçlandırma"
 web: https://jejakin.com/
 kaynak: https://techcollectivesea.com/2025/10/23/southeast-asia-green-tech-climate-action/
+kategori: girisim
+seviye: 1
 ---
 
 Şirketlerin emisyonlarını izleyip ağaçlandırma ve mangrov projeleriyle dengelemesini sağlayan Endonezyalı karbon yönetimi platformu.

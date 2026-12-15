@@ -13,6 +13,8 @@ web: https://www.edp.com/
 kaynak: https://en.wikipedia.org/wiki/EDP_Renov%C3%A1veis
 carpici: "2025 sonunda 32,7 GW kurulu gücünün yaklaşık %87'si yenilenebilir kaynaklardan oluştu ve yıl içindeki 2,1 GW'lık eklemenin tamamı yenilenebilir ve bataryaydı."
 carpiciKaynak: https://edp.com/sites/default/files/document/2026-01/YE25_Operating_DataPreview_EDP.pdf
+kategori: sirket
+seviye: 2
 ---
 
 Yan kuruluşu EDP Renováveis ile 28 pazarda rüzgâr, güneş ve depolama projeleri geliştiren, Portekiz'in en büyük enerji şirketi.

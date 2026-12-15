@@ -10,6 +10,8 @@ etiketler:
   - "taksitli ödeme"
 web: https://www.easysolar.org/
 kaynak: https://startuplist.africa/industry/cleantech
+kategori: girisim
+seviye: 2
 ---
 
 Sierra Leone ve Liberya'da hanelere taksitle güneş enerjisi ürünleri ve temiz enerji erişimi sunan girişim.

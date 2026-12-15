@@ -11,6 +11,8 @@ etiketler:
 web: https://www.m-kopa.com/
 carpici: "Eylül 2025'te 3 milyon aktif müşteriyi aştı ve 2011'den bu yana kayıt dışı sektördeki mikro girişimcilere 2 milyar $'ın üzerinde kredi sağladı."
 carpiciKaynak: https://techafricanews.com/2025/09/23/m-kopa-surpasses-3-million-active-customers-sets-sights-on-10-million-by-2030/
+kategori: girisim
+seviye: 3
 ---
 
 Mobil ödemeyle taksitli güneş enerjisi sistemleri, akıllı telefon ve elektrikli motosiklet finansmanı sunan girişim.

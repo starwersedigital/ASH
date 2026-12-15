@@ -11,6 +11,8 @@ etiketler:
 web: https://www.store-dot.com/
 carpici: "2025'te Polestar ile sürülebilir bir Polestar 5 prototipinde bataryayı yüzde 10'dan 80'e 10 dakikada şarj etmeyi gösterdi."
 carpiciKaynak: https://www.einpresswire.com/article/869663904/storedot-dominates-2025-secures-global-manufacturing-achieves-certification-and-validates-technology-with-major-oems
+kategori: girisim
+seviye: 3
 ---
 
 Elektrikli araçlar için beş dakikada 100 millik menzil sağlamayı hedefleyen silikon anotlu aşırı hızlı şarj bataryaları geliştiren girişim.

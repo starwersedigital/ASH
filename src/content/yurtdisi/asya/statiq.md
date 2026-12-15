@@ -9,6 +9,8 @@ etiketler:
   - "şarj ağı"
 web: https://www.statiq.in/
 kaynak: https://seedtable.com/companies/country/india/cleantech
+kategori: girisim
+seviye: 2
 ---
 
 Hindistan genelinde elektrikli araç şarj istasyonu ağı kuran ve işleten girişim.

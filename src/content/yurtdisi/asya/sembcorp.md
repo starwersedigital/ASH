@@ -11,6 +11,8 @@ etiketler:
 web: https://www.sembcorp.com
 carpici: "Brüt kurulu yenilenebilir kapasitesini 2025 sonunda 15 GW'a çıkararak 10 GW'lık 2025 hedefini aştı; 2021'den bu yana yenilenebilir portföyünü 3,2 GW'tan 20,4 GW'a büyüttü."
 carpiciKaynak: https://www.sembcorp.com/media/fidmtsut/sci_fy2025_operational-data.pdf
+kategori: sirket
+seviye: 2
 ---
 
 Asya'da güneş, rüzgar ve enerji depolama portföyü büyüten Singapurlu enerji ve kentsel çözümler şirketi.

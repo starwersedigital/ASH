@@ -9,11 +9,13 @@ interface Props {
   kayit: YurtDisiKaydi;
   kategoriId: string;
   kitaAdi: string;
+  /** Sitenin kategorisi (girişim, kamu, akademisyen…) */
+  kategoriAdi?: string;
   alanAdlari: string[];
   sayfaYolu: string;
   baslikSeviyesi?: "h1" | "h2" | "h3";
 }
-const { kayit, kategoriId, kitaAdi, alanAdlari, sayfaYolu, baslikSeviyesi } = Astro.props;
+const { kayit, kategoriId, kitaAdi, kategoriAdi, alanAdlari, sayfaYolu, baslikSeviyesi } = Astro.props;
 const d = kayit.data;
 const t = metinler(sayfaDili(Astro.url));
 ---
@@ -21,7 +23,7 @@ const t = metinler(sayfaDili(Astro.url));
 <DetayKabuk
   iletisim={`yurtdisi:${kayit.id}`}
   kategoriId={kategoriId}
-  kategoriAdi={`${kitaAdi} · ${t.yurtDisi.turler[d.tur]}`}
+  kategoriAdi={`${kitaAdi} · ${kategoriAdi ?? t.yurtDisi.turler[d.tur]}`}
   baslik={d.ad}
   baslikYolu={sayfaYolu}
   altBaslik={[d.sehir, d.ulke].filter(Boolean).join(", ")}

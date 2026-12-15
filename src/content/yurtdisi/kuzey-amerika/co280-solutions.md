@@ -10,6 +10,8 @@ etiketler:
   - "kâğıt hamuru fabrikası"
 web: https://www.co280.com/
 kaynak: https://www.marsdd.com/media-centre/canada-maintains-nine-cleantech-firms-on-the-2026-global-cleantech-100/
+kategori: girisim
+seviye: 1
 ---
 
 Kâğıt hamuru ve kâğıt fabrikalarının biyojenik CO₂ emisyonlarını yakalayıp depolayan karbon giderim projeleri geliştirir.

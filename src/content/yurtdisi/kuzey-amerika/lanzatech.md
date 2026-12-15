@@ -10,6 +10,8 @@ etiketler:
   - "karbon geri dönüşümü"
 web: https://lanzatech.com/
 kaynak: https://cleantech.com/the-global-cleantech-100/
+kategori: girisim
+seviye: 3
 ---
 
 Çelik fabrikası gibi tesislerin karbonlu atık gazlarını bakterilerle etanol ve kimyasallara dönüştüren şirket.

@@ -10,6 +10,8 @@ etiketler:
   - "elektrik motoru"
 web: https://www.kitemagnetics.com/
 kaynak: https://climatesalad.com/climate-tech-companies-australia-new-zealand
+kategori: girisim
+seviye: 1
 ---
 
 Elektrikli havacılık ve mobilite için motor verimliliğini artıran gelişmiş manyetik malzemeler geliştiren girişim.

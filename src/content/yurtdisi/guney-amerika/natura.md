@@ -12,6 +12,8 @@ etiketler:
 web: https://www.natura.com.br
 carpici: "Aralık 2014'te B Corp sertifikası alan ilk halka açık şirket oldu ve 20 yılı aşkın sürede 2,2 milyon hektar Amazon ormanının korunmasına katkı sağladığını bildiriyor."
 carpiciKaynak: https://www.bcorporation.net/en-us/find-a-b-corp/company/natura-cosmeticos-sa/
+kategori: sirket
+seviye: 3
 ---
 
 Amazon biyoçeşitliliğine dayalı tedarik zinciri ve karbon nötr hedefleriyle tanınan Brezilyalı kozmetik grubu.

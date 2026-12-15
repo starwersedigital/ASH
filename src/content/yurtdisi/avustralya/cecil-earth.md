@@ -10,6 +10,8 @@ etiketler:
   - "biyoçeşitlilik"
 web: https://cecil.earth/
 kaynak: https://climatesalad.com/climate-tech-companies-australia-new-zealand
+kategori: girisim
+seviye: 1
 ---
 
 Arazi yöneticileri için uydu ve ekoloji verilerini tek platformda birleştiren doğa verisi girişimi.

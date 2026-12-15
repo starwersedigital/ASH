@@ -11,6 +11,8 @@ etiketler:
 web: https://www.bostonmetal.com
 carpici: "Eylül 2023'te ArcelorMittal ve Microsoft'un iklim fonunun katıldığı 262 milyon $'lık Seri C turunu tamamladı."
 carpiciKaynak: https://www.esgtoday.com/green-steel-startup-boston-metal-raises-262-million/
+kategori: girisim
+seviye: 3
 ---
 
 Erimiş oksit elektroliziyle kömür kullanmadan çelik üretmeyi hedefleyen MIT çıkışlı girişim.

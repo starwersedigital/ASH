@@ -10,6 +10,8 @@ etiketler:
   - "doğa verisi"
 web: https://le.mu/
 kaynak: https://pulsebyantom.substack.com/p/climatech-latam-landscape-q4-2025q1
+kategori: girisim
+seviye: 1
 ---
 
 Hiperspektral uydu Lemu Nge ile ekosistemleri ve endüstriyel çevresel etkileri izleyen Şilili doğa verisi girişimi.

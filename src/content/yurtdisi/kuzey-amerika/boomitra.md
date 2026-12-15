@@ -11,6 +11,8 @@ etiketler:
   - "Earthshot"
 web: https://boomitra.com/
 kaynak: https://earthshotprize.org/winners-finalists/
+kategori: girisim
+seviye: 2
 ---
 
 Uydu ve yapay zekâ ile toprak karbonunu ölçerek küçük çiftçi ve çobanlara karbon geliri sağlayan girişim.

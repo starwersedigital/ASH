@@ -10,6 +10,8 @@ etiketler:
   - "karbon giderimi"
 web: https://www.vaulteddeep.com/
 kaynak: https://energycapitalhtx.com/global-cleantech-100-2026
+kategori: girisim
+seviye: 2
 ---
 
 Organik atıkları derin kuyulara enjekte ederek karbonu kalıcı olarak yeraltında depolayan girişim.

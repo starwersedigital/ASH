@@ -11,6 +11,8 @@ etiketler:
   - "madencilik"
 web: https://www.ceibo.com/
 kaynak: https://cleantech.com/cleantech-innovation-in-latin-america/
+kategori: girisim
+seviye: 2
 ---
 
 Düşük tenörlü cevherlerden bakırı daha az enerji ve suyla geri kazanan yeni liç teknolojisi geliştiren Şilili girişim.

@@ -9,6 +9,8 @@ etiketler:
   - "bolus"
 web: https://www.ruminantbiotech.com/
 kaynak: https://www.climatesalad.com/posts/introducing-the-2025-australian-climate-tech-industry-report
+kategori: girisim
+seviye: 2
 ---
 
 Sığırların işkembesine yerleştirilen yavaş salınımlı bolusla metan emisyonunu azaltan Yeni Zelandalı girişim.

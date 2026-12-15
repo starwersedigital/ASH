@@ -13,6 +13,8 @@ web: https://tokamakenergy.com/
 kaynak: https://en.wikipedia.org/wiki/Tokamak_Energy
 carpici: "Mart 2022'de ST40 cihazında 100 milyon °C plazma sıcaklığına ulaşarak özel finanslı bir tokamakta rekor kırdı."
 carpiciKaynak: https://www.world-nuclear-news.org/Articles/Tokamak-Energy-achieves-crucial-plasma-temperature
+kategori: girisim
+seviye: 3
 ---
 
 Kompakt küresel tokamaklar ve yüksek sıcaklık süperiletken mıknatıslarla ticari füzyon enerjisi geliştiren şirket.

@@ -11,6 +11,8 @@ etiketler:
 web: https://www.tado.com
 carpici: "2022'de 3 milyonuncu akıllı termostatını sattı; Ocak 2023'te Trill Impact liderliğinde 43 milyon € yatırım aldı."
 carpiciKaynak: https://money.yahoo.com/european-smart-thermostat-startup-tado-090035894.html
+kategori: girisim
+seviye: 3
 ---
 
 Akıllı termostat ve ısıtma kontrolüyle evlerde enerji tüketimini azaltan Alman girişimi.

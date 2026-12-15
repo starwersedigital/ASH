@@ -10,6 +10,8 @@ etiketler:
   - "biyo-deri"
 web: https://phool.co/
 kaynak: https://www.recruire.com/2025/11/17-fast-growing-sustainable-startups-in.html
+kategori: girisim
+seviye: 2
 ---
 
 Tapınaklardan toplanan atık çiçekleri tütsüye ve mantar bazlı biyo-deri Fleather'a dönüştüren Kanpurlu girişim.

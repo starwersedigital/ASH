@@ -10,6 +10,8 @@ etiketler:
   - "sentetik biyoloji"
 web: https://colorifix.com/
 kaynak: https://earthshotprize.org/winners-finalists/
+kategori: girisim
+seviye: 2
 ---
 
 Mikroorganizmalarla pigment üretip kumaşı daha az su ve kimyasalla boyayan sentetik biyoloji girişimi.

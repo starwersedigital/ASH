@@ -12,6 +12,7 @@ import { bugun, isoGun, takvimDurumu, takvimSiralamasi } from "../../lib/takvim"
 import { dilYollari } from "../../lib/dil";
 import { sayfaDili } from "../../lib/yol";
 import { metinler } from "../../i18n";
+import type { Bolge } from "../../lib/bolgeler";
 
 export const getStaticPaths = dilYollari;
 const dil = sayfaDili(Astro.url);
@@ -41,7 +42,10 @@ const { baslik, ozet } = sayfa.data;
       <SearchBox etiket={t.takvim.ara} placeholder={t.takvim.araOrnek} />
     </PageHeader>
 
-    <SehirCipleri kapsamlar={kayitlar.map((k) => k.data.kapsamlar)} />
+    <SehirCipleri
+      kapsamlar={kayitlar.map((k) => k.data.kapsamlar.filter((x) => x !== "yurtdisi") as Bolge[]).filter((k) => k.length > 0)}
+      ekler={[{ deger: "yurtdisi", ad: t.menu.yurtDisi, sayi: kayitlar.filter((k) => (k.data.kapsamlar as string[]).includes("yurtdisi")).length }]}
+    />
     <FiltreCipleri
       etiket={t.filtre.turFiltresi}
       parametre="tur"

@@ -10,6 +10,8 @@ etiketler:
   - "atık su arıtma"
 web: https://www.aquacycl.com/
 kaynak: https://earthshotprize.org/winners-finalists/
+kategori: girisim
+seviye: 1
 ---
 
 Yüksek kirlilikli endüstriyel atık suyu mikrobiyal yakıt hücresiyle yerinde arıtıp elektrik üreten girişim.

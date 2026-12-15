@@ -11,6 +11,7 @@ etiketler:
   - "Earthshot"
 web: https://polskialarmsmogowy.pl/
 kaynak: https://earthshotprize.org/winners-finalists/
+kategori: topluluk
 ---
 
 Polonya'da kömürlü sobaların yasaklanması ve temiz hava düzenlemeleri için kampanya yürüten yurttaş hareketi.

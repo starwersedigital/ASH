@@ -10,6 +10,8 @@ etiketler:
   - "robotik bakım"
 web: https://www.aerones.com/
 kaynak: https://www.eit.europa.eu/news-events/news/eight-eit-community-innovators-listed-2026-global-cleantech-100
+kategori: girisim
+seviye: 2
 ---
 
 Rüzgâr türbini kanatlarının bakım ve muayenesini robotik vinç sistemleriyle yapan Letonyalı girişim.

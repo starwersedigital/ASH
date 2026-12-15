@@ -10,6 +10,8 @@ etiketler:
   - "doğal lif"
 web: https://nfw.earth/
 kaynak: https://earthshotprize.org/winners-finalists/
+kategori: girisim
+seviye: 3
 ---
 
 Plastik kullanmadan bitkisel malzemelerden deri alternatifi MIRUM ve doğal lif kumaşlar üreten şirket.

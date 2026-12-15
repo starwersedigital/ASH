@@ -12,6 +12,8 @@ etiketler:
 web: https://www.acwapower.com
 carpici: "Ortağı olduğu 950 MW'lık Noor Energy 1, Aralık 2023'te açıldığında dünyanın en büyük tek sahalı yoğunlaştırılmış güneş enerjisi (CSP) tesisi oldu ve 263 m'lik kulesiyle Guinness rekoru kırdı."
 carpiciKaynak: https://acwapower.com/en/what-we-do/projects/noor-energy-1/
+kategori: sirket
+seviye: 2
 ---
 
 Orta Doğu ve Afrika'da güneş, rüzgar, tuzdan arındırma ve yeşil hidrojen projeleri geliştiren enerji şirketi.

@@ -9,6 +9,8 @@ etiketler:
   - "mikroplastik"
 web: https://www.ensotyres.com/
 kaynak: https://earthshotprize.org/winners-finalists/
+kategori: girisim
+seviye: 2
 ---
 
 Elektrikli araçlara özel, daha az aşınan ve daha az lastik partikülü salan lastikler tasarlayan İngiliz girişimi.

@@ -12,6 +12,8 @@ web: https://www.puna.bio/
 kaynak: https://www.daluscapital.com/mapping-the-future-the-2026-latam-climate-innovation-startup-radar
 carpici: "Mart 2025'te 20,3 milyon $'lık Seri A yatırımı aldı."
 carpiciKaynak: https://www.daluscapital.com/mapping-the-future-the-2026-latam-climate-innovation-startup-radar
+kategori: girisim
+seviye: 1
 ---
 
 And dağlarının zorlu koşullarında yaşayan mikroorganizmalardan bozulmuş toprakları iyileştiren biyolojik ürünler geliştiren girişim.

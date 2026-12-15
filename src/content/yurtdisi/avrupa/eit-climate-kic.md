@@ -10,6 +10,7 @@ etiketler:
 web: https://www.climate-kic.org
 carpici: "2010'dan bu yana 2.000'den fazla iklim girişimini destekledi; mezunları arasında Climeworks ve tado° var."
 carpiciKaynak: https://ufukavrupa.org.tr/en/partnership/eit-climate
+kategori: platform
 ---
 
 Avrupa İnovasyon ve Teknoloji Enstitüsü'nün iklim inovasyonu topluluğu; şehirler, sanayi ve girişimler için iklim hızlandırıcı ve dönüşüm programları yürütür.

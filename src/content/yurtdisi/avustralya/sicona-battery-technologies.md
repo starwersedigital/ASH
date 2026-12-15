@@ -10,6 +10,8 @@ etiketler:
   - "batarya malzemesi"
 web: https://www.siconabattery.com/
 kaynak: https://climatesalad.com/climate-tech-companies-australia-new-zealand
+kategori: girisim
+seviye: 2
 ---
 
 Lityum iyon bataryaların enerji yoğunluğunu artıran silikon-karbon kompozit anot malzemeleri geliştiren girişim.

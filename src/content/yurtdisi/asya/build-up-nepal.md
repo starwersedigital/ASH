@@ -13,6 +13,7 @@ web: https://buildupnepal.com/
 kaynak: https://zayedsustainabilityprize.com/winners
 carpici: "2026 Zayed Sürdürülebilirlik Ödülü finalisti olarak 58.000'den fazla kişiye fayda ve 110.000 tonun üzerinde CO₂ azaltımı raporladı."
 carpiciKaynak: https://zayedsustainabilityprize.com/winners
+kategori: topluluk
 ---
 
 Yerel girişimcilere sıkıştırılmış toprak eko-tuğla üretimini öğreterek depreme dayanıklı, düşük karbonlu konut inşa eden kuruluş.

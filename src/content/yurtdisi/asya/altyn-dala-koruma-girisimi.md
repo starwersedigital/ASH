@@ -10,6 +10,7 @@ etiketler:
   - "Earthshot"
 web: https://altyndala.org/
 kaynak: https://earthshotprize.org/winners-finalists/
+kategori: topluluk
 ---
 
 Kazakistan bozkırlarında saygak antilobu ve ekosistemlerini korumaya yönelik büyük ölçekli koruma ortaklığı.

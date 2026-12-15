@@ -11,6 +11,7 @@ etiketler:
 web: https://www.adb.org
 carpici: "2023'te kendi kaynaklarından rekor düzeyde 9,8 milyar $ iklim finansmanı taahhüt etti; 2019–2030 dönemi için hedefi 100 milyar $."
 carpiciKaynak: https://www.adb.org/news/adb-commits-record-climate-finance-almost-10-billion-2023
+kategori: kamu
 ---
 
 Asya-Pasifik'in çok taraflı kalkınma bankası; iklim finansmanı ve enerji dönüşümü projelerine kaynak sağlar.
