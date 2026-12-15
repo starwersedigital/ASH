@@ -10,6 +10,8 @@ etiketler:
   - "CO₂ elektrolizi"
   - "SAF"
 web: https://www.twelve.co
+carpici: "Eylül 2024'te TPG liderliğinde 645 milyon $ toplayarak e-yakıt alanının en büyük finansmanlarından birini aldı."
+carpiciKaynak: https://www.twelve.co/post/twelve-announces-645-million-in-funding-led-by-tpg-to-transform-co2-in-jet-fuel-and-e-chemicals-a-s
 ---
 
 Yakalanan CO₂'yi elektrolizle e-yakıt ve kimyasallara dönüştüren girişim; sentetik havacılık yakıtı üretir.

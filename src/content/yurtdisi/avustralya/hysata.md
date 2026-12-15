@@ -8,6 +8,8 @@ alanlar: [hidrojen]
 etiketler:
   - "yüksek verimli elektrolizör"
 web: https://hysata.com
+carpici: "Kılcal beslemeli elektrolizörüyle yüzde 95 (41,5 kWh/kg) sistem verimliliği gösterdi ve 2024'te 111 milyon $'lık turla Avustralya'nın en büyük temiz teknoloji B serisi yatırımını aldı."
+carpiciKaynak: https://www.innovationaus.com/hysatas-historic-169m-raise-to-boost-electrolyser-exports/
 ---
 
 Wollongong Üniversitesi çıkışlı, kılcal beslemeli yüksek verimli elektrolizör geliştiren girişim.

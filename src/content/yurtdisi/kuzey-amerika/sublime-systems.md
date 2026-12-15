@@ -9,6 +9,8 @@ etiketler:
   - "düşük karbonlu çimento"
   - "elektrokimya"
 web: https://www.sublime-systems.com
+carpici: "Mart 2024'te ABD Enerji Bakanlığı'ndan 87 milyon $'a kadar destek için seçildi; Microsoft 623.000 ton düşük karbonlu çimento alımı taahhüt etti."
+carpiciKaynak: https://www.datacenterdynamics.com/en/news/microsoft-backed-sustainable-cement-firm-sublime-to-cut-10-of-workforce-after-doe-rescinds-funding/
 ---
 
 Fırın yerine elektrokimyasal süreçle düşük karbonlu çimento üreten girişim.
