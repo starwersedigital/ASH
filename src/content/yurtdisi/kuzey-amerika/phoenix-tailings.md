@@ -1,0 +1,14 @@
+---
+ad: "Phoenix Tailings"
+tur: girisim
+kita: kuzey-amerika
+ulke: "ABD"
+alanlar: [sanayi, atik-dongusel]
+etiketler:
+  - "nadir toprak metalleri"
+  - "maden atığı"
+web: https://phoenixtailings.com/
+kaynak: https://www.innovationzero.com/exhibitor-press-releases/cleantech-group-announces-2026-global-cleantech-100
+---
+
+Maden atıklarından ve cevherlerden nadir toprak metallerini düşük emisyonlu süreçle geri kazanan ABD girişimi.

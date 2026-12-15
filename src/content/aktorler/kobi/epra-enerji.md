@@ -1,0 +1,14 @@
+---
+ad: "EPRA Elektrik Enerji"
+kategori: kobi
+konum: "Hacettepe Teknokent, Beytepe, Çankaya, Ankara"
+kapsamlar: [ankara]
+alanlar: [yenilenebilir-enerji, enerji-depolama]
+etiketler:
+  - "şebeke bağlantı analizi"
+  - "PowerFactory"
+  - "Hacettepe Teknokent"
+kaynak: https://www.epra.com.tr
+---
+
+Güç sistemleri analizi yapan mühendislik firması; GES, RES ve batarya depolama projeleri için şebeke bağlantısı ve şebeke yönetmeliği uyum çalışmaları yürütüyor (ör. Almanya'da 144 MWh Pasewalk BESS projesi).

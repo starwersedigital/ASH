@@ -1,0 +1,15 @@
+---
+ad: "Friendship"
+tur: kurulus
+kita: asya
+ulke: "Bangladeş"
+sehir: "Dakka"
+alanlar: [genel, saglik]
+etiketler:
+  - "iklim uyumu"
+  - "kıyı toplulukları"
+web: https://friendship.ngo/
+kaynak: https://earthshotprize.org/winners-finalists/
+---
+
+Bangladeş'in iklim riskine en açık nehir adası ve kıyı topluluklarına sağlık, eğitim ve uyum hizmetleri sunan kuruluş.

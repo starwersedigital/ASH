@@ -1,0 +1,15 @@
+---
+ad: "SolarSquare"
+tur: girisim
+kita: asya
+ulke: "Hindistan"
+sehir: "Mumbai"
+alanlar: [yenilenebilir-enerji]
+etiketler:
+  - "çatı GES"
+  - "konut"
+web: https://www.solarsquare.in/
+kaynak: https://seedtable.com/companies/country/india/cleantech
+---
+
+Hindistan'da konutlara anahtar teslim çatı güneş enerjisi kuran ve finansman sunan girişim.

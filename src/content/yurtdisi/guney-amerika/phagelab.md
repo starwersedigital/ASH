@@ -1,0 +1,15 @@
+---
+ad: "PhageLab"
+tur: girisim
+kita: guney-amerika
+ulke: "Şili"
+sehir: "Santiago"
+alanlar: [tarim-gida, biyoteknoloji-malzeme]
+etiketler:
+  - "bakteriyofaj"
+  - "antibiyotik alternatifi"
+web: https://phage-lab.com/
+kaynak: https://www.daluscapital.com/mapping-the-future-the-2026-latam-climate-innovation-startup-radar
+---
+
+Hayvancılık ve su ürünlerinde antibiyotiklere alternatif olarak bakteriyofaj tabanlı çözümler geliştiren Şilili biyoteknoloji girişimi.

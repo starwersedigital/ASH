@@ -1,0 +1,14 @@
+---
+ad: "EKOKOD Kaynak Yönetimi"
+kategori: girisim
+konum: "Konya Teknokent, Selçuklu, Konya"
+kapsamlar: [turkiye]
+alanlar: [enerji-verimliligi, karbon-iklim, bilisim]
+etiketler:
+  - "bina enerji yönetimi"
+  - "dijital ikiz"
+  - "Konya Teknokent"
+kaynak: https://ekokod.com
+---
+
+Binalarda enerji, su ve yakıt tüketimini izleyen, anormal tüketimi tespit eden ve karbon ayak izini hesaplayan EKO-RM kaynak yönetim yazılımını geliştiren; binaların dijital ikizini oluşturan teknoloji şirketi.

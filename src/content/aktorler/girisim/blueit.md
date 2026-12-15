@@ -1,0 +1,13 @@
+---
+ad: "Blueit"
+kategori: girisim
+konum: "Bornova, İzmir"
+kapsamlar: [izmir]
+alanlar: [su-cevre, bilisim]
+etiketler:
+  - "su yönetimi"
+  - "KWORKS İklim"
+kaynak: https://blueitfuture.com/
+---
+
+Sanayi tesisleri ve ticari binalarda su ve atık su proseslerini gerçek zamanlı veri ve yapay zekâyla izleyen dijital su yönetim platformu; 40'tan fazla tesiste uygulaması var.

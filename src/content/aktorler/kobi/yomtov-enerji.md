@@ -1,0 +1,14 @@
+---
+ad: "Yomtov Enerji"
+kategori: kobi
+konum: "Bayraklı, İzmir"
+kapsamlar: [izmir]
+alanlar: [yenilenebilir-enerji, e-mobilite]
+etiketler:
+  - "çatı GES"
+  - "solar carport"
+  - "GENSED üyesi"
+kaynak: https://www.yomtovenergy.com/
+---
+
+2017'de kurulan İzmir firması; 20'den fazla projede 10 MW üzeri anahtar teslim GES devreye aldı, solar carport ve AC şarj istasyonu da kuruyor.

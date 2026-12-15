@@ -1,0 +1,15 @@
+---
+ad: "Kaltani"
+tur: girisim
+kita: afrika
+ulke: "Nijerya"
+sehir: "Lagos"
+alanlar: [atik-dongusel]
+etiketler:
+  - "plastik geri dönüşüm"
+  - "PET"
+web: https://www.kaltani.com/
+kaynak: https://startuplist.africa/industry/cleantech
+---
+
+Lagos'ta plastik atığı toplayıp işleyerek geri dönüştürülmüş hammaddeye çeviren girişim.
