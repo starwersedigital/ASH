@@ -9,7 +9,10 @@ import PageHeader from "../../components/PageHeader.astro";
 import SearchBox from "../../components/SearchBox.astro";
 import YatirimSatiri from "../../components/satirlar/YatirimSatiri.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { getSayfa, getYatirimlar, getYatirimTurleri } from "../../lib/content";
+import YurtDisiSatiri from "../../components/satirlar/YurtDisiSatiri.astro";
+import ExternalLink from "../../components/ExternalLink.astro";
+import { getCollection } from "astro:content";
+import { getSayfa, getYatirimlar, getYatirimTurleri, getYurtDisi } from "../../lib/content";
 import { dilYollari } from "../../lib/dil";
 import { sayfaDili } from "../../lib/yol";
 import { metinler } from "../../i18n";
@@ -19,7 +22,24 @@ export const getStaticPaths = dilYollari;
 const dil = sayfaDili(Astro.url);
 const t = metinler(dil);
 
-const [sayfa, yatirimlar, turler] = await Promise.all([getSayfa("yatirimlar", dil), getYatirimlar(dil), getYatirimTurleri(dil)]);
+const [sayfa, yatirimlar, turler, kaynakliOzetler, yurtDisi] = await Promise.all([
+  getSayfa("yatirimlar", dil),
+  getYatirimlar(dil),
+  getYatirimTurleri(dil),
+  getCollection("yatirimOzetleri"),
+  getYurtDisi(),
+]);
+/** Yurt dışı seçiliyken listede gösterilen yatırımcı ve fonlar (yurt dışı kayıtlarından) */
+const YURT_DISI_YATIRIMCILAR = [
+  "breakthrough-energy", "lowercarbon-capital", "planet-a-ventures", "eit-innoenergy",
+  "copenhagen-infrastructure-partners", "ebrd", "norrsken", "rockstart", "rwanda-green-fund",
+  "ara-ake", "arena", "fundo-amazonia", "bndes",
+];
+const yurtDisiYatirimcilar = yurtDisi.filter((k) => YURT_DISI_YATIRIMCILAR.includes(k.id));
+/** Kaynaklı özetlerin anahtarı → şehir çipinin değeri ("" = Türkiye, "turkiye" = Diğer şehirler) */
+const CIP_DEGERI: Record<string, string> = { turkiye: "", istanbul: "istanbul", izmir: "izmir", diger: "turkiye", yurtdisi: "yurtdisi" };
+const kaynakli = new Map(kaynakliOzetler.map((o) => [CIP_DEGERI[o.id] ?? o.id, o.data]));
+const sayi = (v: number) => new Intl.NumberFormat(dil === "tr" ? "tr-TR" : "en-US", { maximumFractionDigits: v < 1 && v > -1 ? 2 : 1 }).format(v);
 const turById = new Map(turler.map((t) => [t.id, t]));
 const { Content } = await render(sayfa);
 const { baslik, ozet, istatistikler, grafik } = sayfa.data;
@@ -29,9 +49,9 @@ const { baslik, ozet, istatistikler, grafik } = sayfa.data;
   yalnızca Ankara seçiliyken gösterilir. Diğer seçimlerde aynı yerde kayıtlardan hesaplanan özet çıkar:
   kayıt sayısı ve yatırım türlerine göre dağılım.
 */
-const kapsamlar = ["", ...BOLGELER] as const;
+const kapsamlar = ["", ...BOLGELER, "yurtdisi"] as const;
 const ozetler = kapsamlar.map((k) => {
-  const burada = k ? yatirimlar.filter((y) => (y.data.kapsamlar as readonly string[]).includes(k)) : yatirimlar;
+  const burada = k === "yurtdisi" ? [] : k ? yatirimlar.filter((y) => (y.data.kapsamlar as readonly string[]).includes(k)) : yatirimlar;
   const turSayilari = turler
     .map((tr) => ({ ad: tr.data.ad, n: burada.filter((y) => y.data.tur === tr.id).length }))
     .filter((x) => x.n > 0)
@@ -43,32 +63,72 @@ const ozetler = kapsamlar.map((k) => {
 
 <BaseLayout title={baslik} description={ozet}>
   <PageHeader baslik={baslik} />
-  <Metin gorunum="kutu"><Content /></Metin>
   {ozet && <p class="lede ozet">{ozet}</p>}
 
   {(istatistikler || grafik) && (
-    <div class="ust" data-yatirim-ozet="ankara" hidden>
+    <section class="bolge-ozeti" data-yatirim-ozet="ankara" hidden>
       <p class="ozet-etiket">{dil === "tr" ? "Ankara · 2025 (Ankara Kalkınma Ajansı raporu)" : "Ankara · 2025 (Ankara Development Agency report)"}</p>
-      {istatistikler && <IstatistikKartlari istatistikler={istatistikler} />}
-      {grafik && <SektorGrafigi {...grafik} />}
-    </div>
-  )}
-  {ozetler.map((o) => (
-    <div class="ust hesap" data-yatirim-ozet={o.kapsam ? `kayit-${o.kapsam}` : "kayit-"} hidden>
-      <div class="kartlar">
-        <div><b>{o.toplam}</b><span>{dil === "tr" ? "yatırım kaydı" : "investment records"}</span></div>
-        <div><b>{o.yatirimcilar}</b><span>{dil === "tr" ? "farklı yatırımcı" : "investors"}</span></div>
+      <div class="ust">
+        {istatistikler && <IstatistikKartlari istatistikler={istatistikler} />}
+        {grafik && <SektorGrafigi {...grafik} />}
       </div>
-      <ul class="tur-cubuklari">
-        {o.turSayilari.map((x) => (
-          <li><span>{x.ad}</span><i style={`--w:${(x.n / o.enCok) * 100}%`}></i><b>{x.n}</b></li>
-        ))}
-      </ul>
-    </div>
-  ))}
+      <Metin gorunum="kutu"><Content /></Metin>
+    </section>
+  )}
+  {ozetler.map((o) => {
+    const k = kaynakli.get(o.kapsam);
+    const enBuyuk = k ? Math.max(...k.grafik.satirlar.map((x) => Math.abs(x.deger))) : 1;
+    const negatifVar = k?.grafik.satirlar.some((x) => x.deger < 0);
+    return (
+      <section class="bolge-ozeti" data-yatirim-ozet={`kayit-${o.kapsam}`} hidden>
+        {k && (
+          <>
+            <p class="ozet-etiket">{k.baslik}</p>
+            <p class="bolge-cumle">{k.ozet}</p>
+            <div class="ust">
+              <IstatistikKartlari istatistikler={k.istatistikler} />
+              <figure class="grafik">
+                <figcaption><h3>{k.grafik.baslik}</h3></figcaption>
+                <ul class:list={["cubuklar", { negatif: negatifVar }]}>
+                  {k.grafik.satirlar.map((x) => (
+                    <li class:list={{ vurgu: x.vurgu, eksi: x.deger < 0 }}>
+                      <span>{x.ad}</span>
+                      <div class="iz"><div class="dolgu" style={`--w:${((Math.abs(x.deger) / enBuyuk) * (negatifVar ? 50 : 100)).toFixed(1)}%`}></div></div>
+                      <span class="deger">{x.deger > 0 && negatifVar ? "+" : ""}{sayi(x.deger)}{k.grafik.birim === "%" ? "%" : ""}{x.islem != null && ` · ${x.islem}`}</span>
+                    </li>
+                  ))}
+                </ul>
+                <details class="not"><summary>{dil === "tr" ? "Not ve kaynaklar" : "Notes and sources"}</summary>
+                  <p>{k.grafik.not}</p>
+                  <p>{k.kaynaklar.map((u) => <ExternalLink href={u}>{new URL(u).hostname.replace(/^www\./, "")}</ExternalLink>)}</p>
+                </details>
+              </figure>
+            </div>
+          </>
+        )}
+        {o.kapsam !== "yurtdisi" && (
+          <div class="hesap">
+            <p class="ozet-etiket">{dil === "tr" ? "Bu sitedeki sürdürülebilirlik yatırım kayıtları" : "Sustainability investment records on this site"}</p>
+            <div class="kartlar">
+              <div><b>{o.toplam}</b><span>{dil === "tr" ? "yatırım kaydı" : "investment records"}</span></div>
+              <div><b>{o.yatirimcilar}</b><span>{dil === "tr" ? "farklı yatırımcı" : "investors"}</span></div>
+            </div>
+            <ul class="tur-cubuklari">
+              {o.turSayilari.map((x) => (
+                <li><span>{x.ad}</span><i style={`--w:${(x.n / o.enCok) * 100}%`}></i><b>{x.n}</b></li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </section>
+    );
+  })}
 
   <div data-filter-root class="liste-alani">
-    <SehirCipleri kapsamlar={yatirimlar.map((y) => y.data.kapsamlar)} />
+    <SehirCipleri
+      kapsamlar={yatirimlar.map((y) => y.data.kapsamlar)}
+      ekler={[{ deger: "yurtdisi", ad: t.menu.yurtDisi, sayi: yurtDisiYatirimcilar.length }]}
+    />
     <div class="araclar">
       <FiltreCipleri
         etiket={t.filtre.yatirimTuru}
@@ -85,6 +145,7 @@ const ozetler = kapsamlar.map((k) => {
     </div>
     <ul class="liste">
       {yatirimlar.map((y) => <YatirimSatiri yatirim={y} tur={turById.get(y.data.tur)!} />)}
+      {yurtDisiYatirimcilar.map((k) => <YurtDisiSatiri kayit={k} sehir="yurtdisi" />)}
     </ul>
     <p class="empty" data-filter-empty hidden>{t.yatirimlar.bos}</p>
   </div>
@@ -92,8 +153,28 @@ const ozetler = kapsamlar.map((k) => {
 
 <style>
   .ozet-etiket { margin: 0 0 6px; font: 600 12px var(--f-mono); color: var(--muted); letter-spacing: .04em; }
-  .hesap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 16px; align-items: start; }
+  .bolge-ozeti { display: grid; gap: 14px; }
+  .bolge-cumle { margin: 0; max-width: 80ch; font-size: 15px; }
+  .hesap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 10px 16px; align-items: start; margin-top: 6px; }
+  .hesap .ozet-etiket { grid-column: 1 / -1; margin: 0; }
   @media (max-width: 760px) { .hesap { grid-template-columns: 1fr; } }
+  .grafik { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 14px 16px; margin: 0; }
+  .grafik h3 { font-size: 16px; margin-bottom: 10px; }
+  .cubuklar { list-style: none; margin: 0; padding: 0; }
+  .cubuklar li { display: grid; grid-template-columns: 150px minmax(0, 1fr) 120px; gap: 10px; align-items: center; font-size: 13px; padding: 3px 0; }
+  @media (max-width: 520px) { .cubuklar li { grid-template-columns: 104px minmax(0, 1fr) 100px; } }
+  .cubuklar .iz { height: 14px; background: var(--soft); border-radius: 3px; overflow: hidden; position: relative; }
+  .cubuklar .dolgu { height: 100%; width: var(--w); background: var(--muted); opacity: .55; }
+  .cubuklar.negatif .dolgu { position: absolute; left: 50%; }
+  .cubuklar.negatif li.eksi .dolgu { left: auto; right: 50%; background: var(--warn); opacity: .8; }
+  .cubuklar li.vurgu { font-weight: 600; }
+  .cubuklar li.vurgu .dolgu { background: var(--c-yatirim); opacity: 1; }
+  .cubuklar .deger { font-family: var(--f-mono); font-size: 12px; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .grafik .not { font-size: 12px; color: var(--muted); margin: 8px 0 0; }
+  .grafik .not p { margin: 6px 0 0; display: flex; flex-wrap: wrap; gap: 4px 12px; }
+  .grafik .not summary { cursor: pointer; }
+  .yd-not { font-size: 13px; color: var(--muted); }
+  [data-filter-root]:not(.yd-secili) [data-facet-sehir="yurtdisi"] { display: none; }
   .kartlar { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .kartlar div { padding: 12px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); display: grid; }
   .kartlar b { font: 800 28px var(--f-display); color: var(--accent); }
@@ -118,6 +199,8 @@ const ozetler = kapsamlar.map((k) => {
     const raporVar = !!document.querySelector('[data-yatirim-ozet="ankara"]');
     const hedef = secili === "ankara" && raporVar ? "ankara" : `kayit-${secili}`;
     document.querySelectorAll<HTMLElement>("[data-yatirim-ozet]").forEach((b) => (b.hidden = b.dataset.yatirimOzet !== hedef));
+    // Yurt dışı yatırımcıları yalnızca "Yurt dışı" seçiliyken listede (Türkiye "Tümü"nde değil)
+    kok?.classList.toggle("yd-secili", secili === "yurtdisi");
   };
   kok?.addEventListener("click", (e) => {
     if ((e.target as Element).closest("[data-filter-chip]")) requestAnimationFrame(goster);

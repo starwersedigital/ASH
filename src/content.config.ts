@@ -130,6 +130,24 @@ const sektorYatirimlari = defineCollection({
   }),
 });
 
+/** Yatırımlar sayfasında şehir/yurt dışı seçimine göre gösterilen kaynaklı özetler */
+const yatirimOzetleri = defineCollection({
+  loader: file("src/content/yatirim-ozetleri.yaml"),
+  schema: z.object({
+    baslik: z.string(),
+    ozet: z.string(),
+    istatistikler: z.array(z.object({ deger: z.string(), etiket: z.string(), vurgu: z.boolean().default(false) })),
+    grafik: z.object({
+      baslik: z.string(),
+      birim: z.string(),
+      satirlar: z.array(z.object({ ad: z.string(), deger: z.number(), islem: z.number().optional(), vurgu: z.boolean().default(false) })),
+      not: z.string(),
+    }),
+    kaynak: z.url(),
+    kaynaklar: z.array(z.url()).default([]),
+  }),
+});
+
 /** Ana sayfadaki sayı şeridinin elle girilen değerleri (hesaplananlar kodda). */
 const oneCikanSayilar = defineCollection({
   loader: file("src/content/one-cikan-sayilar.yaml"),
@@ -490,6 +508,7 @@ export const collections = {
   yatirimTurleri,
   alanlar,
   sektorYatirimlari,
+  yatirimOzetleri,
   oneCikanSayilar,
   sayfalar,
   aktorler,

@@ -7,8 +7,10 @@ import ExternalLink from "../ExternalLink.astro";
 
 interface Props {
   kayit: YurtDisiKaydi;
+  /** Başka bir listede (ör. yatırımlar) şehir çipiyle süzülsün diye verilen değer */
+  sehir?: string;
 }
-const { kayit } = Astro.props;
+const { kayit, sehir } = Astro.props;
 const d = kayit.data;
 const t = metinler(sayfaDili(Astro.url)).yurtDisi;
 ---
@@ -19,6 +21,7 @@ const t = metinler(sayfaDili(Astro.url)).yurtDisi;
   data-filter-item
   data-facet-kita={d.kita}
   data-facet-tur={d.tur}
+  data-facet-sehir={sehir}
   data-search={yurtDisiAramaMetni(kayit)}
 >
   <span class="ulke">{d.ulke}{d.sehir && <small>{d.sehir}</small>}</span>

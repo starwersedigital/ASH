@@ -1,6 +1,6 @@
 ---
 baslik: Investments
-ozet: Startup investments in sustainability in Ankara, large corporate and infrastructure investments, and funds. The "59 investments in 2025" figure covers all sectors; the share of sustainability is shown below.
+ozet: Startup investments in sustainability, large corporate and infrastructure investments, and funds. Pick a city or International; the summary and chart above change with your selection.
 istatistikler:
   - deger: 4 deals
     etiket: Sustainability & Environment in 2025 (out of 59 deals)

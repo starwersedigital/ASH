@@ -10,12 +10,14 @@ import { sayfaDili } from "../lib/yol";
 interface Props {
   /** Listelenen her öğenin kapsamları */
   kapsamlar: HaritaBolgesi[][];
+  /** Şehirlerden sonra eklenecek seçenekler (ör. yatırımlarda "Yurt dışı") */
+  ekler?: { deger: string; ad: string; sayi: number }[];
 }
-const { kapsamlar } = Astro.props;
+const { kapsamlar, ekler = [] } = Astro.props;
 const t = metinler(sayfaDili(Astro.url));
-const secenekler = BOLGELER.map((b) => ({ deger: b, ad: t.harita[b], sayi: kapsamlar.filter((k) => k.includes(b)).length })).filter(
+const secenekler: { deger: string; ad: string; sayi: number }[] = BOLGELER.map((b) => ({ deger: b as string, ad: t.harita[b], sayi: kapsamlar.filter((k) => k.includes(b)).length })).filter(
   (s) => s.sayi > 0,
-);
+).concat(ekler);
 ---
 
 {

@@ -1,0 +1,233 @@
+# Yatırımlar sayfasının üstündeki bölgesel özetler (Ankara'nınki sayfalar/yatirimlar.md'de, AKA raporundan).
+# Anahtarlar: turkiye = "Türkiye" (tümü), istanbul, izmir, diger = Diğer şehirler, yurtdisi = Yurt dışı.
+# Sayılar kaynaklardan okunmuştur; hesaplananlar `not` alanında belirtilir. (Araştırma: Aralık 2026)
+
+turkiye:
+  baslik: "Türkiye · 2025 (startups.watch)"
+  ozet: "2025'te Türkiye'deki girişimlere 306 işlemde 589 milyon $ yatırım yapıldı (tutarda %45, işlem sayısında %48 düşüş); enerji etiketli girişimler 18 işlemde 11,4 milyon $, sürdürülebilirlik etiketli girişimler 10 işlem aldı."
+  istatistikler:
+    - deger: "589 milyon $"
+      etiket: "2025'te Türk girişimlerine yapılan toplam melek + VC yatırımı (2024: 1,1 milyar $)"
+    - deger: "306"
+      etiket: "2025'teki yatırım işlemi sayısı (2024: 588)"
+    - deger: "18 işlem · 11,4 milyon $"
+      etiket: "Enerji etiketli girişimlere yatırım (2024: 27 işlem · 3,4 milyon $)"
+      vurgu: true
+    - deger: "10 işlem"
+      etiket: "Sürdürülebilirlik etiketli girişimlere yatırım (2024: 40 işlem)"
+      vurgu: true
+    - deger: "18 işlem · ≈12,1 milyon $"
+      etiket: "KPMG–212 listesinde iklim teknolojisi, enerji, temiz teknoloji ve tarım teknolojisi işlemleri (1,4 milyar $'lık toplamın ≈%0,9'u)"
+      vurgu: true
+    - deger: "%68"
+      etiket: "Fintek ve oyunun toplam sermayedeki payı"
+  grafik:
+    baslik: "2025'te en çok işlem alan 10 alan (işlem sayısı)"
+    birim: "işlem"
+    satirlar:
+      - ad: "Yapay zekâ"
+        deger: 81
+      - ad: "Fintek"
+        deger: 39
+      - ad: "Oyun"
+        deger: 32
+      - ad: "Sağlık teknolojisi"
+        deger: 29
+      - ad: "SaaS"
+        deger: 24
+      - ad: "Enerji"
+        deger: 18
+        vurgu: true
+      - ad: "Biyoteknoloji"
+        deger: 17
+      - ad: "Derin teknoloji"
+        deger: 14
+      - ad: "Pazarlama teknolojisi"
+        deger: 10
+      - ad: "Sürdürülebilirlik"
+        deger: 10
+        vurgu: true
+    not: "Kaynak: startups.watch, Turkish Startup Ecosystem 2025 Year in Review (13 Ocak 2026, v1.01), s. 12-13. Etiketler birbirini dışlamaz: bir işlem birden fazla alanda sayılabilir. Yalnızca açıklanmış öz sermaye yatırımları sayılır; satın almalar, ikincil işlemler, hibeler ve borç hariçtir. Enerji alanındaki işlemlerin bir kısmı TÜBİTAK BiGG yatırımlarıdır (rapor: 'Supported by TÜBİTAK BiGG investments, energy, biotech and deeptech also ranked among the top ten'). startups.watch geçmiş verileri günceller; örneğin 2024 sürdürülebilirlik işlem sayısı 2024 raporunda 28, 2025 raporunda 40'tır. KPMG–212 raporu daha geniş tanımla (satın almalar dahil; Uber'in Trendyol Go'yu 700 milyon $'a alması) 2025 için 360 işlem / 1,4 milyar $ verir. Bu raporun işlem listesine göre iklim teknolojisi 4 işlem ≈1,49 milyon $, enerji 3 işlem ≈0,95 milyon $, temiz teknoloji 3 işlem ≈0,36 milyon $, tarım teknolojisi 8 işlem ≈9,31 milyon $ (≈8,78 milyon $'ı Doktar). Bu dört alanın toplamı (18 işlem, ≈12,1 milyon $) ve payı tarafımızdan hesaplanmıştır."
+  kaynak: https://turcorn.sanayi.gov.tr/site/upload/Node/100496/files/Year_in_Review_2025_v1-01.pdf
+  kaynaklar:
+    - https://turcorn.sanayi.gov.tr/site/upload/Node/100496/files/Year_in_Review_2025_v1-01.pdf
+    - https://turcorn.sanayi.gov.tr/site/upload/Node/100496/files/Year_in_Review_2024_v1-1.pdf
+    - https://assets.kpmg.com/content/dam/kpmgsites/tr/pdf/2026/03/turkish-startup-investments-review-q4-2025.pdf
+
+istanbul:
+  baslik: "İstanbul · 2023-2025 (Startup Genome, StartupCentrum)"
+  ozet: "İstanbul, Türkiye'deki girişim yatırımlarının merkezi: 2023'te yatırım alan girişimlerin yaklaşık dörtte üçü ve yatırım tutarının yaklaşık %90'ı İstanbul merkezli girişimlere gitti; Startup Genome 2026 raporu İstanbul'u dünyanın 2. en iyi yükselen ekosistemi sayıyor."
+  istatistikler:
+    - deger: "253 girişim · 822,9 milyon $"
+      etiket: "2023'te yatırım alan İstanbul merkezli girişimler ve aldıkları toplam yatırım"
+    - deger: "≈%90"
+      etiket: "İstanbul'un 2023 girişim yatırım tutarındaki payı (listelenen 13 il içinde)"
+    - deger: "33 / 53"
+      etiket: "2025'in ilk çeyreğinde yatırım alan girişimlerden İstanbul merkezli olanlar (%62)"
+    - deger: "614 milyon $"
+      etiket: "İstanbul'da erken aşama yatırım toplamı (2023 2. yarı – 2025)"
+    - deger: "6,3 milyar $"
+      etiket: "İstanbul'da toplam VC yatırımı (2021–2025)"
+    - deger: "2."
+      etiket: "Startup Genome 2026'da dünyanın yükselen ekosistemleri sıralaması"
+  grafik:
+    baslik: "2023'te illere göre girişim yatırımı (milyon $)"
+    birim: "milyon $"
+    satirlar:
+      - ad: "İstanbul"
+        deger: 822.9
+        islem: 253
+      - ad: "Ankara"
+        deger: 54.8
+        islem: 43
+      - ad: "İzmir"
+        deger: 16.9
+        islem: 18
+      - ad: "Diğer 10 il"
+        deger: 18.4
+        islem: 29
+    not: "Kaynak: İZKA, 'Teknoloji Girişimciliği ve İzmir'de Girişimcilik Ekosistemi Analizi – 2024', Tablo 7 (verinin kaynağı StartupCentrum, 2024). 'islem' alanı yatırım alan girişim sayısıdır, işlem sayısı değildir. Paylar ve 'Diğer 10 il' toplamı tablodaki 13 ilden tarafımızca hesaplanmıştır. İZKA'ya göre 2023'te Getir (500 milyon $) ve Insider (105 milyon $) İstanbul'daki tüm yatırımların %74'ünü aldı; bu yüzden pay abartılı görünebilir. 2025 tam yılı için il kırılımı bulunamadı: startups.watch 2025 yıllık raporunda il kırılımı yok, StartupCentrum'un 2025 yıllık raporu ise yalnızca satın alınarak indirilebiliyor. 2025 1. çeyrek oranı (33/53) StartupCentrum basın bülteninden alınmıştır. İstanbul'a özgü iklim, enerji veya sürdürülebilirlik yatırım rakamı bulunamadı. Startup Genome rakamları (erken aşama 614 milyon $, VC 6,3 milyar $, ekosistem değeri 19 milyar $) GSER 2026 İstanbul sayfasından alınmıştır."
+  kaynak: https://startupgenome.com/ecosystems/istanbul
+  kaynaklar:
+    - https://startupgenome.com/ecosystems/istanbul
+    - https://izka.org.tr/wp-content/uploads/2024/12/Teknoloji-Girisimciligi-ve-Izmirde-Girisimcilik-Ekosistemi-Analizi.pdf
+    - https://media.startupcentrum.com/tr/startupcentrum-yildiz-tekno-gsyo-2025-1-ceyrek-turkiye-startup-ekosistemi-yatirim-raporu-yayinda/
+
+izmir:
+  baslik: "İzmir · 2020-2025 (İZKA, StartupCentrum, StartupBlink)"
+  ozet: "İzmir, Türkiye'nin üçüncü büyük girişim ekosistemi: yatırım alan İzmir merkezli girişim sayısı 2020'de 8'den 2023'te 18'e, aldıkları yatırım 0,33 milyon $'dan 16,9 milyon $'a çıktı."
+  istatistikler:
+    - deger: "18 girişim · 16,9 milyon $"
+      etiket: "2023'te yatırım alan İzmir merkezli girişimler (rekor yıl)"
+    - deger: "3."
+      etiket: "Yatırım tutarında İstanbul ve Ankara'nın ardından Türkiye sıralaması (2023)"
+    - deger: "4 / 53"
+      etiket: "2025'in ilk çeyreğinde yatırım alan girişimlerden İzmir merkezli olanlar"
+    - deger: "384."
+      etiket: "StartupBlink 2026 küresel sıralaması (bir önceki yıla göre 51 basamak yükseliş, ekosistem skorunda %61 artış)"
+    - deger: "6 TGB · 600+ firma"
+      etiket: "İzmir'deki teknoloji geliştirme bölgeleri (5'i faal) ve barındırdıkları firma sayısı"
+    - deger: "GreenTech · BlueTech"
+      etiket: "İZKA'nın yeşil ve mavi teknoloji girişim programları (2018-2022, 2020-2022), Teknopark İzmir ile süren yeşil/mavi teknoloji ve yenilenebilir enerji programı"
+      vurgu: true
+  grafik:
+    baslik: "İzmir merkezli girişimlere yapılan yatırım (milyon $)"
+    birim: "milyon $"
+    satirlar:
+      - ad: "2020"
+        deger: 0.33
+        islem: 8
+      - ad: "2021"
+        deger: 2.7
+        islem: 11
+      - ad: "2022"
+        deger: 12.2
+        islem: 14
+      - ad: "2023"
+        deger: 16.9
+        islem: 18
+    not: "Kaynak: İZKA, 'Teknoloji Girişimciliği ve İzmir'de Girişimcilik Ekosistemi Analizi – 2024', Tablo 13 (verinin kaynağı StartupCentrum). 'islem' alanı yatırım alan girişim sayısıdır. 2024 ve 2025 tam yıl İzmir rakamı bulunamadı. 2025 1. çeyrek değeri StartupCentrum basın bülteninden, StartupBlink 2026 sıralaması İZKA duyurusundan alınmıştır. İzmir'e özgü iklim veya sürdürülebilirlik yatırım tutarı yayımlanmamış; vurgulanan kart yalnızca İZKA'nın yeşil teknoloji programlarını gösterir."
+  kaynak: https://izka.org.tr/wp-content/uploads/2024/12/Teknoloji-Girisimciligi-ve-Izmirde-Girisimcilik-Ekosistemi-Analizi.pdf
+  kaynaklar:
+    - https://izka.org.tr/wp-content/uploads/2024/12/Teknoloji-Girisimciligi-ve-Izmirde-Girisimcilik-Ekosistemi-Analizi.pdf
+    - https://izka.org.tr/startupblink-2026-kuresel-girisimcilik-endeksi-raporu-yayimlandi/
+    - https://media.startupcentrum.com/tr/startupcentrum-yildiz-tekno-gsyo-2025-1-ceyrek-turkiye-startup-ekosistemi-yatirim-raporu-yayinda/
+
+diger:
+  baslik: "Diğer şehirler · 2023 (StartupCentrum, İZKA aracılığıyla)"
+  ozet: "İstanbul, Ankara ve İzmir dışındaki 10 il 2023'te toplam 29 girişimle yaklaşık 18,4 milyon $ yatırım aldı (toplamın yaklaşık %2'si); Kocaeli 2025'in ilk dokuz ayında 12 yatırımla öne çıktı."
+  istatistikler:
+    - deger: "29 girişim · ≈18,4 milyon $"
+      etiket: "2023'te İstanbul, Ankara ve İzmir dışındaki 10 ilde yatırım alan girişimler"
+    - deger: "≈%2"
+      etiket: "Bu illerin 2023 yatırım tutarındaki payı (girişim sayısında ≈%8,5)"
+    - deger: "12 yatırım"
+      etiket: "Kocaeli'nin 2025'in ilk 9 ayındaki yatırım sayısı (Bilişim Vadisi ve TÜBİTAK BİGG etkisi)"
+    - deger: "7 / 53"
+      etiket: "2025'in ilk çeyreğinde İstanbul, Ankara ve İzmir dışından yatırım alan girişimler"
+  grafik:
+    baslik: "2023'te diğer illerde girişim yatırımı (milyon $)"
+    birim: "milyon $"
+    satirlar:
+      - ad: "Antalya"
+        deger: 4.5
+        islem: 3
+      - ad: "Kocaeli"
+        deger: 3.7
+        islem: 6
+      - ad: "Bursa"
+        deger: 3.6
+        islem: 6
+      - ad: "Eskişehir"
+        deger: 2.7
+        islem: 5
+      - ad: "Denizli"
+        deger: 1.4
+        islem: 1
+      - ad: "Sakarya"
+        deger: 0.96
+        islem: 2
+      - ad: "Mersin"
+        deger: 0.5
+        islem: 1
+      - ad: "Adana"
+        deger: 0.42
+        islem: 1
+      - ad: "Kayseri"
+        deger: 0.33
+        islem: 3
+      - ad: "Isparta"
+        deger: 0.29
+        islem: 1
+    not: "Kaynak: İZKA, 'Teknoloji Girişimciliği ve İzmir'de Girişimcilik Ekosistemi Analizi – 2024', Tablo 7 (verinin kaynağı StartupCentrum, 2024). 'islem' alanı yatırım alan girişim sayısıdır. Tabloda yalnızca 13 il var; listede olmayan illerde yatırım olup olmadığı belirtilmemiş. Toplam ve paylar tarafımızca hesaplanmıştır. Karşılaştırma için Ankara 2023'te 43 girişimle 54,8 milyon $ aldı. 2025 il kırılımı yalnızca kısmi: Kocaeli verisi StartupCentrum 2025 3. çeyrek raporunun haberinden (teknotalk), 7/53 değeri 1. çeyrek basın bülteninden (53 girişimden İstanbul 33, Ankara 9, İzmir 4 çıkarılarak) alınmıştır. Diğer illere özgü sürdürülebilirlik yatırım verisi bulunamadı."
+  kaynak: https://izka.org.tr/wp-content/uploads/2024/12/Teknoloji-Girisimciligi-ve-Izmirde-Girisimcilik-Ekosistemi-Analizi.pdf
+  kaynaklar:
+    - https://izka.org.tr/wp-content/uploads/2024/12/Teknoloji-Girisimciligi-ve-Izmirde-Girisimcilik-Ekosistemi-Analizi.pdf
+    - https://www.teknotalk.com/startupcentrum-2025-ucuncu-ceyrek-turkiye-startup-ekosistemi-yatirim-raporunu-yayinladi-194459/
+    - https://media.startupcentrum.com/tr/startupcentrum-yildiz-tekno-gsyo-2025-1-ceyrek-turkiye-startup-ekosistemi-yatirim-raporu-yayinda/
+
+yurtdisi:
+  baslik: "Dünya · 2025 iklim teknolojisi girişim yatırımı (Sightline Climate / CTVC)"
+  ozet: "2025'te iklim teknolojisi girişimlerine küresel olarak 40,5 milyar $ risk ve büyüme sermayesi yatırıldı (%8 artış); işlem sayısı %18 düşerek 1.545'e indi, en büyük payı ise %31 büyüyen enerji (14,4 milyar $) aldı."
+  istatistikler:
+    - deger: "40,5 milyar $"
+      etiket: "2025 küresel iklim teknolojisi risk + büyüme sermayesi yatırımı (2024'e göre +%8, Sightline Climate)"
+      vurgu: true
+    - deger: "1.545"
+      etiket: "2025'teki işlem sayısı (−%18, 2020'den beri en düşük)"
+    - deger: "14,4 milyar $"
+      etiket: "Enerji alanı: toplamın %36'sı, +%31; enerji fonlamasının %44'ü füzyon ve fisyon nükleere gitti"
+      vurgu: true
+    - deger: "10,1 milyar $"
+      etiket: "Avrupa: −%13, 2020'den beri en düşük seviye (ABD +%27 büyüdü)"
+    - deger: "42,2 milyar $"
+      etiket: "PitchBook'a göre 2025 iklim teknolojisi VC'si (2024: 42,8 milyar $; işlem sayısı 2.906'dan 2.130'a)"
+    - deger: "103 milyar $"
+      etiket: "2025'te kapanan yeni iklim fonları (%54'ü Avrupa, %16'sı ABD)"
+  grafik:
+    baslik: "2025'te iklim teknolojisi yatırımında yıllık değişim (%)"
+    birim: "%"
+    satirlar:
+      - ad: "Enerji"
+        deger: 31
+        vurgu: true
+      - ad: "ABD"
+        deger: 27
+      - ad: "Yapılı çevre (binalar)"
+        deger: 23
+        vurgu: true
+      - ad: "Toplam"
+        deger: 8
+      - ad: "Ulaşım"
+        deger: 4
+        vurgu: true
+      - ad: "Avrupa"
+        deger: -13
+    not: "Kaynak: Sightline Climate (CTVC), '$40.5bn and 8% uptick as power demand drives '25 investment' (6 Ocak 2026). Yalnızca 11 Aralık 2025'e kadar duyurulmuş risk sermayesi ve büyüme sermayesi işlemleri sayılmıştır. Sightline sektör ve bölge kırılımlarının tutarlarını yalnızca grafik olarak yayımlıyor; metinde tutarı verilenler yalnızca enerji (14,4 milyar $) ve Avrupa (10,1 milyar $). ABD tutarı metinde yok, yalnızca 'Avrupa'nın iki katı' deniyor. Sanayi, gıda/arazi kullanımı ve karbon için 2025 dolar tutarı bulunamadı; Sightline'a göre karbon alanında yatırımcı katılımı %47, ulaşımda %31 düştü. Grafik farklı türdeki satırları bir arada gösteriyor (sektörler ve bölgeler); negatif değer düşüştür. Veri sağlayıcılarına göre toplamlar farklıdır: PitchBook 42,2 milyar $ (2024'e göre −%1,4), Dealroom 41,5 milyar $. BloombergNEF ise 2025'te iklim teknolojisi şirketlerinin halka açık ve özel öz sermaye olarak 77,3 milyar $ topladığını (+%53) ama girişim (venture) yatırımının üçüncü yıl da düştüğünü belirtiyor; artış büyük ölçüde Asya'daki halka açık işlemlerden geliyor."
+  kaynak: https://www.ctvc.co/40-5bn-and-8-upturn-as-power-demand-drives-25-investment/
+  kaynaklar:
+    - https://www.ctvc.co/40-5bn-and-8-upturn-as-power-demand-drives-25-investment/
+    - https://www.currence.ai/blog/40-5bn-and-8-uptick-as-power-demand-drives-25-investment
+    - https://ca.finance.yahoo.com/news/ai-climate-tech-startups-propping-205249393.html
+    - https://dealroom.co/deep-dives/climate
+    - https://about.bnef.com/insights/clean-energy/bloombergnef-finds-global-energy-transition-investment-reached-record-2-3-trillion-in-2025-up-8-from-2024/

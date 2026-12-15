@@ -1,6 +1,6 @@
 ---
 baslik: Yatırımlar
-ozet: Ankara'da sürdürülebilirlik alanındaki girişim yatırımları, büyük şirket ve altyapı yatırımları ve fonlar. "2025'te 59 yatırım" rakamı tüm sektörleri kapsıyor; sürdürülebilirliğin payı aşağıda.
+ozet: Sürdürülebilirlik alanındaki girişim yatırımları, büyük şirket ve altyapı yatırımları ve fonlar. Şehir ya da yurt dışı seçin; üstteki özet ve grafik seçime göre değişir.
 istatistikler:
   - deger: 4 işlem
     etiket: 2025'te Sürdürülebilirlik & Çevre (59 işlemin içinde)
