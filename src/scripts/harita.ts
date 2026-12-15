@@ -251,7 +251,10 @@ function kur(root: HTMLElement) {
         kategoriSec(dilim); // kıta → ülkeleri
         suz();
         adresiGuncelle(kategoriParam, seciliKategori || null);
-      } else ulkeyeGir(dilim); // ülke → türleri (Türkiye: alan → şehirler)
+      } else if (gorunumler.some((g) => g.dataset.gorunumAnahtari === `ulke:${seciliKategori}|${dilim}`)) {
+        ulkeyeGir(dilim); // ülke → türleri (Türkiye: alan → şehirler)
+      } else odakla(dilim); // üçüncü kademesi olmayan dilim (şehir haritaları): yakınlaş
+
     } else if (dilim) {
       e.stopPropagation(); // harita büyütme tıklamasına dönüşmesin
       odakla(dilim === odakDilim ? null : dilim);

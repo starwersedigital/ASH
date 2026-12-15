@@ -112,7 +112,9 @@ const ulkeGorunumleri: { anahtar: string; ad: string; kita: string; girdiler: Di
 const fark3 = new Map<string, { dx: number; dy: number; dilim: string }>();
 // Türkiye haritası da kademeli: kategori → alan → şehir (üçüncü kademe düğümün ilk şehri).
 // Diğer şehirler haritası: kategori → il → alan (il dilimleri hangi şehirlerde ne olduğunu gösterir).
-const kademeli = yurtdisi || bolge === "tumu" || bolge === "turkiye";
+// Şehir haritaları (Ankara, İstanbul, İzmir) da kademeli: kategori → alan; üçüncü kademesi olan dilimde (ör. girişim
+// aşaması) o kademe açılır, olmayanda dilim yakınlaşır.
+const kademeli = true;
 if (bolge === "tumu") {
   for (const n of dugumler) {
     const b = n.bolgeler[0];
@@ -210,7 +212,7 @@ const gorunumler: GorunumCizimi[] = [
 const SATIR_ARALIGI = 16;
 ---
 
-<div class="harita" data-yogun={yogun ? "" : undefined} data-kademeli={kademeli ? "" : undefined} data-tum-yazi={yurtdisi ? (dil === "tr" ? "Tüm dünya" : "Whole world") : dil === "tr" ? "Tüm Türkiye" : "All Türkiye"} data-harita data-gorunum="genel" data-varsayilan={varsayilan} data-merkez-x={merkez.x}>
+<div class="harita" data-yogun={yogun ? "" : undefined} data-kademeli={kademeli ? "" : undefined} data-tum-yazi={yurtdisi ? (dil === "tr" ? "Tüm dünya" : "Whole world") : bolge === "tumu" || bolge === "turkiye" ? (dil === "tr" ? "Tüm Türkiye" : "All Türkiye") : dil === "tr" ? `Tüm ${t.harita[bolge]}` : `All of ${t.harita[bolge]}`} data-harita data-gorunum="genel" data-varsayilan={varsayilan} data-merkez-x={merkez.x}>
   <div class="araclar">
     <nav class="bolge-secici" aria-label={t.harita.bolgeSecici}>
       {HARITA_GORUNUMLERI.map((b) => (
