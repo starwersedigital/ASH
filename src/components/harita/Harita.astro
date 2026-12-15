@@ -49,7 +49,7 @@ const MERKEZ_YAZILARI: Record<HaritaGorunumu | "yurtdisi", string> = {
 };
 const merkezYazi = MERKEZ_YAZILARI[bolge];
 // Türkiye görünümünde bütün kayıtlar birlikte: genel görünüm sık halkalı ve küçük noktalı çizilir
-const yogun = bolge === "tumu";
+const yogun = bolge === "tumu" || dugumler.length > 450;
 const aktifKategoriler = kategoriler.filter((k) => dugumler.some((n) => n.kategori === k.id));
 
 // Diğer şehirler haritası: kategori görünümünün dilimleri il, üçüncü kademe alan (kategori → il → alan)
