@@ -11,6 +11,7 @@ import Tags from "../Tags.astro";
 import { metinler } from "../../i18n";
 import { sayfaDili } from "../../lib/yol";
 import { seviyeEtiketi } from "../../lib/seviye";
+import { aktorIli } from "../harita/kaynaklar";
 
 interface Props {
   aktor: Aktor;
@@ -33,6 +34,7 @@ const seviye = seviyeEtiketi(kategori.id, d.seviye, dil);
   data-facet-sehir={aktor.data.kapsamlar.join(" ")}
   data-facet-alan={birincilAlanId(aktor)}
   data-facet-seviye={d.seviye}
+  data-facet-il={aktorIli(d.kapsamlar, d.konum).replaceAll(" ", "_")}
   data-search={aktorAramaMetni(aktor, alanlar)}
   data-ekip-kayit={takipKimligi("aktor", aktor.id)}
   data-ekip-ad={d.ad}

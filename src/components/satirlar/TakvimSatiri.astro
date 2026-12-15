@@ -20,6 +20,7 @@ const dil = sayfaDili(Astro.url);
   data-filter-item
   data-facet-tur={kategori.id}
   data-facet-sehir={kayit.data.kapsamlar.join(" ")}
+  data-facet-ay={isoGun(d.baslangic).slice(0, 7)}
   data-search={takvimAramaMetni(kayit)}
   data-baslangic={isoGun(d.baslangic)}
   data-bitis={isoGun(d.bitis)}

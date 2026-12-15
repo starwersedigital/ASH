@@ -1,4 +1,5 @@
 ---
+import ListeAnalizi from "../../components/ListeAnalizi.astro";
 import FiltreCipleri from "../../components/FiltreCipleri.astro";
 import SehirCipleri from "../../components/SehirCipleri.astro";
 import PageHeader from "../../components/PageHeader.astro";
@@ -52,6 +53,25 @@ const { baslik, ozet } = sayfa.data;
         sayi: kayitlar.filter((x) => x.data.tur === k.id).length,
         renk: `--c-${k.id}`,
       }))}
+    />
+
+    <ListeAnalizi
+      baslik={dil === "tr" ? "Genel bakış" : "Overview"}
+      boyutlar={[
+        { facet: "tur", baslik: dil === "tr" ? "Türe göre" : "By type", adlar: Object.fromEntries(turler.map((k) => [k.id, k.data.ad])) },
+        { facet: "sehir", baslik: dil === "tr" ? "Kapsama göre" : "By scope", adlar: { ...(t.harita as unknown as Record<string, string>), yurtdisi: t.menu.yurtDisi } },
+        {
+          facet: "ay",
+          baslik: dil === "tr" ? "Başlangıç ayına göre" : "By start month",
+          sinir: 12,
+          adlar: Object.fromEntries(
+            kayitlar.map((k) => {
+              const a = isoGun(k.data.baslangic).slice(0, 7);
+              return [a, new Date(`${a}-01`).toLocaleDateString(dil === "tr" ? "tr-TR" : "en-GB", { month: "short", year: "numeric" })];
+            }),
+          ),
+        },
+      ]}
     />
 
     <TakvimAyGorunumu />

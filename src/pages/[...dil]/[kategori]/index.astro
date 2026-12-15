@@ -13,6 +13,8 @@ import { dilParametresi, DILLER } from "../../../lib/dil";
 import { sayfaDili } from "../../../lib/yol";
 import { metinler } from "../../../i18n";
 import { seviyeEtiketi } from "../../../lib/seviye";
+import ListeAnalizi from "../../../components/ListeAnalizi.astro";
+import { getAlanlar } from "../../../lib/content";
 
 export const getStaticPaths = (async () => {
   const yollar = await Promise.all(
@@ -67,6 +69,17 @@ const seviyeler = [1, 2, 3]
         secenekler={seviyeler.map((x) => ({ deger: String(x.s), ad: `${x.s} · ${x.e!.ad}`, sayi: x.sayi }))}
       />
     )}
+
+    <ListeAnalizi
+      baslik={dil === "tr" ? "Genel bakış" : "Overview"}
+      boyutlar={[
+        { facet: "alan", baslik: dil === "tr" ? "Alana göre" : "By field", adlar: Object.fromEntries((await getAlanlar(dil)).map((a) => [a.id, a.data.ad])) },
+        { facet: "il", baslik: dil === "tr" ? "İle göre" : "By province" },
+        ...(seviyeler.length
+          ? [{ facet: "seviye", baslik: dil === "tr" ? (kategori.id === "girisim" ? "Aşamaya göre" : "Büyüklüğe göre") : kategori.id === "girisim" ? "By stage" : "By size", adlar: Object.fromEntries(seviyeler.map((x) => [String(x.s), `${x.s} · ${x.e!.ad}`])) }]
+          : []),
+      ]}
+    />
 
     <EkipPaneli sayi={aktorler.length} />
 

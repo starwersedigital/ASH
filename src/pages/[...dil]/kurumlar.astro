@@ -1,5 +1,6 @@
 ---
 // Tüm kurumlar tek listede: kategori çipleri ve arama. Kategorilerin kendi sayfaları [kategori]/'da.
+import ListeAnalizi from "../../components/ListeAnalizi.astro";
 import DahaFazlaFiltre from "../../components/DahaFazlaFiltre.astro";
 import EkipPaneli from "../../components/EkipPaneli.astro";
 import FiltreCipleri from "../../components/FiltreCipleri.astro";
@@ -63,6 +64,15 @@ const { baslik, ozet } = sayfa.data;
         />
       </DahaFazlaFiltre>
     )}
+
+    <ListeAnalizi
+      baslik={dil === "tr" ? "Genel bakış" : "Overview"}
+      boyutlar={[
+        { facet: "kategori", baslik: dil === "tr" ? "Kategoriye göre" : "By category", adlar: Object.fromEntries(gruplar.map((g) => [g.kategori.id, kategoriBasligi(g.kategori)])), sinir: 10 },
+        { facet: "alan", baslik: dil === "tr" ? "Alana göre" : "By field", adlar: Object.fromEntries(alanlar.map((a) => [a.alan.id, a.alan.data.ad])) },
+        { facet: "il", baslik: dil === "tr" ? "İle göre" : "By province" },
+      ]}
+    />
 
     <EkipPaneli sayi={toplam} />
 

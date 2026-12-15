@@ -128,6 +128,8 @@ function setup(root: HTMLElement) {
       for (const chip of cipler(g)) chip.setAttribute("aria-pressed", String((chip.dataset.deger ?? "") === g.secili));
     }
     if (empty) empty.hidden = shown > 0;
+    // Sayfa üstündeki analiz grafikleri (ListeAnalizi) görünen öğelerden yeniden hesaplanır
+    root.dispatchEvent(new CustomEvent("filtre:uygulandi"));
   };
 
   const sec = (g: CipGrubu, deger: string) => {

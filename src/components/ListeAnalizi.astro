@@ -1,0 +1,86 @@
+---
+/*
+  Liste sayfalarının üstündeki genel analiz: listedeki öğelerin facet'lerine (data-facet-<ad>) göre yatay
+  çubuk grafikler (ör. alana, şehre, aşamaya göre). Bir [data-filter-root] içine konur; çip ya da aramayla
+  süzülünce görünen öğelerden yeniden sayılır (scripts/list-filter.ts "filtre:uygulandi" olayı).
+*/
+interface Boyut {
+  /** data-facet-<facet> */
+  facet: string;
+  baslik: string;
+  /** Değer → görünen ad; listede olmayan değer olduğu gibi yazılır */
+  adlar?: Record<string, string>;
+  /** En çok kaç çubuk (kalanlar "Diğer") */
+  sinir?: number;
+}
+interface Props {
+  boyutlar: Boyut[];
+  baslik?: string;
+}
+const { boyutlar, baslik = "Genel bakış" } = Astro.props;
+---
+
+<section class="analiz" data-liste-analizi data-boyutlar={JSON.stringify(boyutlar)} aria-label={baslik}>
+  <p class="analiz-baslik">{baslik} <small data-la-toplam></small></p>
+  <div class="grafikler">
+    {boyutlar.map((b) => (
+      <figure data-la-boyut={b.facet}>
+        <figcaption>{b.baslik}</figcaption>
+        <ul></ul>
+      </figure>
+    ))}
+  </div>
+</section>
+
+<style>
+  .analiz { margin: 4px 0 18px; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+  .analiz-baslik { margin: 0 0 8px; font: 600 12px var(--f-mono); letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+  .analiz-baslik small { font-weight: 400; text-transform: none; }
+  .grafikler { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px 22px; }
+  figure { margin: 0; }
+  figcaption { font: 600 13px var(--f-body); margin-bottom: 6px; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 3px; }
+  ul :global(li) { display: grid; grid-template-columns: minmax(0, 120px) 1fr 30px; gap: 8px; align-items: center; font-size: 12.5px; }
+  ul :global(li span) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  ul :global(li i) { display: block; height: 9px; border-radius: 3px; background: var(--accent); opacity: .75; width: var(--w); min-width: 2px; }
+  ul :global(li b) { font: 500 12px var(--f-mono); text-align: right; }
+</style>
+
+<script>
+  interface Boyut { facet: string; baslik: string; adlar?: Record<string, string>; sinir?: number }
+  const kacis = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+  for (const kutu of document.querySelectorAll<HTMLElement>("[data-liste-analizi]")) {
+    const kok = kutu.closest<HTMLElement>("[data-filter-root]") ?? document.body;
+    const boyutlar = JSON.parse(kutu.dataset.boyutlar ?? "[]") as Boyut[];
+    const ciz = () => {
+      const ogeler = [...kok.querySelectorAll<HTMLElement>("[data-filter-item]")].filter((o) => !o.closest("[hidden]"));
+      kutu.querySelector("[data-la-toplam]")!.textContent = `· ${ogeler.length} kayıt`;
+      for (const b of boyutlar) {
+        const sayac = new Map<string, number>();
+        const anahtar = `facet${b.facet[0].toUpperCase()}${b.facet.slice(1)}`;
+        for (const o of ogeler) {
+          const degerler = (o.dataset[anahtar] ?? "").split(" ").filter(Boolean);
+          for (const d of degerler.length ? degerler : ["?"]) sayac.set(d, (sayac.get(d) ?? 0) + 1);
+        }
+        sayac.delete("?");
+        let satirlar = [...sayac.entries()].sort((x, y) => y[1] - x[1]);
+        const sinir = b.sinir ?? 8;
+        if (satirlar.length > sinir) {
+          const kalan = satirlar.slice(sinir - 1).reduce((t, [, n]) => t + n, 0);
+          satirlar = [...satirlar.slice(0, sinir - 1), ["__diger", kalan]];
+        }
+        const enCok = Math.max(1, ...satirlar.map(([, n]) => n));
+        const fig = kutu.querySelector<HTMLElement>(`[data-la-boyut="${b.facet}"]`)!;
+        fig.hidden = satirlar.length < 2;
+        fig.querySelector("ul")!.innerHTML = satirlar
+          .map(([d, n]) => {
+            const ad = d === "__diger" ? "Diğer" : (b.adlar?.[d] ?? d.replaceAll("_", " "));
+            return `<li title="${kacis(ad)}: ${n}"><span>${kacis(ad)}</span><i style="--w:${((n / enCok) * 100).toFixed(1)}%"></i><b>${n}</b></li>`;
+          })
+          .join("");
+      }
+    };
+    kok.addEventListener("filtre:uygulandi", ciz);
+    ciz();
+  }
+</script>

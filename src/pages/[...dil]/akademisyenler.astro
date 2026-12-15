@@ -1,4 +1,5 @@
 ---
+import ListeAnalizi from "../../components/ListeAnalizi.astro";
 import EkipPaneli from "../../components/EkipPaneli.astro";
 import FiltreCipleri from "../../components/FiltreCipleri.astro";
 import SehirCipleri from "../../components/SehirCipleri.astro";
@@ -45,6 +46,14 @@ const { baslik, ozet } = sayfa.data;
         sayi: g.liste.length,
         renk: "--c-akademisyen",
       }))}
+    />
+
+    <ListeAnalizi
+      baslik={dil === "tr" ? "Genel bakış" : "Overview"}
+      boyutlar={[
+        { facet: "universite", baslik: dil === "tr" ? "Üniversiteye göre" : "By university", adlar: Object.fromEntries(gruplar.map((g) => [g.universite.id, g.universite.data.ad])), sinir: 10 },
+        { facet: "sehir", baslik: dil === "tr" ? "Şehre göre" : "By city", adlar: t.harita as unknown as Record<string, string> },
+      ]}
     />
 
     <EkipPaneli sayi={akademisyenler.length} />
