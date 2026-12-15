@@ -10,4 +10,4 @@ etiketler:
 profil: https://sbky.asbu.edu.tr/index.php/tr/personel/dr-ogr-uyesi-ufuk-poyraz
 ---
 
-Kentsel dönüşüm, konut, yerel yönetimler, kentsel siyaset ve kamu politikası. Türkiye'de sermaye birikimi ve kentsel dönüşümün ilişkisi üzerine doktora çalışması; Madrid Complutense'de doktora sonrası araştırma.
+Kentsel dönüşüm, konut, yerel yönetimler ve kentsel siyaset üzerine çalışıyor; Madrid Complutense'de doktora sonrası araştırma yaptı.

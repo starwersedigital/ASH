@@ -9,4 +9,4 @@ etiketler:
 kaynak: https://www.aski.gov.tr
 ---
 
-Ankara'nın su ve kanalizasyon idaresi; barajlar, içme suyu ve atık su arıtmadan sorumludur. Kuraklık ve baraj doluluğundaki düşüş nedeniyle su tasarrufu ve kayıp-kaçak çalışmaları öne çıkar.
+Ankara'nın barajlar, içme suyu ve atık su arıtmadan sorumlu su ve kanalizasyon idaresi; kuraklık ve düşen baraj doluluğu nedeniyle su tasarrufu ve kayıp-kaçak çalışmaları öne çıkar.

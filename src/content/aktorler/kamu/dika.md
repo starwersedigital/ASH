@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://www.dika.org.tr
 ---
 
-Mardin, Batman, Şırnak, Siirt illerini kapsayan kalkınma ajansı. Bölge planı, yatırım destek ofisleri ve mali/teknik destek programlarıyla tarım, turizm ve sanayi alanlarındaki projeleri destekler.
+Mardin, Batman, Şırnak ve Siirt'i kapsayan kalkınma ajansı; bölge planı, yatırım destek ofisleri ve mali/teknik destek programlarıyla tarım, turizm ve sanayi projelerini destekler.

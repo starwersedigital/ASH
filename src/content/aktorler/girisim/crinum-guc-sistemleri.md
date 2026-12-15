@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://crinum.tech
 ---
 
-Ağır yük dronları ve yedek güç uygulamaları için hidrojen yakıt hücresi tabanlı sıfır emisyonlu güç sistemleri geliştiriyor, hidrojen teknolojileri danışmanlığı veriyor. Kaynak: StartupCentrum girişim rehberi.
+Ağır yük dronları ve yedek güç uygulamaları için hidrojen yakıt hücresi tabanlı sıfır emisyonlu güç sistemleri geliştiriyor, hidrojen teknolojileri danışmanlığı veriyor.

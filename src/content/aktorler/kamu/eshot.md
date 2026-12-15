@@ -10,4 +10,4 @@ etiketler:
 kaynak: https://sesgazete.net/izmirin-elektrikli-otobusleri-16-milyon-yolcu-tasidi-eshottan-cevreci-ulasim-hamlesi
 ---
 
-İzmir Büyükşehir Belediyesi'nin otobüs işletmesi; elektrikli otobüsleri 16 milyon yolcu taşıdı. Gediz tesislerindeki güneş santralleri, elektrikli filonun tükettiğinden %33 daha fazla elektrik üretti.
+İzmir Büyükşehir Belediyesi'nin otobüs işletmesi; elektrikli otobüsleri 16 milyon yolcu taşıdı, Gediz tesislerindeki güneş santralleri ise elektrikli filonun tükettiğinden %33 fazla elektrik üretti.

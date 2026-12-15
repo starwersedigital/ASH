@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://agate.at
 ---
 
-Yapay zekâ ve IoT destekli akıllı tarım teknolojileriyle verimli ve sürdürülebilir üretim çözümleri sunuyor. Kaynak: StartupCentrum girişim rehberi.
+Yapay zekâ ve IoT destekli akıllı tarım teknolojileriyle verimli ve sürdürülebilir üretim çözümleri sunuyor.

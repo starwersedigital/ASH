@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://turmepa.org.tr/
 ---
 
-Deniz ve kıyıların korunması, deniz kirliliğinin azaltılması ve çevre eğitimi alanlarında çalışan dernek. İstanbul Boğazı'nda yürütülen Mavi Nefes çalışmalarıyla da faaliyet gösterir.
+Deniz ve kıyıların korunması, deniz kirliliğinin azaltılması ve çevre eğitimi alanlarında çalışan dernek; İstanbul Boğazı'nda Mavi Nefes çalışmalarını yürütüyor.

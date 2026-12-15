@@ -10,4 +10,4 @@ etiketler:
 kaynak: https://niocycle.com
 ---
 
-Kimyasal geri dönüşüm teknolojileri geliştiriyor. Kaynak: StartupCentrum girişim rehberi.
+Kimyasal geri dönüşüm teknolojileri geliştiriyor.

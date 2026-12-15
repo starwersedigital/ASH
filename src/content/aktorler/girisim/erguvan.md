@@ -12,4 +12,4 @@ etiketler:
 kaynak: https://www.erguvan.co/tr
 ---
 
-İklim fintek şirketi. ECM Terminal karbon kredisi ve yenilenebilir enerji sertifikası gibi çevresel emtialar için alım-satım araçları ve piyasa verisi sunar; Azalt ise şirketlerin sera gazı ve ESG verisini TSRS, CSRD, CDP ve SBTi çerçevelerinde ölçüp raporlamasını sağlar. Garanti BBVA ile kurumsal müşterilere karbon kredisi erişimi sağlayan bir iş birliği yürütüyor; TAV Havalimanları 2023'te bu yolla 21.603 ton emisyonunu dengeledi.
+Karbon kredisi ve yenilenebilir enerji sertifikası ticareti için ECM Terminal ile ESG raporlama aracı Azalt'ı sunan iklim fintek şirketi; Garanti BBVA iş birliğiyle TAV Havalimanları 2023'te 21.603 ton emisyon dengeledi.

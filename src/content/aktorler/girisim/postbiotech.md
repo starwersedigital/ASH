@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://postbiotech.com
 ---
 
-Mikrobiyota sağlığını geliştiren ürünlerle sürdürülebilir tarıma ve doğal kaynak yönetimine katkı sağlayan Ar-Ge firması. Kaynak: StartupCentrum girişim rehberi.
+Mikrobiyota sağlığını geliştiren ürünlerle sürdürülebilir tarıma ve doğal kaynak yönetimine katkı sağlayan Ar-Ge firması.

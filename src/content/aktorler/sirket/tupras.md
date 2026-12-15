@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://www.tupras.com.tr
 ---
 
-Türkiye'nin rafineri şirketi; Stratejik Dönüşüm Planı kapsamında yeşil hidrojen, yenilenebilir enerji, sürdürülebilir havacılık yakıtı ve karbon azaltımı yatırımları yürütür. Genel merkezi ve en büyük rafinerisi Kocaeli İzmit'te.
+Türkiye'nin rafineri şirketi; Stratejik Dönüşüm Planı kapsamında yeşil hidrojen, yenilenebilir enerji ve sürdürülebilir havacılık yakıtı yatırımları yürütüyor.

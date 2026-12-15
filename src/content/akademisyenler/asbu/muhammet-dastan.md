@@ -10,4 +10,4 @@ etiketler:
 profil: https://ikt.asbu.edu.tr/tr/akademik-personel
 ---
 
-Makroiktisat, enerji ekonomisi ve politikaları, çevre ekonomisi, sürdürülebilir kalkınma ve uygulamalı ekonometri. Enerji dönüşümü ve sürdürülebilirlik çalışmaları.
+Enerji ekonomisi ve politikaları, çevre ekonomisi, sürdürülebilir kalkınma ve uygulamalı ekonometri alanlarında enerji dönüşümü üzerine çalışıyor.

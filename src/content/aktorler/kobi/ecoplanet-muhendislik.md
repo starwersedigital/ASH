@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://ecoplanet.com.tr
 ---
 
-Karbon ve su ayak izi ölçümü, enerji yönetimi, ISO sertifikasyonu ve sürdürülebilirlik alanlarında danışmanlık ve yazılım hizmeti sunuyor. Kaynak: StartupCentrum girişim rehberi.
+Karbon ve su ayak izi ölçümü, enerji yönetimi, ISO sertifikasyonu ve sürdürülebilirlik alanlarında danışmanlık ve yazılım hizmeti sunuyor.

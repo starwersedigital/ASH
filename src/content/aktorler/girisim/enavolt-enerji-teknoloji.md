@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://enavoltenergy.com
 ---
 
-Sanayi ve yenilenebilir enerji sektörü için yüksek gerilimli lityum batarya sistemleri ve enerji depolama çözümleri geliştiriyor. Kaynak: StartupCentrum girişim rehberi.
+Sanayi ve yenilenebilir enerji sektörü için yüksek gerilimli lityum batarya sistemleri ve enerji depolama çözümleri geliştiriyor.

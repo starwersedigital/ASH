@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://www.biomassenerji.com/
 ---
 
-2011'den beri organik atık geri dönüşümü: kompost makinesi, pelet presi, gazlaştırma ve piroliz ile sentez gazı ve biyokömür. Üç TÜBİTAK KOBİ Ar-Ge projesi tamamladı.
+2011'den beri kompost makinesi, pelet presi, gazlaştırma ve pirolizle organik atıkları sentez gazı ve biyokömüre dönüştürüyor; üç TÜBİTAK KOBİ Ar-Ge projesi tamamladı.

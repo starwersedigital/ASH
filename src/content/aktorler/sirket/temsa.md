@@ -10,4 +10,4 @@ etiketler:
 kaynak: https://www.temsa.com
 ---
 
-Adana'da otobüs ve midibüs üreten şirket; elektrikli otobüsleri Avrupa ve Kuzey Amerika'ya ihraç eder. Sabancı Holding ve PPF Grubu ortaklığındadır.
+Adana'da otobüs ve midibüs üreten Sabancı-PPF ortaklığı; elektrikli otobüslerini Avrupa ve Kuzey Amerika'ya ihraç ediyor.

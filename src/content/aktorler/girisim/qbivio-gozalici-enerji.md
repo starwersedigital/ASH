@@ -10,4 +10,4 @@ kisiler: Ceyhan Gözalıcı (kurucu ortak & GM)
 kaynak: https://www.ostimenerjik.com/firmalar/gozalici-enerji-ltd-sti
 ---
 
-2022'de kurulan enerji dönüşüm teknolojileri girişimi; endüstriyel atık ısıyı elektriğe çeviren yerli Mikro ORC sistemleri (30–180 kW çıkış). OSTİM ENERJİK üyesi; COP31 Startup Zone katılımcısı.
+2022'de kurulan girişim, endüstriyel atık ısıyı elektriğe çeviren 30–180 kW'lık yerli Mikro ORC sistemleri geliştiriyor; OSTİM ENERJİK üyesi ve COP31 Startup Zone katılımcısı.

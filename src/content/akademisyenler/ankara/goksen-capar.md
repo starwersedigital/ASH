@@ -10,4 +10,4 @@ etiketler:
 profil: https://avesis.ankara.edu.tr/gcapar
 ---
 
-Su ve atık su arıtımı, membran prosesleri, su kalitesi yönetimi, atık sudan ürün geri kazanımı. IWA Resource Recovery Cluster Steering Committee üyesi.
+Su ve atık su arıtımı, membran prosesleri ve atık sudan ürün geri kazanımı üzerine çalışıyor; IWA Resource Recovery Cluster Steering Committee üyesi.

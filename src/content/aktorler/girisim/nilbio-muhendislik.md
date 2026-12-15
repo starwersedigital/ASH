@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://nilbio.com.tr/
 ---
 
-Organik atık yönetimi ve biyorafineri yaklaşımıyla biyogaz, kompost ve biyokömür üretim çözümleri sunuyor. Kaynak: StartupCentrum girişim rehberi.
+Organik atık yönetimi ve biyorafineri yaklaşımıyla biyogaz, kompost ve biyokömür üretim çözümleri sunuyor.

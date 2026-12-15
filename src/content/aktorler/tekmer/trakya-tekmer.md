@@ -10,4 +10,4 @@ etiketler:
 kaynak: https://www.kosgeb.gov.tr/site/tr/genel/detay/9349/tekirdag
 ---
 
-KOSGEB Teknoloji Merkezi Destek Programı kapsamındaki teknoloji geliştirme merkezi (TEKMER); teknoloji tabanlı girişimlere ofis, mentorluk ve kuluçka desteği sağlıyor. Web: [www.trakyatekmer.com](https://www.trakyatekmer.com/)
+KOSGEB Teknoloji Merkezi Destek Programı kapsamındaki teknoloji geliştirme merkezi (TEKMER); teknoloji tabanlı girişimlere ofis, mentorluk ve kuluçka desteği sağlıyor ([www.trakyatekmer.com](https://www.trakyatekmer.com/)).

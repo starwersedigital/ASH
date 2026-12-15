@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://agrio.com.tr
 ---
 
-Yapay zekâ ve finans teknolojisini birleştirerek tarım ve gıda değer zincirine çözümler sunuyor. Kaynak: StartupCentrum girişim rehberi.
+Yapay zekâ ve finans teknolojisini birleştirerek tarım ve gıda değer zincirine çözümler sunuyor.

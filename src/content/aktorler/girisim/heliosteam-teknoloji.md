@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://heliosteam.eu
 ---
 
-Heliostat aynalarla güneş ışığını yoğunlaştırıp buhar üreten yoğunlaştırılmış güneş termal teknolojisi geliştiriyor. Kaynak: StartupCentrum girişim rehberi.
+Heliostat aynalarla güneş ışığını yoğunlaştırıp buhar üreten yoğunlaştırılmış güneş termal teknolojisi geliştiriyor.

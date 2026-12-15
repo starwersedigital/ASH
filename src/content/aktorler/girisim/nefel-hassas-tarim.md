@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://www.nefeltarim.com
 ---
 
-TÜBİTAK BiGG desteğiyle 2023'te kurulan firma, traktörler için yerli otomatik dümenleme sistemleri geliştirerek yakıt ve iş gücü tasarrufu sağlıyor. Kaynak: StartupCentrum girişim rehberi.
+TÜBİTAK BiGG desteğiyle 2023'te kurulan firma, traktörler için yerli otomatik dümenleme sistemleri geliştirerek yakıt ve iş gücü tasarrufu sağlıyor.

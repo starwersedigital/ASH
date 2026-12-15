@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://gmzenerji.com/
 ---
 
-TÜBİTAK 1512 BiGG hibesiyle kurulan firma, hidrojen enerjisi ve yakıt hücresi sistemleri ile bunların alt bileşenlerini geliştiriyor. Kaynak: StartupCentrum girişim rehberi.
+TÜBİTAK 1512 BiGG hibesiyle kurulan firma, hidrojen enerjisi ve yakıt hücresi sistemleri ile bunların alt bileşenlerini geliştiriyor.

@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://orhunailabs.com
 ---
 
-Optimimax ile imalat sektörüne yapay zekâ ve veri bilimi destekli sürdürülebilirlik yönetim platformu sunuyor. Kaynak: StartupCentrum girişim rehberi.
+Optimimax ile imalat sektörüne yapay zekâ ve veri bilimi destekli sürdürülebilirlik yönetim platformu sunuyor.

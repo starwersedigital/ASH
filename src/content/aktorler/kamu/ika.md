@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://www.ika.org.tr
 ---
 
-Gaziantep, Adıyaman, Kilis illerini kapsayan kalkınma ajansı. Bölge planı, yatırım destek ofisleri ve mali/teknik destek programlarıyla sanayi, tarım-gıda ve girişimcilik alanlarındaki projeleri destekler.
+Gaziantep, Adıyaman ve Kilis'i kapsayan kalkınma ajansı; bölge planı, yatırım destek ofisleri ve mali/teknik destek programlarıyla sanayi, tarım-gıda ve girişimcilik projelerini destekler.

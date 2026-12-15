@@ -11,4 +11,4 @@ surdurulebilirlik: Doğrudan yeşil odak yok.
 kaynak: https://women.acm.org/?p=5188
 ---
 
-ODTÜ'den Pelin Angın ve Koç'tan Öznur Özkasap'ın öncülüğünde kuruldu. Türkiye'deki ACM ve ACM-W öğrenci kulüplerine çatı olmayı ve Grad Cohort etkinlikleri düzenlemeyi hedefliyor.
+Bilişimde kadınların katılımını destekleyen, ODTÜ'den Pelin Angın ve Koç'tan Öznur Özkasap öncülüğünde kurulan kulüp; ACM ve ACM-W öğrenci kulüplerine çatı olmayı ve Grad Cohort etkinlikleri düzenlemeyi hedefliyor.

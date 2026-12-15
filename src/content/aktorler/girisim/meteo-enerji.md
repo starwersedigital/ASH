@@ -10,4 +10,4 @@ etiketler:
 kaynak: https://meteoenerji.com
 ---
 
-2015'te kurulan firma, meteoroloji ve enerji alanında bilimsel, çevre dostu çözümler üretmeyi amaçlıyor. Kaynak: StartupCentrum girişim rehberi.
+2015'te kurulan firma, meteoroloji ve enerji alanında bilimsel, çevre dostu çözümler üretmeyi amaçlıyor.

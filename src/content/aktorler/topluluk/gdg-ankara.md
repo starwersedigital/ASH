@@ -11,4 +11,4 @@ surdurulebilirlik: Doğrudan yeşil odak yok.
 kaynak: https://events.vtools.ieee.org/event/register/451901
 ---
 
-DevFest Ankara 2024, Aralık 2024'te Hacettepe Beytepe Kongre ve Kültür Merkezi'nde 20 konuşmacıyla ücretsiz yapıldı. DevFest'18 IEEE Hacettepe ile birlikte yaklaşık 900 katılımcıya ulaştı.
+Ankara'nın Google geliştirici topluluğu; her yıl düzenlediği DevFest Ankara'nın 2018 edisyonu IEEE Hacettepe ile yaklaşık 900 katılımcıya ulaştı.

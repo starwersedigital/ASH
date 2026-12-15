@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://www.trakyaka.org.tr
 ---
 
-TR21 Trakya bölgesinin kalkınma ajansı. Bölge planı, mali ve teknik destek programları ve yatırım destek ofisleriyle tarım, sanayi ve çevre alanındaki projeleri destekler.
+TR21 Trakya bölgesinin kalkınma ajansı; bölge planı, mali ve teknik destek programları ve yatırım destek ofisleriyle tarım, sanayi ve çevre projelerini destekler.

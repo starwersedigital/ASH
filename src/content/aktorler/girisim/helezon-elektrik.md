@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://nocsys.io
 ---
 
-LFP katotlu lityum-iyon ve sodyum-iyon hücrelerle enerji depolama sistemleri ve batarya çözümleri üretiyor. Kaynak: StartupCentrum girişim rehberi.
+LFP katotlu lityum-iyon ve sodyum-iyon hücrelerle enerji depolama sistemleri ve batarya çözümleri üretiyor.

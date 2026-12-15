@@ -10,4 +10,4 @@ etiketler:
 kaynak: https://www.aa.com.tr/tr/bilim-teknoloji/aspilsanin-lityum-iyon-pil-yatiriminda-sona-dogru/2402027
 ---
 
-Kayseri Mimarsinan OSB'de 25.000 m² kapalı alanlı lityum iyon silindirik hücre (18650) üretim tesisi; yaklaşık 1,5 milyar liralık yatırımla yılda yaklaşık 21 milyon hücre üretebiliyor. Taşınabilir bavul, çanta ve raf tipi bataryalar da üretiyor.
+Kayseri Mimarsinan OSB'deki tesisinde yılda yaklaşık 21 milyon lityum iyon silindirik hücre (18650) üretebilen batarya üreticisi.

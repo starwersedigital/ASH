@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://nesstec.com.tr
 ---
 
-Elektrokimyasal enerji depolama alanında batarya teknolojileri için yatırım planlaması, Ar-Ge ve personel eğitimi hizmetleri sunuyor. Kaynak: StartupCentrum girişim rehberi.
+Elektrokimyasal enerji depolama alanında batarya teknolojileri için yatırım planlaması, Ar-Ge ve personel eğitimi hizmetleri sunuyor.

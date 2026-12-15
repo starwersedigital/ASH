@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://www.kap.org.tr/en/Bildirim/1238422
 ---
 
-OYAK Maden Metalürji'nin yassı çelik üreticisi. 2024'te açıkladığı Net Sıfır Yol Haritası'nda ham çelik emisyonlarını 2030'a kadar %25, 2040'a kadar %40 azaltmayı ve 2050'de net sıfırı hedefliyor; Türkiye'de ilk kez yüksek fırına hidrojen enjeksiyonu yaptı.
+OYAK'ın yassı çelik üreticisi; 2050'de net sıfırı hedefliyor ve Türkiye'de ilk kez yüksek fırına hidrojen enjeksiyonu yaptı.

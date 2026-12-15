@@ -10,4 +10,4 @@ etiketler:
 kaynak: https://www.kosgeb.gov.tr/site/tr/genel/detay/9352/sirnak
 ---
 
-KOSGEB Teknoloji Merkezi Destek Programı kapsamındaki teknoloji geliştirme merkezi (TEKMER); teknoloji tabanlı girişimlere ofis, mentorluk ve kuluçka desteği sağlıyor. Web: [tekmer.sirnak.edu.tr/tr](https://tekmer.sirnak.edu.tr/tr)
+KOSGEB Teknoloji Merkezi Destek Programı kapsamındaki teknoloji geliştirme merkezi (TEKMER); teknoloji tabanlı girişimlere ofis, mentorluk ve kuluçka desteği sağlıyor ([tekmer.sirnak.edu.tr/tr](https://tekmer.sirnak.edu.tr/tr)).

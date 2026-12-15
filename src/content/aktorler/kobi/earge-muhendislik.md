@@ -10,4 +10,4 @@ etiketler:
 kaynak: https://e-arge.com.tr
 ---
 
-Su arıtma sistemleri tasarımı, madencilikte çevre yönetimi ve sürdürülebilir arıtma çözümleri sunan Ar-Ge firması. Kaynak: StartupCentrum girişim rehberi.
+Su arıtma sistemleri tasarımı, madencilikte çevre yönetimi ve sürdürülebilir arıtma çözümleri sunan Ar-Ge firması.

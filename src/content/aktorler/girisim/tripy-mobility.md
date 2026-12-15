@@ -10,4 +10,4 @@ kisiler: Dr. Ali Onuralp Ünal (CEO) · Cengiz Bağmancı (kurucu ortak, MİA Te
 kaynak: https://www.tgbd.org.tr/content/upload/bulletins/documents/e-bulten-5-sayi-20230323084529.pdf
 ---
 
-Yapay zekâ destekli elektrikli bisikletler ve paylaşımlı mikromobilite sistemiyle ulaşım kaynaklı emisyonu azaltmayı hedefliyor. MİA Teknoloji A.Ş.'nin bağlı ortaklığı.
+MİA Teknoloji A.Ş.'nin bağlı ortaklığı olarak yapay zekâ destekli elektrikli bisikletler ve paylaşımlı mikromobilite sistemiyle ulaşım kaynaklı emisyonu azaltmayı hedefliyor.

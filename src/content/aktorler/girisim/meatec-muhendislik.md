@@ -11,4 +11,4 @@ kisiler: Mehmet Emre Aşlakcı (kurucu)
 kaynak: https://girisimci.ankaraka.org.tr/techankara-proje-pazari-2024
 ---
 
-Elektrikli araç ve enerji depolama sistemleri için makine öğrenimi + bulut tabanlı Batarya Yönetim Sistemi (BMS) yazılımı; şarj süresi, menzil ve ömür optimizasyonu. TechAnkara 2024 seçkisi.
+Elektrikli araçlar ve enerji depolama için şarj süresi, menzil ve ömrü optimize eden makine öğrenimi ve bulut tabanlı Batarya Yönetim Sistemi (BMS) yazılımı geliştiriyor; TechAnkara 2024 seçkisinde.

@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://alhazen.com.tr
 ---
 
-İklim değişikliğiyle mücadele için akıllı cam, mikroalg biyoreaktörü ve sürdürülebilir kompozit malzeme gibi yeşil teknolojiler geliştiriyor. Kaynak: StartupCentrum girişim rehberi.
+İklim değişikliğiyle mücadele için akıllı cam, mikroalg biyoreaktörü ve sürdürülebilir kompozit malzeme gibi yeşil teknolojiler geliştiriyor.

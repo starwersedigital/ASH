@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://palamutvineyardhouses.com
 ---
 
-Bağcılıkta iklim değişikliğine uyum, yeni üzüm çeşitlerinin adaptasyonu ve veri odaklı bağcılık üzerine üniversite, şirket ve üreticileri buluşturan bağımsız araştırma ve inovasyon platformu. Kaynak: StartupCentrum girişim rehberi.
+Bağcılıkta iklim değişikliğine uyum, yeni üzüm çeşitlerinin adaptasyonu ve veri odaklı bağcılık üzerine üniversite, şirket ve üreticileri buluşturan bağımsız araştırma ve inovasyon platformu.

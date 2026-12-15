@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://consultkit.app
 ---
 
-Enerji portföyü ve şebeke yönetimi için matematiksel optimizasyon ve simülasyon tabanlı yazılım ürünleri ve danışmanlık hizmetleri sunuyor. Kaynak: StartupCentrum girişim rehberi.
+Enerji portföyü ve şebeke yönetimi için matematiksel optimizasyon ve simülasyon tabanlı yazılım ürünleri ve danışmanlık hizmetleri sunuyor.

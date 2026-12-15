@@ -10,4 +10,4 @@ etiketler:
 kaynak: https://teknopark.sanayi.gov.tr/Home/TgbListesi
 ---
 
-Sanayi ve Teknoloji Bakanlığı TGB listesindeki resmî adı "Ankara Bilim Üniversitesi Teknoloji Geliştirme Bölgesi". Bölgedeki Ar-Ge ve yazılım firmaları 4691 sayılı Kanun kapsamındaki vergi ve istihdam teşviklerinden yararlanıyor.
+Resmî adı "Ankara Bilim Üniversitesi Teknoloji Geliştirme Bölgesi" olan teknoloji geliştirme bölgesi; Ar-Ge ve yazılım firmaları 4691 sayılı Kanun kapsamındaki vergi ve istihdam teşviklerinden yararlanıyor.

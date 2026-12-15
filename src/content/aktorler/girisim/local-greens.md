@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://www.localgreens.co/
 ---
 
-Büyükşehirlerdeki yerel üretim alanlarında hidroponik yöntemle zararlı kimyasal kullanmadan yeşillik yetiştiriyor. Kaynak: StartupCentrum girişim rehberi.
+Büyükşehirlerdeki yerel üretim alanlarında hidroponik yöntemle zararlı kimyasal kullanmadan yeşillik yetiştiriyor.

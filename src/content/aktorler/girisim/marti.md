@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://www.marti.tech/
 ---
 
-İstanbul merkezli mikromobilite şirketi; elektrikli scooter, elektrikli bisiklet ve moped paylaşımıyla başladı, yolculuk paylaşımına genişledi. 2023'te SPAC birleşmesiyle ABD'de halka açıldı.
+Elektrikli scooter, bisiklet ve moped paylaşımıyla başlayıp yolculuk paylaşımına genişleyen İstanbul merkezli mikromobilite şirketi; 2023'te SPAC birleşmesiyle ABD'de halka açıldı.

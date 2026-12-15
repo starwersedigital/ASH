@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://rumitech.co
 ---
 
-Rüzgar ve güneşi birleştiren hibrit enerji sistemleriyle şebekeden bağımsız çalışabilen akıllı direk (smart pole) uygulamaları geliştiriyor. Kaynak: StartupCentrum girişim rehberi.
+Rüzgar ve güneşi birleştiren hibrit enerji sistemleriyle şebekeden bağımsız çalışabilen akıllı direk (smart pole) uygulamaları geliştiriyor.

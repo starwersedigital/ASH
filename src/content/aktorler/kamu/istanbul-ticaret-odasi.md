@@ -12,4 +12,4 @@ etiketler:
 kaynak: https://www.ito.org.tr
 ---
 
-Türkiye'nin en büyük ticaret odası; çok sayıda KOBİ üyesine eğitim, danışmanlık ve dış ticaret hizmetleri sunar, yeşil dönüşüm ve sürdürülebilir ticaret konularında bilgilendirme yapar. Şubat 2025'te "Gıdada İsrafa Dur De" kampanyasını başlattı: üreticiler, satıcılar, hizmet sektörü ve okullara eğitimlerle İstanbul'da 100 bin kişiye, dolaylı olarak 500 bin kişiye ulaşmayı hedefliyor.
+Türkiye'nin en büyük ticaret odası; KOBİ üyelerine eğitim, danışmanlık ve dış ticaret hizmetleri sunuyor, 2025'te başlattığı "Gıdada İsrafa Dur De" kampanyasıyla İstanbul'da 100 bin kişiye ulaşmayı hedefliyor.

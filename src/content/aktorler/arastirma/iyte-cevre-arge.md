@@ -10,4 +10,4 @@ etiketler:
 kaynak: https://cevrearge.iyte.edu.tr/iletisim/
 ---
 
-Kamu kurumları ve özel şirketler için sanayiyle birlikte çevre sistemleri planlayan, tasarlayan ve kuran; çevre konusunda çalışan İYTE öğrencilerine araştırma desteği veren merkez. Laboratuvarları hidrojen, hidrojen sülfür ve metan dahil gaz ölçümleri yapabiliyor.
+Kamu ve özel sektör için sanayiyle birlikte çevre sistemleri planlayıp kuran İYTE merkezi; laboratuvarları hidrojen, hidrojen sülfür ve metan dahil gaz ölçümleri yapabiliyor.

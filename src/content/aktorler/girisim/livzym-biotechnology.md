@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://livzym.com
 ---
 
-Güçlü Ar-Ge altyapısıyla endüstriyel enzim üretiyor. Kaynak: StartupCentrum girişim rehberi.
+Güçlü Ar-Ge altyapısıyla endüstriyel enzim üretiyor.

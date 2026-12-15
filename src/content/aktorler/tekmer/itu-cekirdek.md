@@ -14,4 +14,4 @@ surdurulebilirlik: TTGV ile ortak İklim ve Temiz Teknolojiler Programı (temiz 
 kaynak: https://itucekirdek.com/iklim-ve-temiz-teknolojiler-cagrisi/
 ---
 
-İklim ve Temiz Teknolojiler Programı'na kabul edilen girişimler İTÜ Çekirdek ve TTGV ARI 2'de ofis, iklim odaklı eğitimler, mentörlük ve TTGV'nin Öncül Proje, Eko-Üretim Dönüşüm ve FLUX programlarına erişim alır. 2027 dönemi çağrısı 3 Ocak 2027'ye kadar açık.
+İklim ve Temiz Teknolojiler Programı'na kabul edilen girişimlere İTÜ Çekirdek ve TTGV ARI 2'de ofis, iklim odaklı eğitim, mentörlük ve TTGV programlarına erişim sağlıyor; 2027 dönemi çağrısı 3 Ocak 2027'ye kadar açık.

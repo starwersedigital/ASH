@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://www.solarxplain.com
 ---
 
-Güneş enerjisi sektörüne özel yazılım çözümleri geliştiren ve sektöre dijital medya altyapısı sunan teknoloji ve medya girişimi. Kaynak: StartupCentrum girişim rehberi.
+Güneş enerjisi sektörüne özel yazılım çözümleri geliştiren ve sektöre dijital medya altyapısı sunan teknoloji ve medya girişimi.

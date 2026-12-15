@@ -11,4 +11,4 @@ kisiler: Aygen Savaş Alkan (CEO · ODTÜ ekosistemi) · Fırat Alkan (kurucu or
 kaynak: https://kybelesgarden.com
 ---
 
-Ekim 2021'de ODTÜ Teknokent'te kurulan alg biyoteknolojisi platformu; tarım, gıda ve kozmetik sektörleri için bioponic alg çiftçiliği ve fermente alg hammaddesi üretiyor. TÜBİTAK 1512 BİGG desteği; Hatcher+ ve Sente Ventures'tan 250 bin dolar tohum yatırım (Nisan 2024). Halkbank Üretken Kadınlar 2026 'Sıfır Atık ve Sürdürülebilirlik' ödülü.
+2021'de ODTÜ Teknokent'te kurulan alg biyoteknolojisi girişimi, tarım, gıda ve kozmetik için fermente alg hammaddesi üretiyor; Nisan 2024'te Hatcher+ ve Sente Ventures'tan 250 bin dolar tohum yatırım aldı.

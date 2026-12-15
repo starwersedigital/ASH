@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://www.cka.org.tr
 ---
 
-TR62 bölgesinin (Adana, Mersin) kalkınma ajansı. Bölge planı, yatırım destek ofisleri ve destek programlarıyla tarım, lojistik ve sanayi projelerini destekler.
+TR62 bölgesinin (Adana, Mersin) kalkınma ajansı; bölge planı, yatırım destek ofisleri ve destek programlarıyla tarım, lojistik ve sanayi projelerini destekler.

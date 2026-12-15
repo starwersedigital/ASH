@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://wastelog.co
 ---
 
-Kurum ve bireylerin geri dönüşüm süreçlerini barkod okutma ve puan kazanma sistemiyle dijitalleştiriyor. Kaynak: StartupCentrum girişim rehberi.
+Kurum ve bireylerin geri dönüşüm süreçlerini barkod okutma ve puan kazanma sistemiyle dijitalleştiriyor.

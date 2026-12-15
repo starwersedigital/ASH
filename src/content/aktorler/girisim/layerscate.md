@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://layerscate.com/
 ---
 
-Tarım alanı kısıtlı bölgelerde üretim için otomatik ve akıllı kontrol sistemli dikey tarım altyapıları tasarlıyor. Kaynak: StartupCentrum girişim rehberi.
+Tarım alanı kısıtlı bölgelerde üretim için otomatik ve akıllı kontrol sistemli dikey tarım altyapıları tasarlıyor.

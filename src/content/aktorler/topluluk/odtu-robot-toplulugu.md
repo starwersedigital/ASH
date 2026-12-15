@@ -12,4 +12,4 @@ surdurulebilirlik: Temiz Enerji Kulübü hidrojen, güneş ve elektrikle çalı�
 kaynak: https://www.youthall.com/tr/odturobot
 ---
 
-Uluslararası ODTÜ Robot Günleri, Robotalks ve Görev: Yer Altı yarışmasını düzenliyor. Alternatif enerjili araç takımı 2005'te TÜBİTAK Formula-G yarışını kazanarak başladı.
+Türkiye'nin ilk robotik öğrenci topluluğu; ODTÜ Robot Günleri'ni düzenliyor, alternatif enerjili araç takımı 2005'te TÜBİTAK Formula-G yarışını kazandı.

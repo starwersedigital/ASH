@@ -12,4 +12,4 @@ kisiler: Gürkan Kumbaroğlu (kurucu direktör)
 kaynak: https://ie.bogazici.edu.tr/?q=faculty/g%C3%BCrkan-kumbaro%C4%9Flu-0
 ---
 
-Enerji politikası, enerji verimliliği, e-mobilite ve iklim değişikliği üzerine çalışan araştırma merkezi. Kurucu direktörü, TÜBİTAK destekli projede Türkiye Enerji Modelleme Sistemi BUEMS'i geliştiren Prof. Dr. Gürkan Kumbaroğlu.
+Enerji politikası, enerji verimliliği, e-mobilite ve iklim değişikliği üzerine çalışan merkez; kurucu direktörü, Türkiye Enerji Modelleme Sistemi BUEMS'i geliştiren Prof. Dr. Gürkan Kumbaroğlu.

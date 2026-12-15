@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://kosano.org.tr
 ---
 
-Türkiye'nin en yoğun sanayi illerinden Kocaeli'nin sanayi odası. Üye sanayicilere eğitim, danışmanlık ve proje desteğiyle enerji verimliliği, karbon ayak izi ve AB Sınırda Karbon Düzenleme Mekanizması'na uyum konularında rehberlik eder.
+Türkiye'nin en yoğun sanayi illerinden Kocaeli'nin sanayi odası; üyelerine enerji verimliliği, karbon ayak izi ve AB Sınırda Karbon Düzenleme Mekanizması'na uyum konularında eğitim, danışmanlık ve proje desteği verir.

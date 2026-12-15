@@ -10,4 +10,4 @@ etiketler:
 kaynak: https://startupmarket.co/chemcode-a-s
 ---
 
-Dijital biyosensör ve yazılım entegrasyonuyla mikotoksin (küf toksini) bazlı gıda güvenliği yönetim sistemi; çiftlikten işlemeye gıda kaybını önlüyor. TechAnkara 2024 finalist.
+Dijital biyosensör ve yazılımla çiftlikten işlemeye gıda kaybını önleyen mikotoksin bazlı gıda güvenliği yönetim sistemi geliştiriyor; TechAnkara 2024 finalisti.

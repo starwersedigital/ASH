@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://metsims.com
 ---
 
-Oxford ve İstanbul merkezli; yaşam döngüsü analizi, karbon yönetimi ve yeşil finans alanlarında sürdürülebilirlik danışmanlığı veriyor. Kaynak: StartupCentrum girişim rehberi.
+Oxford ve İstanbul merkezli; yaşam döngüsü analizi, karbon yönetimi ve yeşil finans alanlarında sürdürülebilirlik danışmanlığı veriyor.

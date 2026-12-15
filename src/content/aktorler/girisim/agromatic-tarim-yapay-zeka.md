@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://agromatictarim.com
 ---
 
-Yapay zekâ destekli akıllı tarım teknolojileri, sulama sistemleri ve drone ile ilaçlama hizmetleri sunuyor. Kaynak: StartupCentrum girişim rehberi.
+Yapay zekâ destekli akıllı tarım teknolojileri, sulama sistemleri ve drone ile ilaçlama hizmetleri sunuyor.

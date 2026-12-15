@@ -10,4 +10,4 @@ etiketler:
 kaynak: https://h2energy.com.tr
 ---
 
-Hidrojen yakıt hücreleri için metalik bipolar plaka tasarlayıp üretiyor. Kaynak: StartupCentrum girişim rehberi.
+Hidrojen yakıt hücreleri için metalik bipolar plaka tasarlayıp üretiyor.

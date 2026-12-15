@@ -13,4 +13,4 @@ surdurulebilirlik: TTGV ile ortak İklim ve Temiz Teknolojiler Programı (İTÜ 
 kaynak: https://bigbang.itucekirdek.com/turkiyenin-en-buyuk-girisimcilik-etkinliginde-174-milyar-tlyi-asan-odul-ve-yatirim-aciklandi/
 ---
 
-İstanbul Teknik Üniversitesi'nin Maslak'taki teknoloji geliştirme bölgesi. Genel Müdür Attila Dikbaş'a göre 2025'te yatırım alan 75 İTÜ Çekirdek girişimi toplam 41 milyon dolar yatırım topladı.
+İstanbul Teknik Üniversitesi'nin Maslak'taki teknoloji geliştirme bölgesi; 2025'te yatırım alan 75 İTÜ Çekirdek girişimi toplam 41 milyon dolar yatırım topladı.

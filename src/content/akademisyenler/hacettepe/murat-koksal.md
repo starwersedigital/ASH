@@ -12,6 +12,4 @@ etiketler:
 profil: https://avesis.hacettepe.edu.tr/koksalm
 ---
 
-Gaz-katı çok fazlı akış; yoğunlaştırılmış güneş alıcısı projesinde yürütücü yardımcısı, fışkırmalı yataklı güneş alıcıları üzerine yayın (2026).
-
-Yoğunlaştırılmış güneş enerjisi için spouted bed alıcı sistemleri; aktif TÜBİTAK projesi (2022–devam).
+Gaz-katı çok fazlı akış ve yoğunlaştırılmış güneş enerjisi için fışkırmalı yataklı (spouted bed) alıcılar üzerine çalışıyor; bu konuda aktif bir TÜBİTAK projesinde (2022–devam) yer alıyor.

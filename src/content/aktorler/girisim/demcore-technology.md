@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://demcore.com
 ---
 
-Elektronik atık, lityum-iyon batarya ve değerli metal hurdaları için geri dönüşüm teknolojileri geliştiriyor. Kaynak: StartupCentrum girişim rehberi.
+Elektronik atık, lityum-iyon batarya ve değerli metal hurdaları için geri dönüşüm teknolojileri geliştiriyor.

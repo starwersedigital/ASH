@@ -11,4 +11,4 @@ kisiler: Soheil Malekghasemi
 kaynak: https://inres.com.tr
 ---
 
-Alüminyum-hava pil teknolojisiyle şebeke bağımsız ortamlarda hidrojen ve elektrik üretimi sağlayan AluAir sistemini geliştiriyor; mikromobilite, EV ve off-grid enerji depolama uygulamaları. TechAnkara Proje Pazarı 2024 katılımcısı.
+Alüminyum-hava pil teknolojisiyle şebekeden bağımsız hidrojen ve elektrik üreten AluAir sistemini mikromobilite, EV ve off-grid depolama için geliştiriyor; TechAnkara Proje Pazarı 2024 katılımcısı.

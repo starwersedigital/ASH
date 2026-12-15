@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://www.gmka.gov.tr
 ---
 
-TR22 Güney Marmara (Balıkesir, Çanakkale) bölgesinin kalkınma ajansı. Bölge planı ve destek programlarıyla enerji, tarım-gıda ve turizm başta olmak üzere bölgesel kalkınma projelerini destekler.
+TR22 Güney Marmara (Balıkesir, Çanakkale) bölgesinin kalkınma ajansı; bölge planı ve destek programlarıyla enerji, tarım-gıda ve turizm başta olmak üzere bölgesel kalkınma projelerini destekler.

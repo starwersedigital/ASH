@@ -10,4 +10,4 @@ etiketler:
 profil: https://suyonetimi.ankara.edu.tr/prof-dr-yesim-ahi/
 ---
 
-Entegre su yönetimi, tarımsal su verimliliği, iklim değişikliğinin su kaynaklarına etkileri, arıtılmış atık suyun tarımda kullanımı. Su ayak izi değerlendirme metodolojileri.
+Entegre su yönetimi, tarımsal su verimliliği, iklim değişikliğinin su kaynaklarına etkileri, arıtılmış atık suyun tarımda kullanımı ve su ayak izi metodolojileri üzerine çalışıyor.

@@ -10,4 +10,4 @@ etiketler:
 kaynak: https://ankaraka.org.tr/techankara-proje-pazari-2024te-sergilenecek-projeler-aciklandi
 ---
 
-Çevre, tarım ve enerji sektörleri için kompakt meteoroloji istasyonu; hassas hava ve iklim ölçüm cihazı. TechAnkara 2024 katılımcısı.
+Çevre, tarım ve enerji sektörleri için hassas hava ve iklim ölçümü yapan kompakt meteoroloji istasyonu geliştiriyor; TechAnkara 2024 katılımcısı.

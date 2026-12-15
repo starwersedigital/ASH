@@ -9,4 +9,4 @@ etiketler:
 kaynak: https://ostimteknopark.com.tr
 ---
 
-OSTİM ENERJİK kümesinin üyesi; yenilenebilir enerji alanında ürün ve çözümler geliştiriyor. OSTİM Teknopark portföyü, COP31 Startup Zone katılımcısı.
+OSTİM ENERJİK kümesi üyesi olarak yenilenebilir enerji alanında ürün ve çözümler geliştiriyor; OSTİM Teknopark portföyünde yer alıyor ve COP31 Startup Zone katılımcısı.

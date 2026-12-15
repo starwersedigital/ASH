@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://worldgreenstore.com
 ---
 
-Enerji depolama sistemleri, batarya yönetim sistemleri ve yenilenebilir enerjiyle entegre şarj istasyonları geliştiriyor. Kaynak: StartupCentrum girişim rehberi.
+Enerji depolama sistemleri, batarya yönetim sistemleri ve yenilenebilir enerjiyle entegre şarj istasyonları geliştiriyor.

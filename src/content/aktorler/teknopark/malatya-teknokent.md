@@ -9,4 +9,4 @@ etiketler:
 kaynak: https://teknopark.sanayi.gov.tr/Home/TgbListesi
 ---
 
-Malatya ilinde yer alan teknoloji geliştirme bölgesi; Sanayi ve Teknoloji Bakanlığı TGB listesindeki resmî adı "Malatya Teknoloji Geliştirme Bölgesi". Bölgedeki Ar-Ge ve yazılım firmaları 4691 sayılı Kanun kapsamındaki vergi ve istihdam teşviklerinden yararlanıyor.
+Malatya ilindeki teknoloji geliştirme bölgesi (resmî adı "Malatya Teknoloji Geliştirme Bölgesi"); Ar-Ge ve yazılım firmaları 4691 sayılı Kanun kapsamındaki vergi ve istihdam teşviklerinden yararlanıyor.

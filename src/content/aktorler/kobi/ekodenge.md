@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://ekodenge.com
 ---
 
-1996'dan beri çevre yönetimi, yeşil bina, enerji verimliliği ve sürdürülebilirlik alanlarında mühendislik ve danışmanlık hizmeti veriyor. Kaynak: StartupCentrum girişim rehberi.
+1996'dan beri çevre yönetimi, yeşil bina, enerji verimliliği ve sürdürülebilirlik alanlarında mühendislik ve danışmanlık hizmeti veriyor.

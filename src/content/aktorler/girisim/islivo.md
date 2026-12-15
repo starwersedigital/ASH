@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://islivo.com
 ---
 
-Elektrikli araç şarj ekosisteminde ithal ürünlerin yerine geçecek çözümler geliştiriyor; şu an hızlı şarj istasyonları için güç modülü üzerinde çalışıyor. Kaynak: StartupCentrum girişim rehberi.
+Elektrikli araç şarj ekosisteminde ithal ürünlerin yerine geçecek çözümler geliştiriyor; şu an hızlı şarj istasyonları için güç modülü üzerinde çalışıyor.

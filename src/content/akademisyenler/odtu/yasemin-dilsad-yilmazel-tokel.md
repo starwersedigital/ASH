@@ -13,6 +13,4 @@ profil: https://avesis.metu.edu.tr/dilsad
 aktorler: [odtu-iklim]
 ---
 
-Mikrobiyal elektrokimyasal sistemler, biyohidrojen, atık sudan besin geri kazanımı; CO₂'yi değerli organik bileşiklere dönüştüren termofilik biyoelektrokimyasal sistemler.
-
-Mikrobiyal elektrokimyasal prosesler, biyohidrojen üretimi, çevre mikrobiyolojisi ve biyoteknoloji, atıksu mühendisliği.
+Mikrobiyal elektrokimyasal sistemler, biyohidrojen ve atık sudan besin geri kazanımı üzerine çalışıyor; CO₂'yi değerli organik bileşiklere dönüştüren termofilik sistemler geliştiriyor.

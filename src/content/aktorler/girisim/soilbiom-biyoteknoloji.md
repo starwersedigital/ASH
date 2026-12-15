@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://soilbiom.com/
 ---
 
-Toprak, bitki ve biyoçeşitlilik analizine göre bitkinin kendisinden elde edilen mikroorganizmalarla bitkiye ve toprağa özel mikrobiyal gübreler hazırlıyor. Kaynak: StartupCentrum girişim rehberi.
+Toprak, bitki ve biyoçeşitlilik analizine göre bitkinin kendisinden elde edilen mikroorganizmalarla bitkiye ve toprağa özel mikrobiyal gübreler hazırlıyor.

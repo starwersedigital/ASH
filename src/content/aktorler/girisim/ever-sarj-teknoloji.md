@@ -10,4 +10,4 @@ etiketler:
 kaynak: https://eversarj.com
 ---
 
-Elektrikli araç şarj istasyonu teknolojileri ve altyapısı; GO-E CHARGE Türkiye distribütörü. 2006 kuruluş, Ankara Balgat merkez.
+2006'da kurulan, Ankara Balgat merkezli firma elektrikli araç şarj istasyonu teknolojileri ve altyapısı sunuyor; GO-E CHARGE'ın Türkiye distribütörü.

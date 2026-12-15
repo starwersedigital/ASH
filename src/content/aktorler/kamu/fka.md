@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://www.fka.gov.tr
 ---
 
-Malatya, Elazığ, Bingöl, Tunceli illerini kapsayan kalkınma ajansı. Bölge planı, yatırım destek ofisleri ve mali/teknik destek programlarıyla tarım-gıda, sanayi ve deprem sonrası yeniden yapılanma alanlarındaki projeleri destekler.
+Malatya, Elazığ, Bingöl ve Tunceli'yi kapsayan kalkınma ajansı; bölge planı, yatırım destek ofisleri ve mali/teknik destek programlarıyla tarım-gıda, sanayi ve deprem sonrası yeniden yapılanma projelerini destekler.

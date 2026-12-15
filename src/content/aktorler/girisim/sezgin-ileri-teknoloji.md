@@ -11,4 +11,4 @@ etiketler:
 kaynak: http://www.sezgintechnology.com
 ---
 
-2023'te TÜBİTAK ortaklığıyla kurulan firma, enerji depolama sistemlerinde Ar-Ge, üretim ve proje hizmetleri veriyor; ENERSEATORAGE ürünüyle batarya depolama maliyetini düşürmeyi hedefliyor. Kaynak: StartupCentrum girişim rehberi.
+2023'te TÜBİTAK ortaklığıyla kurulan firma, enerji depolama sistemlerinde Ar-Ge, üretim ve proje hizmetleri veriyor; ENERSEATORAGE ürünüyle batarya depolama maliyetini düşürmeyi hedefliyor.

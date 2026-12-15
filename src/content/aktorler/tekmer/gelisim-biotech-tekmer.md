@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://www.kosgeb.gov.tr/site/tr/genel/detay/9345/istanbul
 ---
 
-KOSGEB Teknoloji Merkezi Destek Programı kapsamındaki teknoloji geliştirme merkezi (TEKMER); teknoloji tabanlı girişimlere ofis, mentorluk ve kuluçka desteği sağlıyor. İlaç, tıbbi cihaz ve biyoteknoloji girişimlerine odaklanıyor. Web: [tto.gelisim.edu.tr/Duyuru/gelisim-biotech-tekmer](https://tto.gelisim.edu.tr/Duyuru/gelisim-biotech-tekmer)
+KOSGEB Teknoloji Merkezi Destek Programı kapsamında ilaç, tıbbi cihaz ve biyoteknoloji girişimlerine ofis, mentorluk ve kuluçka desteği sağlayan teknoloji geliştirme merkezi (TEKMER).

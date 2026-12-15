@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://smartmoles.com
 ---
 
-IoT ve yapay zekâ destekli akıllı sulama sistemleriyle %81'e varan su tasarrufu sağlayan hassas tarım teknolojileri geliştiriyor. Kaynak: StartupCentrum girişim rehberi.
+IoT ve yapay zekâ destekli akıllı sulama sistemleriyle %81'e varan su tasarrufu sağlayan hassas tarım teknolojileri geliştiriyor.

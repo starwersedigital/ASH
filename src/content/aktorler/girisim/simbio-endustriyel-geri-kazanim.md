@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://simbio.com.tr
 ---
 
-Çelik, çimento, cam ve seramik sektörlerinde açığa çıkan refrakter atıkları geri kazanarak yeniden üretime kazandırıyor. Kaynak: StartupCentrum girişim rehberi.
+Çelik, çimento, cam ve seramik sektörlerinde açığa çıkan refrakter atıkları geri kazanarak yeniden üretime kazandırıyor.

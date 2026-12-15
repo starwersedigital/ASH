@@ -10,4 +10,4 @@ etiketler:
 kaynak: https://yeo.com.tr
 ---
 
-Borsaya kote (YEOTK) Ankara merkezli enerji teknolojisi şirketi; IoT tabanlı akıllı şebeke ve enerji verimliliği yazılımları, BrandIT bulut tabanlı akıllı makine yönetimi. Yeşil hidrojen ekosistemi için iyon değişim membranı geliştiren ION Membranes'e yatırım yaptı.
+IoT tabanlı akıllı şebeke ve enerji verimliliği yazılımları geliştiren, borsaya kote Ankara şirketi; yeşil hidrojen için membran geliştiren ION Membranes'e yatırım yaptı.

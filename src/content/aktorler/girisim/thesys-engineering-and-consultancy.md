@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://thesys.co
 ---
 
-Hidroelektrik santrallerde taşkın riskini analiz etmek ve üretimi verimli kılmak için dalga hareketi simülasyon yazılımı geliştiriyor. Kaynak: StartupCentrum girişim rehberi.
+Hidroelektrik santrallerde taşkın riskini analiz etmek ve üretimi verimli kılmak için dalga hareketi simülasyon yazılımı geliştiriyor.

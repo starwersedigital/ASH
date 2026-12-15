@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://zermatt.com.tr
 ---
 
-Bakanlık onaylı biyomimetik su arıtma cihazları ve LEED/BREEAM uyumlu su arıtma teknolojileri sunuyor. Kaynak: StartupCentrum girişim rehberi.
+Bakanlık onaylı biyomimetik su arıtma cihazları ve LEED/BREEAM uyumlu su arıtma teknolojileri sunuyor.

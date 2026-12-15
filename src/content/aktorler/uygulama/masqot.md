@@ -13,4 +13,4 @@ surdurulebilirlik: Doğrudan yeşil odak yok.
 kaynak: https://www.masqot.co/en/nedir/
 ---
 
-2025'te Buse Mağden tarafından kuruldu. Web'de 8 dilde, iOS ve Android uygulamasıyla kullanılıyor; topluluk organizatörleri için Masqot Creator aracı var.
+2025'te Buse Mağden'in kurduğu teknoloji ekosistemi ağ kurma platformu; web'de 8 dilde, iOS ve Android uygulamasıyla kullanılıyor.

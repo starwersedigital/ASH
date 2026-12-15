@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://bataryasan.com
 ---
 
-Enerji depolama sistemleri, batarya, elektrikli araçlar, yakıt pilleri ve hidrojen enerjisi alanlarında Ar-Ge ve danışmanlık yapıyor. Kaynak: StartupCentrum girişim rehberi.
+Enerji depolama sistemleri, batarya, elektrikli araçlar, yakıt pilleri ve hidrojen enerjisi alanlarında Ar-Ge ve danışmanlık yapıyor.

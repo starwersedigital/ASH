@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://ipc.sabanciuniv.edu/tr/omer-lutfi-sen-a63f60
 ---
 
-Sabancı Üniversitesi'ne bağlı politika araştırma merkezi; iklim değişikliği ve enerji dönüşümü üzerine raporlar yayımlar. Mercator-İPM burs programıyla Türkiye'de iklim değişikliği ve etkileri raporları gibi çalışmaları destekledi.
+Sabancı Üniversitesi'ne bağlı, iklim değişikliği ve enerji dönüşümü üzerine raporlar yayımlayan politika merkezi; Mercator-İPM burs programıyla iklim araştırmalarını destekledi.

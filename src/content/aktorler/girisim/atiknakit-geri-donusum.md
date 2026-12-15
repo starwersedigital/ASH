@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://atiknakit.com
 ---
 
-Akıllı şehirler için atık toplama ve geri dönüşüm operasyonlarını optimize eden yazılım ve donanım çözümleri geliştiriyor. Kaynak: StartupCentrum girişim rehberi.
+Akıllı şehirler için atık toplama ve geri dönüşüm operasyonlarını optimize eden yazılım ve donanım çözümleri geliştiriyor.

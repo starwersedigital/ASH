@@ -10,4 +10,4 @@ etiketler:
 kaynak: https://sivilalan.com/kiyi-ege-iklim-agi-izmir-toplantisi/
 ---
 
-İzmir'de ve Türkiye genelinde çalışan iklim derneği; Aydın, Balıkesir, Çanakkale, Denizli, İzmir, Manisa ve Muğla'dan STK, belediye ve aktivistleri bir araya getiren Kıyı Ege İklim Hareketi Ağı'nı kurdu (Ocak 2020, AB Sivil Düşün desteğiyle).
+İzmir merkezli iklim derneği; yedi Ege ilinden STK, belediye ve aktivistleri buluşturan Kıyı Ege İklim Hareketi Ağı'nı 2020'de kurdu.

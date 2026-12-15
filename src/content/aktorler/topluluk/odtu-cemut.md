@@ -11,4 +11,4 @@ surdurulebilirlik: Doğrudan odak; 20 Nisan 2026'da ODTÜ KKM'de Çevrenin Gelec
 kaynak: https://tr.linkedin.com/in/odtucemut
 ---
 
-Zirve, yapay zekâ destekli ilk sürdürülebilirlik zirvesi olarak tanıtıldı. Bilgiler topluluğun LinkedIn paylaşımlarından; ikincil kaynakla doğrulanmadı.
+Çevre ve sürdürülebilirlik odaklı ODTÜ öğrenci topluluğu; düzenlediği zirve yapay zekâ destekli ilk sürdürülebilirlik zirvesi olarak tanıtıldı (ikincil kaynakla doğrulanmadı).

@@ -11,4 +11,4 @@ profil: https://avesis.metu.edu.tr/syerci
 aktorler: [odtu-gunam]
 ---
 
-Gelişen fotovoltaik teknolojileri. AB Horizon TRIUMPH projesinin koordinatörü: perovskit ve silisyumu birleştiren üç eklemli, düşük maliyetli ve düşük çevresel ayak izli güneş modülleri (2023–2026).
+Gelişen fotovoltaik teknolojileri üzerine çalışıyor; perovskit ve silisyumu birleştiren üç eklemli güneş modülleri geliştiren AB Horizon TRIUMPH projesinin koordinatörü.

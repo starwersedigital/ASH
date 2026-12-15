@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://biovarius.com
 ---
 
-Doğal kaynaklardan sürdürülebilir tarımsal ve sağlık ürünleri geliştiren TÜBİTAK destekli biyoteknoloji firması. Kaynak: StartupCentrum girişim rehberi.
+Doğal kaynaklardan sürdürülebilir tarımsal ve sağlık ürünleri geliştiren TÜBİTAK destekli biyoteknoloji firması.

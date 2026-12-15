@@ -10,4 +10,4 @@ etiketler:
 kaynak: https://thetateknoloji.com
 ---
 
-Güneş enerjili gıda kurutma sistemi 'Günebakan'; kimyasal ve ısıl kayıp olmadan tarım ürünlerini kurutuyor, gıda israfını azaltıyor. TÜBİTAK destekli, 2018 kuruluş.
+2018'de kurulan TÜBİTAK destekli firma, tarım ürünlerini kimyasal ve ısıl kayıp olmadan kurutup gıda israfını azaltan güneş enerjili kurutma sistemi Günebakan'ı geliştiriyor.

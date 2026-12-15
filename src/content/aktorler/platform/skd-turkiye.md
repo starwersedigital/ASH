@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://www.skdturkiye.org/is-dunyasi-ve-surdurulebilir-kalkinma-dernegi-skd-turkiye-20-yilini-kutladi/
 ---
 
-2005'te kurulan, WBCSD'nin Türkiye bölgesel ağı olan iş dünyası derneği; 194 kurumsal üyesi Türkiye GSYH'sinin %25'ini temsil ediyor. COP31 öncesinde 103 temel iklim terimini içeren terminoloji rehberi hazırladı.
+WBCSD'nin Türkiye ağı olan iş dünyası derneği; 194 kurumsal üyesi Türkiye GSYH'sinin %25'ini temsil ediyor.

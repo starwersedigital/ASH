@@ -11,4 +11,4 @@ etiketler:
 kaynak: http://thegreenvillains.com/
 ---
 
-Tarım teknolojisini tasarımla birleştiren, kolay ve otomatik bitki yetiştirme sunan kentsel tarım çözümleri geliştiriyor. Kaynak: StartupCentrum girişim rehberi.
+Tarım teknolojisini tasarımla birleştiren, kolay ve otomatik bitki yetiştirme sunan kentsel tarım çözümleri geliştiriyor.

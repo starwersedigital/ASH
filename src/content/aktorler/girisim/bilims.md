@@ -11,4 +11,4 @@ etiketler:
 kaynak: http://www.bilims.com/
 ---
 
-Yenilenebilir enerji kaynakları ve çeşitli mekatronik sistemler için elektronik ve yazılım altyapıları geliştiriyor. Kaynak: StartupCentrum girişim rehberi.
+Yenilenebilir enerji kaynakları ve çeşitli mekatronik sistemler için elektronik ve yazılım altyapıları geliştiriyor.

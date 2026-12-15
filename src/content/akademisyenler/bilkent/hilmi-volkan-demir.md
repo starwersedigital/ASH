@@ -10,4 +10,4 @@ etiketler:
 profil: https://volkan.bilkent.edu.tr/
 ---
 
-Nanokristal tabanlı enerji verimli LED aydınlatma, kuantum nokta optoelektroniği, güneş hücrelerinde nanokristal dönüştürücüler, çevresel temizlik için fotokataliz. InnovNano / InnovCoat spin-off'ları.
+Nanokristal tabanlı enerji verimli LED aydınlatma, kuantum nokta optoelektroniği ve fotokataliz üzerine çalışıyor; InnovNano ve InnovCoat spin-off'larının arkasında.

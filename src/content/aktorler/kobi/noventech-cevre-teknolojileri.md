@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://noventech.com.tr
 ---
 
-Su kaynaklarının korunması, arıtma tesisi tasarımı ve iklim değişikliği danışmanlığı hizmetleri veriyor. Kaynak: StartupCentrum girişim rehberi.
+Su kaynaklarının korunması, arıtma tesisi tasarımı ve iklim değişikliği danışmanlığı hizmetleri veriyor.

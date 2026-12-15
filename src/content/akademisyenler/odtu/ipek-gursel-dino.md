@@ -11,4 +11,4 @@ profil: https://avesis.metu.edu.tr/ipekg/projeler
 aktorler: [odtu-iklim]
 ---
 
-Horizon Europe UP2030 projesinin ODTÜ yürütücüsü: yapay zekâ ile bina enerji performansı, iklim değişikliğine göre tüketim modellemesi, çatı GES potansiyeli ve güneşle beslenen mikromobilite şarjı. İstanbul'da Kadıköy pilotu.
+Yapay zekâ ile bina enerji performansı ve çatı GES potansiyeli üzerine çalışıyor; Horizon Europe UP2030 projesinin ODTÜ yürütücüsü.

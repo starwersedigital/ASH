@@ -10,4 +10,4 @@ etiketler:
 kaynak: https://ankaraka.org.tr/techankara-proje-pazari-2024te-sergilenecek-projeler-aciklandi
 ---
 
-Otomotiv iç döşeme kesim atıklarını ve MDF tozunu plastik-ahşap kompozit profillere dönüştüren döngüsel ekonomi teknolojisi. TechAnkara 2024 + TİM InnovaLig 2024 Top 5.
+Otomotiv iç döşeme kesim atıklarını ve MDF tozunu plastik-ahşap kompozit profillere dönüştürüyor; TechAnkara 2024 katılımcısı ve TİM InnovaLig 2024'te ilk 5'te.

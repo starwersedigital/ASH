@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://www.neekersen.com/
 ---
 
-Biçerdöver, drone gibi tarım makinelerinin çiftçiler arasında paylaşılmasını sağlayan modülleri içeren mobil tarım platformu. Kaynak: StartupCentrum girişim rehberi.
+Biçerdöver, drone gibi tarım makinelerinin çiftçiler arasında paylaşılmasını sağlayan modülleri içeren mobil tarım platformu.

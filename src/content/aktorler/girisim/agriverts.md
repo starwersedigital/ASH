@@ -11,4 +11,4 @@ kisiler: Ahmet Lütfü Yazıcı · Ahmet F. C. Özkan (kurucular)
 kaynak: https://webrazzi.com/2023/09/11/yerli-tarim-teknolojisi-girisimi-agriverts/
 ---
 
-Sera ve dikey tarım tesisleri için bitki odaklı YZ + IoT sensör entegrasyonlu SaaS yönetim platformu; su ve enerji kullanımını optimize ediyor. TÜBİTAK BiGG + TechAnkara 2024.
+Sera ve dikey tarım tesisleri için su ve enerji kullanımını optimize eden YZ + IoT sensör entegrasyonlu SaaS yönetim platformu geliştiriyor; TÜBİTAK BiGG ve TechAnkara 2024 desteği aldı.

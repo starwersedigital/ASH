@@ -10,4 +10,4 @@ etiketler:
 kaynak: https://tumurly.com
 ---
 
-Özel akıllı güneş ve rüzgar enerjisi sistemleri üreten teknoloji girişimi. Kaynak: StartupCentrum girişim rehberi.
+Özel akıllı güneş ve rüzgar enerjisi sistemleri üreten teknoloji girişimi.

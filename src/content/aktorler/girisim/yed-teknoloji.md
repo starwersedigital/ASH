@@ -11,4 +11,4 @@ etiketler:
 kaynak: http://www.yedt.com.tr
 ---
 
-Ulaşımda elektrifikasyon için elektrikli araçlara yönelik yüksek gerilim dağıtım, batarya depolama ve akıllı enerji yönetim sistemleri geliştiriyor. Kaynak: StartupCentrum girişim rehberi.
+Ulaşımda elektrifikasyon için elektrikli araçlara yönelik yüksek gerilim dağıtım, batarya depolama ve akıllı enerji yönetim sistemleri geliştiriyor.

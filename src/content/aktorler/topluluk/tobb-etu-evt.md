@@ -12,4 +12,4 @@ surdurulebilirlik: Doğrudan yeşil odak yok; verimlilik ve sanayi odaklı.
 kaynak: https://anbeankampus.co/kulup/tobb-etu-evt/
 ---
 
-TOBB ailesindeki şirketlerle kurumsal iş birlikleri yürütüyor; iki ulusal ölçekli etkinliği var. Üye sayısı kaynakta 500+ ile 1200+ arasında farklı veriliyor.
+TOBB ETÜ'nün kariyer, girişimcilik ve verimlilik topluluğu; TOBB ailesindeki şirketlerle iş birlikleri ve iki ulusal ölçekli etkinlik yürütüyor.

@@ -12,4 +12,4 @@ surdurulebilirlik: Sektörden bağımsız.
 kaynak: https://anbeankampus.co/kulup/girisim-ve-yatirim-toplulugu/
 ---
 
-Career In ve Vertex & Case Speech gibi etkinlikler düzenledi. Sosyal medyada @hacettepegiyat.
+Hacettepe'nin 2000+ üyeli girişimcilik topluluğu; Career In ve Vertex & Case Speech gibi etkinlikler düzenledi.

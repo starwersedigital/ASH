@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://www.kavaken.com/
 ---
 
-Yenilenebilir enerji santral sahiplerine üretim tahmini, varlık yönetimi ve kestirimci bakım modülleriyle gelir optimizasyonu sağlayan yapay zekâ çözümü sunuyor. Kaynak: StartupCentrum girişim rehberi.
+Yenilenebilir enerji santral sahiplerine üretim tahmini, varlık yönetimi ve kestirimci bakım modülleriyle gelir optimizasyonu sağlayan yapay zekâ çözümü sunuyor.

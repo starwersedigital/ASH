@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://www.ahika.gov.tr
 ---
 
-Kırşehir, Aksaray, Niğde, Nevşehir, Kırıkkale illerini kapsayan kalkınma ajansı. Bölge planı, yatırım destek ofisleri ve mali/teknik destek programlarıyla tarım-gıda, turizm ve sanayi alanlarındaki projeleri destekler.
+Kırşehir, Aksaray, Niğde, Nevşehir ve Kırıkkale'yi kapsayan kalkınma ajansı; bölge planı, yatırım destek ofisleri ve mali/teknik destek programlarıyla tarım-gıda, turizm ve sanayi projelerini destekler.

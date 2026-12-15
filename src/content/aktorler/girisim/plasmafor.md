@@ -11,4 +11,4 @@ etiketler:
 kaynak: http://www.plasmafor.com.tr
 ---
 
-Plazma teknolojisiyle organik sıvı gübre, tarımsal dezenfektan, topraksız tarım çözeltisi ve plazma tarım cihazları geliştiren Ar-Ge şirketi. Kaynak: StartupCentrum girişim rehberi.
+Plazma teknolojisiyle organik sıvı gübre, tarımsal dezenfektan, topraksız tarım çözeltisi ve plazma tarım cihazları geliştiren Ar-Ge şirketi.

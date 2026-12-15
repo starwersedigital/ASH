@@ -9,4 +9,4 @@ etiketler:
 kaynak: https://teknopark.sanayi.gov.tr/Home/TgbListesi
 ---
 
-Kütahya ilinde yer alan teknoloji geliştirme bölgesi; Sanayi ve Teknoloji Bakanlığı TGB listesindeki resmî adı "Kütahya Dumlupınar Tasarım Teknoloji Geliştirme Bölgesi". Bölgedeki Ar-Ge ve yazılım firmaları 4691 sayılı Kanun kapsamındaki vergi ve istihdam teşviklerinden yararlanıyor.
+Kütahya ilindeki teknoloji geliştirme bölgesi (resmî adı "Kütahya Dumlupınar Tasarım Teknoloji Geliştirme Bölgesi"); Ar-Ge ve yazılım firmaları 4691 sayılı Kanun kapsamındaki vergi ve istihdam teşviklerinden yararlanıyor.

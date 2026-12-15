@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://www.enerjigunlugu.net/universiteli-genclerden-cop31-zirvesine-mektup-68677h.htm
 ---
 
-Prof. Dr. Levent Kurnaz'ın yönettiği merkez; iklim bilimi ve politikası üzerine çalışıyor, COP31 öncesinde İstanbul üniversitelerindeki öğrencilere yönelik iklim eğitimleri verdi.
+Prof. Dr. Levent Kurnaz'ın yönettiği, iklim bilimi ve politikası üzerine çalışan merkez; COP31 öncesinde İstanbul üniversitelerindeki öğrencilere iklim eğitimleri verdi.

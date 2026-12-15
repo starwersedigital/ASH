@@ -10,4 +10,4 @@ etiketler:
 kaynak: https://teknopark.sanayi.gov.tr/Home/TgbListesi
 ---
 
-Sanayi ve Teknoloji Bakanlığı TGB listesindeki resmî adı "Ankara Yıldırım Beyazıt Üniversitesi Teknoloji Geliştirme Bölgesi"; İvedik OSB ortaklığındaki Teknopark Ankara'dan ayrı bir bölge. Firmalar 4691 sayılı Kanun teşviklerinden yararlanıyor.
+Resmî adı "Ankara Yıldırım Beyazıt Üniversitesi Teknoloji Geliştirme Bölgesi" olan, İvedik OSB ortaklığındaki Teknopark Ankara'dan ayrı bölge; firmaları 4691 sayılı Kanun teşviklerinden yararlanıyor.

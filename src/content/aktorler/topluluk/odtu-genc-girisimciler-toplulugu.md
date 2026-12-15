@@ -12,4 +12,4 @@ surdurulebilirlik: Sektörden bağımsız.
 kaynak: https://anbeankampus.co/kulup/odtu-ggt/
 ---
 
-Kristal Ağaç Ödül Töreni ve Find Your Co-Founder buluşmalarını düzenliyor. Web sitesi: odtuggt.org.
+2003'ten beri etkin ODTÜ girişimcilik topluluğu; Kristal Ağaç Ödül Töreni ve Find Your Co-Founder buluşmalarını düzenliyor.

@@ -11,4 +11,4 @@ etiketler:
 kaynak: http://www.laska.com.tr
 ---
 
-Ömrünü tamamlamış lastikleri çevre dostu yöntemlerle ileri dönüştürerek enerji ve hammadde olarak ekonomiye kazandırıyor. Kaynak: StartupCentrum girişim rehberi.
+Ömrünü tamamlamış lastikleri çevre dostu yöntemlerle ileri dönüştürerek enerji ve hammadde olarak ekonomiye kazandırıyor.

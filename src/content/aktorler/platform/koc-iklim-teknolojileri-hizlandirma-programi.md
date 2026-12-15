@@ -12,5 +12,4 @@ etiketler:
 kaynak: https://www.koc.com.tr/medya-merkezi/haberler/2025/iklim-teknolojileri-hizlandirma-programi
 ---
 
-Koç Holding ve Koç Üniversitesi Girişimcilik Araştırma Merkezi KWORKS'ün üç yıllık hızlandırıcısı; ilk yılın (2025–2026) odağı su teknolojileri. Satışa başlamış, ölçeklenmeye hazır girişimler Koç Topluluğu şirketleriyle pilot projelere erişir; Ford Otosan Driventure ve Tüpraş Ventures yatırım yapabilir. İlk dönem: BlueIT, Cleture, Generative Nature ve Gristek.
-firmalar: [BlueIT, Cleture, Generative Nature, Gristek]
+Koç Holding ve KWORKS'ün ilk yılı (2025–2026) su teknolojilerine odaklanan üç yıllık hızlandırıcısı; girişimler Koç şirketleriyle pilot yapıyor, ilk dönemde BlueIT, Cleture, Generative Nature ve Gristek var.

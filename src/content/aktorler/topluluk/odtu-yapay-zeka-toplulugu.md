@@ -11,4 +11,4 @@ surdurulebilirlik: Doğrudan yeşil odak yok.
 kaynak: https://odtuyzt.github.io
 ---
 
-Yapay zekâdaki akademik ve endüstriyel gelişmeleri takip edip paylaşan ODTÜ öğrenci topluluğu. Güncel etkinlik takvimi sitede yayımlanmıyor.
+Yapay zekâdaki akademik ve endüstriyel gelişmeleri takip edip paylaşan ODTÜ öğrenci topluluğu; güncel etkinlik takvimi sitede yayımlanmıyor.

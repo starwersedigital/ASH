@@ -9,4 +9,4 @@ etiketler:
 kaynak: https://teknopark.sanayi.gov.tr/Home/TgbListesi
 ---
 
-Bursa ilinde yer alan teknoloji geliştirme bölgesi; Sanayi ve Teknoloji Bakanlığı TGB listesindeki resmî adı "Ulutek Teknoloji Geliştirme Bölgesi". Bölgedeki Ar-Ge ve yazılım firmaları 4691 sayılı Kanun kapsamındaki vergi ve istihdam teşviklerinden yararlanıyor.
+Bursa ilindeki teknoloji geliştirme bölgesi (resmî adı "Ulutek Teknoloji Geliştirme Bölgesi"); Ar-Ge ve yazılım firmaları 4691 sayılı Kanun kapsamındaki vergi ve istihdam teşviklerinden yararlanıyor.

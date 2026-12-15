@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://altensis.com
 ---
 
-Türkiye'nin ilk sürdürülebilirlik yönetimi şirketi olarak yeşil bina danışmanlığı, enerji verimliliği ve karbon ayak izi azaltma hizmetleri sunuyor. Kaynak: StartupCentrum girişim rehberi.
+Türkiye'nin ilk sürdürülebilirlik yönetimi şirketi olarak yeşil bina danışmanlığı, enerji verimliliği ve karbon ayak izi azaltma hizmetleri sunuyor.

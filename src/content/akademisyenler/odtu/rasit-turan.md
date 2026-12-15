@@ -10,4 +10,4 @@ profil: https://avesis.metu.edu.tr/turanr/deneyim
 aktorler: [odtu-gunam]
 ---
 
-2009'da GÜNAM'ı kurdu; silisyum fotovoltaik hücre ve modül teknolojileri. Türkiye Fotovoltaik Teknolojileri Platformu'nu yürüttü.
+Silisyum fotovoltaik hücre ve modül teknolojileri üzerine çalışıyor; 2009'da GÜNAM'ı kurdu ve Türkiye Fotovoltaik Teknolojileri Platformu'nu yürüttü.

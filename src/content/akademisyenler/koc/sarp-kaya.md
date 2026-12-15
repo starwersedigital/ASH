@@ -10,4 +10,4 @@ profil: https://research.ku.edu.tr/research-infrastructure/research-centers-and-
 aktorler: [koc-kutem, koc-kuhytech]
 ---
 
-Sürdürülebilir Enerji Dönüşümü Araştırma Grubu'nu yönetiyor; elektrokatalizin merkezindeki elektrik alan altındaki arayüzleri atomik düzeyde inceliyor. KUTEM ve KUHyTech araştırmacısı.
+Sürdürülebilir Enerji Dönüşümü Araştırma Grubu'nu yönetiyor ve elektrokatalizde elektrik alan altındaki arayüzleri atomik düzeyde inceliyor; KUTEM ve KUHyTech araştırmacısı.

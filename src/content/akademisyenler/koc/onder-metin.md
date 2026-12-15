@@ -10,4 +10,4 @@ etiketler:
 profil: https://x.com/kocuniversity/status/2074085079261814888
 ---
 
-Nanomalzemeler, kataliz ve fotokataliz; güneş ışığıyla kimyasal dönüşüm, hidrojen üretimi ve depolanması, enerji depolama sistemleri. TÜBA asli üyesi.
+Nanomalzemeler, fotokataliz, güneş ışığıyla hidrojen üretimi ve enerji depolama üzerine çalışıyor; TÜBA asli üyesi.

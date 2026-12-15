@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://inovatenergy.com
 ---
 
-Türkiye'nin ilk endüstriyel hidrojen depolama + batarya hibrit sistemi; yenilenebilir kaynaklardan üretilen enerjiyi uzun süreli depolama imkânı sunuyor. Macaristan'a ihracat gerçekleştirdi.
+Yenilenebilir enerjiyi uzun süreli depolayan, Türkiye'nin ilk endüstriyel hidrojen depolama + batarya hibrit sistemini geliştirdi; Macaristan'a ihracat gerçekleştirdi.

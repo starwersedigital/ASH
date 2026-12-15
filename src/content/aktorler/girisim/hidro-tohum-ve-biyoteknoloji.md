@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://www.hidrotohum.com/
 ---
 
-Doku kültürü ve topraksız tarım yöntemleriyle tohumluk patates mini yumrusu ve akvaryum bitkileri üretiyor. Kaynak: StartupCentrum girişim rehberi.
+Doku kültürü ve topraksız tarım yöntemleriyle tohumluk patates mini yumrusu ve akvaryum bitkileri üretiyor.

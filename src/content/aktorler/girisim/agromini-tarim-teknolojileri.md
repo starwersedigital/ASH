@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://agromini.com.tr
 ---
 
-25 yıllık deneyimle yapay zekâ ve IoT destekli akıllı tarım teknolojileri geliştiriyor. Kaynak: StartupCentrum girişim rehberi.
+25 yıllık deneyimle yapay zekâ ve IoT destekli akıllı tarım teknolojileri geliştiriyor.

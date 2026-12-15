@@ -12,4 +12,4 @@ surdurulebilirlik: Doğrudan yeşil odak yok; araştırmaları arasında deprem 
 kaynak: https://www.kvkk.gov.tr/Icerik/8768/kurum-baskanimiz-ai-tomorrow-summit-2026-etkinligine-katildi
 ---
 
-Ankara'da her yıl AI Tomorrow Summit'i düzenliyor (2026: 4-5 Haziran). Yapay zekâ algısı üzerine anket araştırmaları ve yıllık kitap yayımlıyor; Yandex Türkiye kurumsal üyeleri arasında.
+Yapay zekâ politikaları üzerine çalışan Ankara merkezli dernek; her yıl AI Tomorrow Summit'i düzenliyor (2026: 4-5 Haziran), anket araştırmaları ve yıllık kitap yayımlıyor.

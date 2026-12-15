@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://bitaenergy.com/
 ---
 
-Bulut yazılımında yapay zekâ ve görüntü işlemeyle enerji dağıtım hatlarındaki arızaları ve arıza risklerini tespit ediyor. Kaynak: StartupCentrum girişim rehberi.
+Bulut yazılımında yapay zekâ ve görüntü işlemeyle enerji dağıtım hatlarındaki arızaları ve arıza risklerini tespit ediyor.

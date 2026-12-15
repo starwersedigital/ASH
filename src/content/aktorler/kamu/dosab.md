@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://www.dosab.org.tr
 ---
 
-Bursa'nın büyük organize sanayi bölgelerinden; otomotiv, tekstil ve makine firmalarını barındırır. Ortak altyapı, enerji ve atık hizmetleriyle sanayinin kaynak verimliliğini etkiler.
+Otomotiv, tekstil ve makine firmalarını barındıran Bursa'nın büyük organize sanayi bölgelerinden biri; ortak altyapı, enerji ve atık hizmetleriyle sanayinin kaynak verimliliğini etkiler.

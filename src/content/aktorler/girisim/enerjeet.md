@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://www.enerjeet.com/
 ---
 
-Güneş ve rüzgar enerjisi kullanıcılarını EPC firmalarıyla buluşturan, harita üzerinden fizibilite, teklif ve e-ticaret sunan bulut tabanlı platform. Kaynak: StartupCentrum girişim rehberi.
+Güneş ve rüzgar enerjisi kullanıcılarını EPC firmalarıyla buluşturan, harita üzerinden fizibilite, teklif ve e-ticaret sunan bulut tabanlı platform.

@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://www.hopebiotech.com.tr
 ---
 
-Atıkları biyoteknolojik süreçlerle heksanoik asit, asetik asit gibi yeşil kimyasallara dönüştürüyor; dört akademisyen tarafından 2022'de kuruldu. Kaynak: StartupCentrum girişim rehberi.
+Atıkları biyoteknolojik süreçlerle heksanoik asit, asetik asit gibi yeşil kimyasallara dönüştürüyor; dört akademisyen tarafından 2022'de kuruldu.

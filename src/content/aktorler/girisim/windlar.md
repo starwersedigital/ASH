@@ -11,4 +11,4 @@ etiketler:
 kaynak: http://www.windlar.com
 ---
 
-Drone ve görüntü işlemeyle rüzgar türbini muayenesi, raporlama ve analiz hizmeti veriyor. Kaynak: StartupCentrum girişim rehberi.
+Drone ve görüntü işlemeyle rüzgar türbini muayenesi, raporlama ve analiz hizmeti veriyor.

@@ -11,4 +11,4 @@ etiketler:
 kaynak: http://www.cowealthy.com
 ---
 
-Elektronik kontrolcü ve sensör deneyimiyle sürdürülebilir tarım için IoT cihaz tabanlı çözümler üretiyor. Kaynak: StartupCentrum girişim rehberi.
+Elektronik kontrolcü ve sensör deneyimiyle sürdürülebilir tarım için IoT cihaz tabanlı çözümler üretiyor.

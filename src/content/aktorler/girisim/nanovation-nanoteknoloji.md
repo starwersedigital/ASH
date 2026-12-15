@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://nano-vation.com
 ---
 
-Nanoteknoloji kullanarak yenilenebilir enerji alanında yeni teknolojiler geliştirmeyi hedefleyen Ar-Ge odaklı firma. Kaynak: StartupCentrum girişim rehberi.
+Nanoteknoloji kullanarak yenilenebilir enerji alanında yeni teknolojiler geliştirmeyi hedefleyen Ar-Ge odaklı firma.

@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://hextechgreen.com/
 ---
 
-Fideleri insan müdahalesi olmadan yöneten, tam otomatik akıllı fide yetiştirme makinesi geliştiriyor. Kaynak: StartupCentrum girişim rehberi.
+Fideleri insan müdahalesi olmadan yöneten, tam otomatik akıllı fide yetiştirme makinesi geliştiriyor.

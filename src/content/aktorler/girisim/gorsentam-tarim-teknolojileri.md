@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://www.gorsentam.com
 ---
 
-Patentli G-AGRISTATION istasyonuyla iklim verilerini ve tuzak görüntülerini derin öğrenmeyle işleyip üreticiye ne zaman ve hangi ilacı kullanacağını bildiren erken uyarı sistemi sunuyor. Kaynak: StartupCentrum girişim rehberi.
+Patentli G-AGRISTATION istasyonuyla iklim verilerini ve tuzak görüntülerini derin öğrenmeyle işleyip üreticiye ne zaman ve hangi ilacı kullanacağını bildiren erken uyarı sistemi sunuyor.

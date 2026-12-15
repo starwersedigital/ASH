@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://hydrolyx.com
 ---
 
-Atık sudan yeşil hidrojen üreten mobil ve endüstriyel geri dönüşüm sistemleri üretiyor. Kaynak: StartupCentrum girişim rehberi.
+Atık sudan yeşil hidrojen üreten mobil ve endüstriyel geri dönüşüm sistemleri üretiyor.

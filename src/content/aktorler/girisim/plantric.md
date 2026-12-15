@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://theplantric.com
 ---
 
-Organik atığı 24–36 saatte kompost, satılabilir gübre ve sıvı gübreye dönüştüren kompost makineleri üretiyor. Kaynak: StartupCentrum girişim rehberi.
+Organik atığı 24–36 saatte kompost, satılabilir gübre ve sıvı gübreye dönüştüren kompost makineleri üretiyor.

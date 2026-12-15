@@ -10,4 +10,4 @@ etiketler:
 kaynak: https://www.cnbce.com/sirket-haberleri/arf-bio-halka-arz-icin-spkya-basvurdu-globalde-5-entegre-sirketten-biri-olacak-h10673
 ---
 
-Organik ve hayvansal atıktan biyogaz ile elektrik üretimi + güneş enerjisi entegrasyonu; 4,8 MW biyogaz + GES portföyü. 2015 kuruluş. RePie Portföy yatırımcısı; 2025'te halka arz başvurusu yaptı.
+Organik ve hayvansal atıktan biyogazla elektrik üreten, güneş enerjisiyle entegre 4,8 MW'lık portföye sahip şirket; 2025'te halka arz başvurusu yaptı.

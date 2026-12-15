@@ -10,4 +10,4 @@ etiketler:
 profil: https://unis.cankaya.edu.tr/akademisyen/206/Gulsu-Ulukavak-Harputlugil
 ---
 
-Pasif tasarım stratejileri, binalarda enerji verimliliği, iklim değişikliği senaryolarında yoğunlaşma riski, bina sektörü emisyon azaltımı. BM, Dünya Bankası ve AB destekli enerji verimliliği projelerinde rol.
+Pasif tasarım ve binalarda enerji verimliliği üzerine çalışıyor; BM, Dünya Bankası ve AB destekli enerji verimliliği projelerinde rol aldı.

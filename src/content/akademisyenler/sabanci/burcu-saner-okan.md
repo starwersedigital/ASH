@@ -10,4 +10,4 @@ profil: https://gazetesu.sabanciuniv.edu/tr/prof-dr-burcu-saner-okana-uluslarara
 aktorler: [euronova]
 ---
 
-Sürdürülebilir nanomühendislik ve döngüsel termoplastik kompozitler; atık kaynaklı grafen. Euronova'nın kurucu ortağı ve CTO'su.
+Sürdürülebilir nanomühendislik, döngüsel termoplastik kompozitler ve atık kaynaklı grafen üzerine çalışıyor; Euronova'nın kurucu ortağı ve CTO'su.

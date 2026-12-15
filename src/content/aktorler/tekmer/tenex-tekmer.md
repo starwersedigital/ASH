@@ -10,4 +10,4 @@ etiketler:
 kaynak: https://www.kosgeb.gov.tr/site/tr/genel/detay/9495/eskisehir
 ---
 
-KOSGEB Teknoloji Merkezi Destek Programı kapsamındaki teknoloji geliştirme merkezi (TEKMER); teknoloji tabanlı girişimlere ofis, mentorluk ve kuluçka desteği sağlıyor. Web: [www.tenex.tr](https://www.tenex.tr)
+KOSGEB Teknoloji Merkezi Destek Programı kapsamındaki teknoloji geliştirme merkezi (TEKMER); teknoloji tabanlı girişimlere ofis, mentorluk ve kuluçka desteği sağlıyor ([www.tenex.tr](https://www.tenex.tr)).

@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://seracell.com.tr/
 ---
 
-Kablosuz sera sensörleriyle sulama, gübreleme ve havalandırmayı mobil uygulamadan yönetmeyi, otomatik zirai reçete ve hastalık tespiti önerileri almayı sağlıyor. Kaynak: StartupCentrum girişim rehberi.
+Kablosuz sera sensörleriyle sulama, gübreleme ve havalandırmayı mobil uygulamadan yönetmeyi, otomatik zirai reçete ve hastalık tespiti önerileri almayı sağlıyor.

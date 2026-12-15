@@ -11,4 +11,4 @@ profil: https://www.etu.edu.tr/tr/bolum/malzeme-bilimi-ve-nanoteknoloji-muh/habe
 aktorler: [tobb-etu-enerji-arastirma-lab]
 ---
 
-Fonksiyonel membranlar ve nanoyapılar; yakıt hücreleri, fotoelektrokimyasal hidrojen üretimi ve süperkapasitörler. TOBB ETÜ Enerji Araştırma Laboratuvarı'nda Türkiye'nin ilk yerli yakıt hücresi geliştirme ekibinin lideri. Yeşil Hidrojen Derneği Başkanı.
+Fonksiyonel membranlar, yakıt hücreleri ve hidrojen üretimi üzerine çalışıyor; Türkiye'nin ilk yerli yakıt hücresi geliştirme ekibinin lideri ve Yeşil Hidrojen Derneği Başkanı.

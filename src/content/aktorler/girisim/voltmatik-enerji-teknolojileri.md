@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://www.voltmatik.com/
 ---
 
-Yerli akıllı şarj çözümleri geliştiriyor; son ürünü 3,6–22 kW AC şarj sunan, sokak aydınlatma direğine entegre elektrikli araç şarj istasyonu. Kaynak: StartupCentrum girişim rehberi.
+Yerli akıllı şarj çözümleri geliştiriyor; son ürünü 3,6–22 kW AC şarj sunan, sokak aydınlatma direğine entegre elektrikli araç şarj istasyonu.

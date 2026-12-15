@@ -11,4 +11,4 @@ surdurulebilirlik: Doğrudan yeşil odak yok.
 kaynak: https://luma.com/1xhh5fql
 ---
 
-Popupsmart, LiveChatAI, Flatart ve Ankara TEKMER'in desteğiyle yapılıyor. 6. buluşma (5 Kasım 2025) Jotform kurucusu Aytekin Tank'ı ağırladı; önceki buluşmalarda ajan tabanlı sohbet botları gibi uygulamalı konular işlendi.
+Ankara TEKMER desteğiyle yapılan yapay zekâ buluşma serisi; 6. buluşmada (5 Kasım 2025) Jotform kurucusu Aytekin Tank'ı ağırladı.

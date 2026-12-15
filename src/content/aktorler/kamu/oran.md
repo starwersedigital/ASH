@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://www.oran.org.tr
 ---
 
-Kayseri, Sivas, Yozgat illerini kapsayan kalkınma ajansı. Bölge planı, yatırım destek ofisleri ve mali/teknik destek programlarıyla sanayi, tarım ve girişimcilik alanlarındaki projeleri destekler.
+Kayseri, Sivas ve Yozgat'ı kapsayan kalkınma ajansı; bölge planı, yatırım destek ofisleri ve mali/teknik destek programlarıyla sanayi, tarım ve girişimcilik projelerini destekler.

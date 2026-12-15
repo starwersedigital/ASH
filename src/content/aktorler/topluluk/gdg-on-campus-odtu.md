@@ -11,4 +11,4 @@ surdurulebilirlik: Doğrudan yeşil odak yok.
 kaynak: https://gdg.community.dev/gdg-on-campus-middle-east-technical-university-cankaya-ankara-turkiye/
 ---
 
-Google'ın tanıdığı ama yönetmediği bağımsız öğrenci grubu. Yapay zekâ/makine öğrenmesi ve oyun geliştirme eğitimleri ücretsiz kayıtla açık.
+Google'ın tanıdığı ama yönetmediği bağımsız ODTÜ öğrenci grubu; yapay zekâ/makine öğrenmesi ve oyun geliştirme eğitimleri ücretsiz kayıtla açık.

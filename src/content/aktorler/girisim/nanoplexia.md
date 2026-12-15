@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://nanoplexia.com/
 ---
 
-2023'te TÜBİTAK BiGG fonuyla kurulan şirket, enerji cihazları ve sistemleri için nanoteknoloji tabanlı mühendislik çözümleri geliştiriyor. Kaynak: StartupCentrum girişim rehberi.
+2023'te TÜBİTAK BiGG fonuyla kurulan şirket, enerji cihazları ve sistemleri için nanoteknoloji tabanlı mühendislik çözümleri geliştiriyor.

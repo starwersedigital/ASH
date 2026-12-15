@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://www.iski.istanbul
 ---
 
-İstanbul'un su ve kanalizasyon idaresi; barajlar, içme suyu arıtma ve atık su yönetiminden sorumludur. Kuraklık dönemlerinde su tasarrufu kampanyalarını yürütür.
+İstanbul'un barajlar, içme suyu arıtma ve atık su yönetiminden sorumlu su ve kanalizasyon idaresi; kuraklık dönemlerinde su tasarrufu kampanyaları yürütür.

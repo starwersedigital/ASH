@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://www.pro-peptide.com
 ---
 
-Başta nar çekirdeği olmak üzere gıda işleme atıklarından fonksiyonel bitkisel protein tozu üretiyor. Kaynak: StartupCentrum girişim rehberi.
+Başta nar çekirdeği olmak üzere gıda işleme atıklarından fonksiyonel bitkisel protein tozu üretiyor.

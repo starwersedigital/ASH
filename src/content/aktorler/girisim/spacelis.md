@@ -11,4 +11,4 @@ kisiler: Dr. Güler Kocak (kurucu & CEO · Flinders Üniversitesi polimer güne�
 kaynak: https://spacelis.io
 ---
 
-Havacılık ve uzay sistemleri için perovskit-organik tandem güneş hücresi geliştiriyor. 2023 kuruluş; TÜBİTAK 1512 BİGG ve NATO DIANA (Enerji Dayanıklılığı kategorisi) programları tarafından desteklendi.
+2023'te kurulan girişim, havacılık ve uzay sistemleri için perovskit-organik tandem güneş hücresi geliştiriyor; TÜBİTAK 1512 BİGG ve NATO DIANA programlarından destek aldı.

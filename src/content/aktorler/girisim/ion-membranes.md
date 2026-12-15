@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://ionmembranes.com
 ---
 
-Batarya, elektrolizör, yakıt hücresi ve elektrodiyaliz sistemleri için iyon değişim membranları ve seperatörler üretiyor. Kaynak: StartupCentrum girişim rehberi.
+Batarya, elektrolizör, yakıt hücresi ve elektrodiyaliz sistemleri için iyon değişim membranları ve seperatörler üretiyor.

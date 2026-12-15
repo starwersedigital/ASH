@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://gmkenerji.com.tr
 ---
 
-GMK Enerji markasıyla jeotermal enerji alanında Ar-Ge, proje mühendisliği ve danışmanlık hizmetleri sunuyor. Kaynak: StartupCentrum girişim rehberi.
+GMK Enerji markasıyla jeotermal enerji alanında Ar-Ge, proje mühendisliği ve danışmanlık hizmetleri sunuyor.

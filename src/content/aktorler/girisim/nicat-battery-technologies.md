@@ -11,4 +11,4 @@ etiketler:
 kaynak: http://nicat.co/
 ---
 
-Bataryalar için nikel bazlı katot üretimi ve yapay zekâ destekli Ar-Ge çalışmaları yapıyor. Kaynak: StartupCentrum girişim rehberi.
+Bataryalar için nikel bazlı katot üretimi ve yapay zekâ destekli Ar-Ge çalışmaları yapıyor.

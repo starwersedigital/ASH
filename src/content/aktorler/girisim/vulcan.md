@@ -9,4 +9,4 @@ etiketler:
   - malzeme bilimi
 ---
 
-Geleneksel lityum-iyon pillere kıyasla daha yüksek enerji yoğunluğu hedefleyen lityum-kükürt pil teknolojisi geliştiriyor. Deep TechAnkara 2026 programı 26 seçki girişiminden biri.
+Lityum-iyon pillerden daha yüksek enerji yoğunluğu hedefleyen lityum-kükürt pil teknolojisi geliştiriyor; Deep TechAnkara 2026 programının 26 seçki girişiminden biri.

@@ -10,4 +10,4 @@ etiketler:
 kaynak: https://www.kosgeb.gov.tr/site/tr/genel/detay/9392/bursa
 ---
 
-KOSGEB Teknoloji Merkezi Destek Programı kapsamındaki teknoloji geliştirme merkezi (TEKMER); teknoloji tabanlı girişimlere ofis, mentorluk ve kuluçka desteği sağlıyor. Web: [tekmerbursa.com.tr](https://tekmerbursa.com.tr/)
+KOSGEB Teknoloji Merkezi Destek Programı kapsamındaki teknoloji geliştirme merkezi (TEKMER); teknoloji tabanlı girişimlere ofis, mentorluk ve kuluçka desteği sağlıyor ([tekmerbursa.com.tr](https://tekmerbursa.com.tr/)).

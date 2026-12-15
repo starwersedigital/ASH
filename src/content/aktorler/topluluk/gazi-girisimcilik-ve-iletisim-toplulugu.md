@@ -12,4 +12,4 @@ surdurulebilirlik: Sektörden bağımsız.
 kaynak: https://anbeankampus.co/kulup/girisimcilik-ve-iletisim-toplulugu/
 ---
 
-Girişimci Buluşmaları ve Find Your Co-Founder Ankara (2023) etkinliklerini düzenledi. Sosyal medyada @gazigirisim.
+Gazi Üniversitesi'nin girişimcilik öğrenci topluluğu; Girişimci Buluşmaları ve Find Your Co-Founder Ankara (2023) etkinliklerini düzenledi.

@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://www.wwf.org.tr/
 ---
 
-Türkiye'de doğa koruma, biyolojik çeşitlilik ve iklim alanlarında çalışan vakıf. İstanbul ofisinden Türkiye çapında koruma ve sürdürülebilirlik programları yürütür.
+Doğa koruma, biyolojik çeşitlilik ve iklim alanlarında çalışan vakıf; İstanbul ofisinden Türkiye çapında koruma ve sürdürülebilirlik programları yürütüyor.

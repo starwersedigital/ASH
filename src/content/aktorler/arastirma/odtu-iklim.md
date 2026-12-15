@@ -9,4 +9,4 @@ etiketler:
 kaynak: https://iklim.metu.edu.tr/en/center-administration
 ---
 
-Kasım 2022'de kurulan İklim Değişikliği ve Sürdürülebilir Kalkınma Merkezi; iklim bilimi, enerji dönüşümü, sürdürülebilir şehirler, uyum. Müdür Prof. Dr. Barış Salihoğlu.
+Kasım 2022'de kurulan, Prof. Dr. Barış Salihoğlu'nun yönettiği merkez; iklim bilimi, enerji dönüşümü, sürdürülebilir şehirler ve uyum üzerine çalışır.

@@ -11,4 +11,4 @@ etiketler:
 kaynak: http://ifarms.me
 ---
 
-Topraksız tarım tesisleri için ışık, sıcaklık, nem, su, besin ve CO₂ seviyelerini otomatik yöneten, EC/pH dengeleyen IoT tabanlı tam kontrol sistemi sunuyor. Kaynak: StartupCentrum girişim rehberi.
+Topraksız tarım tesisleri için ışık, sıcaklık, nem, su, besin ve CO₂ seviyelerini otomatik yöneten, EC/pH dengeleyen IoT tabanlı tam kontrol sistemi sunuyor.

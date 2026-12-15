@@ -10,4 +10,4 @@ etiketler:
 profil: https://sbe.asbu.edu.tr/tr/akademik-personel/izzetari
 ---
 
-Sürdürülebilir enerji politikaları, iklim değişikliği müzakereleri ve kalkınma, SKA. BM iklim müzakerelerine 2007'den beri aktif katılım; 'İklim Değişikliği ve Kalkınma' kitabının editörü.
+Sürdürülebilir enerji politikaları ve iklim müzakereleri üzerine çalışıyor; 2007'den beri BM iklim müzakerelerine katılıyor ve 'İklim Değişikliği ve Kalkınma' kitabının editörü.

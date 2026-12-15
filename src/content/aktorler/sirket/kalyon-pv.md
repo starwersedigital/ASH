@@ -10,4 +10,4 @@ kisiler: Kübra Kalyoncu Şeherli (YK Başkanı) · İhsan Kulalı (CEO) · Must
 kaynak: https://www.ekonomim.com/kose-yazisi/kalyon-pv-abdye-fabrika-kuracak/719265
 ---
 
-İngot, wafer, hücre ve modülü tek çatı altında üreten entegre tesis; yıllık 2 GW, %80 üzeri yerlilik. Ayaş'ta agrovoltaik pilot.
+İngot, wafer, hücre ve modülü tek çatı altında yılda 2 GW kapasite ve %80 üzeri yerlilikle üreten entegre tesis; Ayaş'ta agrovoltaik pilot yürütüyor.

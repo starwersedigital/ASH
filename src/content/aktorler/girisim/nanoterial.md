@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://nanoterial.com
 ---
 
-Elektronik, enerji ve otomotivde kritik olan lantanitleri (Nd, Sm, Dy) yerli teknolojilerle geri dönüştürerek sanayiye kazandırıyor. Kaynak: StartupCentrum girişim rehberi.
+Elektronik, enerji ve otomotivde kritik olan lantanitleri (Nd, Sm, Dy) yerli teknolojilerle geri dönüştürerek sanayiye kazandırıyor.

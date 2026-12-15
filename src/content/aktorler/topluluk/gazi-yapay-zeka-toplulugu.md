@@ -10,4 +10,4 @@ surdurulebilirlik: Doğrudan yeşil odak yok.
 kaynak: https://anbeankampus.co/kulup/gazi-yapay-zeka-toplulugu/
 ---
 
-Gazi Üniversitesi öğrenci topluluğu. Web sitesi gaziyapayzeka.com; LinkedIn, Instagram ve YouTube'da @gaziyapayzeka.
+Gazi Üniversitesi'nin 1800+ üyeli yapay zekâ öğrenci topluluğu; bilgi paylaşımı ve farkındalık etkinlikleri düzenliyor (gaziyapayzeka.com).

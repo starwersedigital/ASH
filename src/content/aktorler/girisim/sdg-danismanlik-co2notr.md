@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://co2notr.com
 ---
 
-CO2Notr markasıyla işletmelerin karbon yönetimini optimize eden, düşük karbonlu üretime geçişi destekleyen teknoloji ve danışmanlık hizmetleri veriyor. Kaynak: StartupCentrum girişim rehberi.
+CO2Notr markasıyla işletmelerin karbon yönetimini optimize eden, düşük karbonlu üretime geçişi destekleyen teknoloji ve danışmanlık hizmetleri veriyor.

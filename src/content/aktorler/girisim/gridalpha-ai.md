@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://gridalphaai.com
 ---
 
-GES, RES ve hibrit batarya depolama santralleri için Gün Öncesi Piyasası tekliflerini ve depolama programlarını yapay zekâyla optimize ederek dengesizlik ve KÜPST cezalarını azaltan B2B karar destek platformu. Kaynak: StartupCentrum girişim rehberi.
+GES, RES ve hibrit batarya depolama santralleri için Gün Öncesi Piyasası tekliflerini ve depolama programlarını yapay zekâyla optimize ederek dengesizlik ve KÜPST cezalarını azaltan B2B karar destek platformu.

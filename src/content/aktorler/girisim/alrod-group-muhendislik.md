@@ -10,4 +10,4 @@ etiketler:
 kaynak: https://alrod.com.tr
 ---
 
-Güneş enerjisi santralleri için robotik panel temizleme makineleri üretiyor ve temizlik hizmeti veriyor. Kaynak: StartupCentrum girişim rehberi.
+Güneş enerjisi santralleri için robotik panel temizleme makineleri üretiyor ve temizlik hizmeti veriyor.

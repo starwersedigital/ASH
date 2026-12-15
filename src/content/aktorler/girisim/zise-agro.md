@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://www.ziseagro.com/
 ---
 
-Değişen iklim koşullarında kitlesel gıda üretimi için entegre topraksız tarım tesisleri kuruyor. Kaynak: StartupCentrum girişim rehberi.
+Değişen iklim koşullarında kitlesel gıda üretimi için entegre topraksız tarım tesisleri kuruyor.

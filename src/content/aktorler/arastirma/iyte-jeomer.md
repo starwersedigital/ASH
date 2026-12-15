@@ -10,4 +10,4 @@ etiketler:
 kaynak: https://jeotermalenerji.iyte.edu.tr/en/iletisim/
 ---
 
-İzmir ve Ege'nin jeotermal kaynakları üzerine araştırma, analiz ve danışmanlık yapan İYTE merkezi; İYTE Çevre Ar-Ge binasında yer alıyor. İYTE'de ayrıca 2022'de kurulan rüzgâr enerjisi meteorolojisi merkezi RÜZMER bulunuyor.
+İzmir ve Ege'nin jeotermal kaynakları üzerine araştırma, analiz ve danışmanlık yapan, İYTE Çevre Ar-Ge binasında yer alan İYTE merkezi.

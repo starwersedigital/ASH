@@ -11,4 +11,4 @@ kisiler: Abdurrahman Ekinci · Müge Yüksel · Rahmi Erdem Yıldız
 kaynak: http://momentumarge.com.tr
 ---
 
-Geleneksel türbinlere kıyasla 3 kat fazla enerji ürettiği iddia edilen, IoT entegrasyonlu 3 kW sessiz rüzgar türbini 'Karayel'. Şebeke erişimi olmayan bölgeler ve baz istasyonları için. 2014 kuruluş, ODTÜ TEKNOKENT YFYİ ödülü (2016).
+Şebekesiz bölgeler ve baz istasyonları için geleneksel türbinlerden 3 kat fazla enerji ürettiği iddia edilen 3 kW'lık sessiz rüzgar türbini Karayel'i geliştiriyor; 2016'da ODTÜ TEKNOKENT YFYİ ödülünü aldı.

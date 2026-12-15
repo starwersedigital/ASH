@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://www.ecofoni.com/
 ---
 
-ISO 14064-1:2018 uyumlu kurumsal karbon ayak izi hesaplama ve sera gazı envanter raporlama aracı geliştiriyor. Kaynak: StartupCentrum girişim rehberi.
+ISO 14064-1:2018 uyumlu kurumsal karbon ayak izi hesaplama ve sera gazı envanter raporlama aracı geliştiriyor.

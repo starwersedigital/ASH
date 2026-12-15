@@ -10,4 +10,4 @@ etiketler:
 kaynak: https://www.teknoparkizmir.com.tr/en/companies
 ---
 
-Rüzgâr enerjisi piyasası için danışmanlık ve yazılım geliştiren Üstün Enerji'nin markası; 2014'te akademisyen ve mühendisler tarafından kuruldu. İletişim kişisi İYTE'den Dr. Ferhat Bingöl.
+2014'te akademisyen ve mühendislerce kurulan Üstün Enerji'nin markası olarak rüzgâr enerjisi piyasası için danışmanlık ve yazılım geliştiriyor.

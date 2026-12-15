@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://escon.com.tr
 ---
 
-Türkiye'nin tek global ESCO'su olarak performans garantili enerji verimliliği çözümleri ve karbonsuzlaştırma hizmetleri sunuyor. Kaynak: StartupCentrum girişim rehberi.
+Türkiye'nin tek global ESCO'su olarak performans garantili enerji verimliliği çözümleri ve karbonsuzlaştırma hizmetleri sunuyor.

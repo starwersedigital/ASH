@@ -10,4 +10,4 @@ surdurulebilirlik: Doğrudan odak; çevre ve sürdürülebilirlik.
 kaynak: https://w3.bilkent.edu.tr/bilkent/dean-of-students-office/student-clubs/
 ---
 
-Bilkent, 2021-2022'yi sürdürülebilirlik yılı ilan etti ve 2026'da SustainFest düzenledi. Kulübün kendi etkinlikleri ayrıca doğrulanmadı.
+Bilkent Üniversitesi'nin çevre ve sürdürülebilirlik öğrenci kulübü; kulübün kendi etkinlikleri ayrıca doğrulanmadı.

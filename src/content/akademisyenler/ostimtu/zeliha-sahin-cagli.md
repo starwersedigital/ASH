@@ -10,4 +10,4 @@ etiketler:
 profil: https://mtficmimarlik.ostimteknik.edu.tr/en/zeliha-sahin-cagli
 ---
 
-Binalarda güneş, rüzgâr ve biyoenerji kullanımı, hidrojen enerjisi, sanayi tesislerinde yenilenebilir enerji entegrasyonu ve bina enerji verimliliği optimizasyonu. Mimarlıkta ekoloji ve sürdürülebilirlik.
+Binalarda yenilenebilir enerji kullanımı, hidrojen enerjisi, sanayide yenilenebilir enerji entegrasyonu ve mimarlıkta ekoloji ile sürdürülebilirlik üzerine çalışıyor.

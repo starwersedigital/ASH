@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://iklim.itu.edu.tr/
 ---
 
-İklim değişikliği alanında uygulama ve araştırma faaliyetleri yürütür. İklim bilimi, iklim politikaları, enerji dönüşümü ve sürdürülebilir şehirler odağında üniversite-sanayi iş birlikleri ve multidisipliner çalışmalar geliştirir.
+İklim bilimi, iklim politikaları, enerji dönüşümü ve sürdürülebilir şehirler odağında uygulama ve araştırma yürüten, üniversite-sanayi iş birlikleri geliştiren merkez.

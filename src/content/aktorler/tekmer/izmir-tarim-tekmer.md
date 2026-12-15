@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://www.kosgeb.gov.tr/site/tr/genel/detay/9347/izmir
 ---
 
-KOSGEB Teknoloji Merkezi Destek Programı kapsamındaki teknoloji geliştirme merkezi (TEKMER); teknoloji tabanlı girişimlere ofis, mentorluk ve kuluçka desteği sağlıyor. İzmir Ticaret Borsası bünyesinde tarım teknolojilerine odaklanıyor. Web: [ittm.itb.org.tr](https://ittm.itb.org.tr/)
+İzmir Ticaret Borsası bünyesindeki, KOSGEB destekli TEKMER; tarım teknolojisi girişimlerine ofis, mentorluk ve kuluçka desteği sağlıyor ([ittm.itb.org.tr](https://ittm.itb.org.tr/)).

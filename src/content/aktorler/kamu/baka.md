@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://www.baka.gov.tr
 ---
 
-TR61 bölgesinin (Antalya, Isparta, Burdur) kalkınma ajansı. Tarım, turizm ve sanayide yenilik ve sürdürülebilirlik projelerine mali ve teknik destek sağlar.
+TR61 bölgesinin (Antalya, Isparta, Burdur) kalkınma ajansı; tarım, turizm ve sanayide yenilik ve sürdürülebilirlik projelerine mali ve teknik destek sağlar.

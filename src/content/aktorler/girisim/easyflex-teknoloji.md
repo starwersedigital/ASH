@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://easyflex.com.tr
 ---
 
-IoT sensörleri ve yapay zekâ destekli sera otomasyonu çözümleriyle enerji ve su tasarrufu sağlayan yerli yazılım geliştiriyor. Kaynak: StartupCentrum girişim rehberi.
+IoT sensörleri ve yapay zekâ destekli sera otomasyonu çözümleriyle enerji ve su tasarrufu sağlayan yerli yazılım geliştiriyor.

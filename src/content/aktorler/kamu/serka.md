@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://www.serka.gov.tr
 ---
 
-Kars, Ağrı, Ardahan, Iğdır illerini kapsayan kalkınma ajansı. Bölge planı, yatırım destek ofisleri ve mali/teknik destek programlarıyla hayvancılık, tarım ve turizm alanlarındaki projeleri destekler.
+Kars, Ağrı, Ardahan ve Iğdır'ı kapsayan kalkınma ajansı; bölge planı, yatırım destek ofisleri ve mali/teknik destek programlarıyla hayvancılık, tarım ve turizm projelerini destekler.

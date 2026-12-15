@@ -10,4 +10,4 @@ etiketler:
 kaynak: https://tekreferans.com/haber/ataturk-osb-yesil-osb-belgesi-ile-cevreye-duyarli-uretimi-tescilledi
 ---
 
-Sanayi ve Teknoloji Bakanlığı ile TSE'nin Yeşil OSB Sertifikasyonu denetimlerini tamamlayarak Yeşil OSB Belgesi aldı. 1993'te Türkiye'nin ilk OSB atık su arıtma tesisini kurdu; Dünya Bankası kredisiyle 9 milyon avroluk atık su geri kazanım tesisiyle günlük atık suyun %55'ini yeniden kullanmayı hedefliyor. Bölgede 442 kWe'lik GES ve 120 MW'lık ATAER enerji santrali bulunuyor.
+Yeşil OSB Belgesi alan ve 1993'te Türkiye'nin ilk OSB atık su arıtma tesisini kuran bölge; 9 milyon avroluk geri kazanım tesisiyle günlük atık suyun %55'ini yeniden kullanmayı hedefliyor.

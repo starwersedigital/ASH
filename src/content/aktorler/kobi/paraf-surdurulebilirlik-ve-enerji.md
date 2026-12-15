@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://parafdanismanlik.com
 ---
 
-Kurumlara karbon ayak izi, ESG raporlama, enerji yönetimi ve sürdürülebilirlik danışmanlığı hizmetleri veriyor. Kaynak: StartupCentrum girişim rehberi.
+Kurumlara karbon ayak izi, ESG raporlama, enerji yönetimi ve sürdürülebilirlik danışmanlığı hizmetleri veriyor.

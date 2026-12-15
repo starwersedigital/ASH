@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://www.doka.org.tr
 ---
 
-Trabzon, Ordu, Giresun, Rize, Artvin, Gümüşhane illerini kapsayan kalkınma ajansı. Bölge planı, yatırım destek ofisleri ve mali/teknik destek programlarıyla tarım-gıda, turizm ve sanayi alanlarındaki projeleri destekler.
+Trabzon, Ordu, Giresun, Rize, Artvin ve Gümüşhane'yi kapsayan kalkınma ajansı; bölge planı, yatırım destek ofisleri ve mali/teknik destek programlarıyla tarım-gıda, turizm ve sanayi projelerini destekler.

@@ -10,4 +10,4 @@ etiketler:
 kaynak: https://odtugunam.org/?p=654
 ---
 
-2009'da kurulan, Türkiye'nin ilk bütünleşik güneş enerjisi araştırma merkezi. Yedi birim: silisyum PV, gelişen PV, entegre PV, yoğunlaştırılmış ısıl güneş, malzeme ve geri dönüşüm, güç elektroniği ve şebeke, sosyo-ekonomik araştırmalar.
+2009'da kurulan, Türkiye'nin ilk bütünleşik güneş enerjisi araştırma merkezi; silisyum PV'den yoğunlaştırılmış ısıl güneşe ve şebeke entegrasyonuna yedi birimde çalışır.

@@ -12,4 +12,4 @@ surdurulebilirlik: Güç ve enerji alanında etkin; ilk IEEE PES Öğrenci Kongr
 kaynak: https://anbeankampus.co/kulup/ieee-odtu/
 ---
 
-Türkiye'nin en köklü IEEE öğrenci kollarından. Web sitesi: ieee.metu.edu.tr.
+Türkiye'nin en köklü IEEE öğrenci kollarından, 3000+ üyeli ODTÜ öğrenci kolu.

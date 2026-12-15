@@ -10,4 +10,4 @@ profil: https://research.ku.edu.tr/research-infrastructure/research-centers-and-
 aktorler: [koc-kutem]
 ---
 
-Yakıt hücreleri ve yeşil hidrojen üretimi; KUTEM'in kurucu müdürü. 2023 TTGV Dr. Akın Çakmakçı Ödülü'nü aldı.
+Yakıt hücreleri ve yeşil hidrojen üretimi üzerine çalışan KUTEM kurucu müdürü; 2023 TTGV Dr. Akın Çakmakçı Ödülü sahibi.

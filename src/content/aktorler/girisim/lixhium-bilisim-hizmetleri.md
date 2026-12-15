@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://lixhium.com
 ---
 
-Elektrikli araç sürücülerinin tüm markaların şarj istasyonlarını bulmasını, rota planlamasını ve ödeme yapmasını sağlayan, 150.000'den fazla kullanıcılı tarafsız mobilite platformu. Kaynak: StartupCentrum girişim rehberi.
+Elektrikli araç sürücülerinin tüm markaların şarj istasyonlarını bulmasını, rota planlamasını ve ödeme yapmasını sağlayan, 150.000'den fazla kullanıcılı tarafsız mobilite platformu.

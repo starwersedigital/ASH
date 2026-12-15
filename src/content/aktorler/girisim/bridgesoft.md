@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://bridgesoft.com.tr
 ---
 
-Derin öğrenme ve görüntü işlemeyle yabancı otları tespit edip %90'a varan ilaç tasarrufu sağlayan akıllı ilaçlama makinesi geliştiriyor. Kaynak: StartupCentrum girişim rehberi.
+Derin öğrenme ve görüntü işlemeyle yabancı otları tespit edip %90'a varan ilaç tasarrufu sağlayan akıllı ilaçlama makinesi geliştiriyor.

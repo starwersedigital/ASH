@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://imecemobil.com.tr/
 ---
 
-Softtech bünyesindeki dijital tarım uygulaması; tarlaya özgü meteorolojik bilgi ve uzman desteğiyle bitkisel üretim ve hayvancılık sorunlarına çözüm sunuyor. Kaynak: StartupCentrum girişim rehberi.
+Softtech bünyesindeki dijital tarım uygulaması; tarlaya özgü meteorolojik bilgi ve uzman desteğiyle bitkisel üretim ve hayvancılık sorunlarına çözüm sunuyor.

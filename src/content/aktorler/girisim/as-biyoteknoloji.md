@@ -10,4 +10,4 @@ etiketler:
 kaynak: https://ankaraka.org.tr/techankara-proje-pazari-2024te-sergilenecek-projeler-aciklandi
 ---
 
-Fermente alg hammaddesi üretimi; gıda, kozmetik ve sağlık sektörlerine ham madde tedariki. TechAnkara 2024'te 2. ödül.
+Gıda, kozmetik ve sağlık sektörlerine fermente alg hammaddesi üretip tedarik ediyor; TechAnkara 2024'te 2. ödülü kazandı.

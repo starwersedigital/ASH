@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://www.mevka.org.tr
 ---
 
-Konya, Karaman illerini kapsayan kalkınma ajansı. Bölge planı, yatırım destek ofisleri ve mali/teknik destek programlarıyla sanayi, tarım ve yenilenebilir enerji alanlarındaki projeleri destekler.
+Konya ve Karaman'ı kapsayan kalkınma ajansı; bölge planı, yatırım destek ofisleri ve mali/teknik destek programlarıyla sanayi, tarım ve yenilenebilir enerji projelerini destekler.

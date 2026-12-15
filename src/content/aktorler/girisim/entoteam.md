@@ -11,4 +11,4 @@ etiketler:
 kaynak: http://www.entoteam.com
 ---
 
-Yerli diatom kaynaklarından elde edilen ruhsatlı ürünleriyle evcil hayvanlar ve kanatlılarda kullanılan böcek kontrol ürünleri üretiyor. Kaynak: StartupCentrum girişim rehberi.
+Yerli diatom kaynaklarından elde edilen ruhsatlı ürünleriyle evcil hayvanlar ve kanatlılarda kullanılan böcek kontrol ürünleri üretiyor.

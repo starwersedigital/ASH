@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://www.repg.com.tr/
 ---
 
-Gizli ısı ve çok düşük atık ısı farklarını osmoz ve difüzyon prensipleriyle kullanarak elektrik, ısıtma-soğutma ve havadaki nemden su üreten patentli RePG teknolojisini geliştiriyor. Kaynak: StartupCentrum girişim rehberi.
+Gizli ısı ve çok düşük atık ısı farklarını osmoz ve difüzyon prensipleriyle kullanarak elektrik, ısıtma-soğutma ve havadaki nemden su üreten patentli RePG teknolojisini geliştiriyor.

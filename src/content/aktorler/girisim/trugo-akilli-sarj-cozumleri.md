@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://trugo.com.tr
 ---
 
-Türkiye genelinde yüksek performanslı elektrikli araç şarj ağı ve akıllı şarj çözümleri sunuyor. Kaynak: StartupCentrum girişim rehberi.
+Türkiye genelinde yüksek performanslı elektrikli araç şarj ağı ve akıllı şarj çözümleri sunuyor.

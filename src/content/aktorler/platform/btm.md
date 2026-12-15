@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://btm.istanbul/
 ---
 
-İstanbul Ticaret Odası'nın girişimcilik ve ticarileştirme platformu. COP31 için yürüttüğü Yeşil Teknoloji Hızlandırma Programı kapsamında iklim ve çevre çözümleri geliştiren 10 girişimi destekledi.
+İstanbul Ticaret Odası'nın girişimcilik ve ticarileştirme platformu; COP31 için yürüttüğü Yeşil Teknoloji Hızlandırma Programı'nda 10 iklim ve çevre girişimini destekledi.

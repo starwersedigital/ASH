@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://green-continuum.com
 ---
 
-Yapay zekâ destekli çözümlerle işletmelerin dijital dönüşümünü sağlarken karbon ayak izlerini azaltmaya odaklanan bir bilişim firması. Kaynak: StartupCentrum girişim rehberi.
+Yapay zekâ destekli çözümlerle işletmelerin dijital dönüşümünü sağlarken karbon ayak izlerini azaltmaya odaklanan bir bilişim firması.

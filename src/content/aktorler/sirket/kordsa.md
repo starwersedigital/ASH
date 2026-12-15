@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://www.kordsa.com
 ---
 
-Sabancı Holding şirketi; lastik takviye malzemeleri ve kompozit teknolojileri üretir. İzmit'teki Kompozit Teknolojileri Mükemmeliyet Merkezi ile hafif ve daha sürdürülebilir malzemeler üzerine Ar-Ge yürütür.
+Lastik takviye malzemeleri ve kompozit teknolojileri üreten Sabancı Holding şirketi; İzmit'teki mükemmeliyet merkezinde hafif ve sürdürülebilir malzeme Ar-Ge'si yürütüyor.

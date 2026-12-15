@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://www.moveon.ai/
 ---
 
-Çiftçi ve mühendislerden oluşan ekibiyle yapay zekâ tabanlı sürdürülebilir tarım teknolojileri geliştiren agtech girişimi. Kaynak: StartupCentrum girişim rehberi.
+Çiftçi ve mühendislerden oluşan ekibiyle yapay zekâ tabanlı sürdürülebilir tarım teknolojileri geliştiren agtech girişimi.

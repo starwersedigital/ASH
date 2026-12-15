@@ -12,4 +12,4 @@ surdurulebilirlik: Doğrudan yeşil odak yok.
 kaynak: https://anbeankampus.co/kulup/hacettepe-yapay-zeka-kulubu/
 ---
 
-Ankara'nın en büyük yapay zekâ öğrenci etkinliklerinden AI Fest zirvesini (2023) ve AI Club Datathon'u (2024) düzenledi. Web sitesi: hacettepeaiclub.com.
+Hacettepe'nin yapay zekâ öğrenci kulübü; Ankara'nın en büyük yapay zekâ öğrenci etkinliklerinden AI Fest (2023) ve AI Club Datathon'u (2024) düzenledi.

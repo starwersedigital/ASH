@@ -9,4 +9,4 @@ profil: https://avesis.metu.edu.tr/keysan
 aktorler: [odtu-ruzgem]
 ---
 
-Doğrudan tahrikli rüzgâr türbini jeneratörleri, dalga enerjisi için doğrusal süperiletken jeneratör, açık deniz rüzgârı entegrasyonu (WINDFLAG). TÜBİTAK 1001 jeneratör güvenilirliği projesi.
+Doğrudan tahrikli rüzgâr türbini jeneratörleri, dalga enerjisi için süperiletken jeneratörler ve açık deniz rüzgârı entegrasyonu (WINDFLAG) üzerine çalışıyor.

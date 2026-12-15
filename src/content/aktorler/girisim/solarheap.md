@@ -11,4 +11,4 @@ etiketler:
 kaynak: http://www.solarheap.com/
 ---
 
-Orta Doğu ve Kuzey Afrika'nın ilk güneş enerjisi fiyat karşılaştırma ve yatırım platformu. Kaynak: StartupCentrum girişim rehberi.
+Orta Doğu ve Kuzey Afrika'nın ilk güneş enerjisi fiyat karşılaştırma ve yatırım platformu.

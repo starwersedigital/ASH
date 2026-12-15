@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://www.batronenerji.com
 ---
 
-2017'de TÜBİTAK 1512 Teknogirişim desteğiyle kurulan firma, akıllı Li-ion batarya enerji depolama ve enerji yönetim sistemleri tasarlayıp üretiyor. Kaynak: StartupCentrum girişim rehberi.
+2017'de TÜBİTAK 1512 Teknogirişim desteğiyle kurulan firma, akıllı Li-ion batarya enerji depolama ve enerji yönetim sistemleri tasarlayıp üretiyor.

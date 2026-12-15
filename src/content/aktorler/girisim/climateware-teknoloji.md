@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://climateware.com
 ---
 
-Yapay zekâ destekli iklim operasyon platformuyla şirketlerin karbon yönetimini ve sürdürülebilirlik raporlamasını otomatikleştiriyor. Kaynak: StartupCentrum girişim rehberi.
+Yapay zekâ destekli iklim operasyon platformuyla şirketlerin karbon yönetimini ve sürdürülebilirlik raporlamasını otomatikleştiriyor.

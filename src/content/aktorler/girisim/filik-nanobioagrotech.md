@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://www.filiknanobioagrotech.com/
 ---
 
-Organik içerikli nanoemülsiyon fitojenik silaj katkı maddesi NANOSIL'i geliştiriyor; proje TÜBİTAK BiGG 1512 kapsamında Mükemmeliyet Mührü ile kabul edildi. Kaynak: StartupCentrum girişim rehberi.
+Organik içerikli nanoemülsiyon fitojenik silaj katkı maddesi NANOSIL'i geliştiriyor; proje TÜBİTAK BiGG 1512 kapsamında Mükemmeliyet Mührü ile kabul edildi.

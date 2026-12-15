@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://harcy.com.tr
 ---
 
-Tekstil sektöründeki kumaş artıklarından piyasadaki ürünlerle rekabet edebilecek yalıtım malzemesi üretiyor. Kaynak: StartupCentrum girişim rehberi.
+Tekstil sektöründeki kumaş artıklarından piyasadaki ürünlerle rekabet edebilecek yalıtım malzemesi üretiyor.

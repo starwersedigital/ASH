@@ -10,4 +10,4 @@ etiketler:
 kaynak: https://doldurapp.com
 ---
 
-Elektrikli araçlar için şarj istasyonu yönetim yazılımı ve e-mobilite platformu geliştiriyor. Kaynak: StartupCentrum girişim rehberi.
+Elektrikli araçlar için şarj istasyonu yönetim yazılımı ve e-mobilite platformu geliştiriyor.

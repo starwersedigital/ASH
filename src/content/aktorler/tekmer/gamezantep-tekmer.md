@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://www.kosgeb.gov.tr/site/tr/genel/detay/9511/gaziantep
 ---
 
-KOSGEB Teknoloji Merkezi Destek Programı kapsamındaki teknoloji geliştirme merkezi (TEKMER); teknoloji tabanlı girişimlere ofis, mentorluk ve kuluçka desteği sağlıyor. Gaziantep Bilim Merkezi'nde GBB Bilişim tarafından işletiliyor; oyun girişimlerine odaklanıyor. Web: [gamezantep.com](https://gamezantep.com/)
+Gaziantep Bilim Merkezi'nde GBB Bilişim'in işlettiği, KOSGEB destekli TEKMER; oyun girişimlerine ofis, mentorluk ve kuluçka desteği sağlıyor ([gamezantep.com](https://gamezantep.com/)).

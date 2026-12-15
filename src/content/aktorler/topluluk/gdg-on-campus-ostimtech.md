@@ -11,4 +11,4 @@ surdurulebilirlik: Doğrudan yeşil odak yok; OSTİM sanayi ekosisteminin içind
 kaynak: https://gdg.community.dev/gdg-on-campus-ostim-teknik-university-ankara-turkiye
 ---
 
-Google Developer Groups'un OSTİM Teknik Üniversitesi kampüs topluluğu. Sektör uzmanlarıyla panel ve kahve sohbetleri düzenliyor.
+Google Developer Groups'un OSTİM Teknik Üniversitesi kampüs topluluğu; sektör uzmanlarıyla panel ve kahve sohbetleri düzenliyor.

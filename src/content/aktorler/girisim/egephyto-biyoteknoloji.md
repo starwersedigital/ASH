@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://egephyto.com/
 ---
 
-Sürdürülebilir organik tarım için tohum kaplama ve priming teknolojileri geliştiriyor. Kaynak: StartupCentrum girişim rehberi.
+Sürdürülebilir organik tarım için tohum kaplama ve priming teknolojileri geliştiriyor.

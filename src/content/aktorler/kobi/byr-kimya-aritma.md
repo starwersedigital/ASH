@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://byrkimya.com
 ---
 
-Evsel ve endüstriyel atık su arıtımı, su geri kazanımı ve Ar-Ge hizmetleri sunan çevre kimyası firması. Kaynak: StartupCentrum girişim rehberi.
+Evsel ve endüstriyel atık su arıtımı, su geri kazanımı ve Ar-Ge hizmetleri sunan çevre kimyası firması.

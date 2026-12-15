@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://toku.com.tr
 ---
 
-TOKU markasıyla karbon emisyonu takibi, CBAM uyumu ve 40'tan fazla ISO standardı için yazılım ve danışmanlık çözümleri sunuyor. Kaynak: StartupCentrum girişim rehberi.
+TOKU markasıyla karbon emisyonu takibi, CBAM uyumu ve 40'tan fazla ISO standardı için yazılım ve danışmanlık çözümleri sunuyor.

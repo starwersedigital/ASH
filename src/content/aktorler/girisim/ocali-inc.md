@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://www.ocali.com.tr/
 ---
 
-Düşük maliyetli geri dönüşüm ve yeniden üretime imkân veren özgün elektrot tasarımlı nikel-çinko (NiZn) şarj edilebilir batarya teknolojisi geliştiriyor; Battery-as-a-Service modeli sunuyor. Kaynak: StartupCentrum girişim rehberi.
+Düşük maliyetli geri dönüşüm ve yeniden üretime imkân veren özgün elektrot tasarımlı nikel-çinko (NiZn) şarj edilebilir batarya teknolojisi geliştiriyor; Battery-as-a-Service modeli sunuyor.

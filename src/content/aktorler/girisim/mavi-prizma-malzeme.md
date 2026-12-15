@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://maviprizma.com
 ---
 
-İşletmelere döngüsel ekonomi iş modeli kurulumu, malzeme Ar-Ge ve endüstriyel simbiyoz alanlarında uçtan uca danışmanlık veriyor. Kaynak: StartupCentrum girişim rehberi.
+İşletmelere döngüsel ekonomi iş modeli kurulumu, malzeme Ar-Ge ve endüstriyel simbiyoz alanlarında uçtan uca danışmanlık veriyor.

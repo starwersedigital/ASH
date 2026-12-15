@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://semtrio.com
 ---
 
-Türkiye'nin en yüksek B Corp puanlı şirketi olarak sürdürülebilirlik danışmanlığı, karbon yönetimi ve ESG derecelendirme hizmetleri sunuyor. Kaynak: StartupCentrum girişim rehberi.
+Türkiye'nin en yüksek B Corp puanlı şirketi olarak sürdürülebilirlik danışmanlığı, karbon yönetimi ve ESG derecelendirme hizmetleri sunuyor.

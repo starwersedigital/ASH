@@ -11,4 +11,4 @@ etiketler:
 kaynak: http://www.blok-z.com
 ---
 
-Tüketici, tedarikçi ve üreticilerin aracısız doğrudan elektrik ve yenilenebilir enerji sertifikası ticareti yapabildiği merkeziyetsiz platform geliştiriyor. Kaynak: StartupCentrum girişim rehberi.
+Tüketici, tedarikçi ve üreticilerin aracısız doğrudan elektrik ve yenilenebilir enerji sertifikası ticareti yapabildiği merkeziyetsiz platform geliştiriyor.

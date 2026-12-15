@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://www.orcomtech.com
 ---
 
-Gıda atıklarını 24 saatte kompost olarak geri dönüştüren, tamamen yerli üretim endüstriyel ve ev tipi kompost makineleri üretiyor. Kaynak: StartupCentrum girişim rehberi.
+Gıda atıklarını 24 saatte kompost olarak geri dönüştüren, tamamen yerli üretim endüstriyel ve ev tipi kompost makineleri üretiyor.

@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://agrirossa.com/
 ---
 
-Capra ve Diona adlı otonom tarım robotlarını geliştiriyor; Capra, görüntü işleme ve mekanik müdahaleyle yabani otları yok ederek tarım ilacı kullanımını bitirmeyi hedefliyor. Kaynak: StartupCentrum girişim rehberi.
+Capra ve Diona adlı otonom tarım robotlarını geliştiriyor; Capra, görüntü işleme ve mekanik müdahaleyle yabani otları yok ederek tarım ilacı kullanımını bitirmeyi hedefliyor.

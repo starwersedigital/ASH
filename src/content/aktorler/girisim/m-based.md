@@ -11,4 +11,4 @@ etiketler:
 kisiler: Görkem Gökoğlu (CEO)
 ---
 
-Mantar miselinden (mycelium) üretilen FOMES adlı vegan deri alternatifi; moda, tekstil ve otomotiv döşeme sektörlerine yönelik biyobazlı malzeme. 2024'te pre-seed, 2026'da ~700 bin dolar seed yatırım (ODTÜ 70. Yıl GSYF + Elemental Ventures).
+Mantar miselinden moda, tekstil ve otomotiv döşemesi için FOMES adlı vegan deri alternatifi üretiyor; 2026'da ODTÜ 70. Yıl GSYF ve Elemental Ventures'tan yaklaşık 700 bin dolar seed yatırım aldı.

@@ -11,4 +11,4 @@ surdurulebilirlik: Doğrudan odak; enerji sektörü, teknik bilgi ve sosyal soru
 kaynak: https://www.youthall.com/tr/hacettepehet
 ---
 
-Kendini Türkiye'nin en büyük enerji topluluğu olarak tanıtıyor (doğrulanmadı). Web sitesi: hacettepehet.com.
+Yaklaşık 2000 üyeli Hacettepe enerji topluluğu; kendini Türkiye'nin en büyük enerji topluluğu olarak tanıtıyor (doğrulanmadı).

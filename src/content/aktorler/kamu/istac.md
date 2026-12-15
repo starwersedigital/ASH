@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://www.istac.istanbul/
 ---
 
-İstanbul Büyükşehir Belediyesi iştiraki olan İSTAÇ; kent, deniz ve kıyı temizliği ile evsel ve endüstriyel atık yönetimi hizmetleri yürütüyor. Geri kazanım, kompost ve atıktan enerji üretimi de faaliyetleri arasında.
+İBB iştiraki olarak kent, deniz ve kıyı temizliği ile evsel ve endüstriyel atık yönetimi yürütür; geri kazanım, kompost ve atıktan enerji üretimi de faaliyetleri arasındadır.

@@ -14,4 +14,4 @@ oneCikan: true
 firmalar: []
 ---
 
-Ön kuluçka, 5746 sayılı Kanun kapsamında kuluçka, NetZero İVME, TEYDEB proje hazırlama ve O2Zone Akademi. Ayrıntılar [NetZero TEKMER sayfasında](/netzero/).
+Ön kuluçka, 5746 sayılı Kanun kapsamında kuluçka, NetZero İVME, TEYDEB proje hazırlama ve O2Zone Akademi programlarını yürütüyor; ayrıntılar [NetZero TEKMER sayfasında](/netzero/).

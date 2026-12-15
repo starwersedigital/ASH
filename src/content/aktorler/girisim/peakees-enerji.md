@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://www.peakEES.com
 ---
 
-Endüstriyel işletmeler için enerji üretim, yenilenebilir ve termal sistemlerde performans izleme ve iyileştirme çözümleri geliştiriyor. Kaynak: StartupCentrum girişim rehberi.
+Endüstriyel işletmeler için enerji üretim, yenilenebilir ve termal sistemlerde performans izleme ve iyileştirme çözümleri geliştiriyor.

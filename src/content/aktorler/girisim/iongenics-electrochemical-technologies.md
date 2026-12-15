@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://iongenics.com
 ---
 
-Laboratuvarlar ve endüstriyel tesisler için hidrojen jeneratörleri geliştirip üretiyor. Kaynak: StartupCentrum girişim rehberi.
+Laboratuvarlar ve endüstriyel tesisler için hidrojen jeneratörleri geliştirip üretiyor.

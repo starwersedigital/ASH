@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://www.opte.com.tr/
 ---
 
-AB Yeşil Mutabakatı kaynaklı karbon vergilerine karşı işletmelerin yenilenebilir enerji tüketimini blokzincirle uluslararası geçerli biçimde belgelemeyi hedefliyor. Kaynak: StartupCentrum girişim rehberi.
+AB Yeşil Mutabakatı kaynaklı karbon vergilerine karşı işletmelerin yenilenebilir enerji tüketimini blokzincirle uluslararası geçerli biçimde belgelemeyi hedefliyor.

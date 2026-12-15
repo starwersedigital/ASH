@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://www.bakka.gov.tr
 ---
 
-Zonguldak, Karabük, Bartın illerini kapsayan kalkınma ajansı. Bölge planı, yatırım destek ofisleri ve mali/teknik destek programlarıyla sanayi dönüşümü, turizm ve girişimcilik alanlarındaki projeleri destekler.
+Zonguldak, Karabük ve Bartın'ı kapsayan kalkınma ajansı; bölge planı, yatırım destek ofisleri ve mali/teknik destek programlarıyla sanayi dönüşümü, turizm ve girişimcilik projelerini destekler.

@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://nivogo.com/
 ---
 
-Tüketim aşamasına ulaşamamış ürünleri 6 aşamalı bir süreçten geçirerek yenileyip yeniden tüketiciye ulaştırıyor. Kaynak: StartupCentrum girişim rehberi.
+Tüketim aşamasına ulaşamamış ürünleri 6 aşamalı bir süreçten geçirerek yenileyip yeniden tüketiciye ulaştırıyor.

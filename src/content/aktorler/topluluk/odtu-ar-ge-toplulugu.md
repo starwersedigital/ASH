@@ -12,4 +12,4 @@ surdurulebilirlik: Sektörden bağımsız.
 kaynak: https://anbeankampus.co/kulup/odtu-ar-ge-toplulugu/
 ---
 
-TEDxMETUAnkara, ODTÜ Mülakat Günleri, University4Society@METU ve Futurena etkinliklerini düzenliyor. Web sitesi: odtuarget.com.
+ODTÜ'nün girişimcilik ve inovasyon öğrenci topluluğu; TEDxMETUAnkara, ODTÜ Mülakat Günleri ve Futurena etkinliklerini düzenliyor.

@@ -9,4 +9,4 @@ profil: https://senlab.ieu.edu.tr/en/senlab_teams/prof-dr-mehmet-efe-biresseliog
 aktorler: [ieu-senlab]
 ---
 
-Enerji politikası profesörü; SENLAB müdürü. Enerji güvenliği, bireysel ve toplu enerji tercihleri, enerji dönüşümünün toplumsal kabulü. TÜBİTAK Teşvik Ödülü (2020); EERA ortak programı yönlendirme kurulu üyesi.
+Enerji güvenliği, enerji tercihleri ve enerji dönüşümünün toplumsal kabulü üzerine çalışan SENLAB müdürü; TÜBİTAK Teşvik Ödülü (2020) sahibi.

@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://observer724.com
 ---
 
-İşletmelerin enerji tüketimini izleyip azaltmasına yardımcı olan Observer enerji izleme sistemini geliştiriyor. Kaynak: StartupCentrum girişim rehberi.
+İşletmelerin enerji tüketimini izleyip azaltmasına yardımcı olan Observer enerji izleme sistemini geliştiriyor.

@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://ecozero.com.tr
 ---
 
-Sürdürülebilirlik süreçleri için yazılım, danışmanlık ve raporlama çözümleri sunuyor. Kaynak: StartupCentrum girişim rehberi.
+Sürdürülebilirlik süreçleri için yazılım, danışmanlık ve raporlama çözümleri sunuyor.

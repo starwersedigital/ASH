@@ -11,4 +11,4 @@ surdurulebilirlik: Sektörden bağımsız.
 kaynak: https://startupgrind.com/ankara
 ---
 
-Etkinliklerini ODTÜ Z-Garage'da yaptı; Otsimo kurucusu Zafer Elcik söyleşisi ve lise öğrencilerine girişimcilik atölyesi (TEINN Shot) bunlar arasında. Güncel etkinlik takvimi doğrulanmadı.
+Startup Grind'ın Ankara ayağı; ODTÜ Z-Garage'da Otsimo kurucusu Zafer Elcik söyleşisi gibi girişimci etkinlikleri yaptı (güncel takvim doğrulanmadı).

@@ -11,4 +11,4 @@ etiketler:
 kaynak: https://sustainability.itu.edu.tr/
 ---
 
-İstanbul Teknik Üniversitesi'nin çevresel, sosyal ve yönetişimsel sürdürülebilirlik politikalarını koordine eden idari birimidir. Kampüsün ekolojik ayak izini azaltmak amacıyla atık yönetimi, sıfır atık, bisiklet yolları ve engelsiz erişim gibi projeleri yönetir.
+İTÜ'nün çevresel, sosyal ve yönetişimsel sürdürülebilirlik politikalarını koordine eden idari birim; sıfır atık, bisiklet yolları ve engelsiz erişim gibi kampüs projelerini yönetir.

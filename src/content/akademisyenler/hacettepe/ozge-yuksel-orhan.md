@@ -12,6 +12,4 @@ etiketler:
 profil: https://avesis.hacettepe.edu.tr/oyuksel/yayinlar
 ---
 
-Katalitik desorpsiyonla düşük enerjili CO₂ yakalama sistemi ve mevcut tesislere uyarlama mekanizmaları; Pekin Teknoloji Enstitüsü ile TÜBİTAK–NSFC ikili projesi. 2024 Hacettepe Bilim Teşvik Ödülü.
-
-CO₂ yakalama (bifazik solvent, iyonik sıvı), katalitik hidrojen üretimi, enerji verimli CO₂ desorpsiyon. 2024 HÜ Bilim Teşvik Ödülü.
+Düşük enerjili CO₂ yakalama ve katalitik hidrojen üretimi üzerine çalışıyor; Pekin Teknoloji Enstitüsü ile TÜBİTAK–NSFC projesi yürütüyor ve 2024 Hacettepe Bilim Teşvik Ödülü sahibi.

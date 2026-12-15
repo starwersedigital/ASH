@@ -10,4 +10,4 @@ profil: https://avesis.metu.edu.tr/ggunbas
 aktorler: [odtu-gunam]
 ---
 
-Perovskit ve organik güneş hücreleri için malzeme geliştirme; perovskit hücrelerde ara yüz pasivasyonu. TRIUMPH projesinde araştırmacı.
+Perovskit ve organik güneş hücreleri için malzeme ve ara yüz pasivasyonu üzerine çalışıyor; TRIUMPH projesinde araştırmacı.

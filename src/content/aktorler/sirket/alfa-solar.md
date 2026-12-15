@@ -9,4 +9,4 @@ etiketler:
 kaynak: https://www.solargundem.com/turkiyedeki-gunes-paneli-ureticileri-2026-fabrikalar-kapasiteler-ve-teknolojiler-3424286
 ---
 
-2011'de kurulan, 2022'den beri Borsa İstanbul'da işlem gören güneş paneli üreticisi; Kırıkkale OSB'deki tesisinde yıllık panel kapasitesi yaklaşık 1,98 GW. Wafer ve hücre üretimine de yöneliyor.
+2022'den beri Borsa İstanbul'da işlem gören güneş paneli üreticisi; Kırıkkale OSB'deki tesisinin yıllık kapasitesi yaklaşık 1,98 GW.
