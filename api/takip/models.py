@@ -65,6 +65,10 @@ class Firma(TakipAlanlari):
     # Girişimde aşama, KOBİ/şirkette büyüklük (1–3)
     seviye = models.PositiveSmallIntegerField(blank=True, null=True)
     ozet = models.TextField(blank=True, null=True)
+    # Notlardan çıkarılan (notlar.py / yapay_zeka.py) ve ekibin onayladığı ilişkiler ve yatırımlar:
+    # iliskiler: [{ad, kayit ("aktor:<id>" ya da ""), tur, aciklama}]; yatirimlar: [{yatirimci, tutar, yil, tur, aciklama}]
+    iliskiler = models.JSONField(default=list, blank=True)
+    yatirimlar = models.JSONField(default=list, blank=True)
     # Eşleştiği site kaydı ("aktor:<id>")
     kayit = models.CharField(max_length=200, blank=True, null=True, db_index=True)
 

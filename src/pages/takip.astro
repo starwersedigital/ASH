@@ -179,7 +179,7 @@ const sinifSecenekleri = JSON.stringify({
           <label>E-posta <input name="eposta" /></label>
           <label>Kişi <input name="kisi" /></label>
           <label class="genis">Web <input name="web" /></label>
-          <label class="genis">Ek bilgi <textarea name="ek_bilgi" rows="2"></textarea></label>
+          <label class="genis">Notlar / ek bilgi <textarea name="ek_bilgi" rows="3" placeholder="Ör. ODTÜ Teknokent'te; 2025'te Arya VC'den 1,5 milyon $ tohum yatırım aldı; TENMAK ile proje ortağı. İlişkiler ve yatırımlar otomatik çıkarılır."></textarea></label>
           <div class="kaydet genis">
             <button type="submit">Bilgileri kaydet</button>
             <span class="bilgi-kaydedildi" aria-live="polite"></span>
@@ -201,7 +201,7 @@ const sinifSecenekleri = JSON.stringify({
 
 <script>
   import * as api from "../scripts/api";
-  import { sorulariSor, type Secenekler } from "../scripts/siniflandirma-sorulari";
+  import { ILISKI_TURLERI, sorulariSor, yatirimMetni, type Secenekler } from "../scripts/siniflandirma-sorulari";
   import type { Firma } from "../scripts/api";
   import {
     alanAdi,
@@ -372,7 +372,13 @@ const sinifSecenekleri = JSON.stringify({
       if (!f) return;
       $(".not-liste").textContent = `${LISTELER[f.liste]}${f.sehir ? ` · ${f.sehir}` : ""}`;
       $(".not-firma").textContent = f.ad;
-      $(".p-bilgi").innerHTML = [f.faaliyet, f.cozum_alani, f.ek_bilgi].filter(Boolean).map((x) => kacis(x)).join(" · ") || `<span class="alt">Faaliyet bilgisi yok.</span>`;
+      $(".p-bilgi").innerHTML =
+        ([f.faaliyet, f.cozum_alani, f.ek_bilgi].filter(Boolean).map((x) => kacis(x!)).join(" · ") || `<span class="alt">Faaliyet bilgisi yok.</span>`) +
+        // Notlardan çıkarılan ilişkiler ve yatırımlar (eklerken onaylananlar ve sonradan notlarda adı geçenler)
+        ((f.iliskiler ?? []).length
+          ? `<span class="p-iliski"><b>İlişkiler:</b> ${f.iliskiler!.map((x) => `${kacis(x.ad)} <small>(${ILISKI_TURLERI[x.tur] ?? x.tur})</small>`).join(", ")}</span>`
+          : "") +
+        ((f.yatirimlar ?? []).length ? `<span class="p-iliski"><b>Yatırımlar:</b> ${f.yatirimlar!.map((y) => kacis(yatirimMetni(y))).join("; ")}</span>` : "");
       const web = f.web ? (/^https?:/.test(f.web) ? f.web : `https://${f.web}`) : "";
       $(".p-iletisim").innerHTML =
         [
@@ -886,6 +892,11 @@ const sinifSecenekleri = JSON.stringify({
   .takip .sinif-alanlar .soru { border-color: var(--warn); background: color-mix(in srgb, var(--warn) 8%, transparent); }
   .takip .sinif-alanlar .soru::before { content: "Soru: "; font-weight: 600; color: var(--warn); }
   .takip .sinif-alanlar [hidden] { display: none; }
+  .takip .sinif-alanlar .kutu.satir { display: block; line-height: 1.45; }
+  .takip .sinif-alanlar .kutu.satir small { display: block; margin-left: 22px; color: var(--muted); }
+  .takip .sinif-sitede { font: 600 10.5px var(--f-mono); color: var(--accent); border: 1px solid var(--accent); border-radius: 4px; padding: 0 4px; }
+  .takip .sinif-ust .sinif-kaynak { color: var(--accent); }
+  .takip .p-iliski { display: block; margin-top: 6px; font-size: 13px; }
   .takip .sinif-dugmeler { display: flex; flex-wrap: wrap; gap: 8px; }
   .takip .sinif-dugmeler .birincil { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
   .takip .yukleme { display: grid; gap: 8px; padding: 12px 14px; border: 1px dashed var(--accent); border-radius: var(--r-md); background: var(--soft); }

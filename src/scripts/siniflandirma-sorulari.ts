@@ -5,7 +5,7 @@
 
   Excel yüklemesinde (çok firma) ve tek firma eklerken aynı kart kullanılır.
 */
-import type { Siniflandirma, SiniflandirmaCevabi } from "./api";
+import type { Iliski, Siniflandirma, SiniflandirmaCevabi, YatirimNotu } from "./api";
 
 export interface SoruOgesi {
   ad: string;
@@ -31,7 +31,28 @@ const SORU_ADLARI: Record<string, string> = {
   ozet: "tek cümlelik özet",
   eposta: "e-posta",
   telefon: "telefon",
+  iliskiler: "notlardaki ilişki ve yatırımlar",
 };
+export const ILISKI_TURLERI: Record<Iliski["tur"], string> = {
+  isbirligi: "İş birliği",
+  yatirim: "Yatırımcı",
+  musteri: "Müşteri / tedarik",
+  kulucka: "Kuluçka / yerleşke",
+  destek: "Destek / hibe",
+  iliski: "İlişki",
+};
+export const YATIRIM_TURLERI: Record<YatirimNotu["tur"], string> = {
+  "on-tohum": "Ön tohum",
+  tohum: "Tohum",
+  "seri-a": "Seri A",
+  "seri-b": "Seri B",
+  melek: "Melek",
+  hibe: "Hibe",
+  kredi: "Kredi",
+  yatirim: "Yatırım",
+};
+export const yatirimMetni = (y: YatirimNotu) =>
+  [YATIRIM_TURLERI[y.tur] ?? "Yatırım", y.tutar, y.yatirimci && `(${y.yatirimci})`, y.yil].filter(Boolean).join(" · ");
 
 const kacis = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
@@ -55,7 +76,7 @@ export function sorulariSor(kok: HTMLElement, ogeler: SoruOgesi[], sec: Secenekl
       const seviye = SEVIYE_ADLARI[r.kategori];
       kok.innerHTML = `
         <div class="sinif-kart">
-          <p class="sinif-ust">Sınıflandırma · ${i + 1}/${sorulu.length} firma · <span>${r.sorular.map((s) => SORU_ADLARI[s]).join(", ")} soruluyor</span></p>
+          <p class="sinif-ust">Sınıflandırma · ${i + 1}/${sorulu.length} firma · <span>${r.sorular.map((s) => SORU_ADLARI[s]).join(", ")} soruluyor</span>${r.kaynak === "claude" ? ` · <span class="sinif-kaynak">Claude önerisi</span>` : ""}</p>
           <h3>${kacis(o.ad)}</h3>
           ${o.faaliyet ? `<p class="sinif-faaliyet">${kacis(o.faaliyet)}</p>` : ""}
           ${o.web ? `<p class="sinif-faaliyet"><a href="${kacis(o.web.startsWith("http") ? o.web : `https://${o.web}`)}" target="_blank" rel="noopener">${kacis(o.web)} ↗</a></p>` : ""}
@@ -75,6 +96,12 @@ export function sorulariSor(kok: HTMLElement, ogeler: SoruOgesi[], sec: Secenekl
             <label class="${soru("eposta")}">E-posta <input name="eposta" type="email" value="${kacis(r.eposta)}" placeholder="bilinmiyorsa boş bırakın" /></label>
             <label class="${soru("telefon")}">Telefon <input name="telefon" value="${kacis(r.telefon)}" placeholder="bilinmiyorsa boş bırakın" /></label>
             <label class="genis${soru("ozet")}">Tek cümlelik özet <textarea name="ozet" rows="2" placeholder="Ne yapıyor? Tek cümle.">${kacis(r.ozet)}</textarea></label>
+            ${(r.iliskiler ?? []).length ? `<fieldset class="genis${soru("iliskiler")}"><legend>Notlardaki ilişkiler (eklenecekleri işaretli bırakın)</legend>
+              ${r.iliskiler.map((x, n) => `<label class="kutu satir"><input type="checkbox" name="iliski" value="${n}" checked /> <b>${kacis(x.ad)}</b> · ${ILISKI_TURLERI[x.tur] ?? x.tur}${x.kayit ? ` <span class="sinif-sitede">sitede</span>` : ""}${x.aciklama ? `<small>${kacis(x.aciklama)}</small>` : ""}</label>`).join("")}
+            </fieldset>` : ""}
+            ${(r.yatirimlar ?? []).length ? `<fieldset class="genis${soru("iliskiler")}"><legend>Notlardaki yatırımlar (eklenecekleri işaretli bırakın)</legend>
+              ${r.yatirimlar.map((y, n) => `<label class="kutu satir"><input type="checkbox" name="yatirim" value="${n}" checked /> <b>${kacis(yatirimMetni(y))}</b>${y.aciklama ? `<small>${kacis(y.aciklama)}</small>` : ""}</label>`).join("")}
+            </fieldset>` : ""}
           </div>
           <div class="sinif-dugmeler">
             <button type="button" data-sinif="geri"${i === 0 ? " disabled" : ""}>← Önceki</button>
@@ -108,6 +135,8 @@ export function sorulariSor(kok: HTMLElement, ogeler: SoruOgesi[], sec: Secenekl
         eposta: deger("eposta"),
         telefon: deger("telefon"),
         ozet: deger("ozet"),
+        iliskiler: [...kok.querySelectorAll<HTMLInputElement>('[name="iliski"]:checked')].map((x) => o.oneri.iliskiler[Number(x.value)]),
+        yatirimlar: [...kok.querySelectorAll<HTMLInputElement>('[name="yatirim"]:checked')].map((x) => o.oneri.yatirimlar[Number(x.value)]),
       };
     };
     kok.onclick = (e) => {
@@ -133,5 +162,15 @@ export function sorulariSor(kok: HTMLElement, ogeler: SoruOgesi[], sec: Secenekl
 }
 
 function cevapOf(r: Siniflandirma): SiniflandirmaCevabi {
-  return { kategori: r.kategori, alanlar: r.alanlar, seviye: r.seviye, sehir: r.sehir, eposta: r.eposta, telefon: r.telefon, ozet: r.ozet };
+  return {
+    kategori: r.kategori,
+    alanlar: r.alanlar,
+    seviye: r.seviye,
+    sehir: r.sehir,
+    eposta: r.eposta,
+    telefon: r.telefon,
+    ozet: r.ozet,
+    iliskiler: r.iliskiler ?? [],
+    yatirimlar: r.yatirimlar ?? [],
+  };
 }

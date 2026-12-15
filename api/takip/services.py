@@ -21,7 +21,7 @@ from django.contrib.auth import get_user_model
 from django.db import transaction
 from django.db.models import Count, Max
 
-from . import siniflandir
+from . import notlar, siniflandir, yapay_zeka
 from .models import Durum, Firma, FirmaNotu, Gecmis, KayitNotu, KayitTakip, Liste, TakipAlanlari
 
 ESITLENEN = TakipAlanlari.ESITLENEN
@@ -197,7 +197,8 @@ def firma_guncelle(firma_id: int, degisiklik: dict, kim: str) -> Firma:
 
 FIRMA_BILGILERI = ("liste", "ad", "faaliyet", "cozum_alani", "eposta", "telefon", "kisi", "sehir", "web", "ek_bilgi", "kategori", "ozet")
 # Metin olmayan sınıflandırma alanları (ayrı doğrulanır)
-SINIF_ALANLARI = ("alanlar", "seviye")
+SINIF_ALANLARI = ("alanlar", "seviye", "iliskiler", "yatirimlar")
+ONERI_ALANLARI = ("kategori", "alanlar", "seviye", "ozet", "eposta", "telefon", "sehir", "iliskiler", "yatirimlar")
 
 
 def firma_bilgileri(veri: dict) -> dict:
@@ -222,23 +223,45 @@ def firma_bilgileri(veri: dict) -> dict:
             bilgi["seviye"] = int(sv)
         else:
             raise GecersizVeri("Seviye 1, 2 ya da 3 olmalı.")
+    try:
+        if "iliskiler" in veri:
+            bilgi["iliskiler"] = notlar.iliskileri_dogrula(veri["iliskiler"] or [])
+        if "yatirimlar" in veri:
+            bilgi["yatirimlar"] = notlar.yatirimlari_dogrula(veri["yatirimlar"] or [])
+    except ValueError as e:
+        raise GecersizVeri(str(e)) from e
     return bilgi
 
 
-def siniflandirmayi_uygula(bilgi: dict, duzeltme: dict | None = None) -> tuple[dict, dict]:
+def oneri_uret(bilgi: dict, yapay_zeka_ile: bool = True) -> dict:
     """
-    Yeni firmanın boş sınıflandırma alanlarını otomatik öneriyle doldurur; ekibin cevapları (duzeltme) önce gelir.
-    Dönen: (kaydedilecek bilgi, öneri).
+    Yeni firma için öneri: kurallar (siniflandir.py + notlar.py); sunucuda ANTHROPIC_API_KEY varsa ve istenirse
+    Claude (yapay_zeka.py), olmazsa kurallar. `kaynak`: "claude" | "kurallar".
     """
-    oneri = siniflandir.siniflandir(bilgi)
+    kural = siniflandir.siniflandir(bilgi) | notlar.notlardan_cikar(bilgi) | {"kaynak": "kurallar"}
+    if kural["iliskiler"] or kural["yatirimlar"]:
+        kural["sorular"] = kural["sorular"] + ["iliskiler"]
+    if yapay_zeka_ile and yapay_zeka.acik_mi():
+        metin = " ".join(str(bilgi.get(a) or "") for a in ("ek_bilgi", "faaliyet", "cozum_alani"))
+        return yapay_zeka.oner(bilgi, kural, notlar.adaylar_bul(metin, notlar.bilinen_kayitlar())) or kural
+    return kural
+
+
+def siniflandirmayi_uygula(bilgi: dict, duzeltme: dict | None = None, oneri: dict | None = None) -> tuple[dict, dict | None]:
+    """
+    Yeni firmanın boş sınıflandırma alanlarını doldurur; ekibin cevapları (duzeltme) önce gelir. Öneri yalnızca
+    eksik kalan alan varsa üretilir (kurallarla; Claude yalnızca öneri adımında, kaydederken çağrılmaz).
+    Dönen: (kaydedilecek bilgi, öneri ya da None).
+    """
     cevap = firma_bilgileri(duzeltme or {})
-    sonuc = dict(bilgi)
-    for alan in ("kategori", "alanlar", "seviye", "ozet", "eposta", "telefon", "sehir"):
-        if alan in cevap:
-            sonuc[alan] = cevap[alan]
-        elif not sonuc.get(alan) and oneri.get(alan):
+    sonuc = dict(bilgi) | cevap
+    eksik = [a for a in ONERI_ALANLARI if a not in cevap and not sonuc.get(a)]
+    if eksik and oneri is None:
+        oneri = oneri_uret(bilgi, yapay_zeka_ile=False)
+    for alan in eksik:
+        if oneri and oneri.get(alan):
             sonuc[alan] = oneri[alan]
-    return sonuc, oneri
+    return {a: d for a, d in sonuc.items() if a in FIRMA_BILGILERI or a in SINIF_ALANLARI}, oneri
 
 
 def _ayni_ad_var(liste: str, ad: str, haric: int | None = None) -> bool:
@@ -246,7 +269,9 @@ def _ayni_ad_var(liste: str, ad: str, haric: int | None = None) -> bool:
 
 
 def firma_olustur(veri: dict, kim: str) -> Firma:
-    bilgi, _ = siniflandirmayi_uygula({a: None for a in FIRMA_BILGILERI} | firma_bilgileri(veri))
+    # Gönderilen sınıflandırma alanları (boş da olsa) ekibin cevabıdır; yalnızca gönderilmeyenler önerilir
+    cevap = {a: veri[a] for a in ONERI_ALANLARI if a in veri}
+    bilgi, _ = siniflandirmayi_uygula({a: None for a in FIRMA_BILGILERI} | firma_bilgileri(veri), cevap)
     if not bilgi["liste"] or not bilgi["ad"]:
         raise GecersizVeri("Liste ve firma adı gerekli.")
     if _ayni_ad_var(bilgi["liste"], bilgi["ad"]):
@@ -286,6 +311,22 @@ def firmalari_ice_aktar(satirlar: list[dict], kim: str, deneme: bool = False, du
     """
     ozet = {"toplam": len(satirlar), "eklenen": [], "guncellenen": [], "ayni": 0, "siniflandirma": []}
     duzeltmeler = duzeltmeler if isinstance(duzeltmeler, dict) else {}
+    # Deneme yüklemesinde yeni firmalar için öneri (Claude açıksa paralel); gerçek yüklemede ekibin cevapları kullanılır
+    onceden: dict[str, dict] = {}
+    if deneme:
+        yeniler = []
+        for s in satirlar:
+            b = firma_bilgileri({a: s.get(a) for a in FIRMA_BILGILERI})
+            if b.get("ad") and b.get("liste") and not Firma.objects.filter(liste=b["liste"], ad=b["ad"]).exists():
+                yeniler.append(b)
+        kurallar = [oneri_uret(b, yapay_zeka_ile=False) for b in yeniler]
+        if yapay_zeka.acik_mi():
+            metinler = [" ".join(str(b.get(a) or "") for a in ("ek_bilgi", "faaliyet", "cozum_alani")) for b in yeniler]
+            bilinen = notlar.bilinen_kayitlar()
+            claude = yapay_zeka.toplu_oner([(b, k, notlar.adaylar_bul(m, bilinen)) for b, k, m in zip(yeniler, kurallar, metinler)])
+        else:
+            claude = [None] * len(yeniler)
+        onceden = {b["ad"]: c or k for b, k, c in zip(yeniler, kurallar, claude)}
     with transaction.atomic():
         for s in satirlar:
             bilgi = firma_bilgileri({a: s.get(a) for a in FIRMA_BILGILERI})
@@ -295,12 +336,15 @@ def firmalari_ice_aktar(satirlar: list[dict], kim: str, deneme: bool = False, du
             f = Firma.objects.filter(liste=bilgi["liste"], ad=bilgi["ad"]).first()
             if f is None:
                 durum = s.get("durum") if s.get("durum") in Durum.values else Durum.GECILECEK
-                kayit, oneri = siniflandirmayi_uygula({a: None for a in FIRMA_BILGILERI} | bilgi, duzeltmeler.get(bilgi["ad"]))
+                kayit, oneri = siniflandirmayi_uygula(
+                    {a: None for a in FIRMA_BILGILERI} | bilgi, duzeltmeler.get(bilgi["ad"]), onceden.get(bilgi["ad"])
+                )
                 Firma.objects.create(**kayit, durum=durum, etiketler=etiketler, guncelleyen=kim)
                 ozet["eklenen"].append(bilgi["ad"])
-                ozet["siniflandirma"].append(
-                    {"ad": bilgi["ad"], "liste": bilgi["liste"], "faaliyet": bilgi.get("faaliyet") or "", "web": bilgi.get("web") or "", **oneri}
-                )
+                if deneme and oneri:
+                    ozet["siniflandirma"].append(
+                        {"ad": bilgi["ad"], "liste": bilgi["liste"], "faaliyet": bilgi.get("faaliyet") or "", "web": bilgi.get("web") or "", **oneri}
+                    )
                 continue
             degisen = {a: d for a, d in bilgi.items() if d is not None and getattr(f, a) != d}
             yeni_etiketler = sorted(set(f.etiketler) | set(etiketler))
@@ -333,7 +377,17 @@ def kayit_notu_ekle(kayit: str, metin, kim: str) -> KayitNotu:
 
 
 def firma_notu_ekle(firma_id: int, metin, kim: str) -> FirmaNotu:
-    return FirmaNotu.objects.create(firma=Firma.objects.get(pk=firma_id), metin=_not_metni(metin), yazar=kim)
+    """Notu ekler; notta adı geçen site kayıtları ve yatırımlar firmanın ilişki/yatırım listesine eklenir (kurallarla)."""
+    with transaction.atomic():
+        f = Firma.objects.select_for_update().get(pk=firma_id)
+        n = FirmaNotu.objects.create(firma=f, metin=_not_metni(metin), yazar=kim)
+        bulunan = notlar.notlardan_cikar({"ad": f.ad, "notlar": n.metin})
+        iliskiler = notlar.birlestir(f.iliskiler or [], bulunan["iliskiler"], notlar.iliski_anahtari)
+        yatirimlar = notlar.birlestir(f.yatirimlar or [], bulunan["yatirimlar"], notlar.yatirim_anahtari)
+        if iliskiler != (f.iliskiler or []) or yatirimlar != (f.yatirimlar or []):
+            f.iliskiler, f.yatirimlar = iliskiler, yatirimlar
+            f.save(update_fields=["iliskiler", "yatirimlar", "guncellendi"])
+    return n
 
 
 def notu_sil(model, not_id: int, kim: str) -> bool:

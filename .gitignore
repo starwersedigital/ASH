@@ -36,3 +36,6 @@ api/.venv/
 api/db.sqlite3
 api/staticfiles/
 __pycache__/
+
+# Yayında üretilen site kayıtları listesi (scripts/yayinla.sh)
+api/takip/bilinen_kayitlar.json

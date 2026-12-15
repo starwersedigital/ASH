@@ -10,7 +10,26 @@ from django.core import mail
 from django.core.cache import cache
 from django.test import Client, TestCase, override_settings
 
+from unittest import mock
+
+from . import notlar, yapay_zeka
 from .models import Firma, FirmaNotu, Gecmis, KayitNotu, KayitTakip
+
+# Testler ağa çıkmaz: site kayıtları sabit bir listeden gelir
+BILINENLER = [
+    {"kayit": "aktor:odtu-teknokent", "ad": "ODTÜ Teknokent", "kategori": "teknopark"},
+    {"kayit": "aktor:tenmak", "ad": "TENMAK Temiz Enerji Araştırma Enstitüsü (TENMAK)", "kategori": "arastirma"},
+    {"kayit": "universite:odtu", "ad": "ODTÜ", "kategori": "universite"},
+]
+_yama = mock.patch("takip.notlar.bilinen_kayitlar", return_value=BILINENLER)
+
+
+def setUpModule():
+    _yama.start()
+
+
+def tearDownModule():
+    _yama.stop()
 
 
 def json_istek(client, yontem, adres, veri=None, **ek):
@@ -533,3 +552,84 @@ class AskidaProblemTesti(TestCase):
         self.assertIn("Yeni", [p["baslik"] for p in Client().get("/api/askida/").json()["problemler"]])
         self.assertTrue(json_istek(self.client, "patch", f"/api/askida/cozum/{c.id}/", {"incelendi": True}).json()["incelendi"])
         self.assertEqual(json_istek(self.client, "post", "/api/askida/yonetim/", {"baslik": "", "aciklama": ""}).status_code, 400)
+
+
+class NotlardanCikarmaTesti(TestCase):
+    NOT = (
+        "ODTÜ Teknokent'te yerleşik. 2025'te Arya VC'den 1,5 milyon $ tohum yatırım aldı. "
+        "TENMAK ile hidrojen projesi ortağı. Seri A için yatırım arıyor."
+    )
+
+    def setUp(self):
+        self.ben = get_user_model().objects.create(username="ben@ornek.com")
+        self.client.force_login(self.ben)
+
+    def test_kurallar_iliski_ve_yatirim_bulur(self):
+        r = notlar.notlardan_cikar({"ad": "Deneme", "ek_bilgi": self.NOT}, BILINENLER)
+        self.assertEqual({(x["kayit"], x["tur"]) for x in r["iliskiler"]}, {("aktor:odtu-teknokent", "kulucka"), ("aktor:tenmak", "isbirligi")})
+        # "ODTÜ Teknokent" eşleşince içindeki "ODTÜ" ayrıca sayılmaz; aranan yatırım kayıt değildir
+        self.assertEqual(r["yatirimlar"], [
+            {"yatirimci": "Arya VC", "tutar": "1,5 milyon $", "yil": 2025, "tur": "tohum", "aciklama": "2025'te Arya VC'den 1,5 milyon $ tohum yatırım aldı."}
+        ])
+
+    def test_firma_eklerken_notlardan_kaydedilir_ve_sonraki_not_eklenir(self):
+        r = json_istek(self.client, "post", "/api/firmalar/", {"liste": "diger", "ad": "Deneme", "ek_bilgi": self.NOT})
+        self.assertEqual(r.status_code, 201)
+        f = Firma.objects.get(ad="Deneme")
+        self.assertEqual(len(f.iliskiler), 2)
+        self.assertEqual(f.yatirimlar[0]["yatirimci"], "Arya VC")
+        json_istek(self.client, "post", f"/api/firmalar/{f.pk}/notlar/", {"metin": "ODTÜ ile protokol imzalandı. ODTÜ Teknokent ofisi büyüdü."})
+        f.refresh_from_db()
+        self.assertEqual([x["kayit"] for x in f.iliskiler], ["aktor:odtu-teknokent", "aktor:tenmak", "universite:odtu"])
+
+    def test_ekibin_cevabi_oneriden_once_gelir_ve_dogrulanir(self):
+        veri = {"liste": "diger", "ad": "Deneme", "ek_bilgi": self.NOT, "iliskiler": [], "yatirimlar": [{"yatirimci": "X", "tur": "uydurma"}]}
+        self.assertEqual(json_istek(self.client, "post", "/api/firmalar/", veri).status_code, 201)
+        f = Firma.objects.get(ad="Deneme")
+        self.assertEqual(f.iliskiler, [])
+        self.assertEqual(f.yatirimlar, [{"yatirimci": "X", "tutar": "", "yil": None, "tur": "yatirim", "aciklama": ""}])
+        self.assertEqual(json_istek(self.client, "post", "/api/firmalar/", veri | {"ad": "B", "iliskiler": "x"}).status_code, 400)
+
+    def test_oneri_anahtar_yoksa_kurallarla(self):
+        with mock.patch.dict("os.environ", {}, clear=False):
+            import os
+
+            os.environ.pop("ANTHROPIC_API_KEY", None)
+            r = json_istek(self.client, "post", "/api/firmalar/siniflandir/", {"ad": "Deneme", "ek_bilgi": self.NOT}).json()
+        self.assertEqual(r["kaynak"], "kurallar")
+        self.assertIn("iliskiler", r["sorular"])
+
+    def _claude(self, cevap=None, hata=None):
+        istemci = mock.MagicMock()
+        if hata:
+            istemci.messages.create.side_effect = hata
+        else:
+            blok = mock.MagicMock(type="text", text=json.dumps(cevap))
+            istemci.messages.create.return_value = mock.MagicMock(stop_reason="end_turn", content=[blok])
+        return mock.patch.multiple(yapay_zeka, _istemci=istemci, acik_mi=lambda: True)
+
+    def test_claude_onerisi_uydurmalari_ayiklar(self):
+        cevap = {
+            "kategori": "girisim", "alanlar": ["hidrojen", "hidrojen"], "sehir": "Ankara", "seviye": 2,
+            "ozet": "Hidrojen depolama tankları geliştiriyor.", "eposta": "uydurma@ornek.com", "telefon": "",
+            "emin_olunamayan": [],
+            "iliskiler": [
+                {"ad": "TENMAK", "kayit": "aktor:tenmak", "tur": "isbirligi", "aciklama": "ortak proje"},
+                {"ad": "Başka Kurum", "kayit": "aktor:olmayan", "tur": "musteri", "aciklama": ""},
+            ],
+            "yatirimlar": [{"yatirimci": "Arya VC", "tutar": "1,5 milyon $", "yil": 2025, "tur": "tohum", "aciklama": ""}],
+        }
+        with self._claude(cevap):
+            r = json_istek(self.client, "post", "/api/firmalar/siniflandir/", {"ad": "Deneme", "ek_bilgi": self.NOT}).json()
+        self.assertEqual(r["kaynak"], "claude")
+        self.assertEqual(r["alanlar"], ["hidrojen"])
+        self.assertEqual(r["seviye"], 2)
+        self.assertEqual(r["eposta"], "")  # metinde geçmeyen e-posta alınmaz
+        self.assertEqual([x["kayit"] for x in r["iliskiler"]], ["aktor:tenmak", ""])
+        self.assertIn("eposta", r["sorular"])
+        self.assertIn("iliskiler", r["sorular"])
+
+    def test_claude_hata_verirse_kurallar(self):
+        with self._claude(hata=RuntimeError("ağ")):
+            r = json_istek(self.client, "post", "/api/firmalar/siniflandir/", {"ad": "Deneme", "ek_bilgi": self.NOT}).json()
+        self.assertEqual(r["kaynak"], "kurallar")

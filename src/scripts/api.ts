@@ -82,6 +82,9 @@ export interface Firma extends Omit<Takip, "kayit"> {
   alanlar?: string[];
   seviye?: number | null;
   ozet?: string | null;
+  /** Notlardan çıkarılıp ekipçe onaylanan ilişkiler ve yatırımlar */
+  iliskiler?: Iliski[];
+  yatirimlar?: YatirimNotu[];
   /** Eşleştiği site kaydı ("aktor:<id>") */
   kayit: string | null;
 }
@@ -100,6 +103,20 @@ export interface FirmaListesi {
 }
 /** Excel toplu yüklemesinin özeti (deneme=true iken hiçbir şey kaydedilmemiştir) */
 /** Sunucunun otomatik önerisi (api/takip/siniflandir.py); `sorular` ekibe sorulacak alanlar */
+/** Notlardan çıkarılan ilişki: site kaydı (kayit: "aktor:<id>") ya da sitede olmayan kurum (kayit: "") */
+export interface Iliski {
+  ad: string;
+  kayit: string;
+  tur: "isbirligi" | "yatirim" | "musteri" | "kulucka" | "destek" | "iliski";
+  aciklama: string;
+}
+export interface YatirimNotu {
+  yatirimci: string;
+  tutar: string;
+  yil: number | null;
+  tur: "on-tohum" | "tohum" | "seri-a" | "seri-b" | "melek" | "hibe" | "kredi" | "yatirim";
+  aciklama: string;
+}
 export interface Siniflandirma {
   kategori: string;
   alanlar: string[];
@@ -108,7 +125,11 @@ export interface Siniflandirma {
   ozet: string;
   eposta: string;
   telefon: string;
-  sorular: ("kategori" | "alanlar" | "sehir" | "seviye" | "ozet" | "eposta" | "telefon")[];
+  iliskiler: Iliski[];
+  yatirimlar: YatirimNotu[];
+  sorular: ("kategori" | "alanlar" | "sehir" | "seviye" | "ozet" | "eposta" | "telefon" | "iliskiler")[];
+  /** Öneriyi kim yaptı: Claude (sunucuda anahtar varsa) ya da kurallar */
+  kaynak?: "claude" | "kurallar";
 }
 export interface YuklemeOzeti {
   toplam: number;
@@ -118,10 +139,12 @@ export interface YuklemeOzeti {
   siniflandirma: (Siniflandirma & { ad: string; liste: string; faaliyet: string; web: string })[];
 }
 /** Ekibin cevapladığı sınıflandırma */
-export type SiniflandirmaCevabi = Partial<Pick<Siniflandirma, "kategori" | "alanlar" | "sehir" | "seviye" | "ozet" | "eposta" | "telefon">>;
+export type SiniflandirmaCevabi = Partial<
+  Pick<Siniflandirma, "kategori" | "alanlar" | "sehir" | "seviye" | "ozet" | "eposta" | "telefon" | "iliskiler" | "yatirimlar">
+>;
 /** Firmanın Excel'den gelen, ekipçe düzenlenebilen bilgileri */
 export type FirmaBilgisi = Partial<
-  Pick<Firma, "liste" | "ad" | "faaliyet" | "cozum_alani" | "eposta" | "telefon" | "kisi" | "sehir" | "web" | "ek_bilgi" | "kategori" | "alanlar" | "seviye" | "ozet">
+  Pick<Firma, "liste" | "ad" | "faaliyet" | "cozum_alani" | "eposta" | "telefon" | "kisi" | "sehir" | "web" | "ek_bilgi" | "kategori" | "alanlar" | "seviye" | "ozet" | "iliskiler" | "yatirimlar">
 >;
 export interface FirmaAkisi {
   notlar: FirmaNotu[];

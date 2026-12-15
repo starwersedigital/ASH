@@ -20,6 +20,9 @@ SITE=/var/www/harita
 API=/opt/harita
 
 npm run build
+# API'nin notlardan ilişki çıkarırken tanıdığı site kayıtları (kimlik, ad, kategori: sitede zaten herkese açık).
+# İç veri paketinden üretilir; git'e girmez, imajla birlikte gider (takip/notlar.py okur).
+python3 -I -c 'import json,sys; t=json.load(open(sys.argv[1]))["tablolar"]; json.dump([{"kayit":"aktor:"+k["id"],"ad":k["ad"],"kategori":k.get("kategori","")} for k in t["kurumlar"]]+[{"kayit":"universite:"+u["id"],"ad":u["ad"],"kategori":"universite"} for u in t["universiteler"]], open(sys.argv[2],"w"), ensure_ascii=False)' dist/veri/veri.json api/takip/bilinen_kayitlar.json
 echo "→ site: $HARITA_SUNUCU:$SITE"
 rsync -az --delete -e "$SSH" --exclude 'veri/' --exclude '.DS_Store' dist/ "$HARITA_SUNUCU:$SITE/"
 

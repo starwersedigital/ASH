@@ -18,7 +18,7 @@ from django.http import HttpResponse, JsonResponse
 from django.views.decorators.csrf import ensure_csrf_cookie
 from django.views.decorators.http import require_http_methods
 
-from . import excel, giris, iklim, services, siniflandir
+from . import excel, giris, iklim, services
 from .models import Firma, FirmaNotu, Gecmis, KayitNotu, KayitTakip
 from .services import GecersizVeri
 
@@ -111,6 +111,8 @@ def firma_json(f: Firma) -> dict:
         "alanlar": f.alanlar,
         "seviye": f.seviye,
         "ozet": f.ozet,
+        "iliskiler": f.iliskiler,
+        "yatirimlar": f.yatirimlar,
         "durum": f.durum,
         "sorumlu": f.sorumlu,
         "sonraki_adim": f.sonraki_adim,
@@ -334,7 +336,7 @@ def firma_siniflandir(request):
     veri = _govde(request)
     if not isinstance(veri.get("ad"), str) or not veri["ad"].strip():
         raise GecersizVeri("Firma adı gerekli.")
-    return JsonResponse(siniflandir.siniflandir({k: v for k, v in veri.items() if isinstance(v, str)}))
+    return JsonResponse(services.oneri_uret({k: v for k, v in veri.items() if isinstance(v, str)}))
 
 
 @ekip_gerekli
