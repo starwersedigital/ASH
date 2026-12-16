@@ -8,7 +8,7 @@ etiketler:
   - "Amazon"
   - "yerli halklar"
   - "Earthshot"
-web: https://www.sacredheadwaters.org/
+web: https://cuencasagradas.org/en/
 kaynak: https://earthshotprize.org/winners-finalists/
 kategori: topluluk
 ---

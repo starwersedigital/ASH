@@ -8,7 +8,7 @@ etiketler:
   - "tarım finansı"
   - "yapay zekâ"
   - "değer zinciri"
-kaynak: https://agrio.com.tr
+kaynak: https://agrio.tr/en/
 seviye: 2
 seviyeGerekce: "Ürün pazarda, küçük ekip"
 seviyeTahmini: true

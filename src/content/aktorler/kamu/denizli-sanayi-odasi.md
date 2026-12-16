@@ -8,7 +8,7 @@ etiketler:
   - sanayi odası
   - tekstil
   - ihracat
-kaynak: https://www.dso.org.tr
+kaynak: https://dso.tr/
 ---
 
 İhracatçı tekstil ve metal sanayinin yoğun olduğu Denizli'nin sanayi odası; üyelerine yeşil dönüşüm, enerji verimliliği ve AB karbon düzenlemelerine uyum konularında eğitim ve rehberlik sağlar.

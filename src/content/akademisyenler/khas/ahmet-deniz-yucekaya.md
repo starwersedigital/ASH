@@ -5,7 +5,7 @@ universite: khas
 birim: "Enerji ve Sürdürülebilir Kalkınma · Bölüm Başkanı"
 etiketler:
   - "elektrik piyasası"
-profil: https://sgs.khas.edu.tr/en/programs/master-degree-programmes/energy-and-sustainable-development/academic-staff
+profil: "https://www.khas.edu.tr/en/academic-staff/42/"
 aktorler: [khas-cesd]
 ---
 

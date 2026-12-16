@@ -10,7 +10,7 @@ alanlar: [yenilenebilir-enerji, enerji-verimliligi]
 etiketler:
   - "yeşil elektrik"
   - "bölgesel ısıtma"
-web: https://www.eneco.com
+web: https://www.eneco.nl/en/
 carpici: "2035'te kendi faaliyetleri ve müşterileri için iklim nötrlüğü hedefliyor; 2020'de Japon Mitsubishi Corporation'ın çoğunluk hissesiyle el değiştirdi."
 carpiciKaynak: https://en.wikipedia.org/wiki/Eneco
 ---

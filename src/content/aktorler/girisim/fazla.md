@@ -8,7 +8,7 @@ etiketler:
   - gıda israfı
   - atık yönetimi
   - yazılım
-kaynak: https://www.fazlagida.com
+kaynak: https://fazla.com/
 seviye: 2
 seviyeGerekce: "Tohum yatırımı, perakende müşterileri"
 seviyeTahmini: true

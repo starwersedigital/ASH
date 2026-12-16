@@ -9,7 +9,7 @@ etiketler:
   - "doğrudan hava yakalama"
   - "karbon giderimi"
 web: https://www.deepskyclimate.com/
-kaynak: https://www.canadianenergycentre.ca/worlds-first-direct-air-capture-test-centre-to-open-doors-in-innisfail-alta/
+kaynak: https://www.abenergycentre.ca/emissions/world-s-first-direct-air-capture-test-centre-to-open-doors-in-innisfail-alta/
 carpici: "Ağustos 2025'te Alberta'daki Deep Sky Alpha tesisiyle Kuzey Amerika'da havadan doğrudan yakalanan CO₂'yi ilk kez yer altında depoladı."
 carpiciKaynak: https://www.newswire.ca/news-releases/history-made-deep-sky-alpha-begins-operations-with-north-america-s-first-co2-storage-via-direct-air-capture-840847411.html
 kategori: girisim

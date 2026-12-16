@@ -8,7 +8,7 @@ etiketler:
   - elektrikli otobüs
   - otonom otobüs
   - e-JEST, e-ATAK
-kaynak: https://www.karsan.com.tr
+kaynak: https://www.karsan.com/tr
 seviye: 2
 seviyeGerekce: "~1.500-2.000 çalışan; halka açık"
 seviyeTahmini: true
