@@ -160,7 +160,7 @@ const { merkez } = yerlesim;
  * doğru uzar ve ~13 karakterlik yer bulur; üst ve alttakiler ortalı olduğu için daha geniş.
  */
 function satirlara(metin: string, hiza: "start" | "middle" | "end"): string[] {
-  const en = hiza === "middle" ? 22 : 13;
+  const en = hiza === "middle" ? 22 : 11;
   const satirlar: string[] = [];
   for (const kelime of metin.split(" ")) {
     const son = satirlar.at(-1);
@@ -168,6 +168,70 @@ function satirlara(metin: string, hiza: "start" | "middle" | "end"): string[] {
     else satirlar.push(kelime);
   }
   return satirlar;
+}
+
+/**
+ * Etiket haritanın kenarından taşmasın: yazının genişliği kabaca tahmin edilir (vurgulanınca
+ * büyüyen yazı tipiyle) ve kenara değecekse etiket içeri kaydırılır. Genel görünüm 12→13.5px
+ * eş aralıklı büyük harf, kategori görünümü 14→15.5px gövde yazısı.
+ */
+const [VB_X, , VB_W] = HARITA_VIEWBOX.split(" ").map(Number) as [number, number, number, number];
+function sigdir<D extends Yerlesim["dilimler"][number]>(d: D, satirlar: string[], kategoride: boolean): D {
+  const harf = kategoride ? 9 : 8.8;
+  const en = Math.max(...satirlar.map((s) => s.length)) * harf;
+  const pay = 6;
+  const sol = d.etiket.hiza === "end" ? d.etiket.x - en : d.etiket.hiza === "middle" ? d.etiket.x - en / 2 : d.etiket.x;
+  const kayma = Math.max(0, VB_X + pay - sol) - Math.max(0, sol + en - (VB_X + VB_W - pay));
+  return kayma ? { ...d, etiket: { ...d.etiket, x: Math.round((d.etiket.x + kayma) * 10) / 10 } } : d;
+}
+
+/**
+ * Çok dilimli görünümlerde (ör. Avrupa'nın ülkeleri) dar dilimlerin etiketleri üst üste biner.
+ * Çakışma varsa etiketler sağ ve sol yarıya ayrılır, her yarıda yukarıdan aşağı sıralanıp
+ * aralarında en az bir satır boşluk kalacak şekilde itilir; x, çemberin o yüksekliğindeki
+ * noktasından yeniden hesaplanır. Çakışma yoksa yerleşim olduğu gibi kalır.
+ */
+const ETIKET_R = 358;
+const ETIKET_SATIR = 16;
+function etiketleriAyir<T extends Yerlesim["dilimler"][number] & { satirlar: string[] }>(dilimler: T[], kategoride: boolean): T[] {
+  const harf = kategoride ? 9 : 8.8;
+  const kutu = (d: T) => {
+    const en = Math.max(...d.satirlar.map((s) => s.length)) * harf;
+    const sol = d.etiket.hiza === "end" ? d.etiket.x - en : d.etiket.hiza === "middle" ? d.etiket.x - en / 2 : d.etiket.x;
+    const yuk = d.satirlar.length * ETIKET_SATIR;
+    return { sol, sag: sol + en, ust: d.etiket.y - yuk / 2, alt: d.etiket.y + yuk / 2 };
+  };
+  const kutular = dilimler.map(kutu);
+  const cakisma = kutular.some((a, i) => kutular.some((b, j) => j > i && a.sol < b.sag && b.sol < a.sag && a.ust < b.alt && b.ust < a.alt));
+  if (!cakisma) return dilimler;
+
+  const [, VB_Y, , VB_H] = HARITA_VIEWBOX.split(" ").map(Number) as [number, number, number, number];
+  const merkez = 360;
+  const sonuc = [...dilimler];
+  for (const sagda of [true, false]) {
+    const yan = sonuc
+      .map((d, i) => ({ d, i, y: d.etiket.y, h: d.satirlar.length * ETIKET_SATIR }))
+      .filter(({ d }) => (d.etiket.x >= merkez) === sagda)
+      .sort((a, b) => a.y - b.y);
+    const ust = VB_Y + 10;
+    const alt = VB_Y + VB_H - 10;
+    // Yukarıdan aşağı it, sonra alt sınırı aşanları aşağıdan yukarı geri it
+    for (let k = 0; k < yan.length; k++) {
+      const o = yan[k - 1];
+      yan[k]!.y = Math.max(yan[k]!.y, o ? o.y + (o.h + yan[k]!.h) / 2 + 2 : ust + yan[k]!.h / 2);
+    }
+    for (let k = yan.length - 1; k >= 0; k--) {
+      const s = yan[k + 1];
+      yan[k]!.y = Math.min(yan[k]!.y, s ? s.y - (s.h + yan[k]!.h) / 2 - 2 : alt - yan[k]!.h / 2);
+    }
+    for (const { d, i, y } of yan) {
+      const dy = y - merkez;
+      const dx = Math.sqrt(Math.max(0, ETIKET_R * ETIKET_R - dy * dy));
+      const x = merkez + (sagda ? 1 : -1) * Math.max(dx, 8);
+      sonuc[i] = { ...d, etiket: { ...d.etiket, x: Math.round(x * 10) / 10, y: Math.round(y * 10) / 10, hiza: sagda ? "start" : "end" } };
+    }
+  }
+  return sonuc.map((d) => sigdir(d, d.satirlar, kategoride));
 }
 
 /** Bir görünümün çizilecek her şeyi: dilim çizgileri, etiketler, dar ekran numaraları ve lejant. */
@@ -188,7 +252,8 @@ const gorunumler: GorunumCizimi[] = [
     birim: t.birim.kayit(2),
     dilimler: yerlesim.dilimler.map((d, i) => {
       const k = aktifKategoriler[i]!;
-      return { ...d, satirlar: [k.data.kisaAd], ad: k.data.ad, sayi: sayi(k.id) };
+      const satirlar = satirlara(k.data.kisaAd, d.etiket.hiza);
+      return { ...sigdir(d, satirlar, false), satirlar, ad: k.data.ad, sayi: sayi(k.id) };
     }),
   },
   ...kategoriGorunumleri.map(({ kategori, girdiler, yerlesim: ky }) => ({
@@ -197,20 +262,22 @@ const gorunumler: GorunumCizimi[] = [
     // Menüde yer alan kategoriler kurumdur; akademisyen kendi adıyla, diğerleri "kayıt"
     birim: (kategori.data.menuSira !== undefined ? t.birim.kurum : kategori.id === "akademisyen" ? t.birim.akademisyen : t.birim.kayit)(2),
     renk: `--c-${kategori.id}`,
-    dilimler: ky.dilimler.map((d, i) => {
+    dilimler: etiketleriAyir(ky.dilimler.map((d, i) => {
       const g = girdiler[i]!;
-      return { ...d, satirlar: satirlara(g.etiket, d.etiket.hiza), ad: g.etiket, sayi: g.dugumIdleri.length };
-    }),
+      const satirlar = satirlara(g.etiket, d.etiket.hiza);
+      return { ...sigdir(d, satirlar, true), satirlar, ad: g.etiket, sayi: g.dugumIdleri.length };
+    }), true),
   })),
   ...ulkeGorunumleri.map(({ anahtar, ad, kita, girdiler, yerlesim: uy }) => ({
     anahtar,
     merkezYazi: ad,
     birim: t.birim.kayit(2),
     renk: `--c-${kita}`,
-    dilimler: uy.dilimler.map((d, i) => {
+    dilimler: etiketleriAyir(uy.dilimler.map((d, i) => {
       const g = girdiler[i]!;
-      return { ...d, satirlar: satirlara(g.etiket, d.etiket.hiza), ad: g.etiket, sayi: g.dugumIdleri.length };
-    }),
+      const satirlar = satirlara(g.etiket, d.etiket.hiza);
+      return { ...sigdir(d, satirlar, true), satirlar, ad: g.etiket, sayi: g.dugumIdleri.length };
+    }), true),
   })),
 ];
 const SATIR_ARALIGI = 16;
