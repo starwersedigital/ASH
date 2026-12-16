@@ -14,6 +14,10 @@ carpici: "Kasım 2025'te Accion ve ALIVE Ventures liderliğinde 10 milyon $'lık
 carpiciKaynak: https://techstartups.com/2025/11/05/solfium-raises-10m-series-a-to-bring-affordable-solar-energy-to-millions-of-small-businesses-in-mexico/
 kategori: girisim
 seviye: 2
+oneCikanIsim:
+  ad: "Andres Friedman"
+  rol: "Kurucu Ortak ve CEO"
+  kaynak: https://solfium.com/nosotros/
 ---
 
 Meksika'daki KOBİ'ler ve şirketler için çatı güneş sistemlerinin finansmanını, kurulumunu ve izlenmesini tek platformda sunan girişim.

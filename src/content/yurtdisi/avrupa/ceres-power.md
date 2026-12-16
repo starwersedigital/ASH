@@ -14,6 +14,10 @@ etiketler:
 web: https://www.ceres.tech
 carpici: "Teknolojisi Imperial College London'dan 2001'de doğan bir yan şirket (spin-out) olarak başladı."
 carpiciKaynak: https://en.wikipedia.org/wiki/Ceres_Power
+oneCikanIsim:
+  ad: "Phil Caldwell"
+  rol: "CEO"
+  kaynak: https://www.ceres.tech/who-we-are/
 ---
 
 Katı oksit yakıt hücresi ve elektrolizör teknolojisini geliştirip Bosch, Doosan gibi üreticilere lisanslayan şirket.

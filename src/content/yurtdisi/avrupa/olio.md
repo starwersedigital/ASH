@@ -13,6 +13,10 @@ carpici: "2025'teki 10. yılında 60 ülkede 8,8 milyon kullanıcıya ulaştı v
 carpiciKaynak: https://www.thegrocer.co.uk/news/olio-food-waste-app-marks-10th-anniversary-with-120-million-meal-landmark/707257.article
 kategori: girisim
 seviye: 3
+oneCikanIsim:
+  ad: "Tessa Clarke"
+  rol: "Kurucu ve CEO"
+  kaynak: https://olioapp.com/en/our-story/
 ---
 
 Komşular ve işletmeler arasında fazla gıda ve eşya paylaşımını sağlayan uygulama.

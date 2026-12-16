@@ -11,6 +11,10 @@ etiketler:
   - "kredi garantisi"
   - "enerji altyapısı"
 web: https://www.energy.gov/lpo/loan-programs-office
+oneCikanIsim:
+  ad: "Gregory A. Beard"
+  rol: "Direktör"
+  kaynak: https://www.energy.gov/edf/edf-leadership
 ---
 
 Ticari ölçeğe geçen enerji teknolojisi projelerine federal kredi ve kredi garantisi sağlayan ofis.

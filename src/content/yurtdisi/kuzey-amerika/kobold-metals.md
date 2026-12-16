@@ -15,6 +15,10 @@ carpici: "Ocak 2025'te 537 milyon $'lık turla değerlemesi 2,96 milyar $'a ula�
 carpiciKaynak: https://techcrunch.com/2025/01/02/kobold-used-ai-to-find-copper-now-investors-are-piling-in-to-the-tune-of-537m/
 kategori: girisim
 seviye: 3
+oneCikanIsim:
+  ad: "Kurt House"
+  rol: "CEO"
+  kaynak: https://koboldmetals.com/team/
 ---
 
 Enerji dönüşümü için gereken bakır, lityum ve kobalt gibi kritik mineralleri yapay zekâyla arayan 2018 kurulu girişim.

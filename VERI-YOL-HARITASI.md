@@ -9,12 +9,14 @@ Bir aşama bitince "Durum" tablosu güncellenir.
 
 | Bölge | Kayıt | Güçlü yanı | Eksik |
 |---|---|---|---|
-| Türkiye | 891 | girişim (313), KOBİ (140), teknopark (115), kamu (108) | şirket (42), araştırma (34); yönetici bilgisi yalnızca 12 kurumda |
-| Avrupa | 322 (155 → 322) | girişim (100), teknopark (59), şirket (54), KOBİ (38), kamu (16) | Çekya, Macaristan, Slovakya, Bulgaristan, Kıbrıs, Malta hâlâ boş; Hollanda ve Estonya'da KOBİ yok |
-| Kuzey Amerika | 95 | girişim (64) | teknopark (0), KOBİ (0) |
-| Asya | 117 | girişim (50), şirket (25) | teknopark (1), KOBİ (0) |
+| Türkiye | 948 | girişim, KOBİ, teknopark, kamu; 59 yatırım kaydı | öne çıkan isim 381 kurumda; kalan kurumların resmî sitesinde yönetici adı yok |
+| Avrupa | 349 | girişim, teknopark, şirket, KOBİ; Orta-Doğu Avrupa, Balkanlar ve Baltık'ta enerji şirketleri | Kıbrıs, Malta ve Macaristan ince; buralarda girişim ve teknopark yok |
+| Kuzey Amerika | 118 | girişim; 6 kuluçka/araştırma parkı, 7 şirket, 6 KOBİ | KOBİ ve teknopark hâlâ az |
+| Asya | 130 | girişim, şirket; 8 bilim parkı | KOBİ (0) |
 | Afrika, Güney Amerika, Avustralya | 161 | girişim | kurumsal katman (teknopark, şirket) zayıf |
-| Akademisyen | 143 | Ankara, İstanbul ve İzmir üniversiteleri | Anadolu üniversiteleri, yurt dışındaki Türk akademisyenler |
+| Akademisyen | 204 | Ankara, İstanbul, İzmir ve 8 Anadolu üniversitesi | Ege, İTÜ, İYTE, Boğaziçi AVESİS'e buradan erişilemedi; yurt dışındaki Türk akademisyenler |
+
+İklim unicorn'ları: yurt dışı kayıtlarında `unicorn` etiketi (19 kayıt; değerleme kaynağı `carpiciKaynak`'ta).
 
 İletişim bilgisi (yalnızca ekip görür): kurumların %85'i, akademisyenlerin %98'i ve yurt dışı kayıtların %73'ü e-postalı.
 
@@ -100,7 +102,8 @@ Kayıt sayısı kadar kayıtlar arasındaki bağlar da değerli: hangi girişim 
 | İletişim bilgisi toplama (2 tur) | Tamam | 2026-12-16 |
 | Bağlantı denetimi ve düzeltmeler | Tamam | 2026-12-16 |
 | Aşama 1: Avrupa kurumsal katmanı (+58 teknopark, +6 kuluçka, +40 girişim, +34 KOBİ, +29 şirket; özetlerde yönetim) | Tamam | 2026-12-16 |
-| Aşama 1b: Avrupa'da eksik kalan ülkeler (Orta-Doğu Avrupa, Balkanlar) | Bekliyor | |
-| Aşama 2: Kuzey Amerika ve Asya | Bekliyor | |
-| Aşama 3: Türkiye derinleştirme | Bekliyor | |
+| Aşama 1b: Avrupa'da eksik kalan ülkeler (+27: Çekya, Macaristan, Slovakya, Bulgaristan, Kıbrıs, Malta, Balkanlar, Baltık) | Kısmen | 2026-12-16 |
+| Aşama 2: Kuzey Amerika (+19) ve Asya (+13) kurumsal katmanı | Kısmen | 2026-12-16 |
+| Aşama 3: Türkiye derinleştirme (+29 kurum, +23 akademisyen, +28 yatırım, öne çıkan isim turu) | Kısmen | 2026-12-16 |
+| İklim unicorn'ları ve büyük yatırımlar | Tamam | 2026-12-16 |
 | Aşama 4: İlişkiler | Bekliyor | |

@@ -13,6 +13,10 @@ carpici: "IKEA'nın İngiltere ve İrlanda'daki 23 mağazasında gıda israfın�
 carpiciKaynak: https://www.foodserviceequipmentjournal.com/ikea-parent-company-invests-in-firm-it-buys-food-waste-equipment-from/
 kategori: girisim
 seviye: 2
+oneCikanIsim:
+  ad: "Marc Zornes"
+  rol: "Kurucu Ortak"
+  kaynak: https://www.winnowsolutions.com/why-winnow/company?hsLang=en
 ---
 
 Yapay zekâ destekli kamerayla profesyonel mutfaklarda gıda israfını ölçen ve azaltan girişim.
