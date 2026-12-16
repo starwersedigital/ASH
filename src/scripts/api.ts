@@ -349,7 +349,11 @@ export interface IletisimBilgisi {
   telefon: string;
   kaynak: string;
   elle: boolean;
+  /** Toplu toplanan adres için ekibe uyarılar (ücretsiz servis, basın/destek, kişisel); elle düzeltilende boş */
+  uyari: string[];
 }
-export const iletisimBilgileri = () => istek<Record<string, IletisimBilgisi>>("GET", "/iletisim/");
+let iletisimSozu: Promise<Record<string, IletisimBilgisi>> | undefined;
+/** Sayfada bir kez istenir; liste paneli (ekip-panel.ts) ve iletişim kutuları (ekip-iletisim.ts) aynı nesneyi paylaşır */
+export const iletisimBilgileri = () => (iletisimSozu ??= istek<Record<string, IletisimBilgisi>>("GET", "/iletisim/"));
 export const iletisimGuncelle = (kayit: string, eposta: string, telefon: string) =>
   istek<IletisimBilgisi>("PUT", `/iletisim/${encodeURIComponent(kayit)}/`, { eposta, telefon });

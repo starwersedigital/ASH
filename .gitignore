@@ -39,3 +39,7 @@ __pycache__/
 
 # Yayında üretilen site kayıtları listesi (scripts/yayinla.sh)
 api/takip/bilinen_kayitlar.json
+api/takip/gecerli_kayitlar.json
+
+# Bağlantı denetimi raporu (npm run baglanti-denetimi)
+baglanti-raporu.md

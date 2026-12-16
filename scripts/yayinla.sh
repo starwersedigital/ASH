@@ -23,6 +23,12 @@ npm run build
 # API'nin notlardan ilişki çıkarırken tanıdığı site kayıtları (kimlik, ad, kategori: sitede zaten herkese açık).
 # İç veri paketinden üretilir; git'e girmez, imajla birlikte gider (takip/notlar.py okur).
 python3 -I -c 'import json,sys; t=json.load(open(sys.argv[1]))["tablolar"]; json.dump([{"kayit":"aktor:"+k["id"],"ad":k["ad"],"kategori":k.get("kategori","")} for k in t["kurumlar"]]+[{"kayit":"universite:"+u["id"],"ad":u["ad"],"kategori":"universite"} for u in t["universiteler"]], open(sys.argv[2],"w"), ensure_ascii=False)' dist/veri/veri.json api/takip/bilinen_kayitlar.json
+# Sitedeki bütün kayıt kimlikleri (sahipsiz_kayitlar komutu, kimliği değişen kayıtların ekip verisini yakalamak için okur).
+# Yurt dışı veri paketinde yok; derlenmiş sayfalardaki data-iletisim kimliklerinden alınır.
+python3 -I -c 'import json,sys,re,pathlib; t=json.load(open(sys.argv[1]))["tablolar"]
+k={"aktor:"+x["id"] for x in t["kurumlar"]}|{"akademisyen:"+x["id"] for x in t["akademisyenler"]}|{"takvim:"+x["id"] for x in t["takvim"]}|{"yatirim:"+x["id"] for x in t["yatirimlar"]}|{"universite:"+x["id"] for x in t["universiteler"]}
+for p in pathlib.Path(sys.argv[2]).rglob("*.html"): k|=set(re.findall(r"data-iletisim=\"([^\"]+)\"",p.read_text("utf-8")))
+json.dump(sorted(k),open(sys.argv[3],"w"))' dist/veri/veri.json dist api/takip/gecerli_kayitlar.json
 echo "→ site: $HARITA_SUNUCU:$SITE"
 rsync -az --delete -e "$SSH" --exclude 'veri/' --exclude '.DS_Store' dist/ "$HARITA_SUNUCU:$SITE/"
 
@@ -38,5 +44,8 @@ if [ "${1:-}" != "--sadece-site" ]; then
     && if nginx -t 2>/dev/null; then systemctl reload nginx; \
        else cp /tmp/harita.nginx.eski /etc/nginx/sites-available/harita; echo 'nginx ayarı hatalı, eskisi korundu' >&2; exit 1; fi"
   $SSH "$HARITA_SUNUCU" "cd $API/deploy && docker compose up -d --build && docker compose ps"
+  # Kimliği değişen kayıtlar yüzünden kopan ekip verisi var mı? (yalnızca rapor; taşımak için --duzelt elle çalıştırılır)
+  echo "→ sahipsiz kayıt denetimi"
+  $SSH "$HARITA_SUNUCU" "cd $API/deploy && sleep 3 && docker compose exec -T api python manage.py sahipsiz_kayitlar" || echo "UYARI: sahipsiz kayıt denetimi çalışmadı" >&2
 fi
 echo "Gönderildi: https://harita.netzerotekmer.com.tr/"

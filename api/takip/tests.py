@@ -633,3 +633,63 @@ class NotlardanCikarmaTesti(TestCase):
         with self._claude(hata=RuntimeError("ağ")):
             r = json_istek(self.client, "post", "/api/firmalar/siniflandir/", {"ad": "Deneme", "ek_bilgi": self.NOT}).json()
         self.assertEqual(r["kaynak"], "kurallar")
+
+
+class SahipsizKayitTesti(TestCase):
+    """Kimliği değişen site kaydının ekip verisi raporlanır; --duzelt tek eşleşeni yeni kimliğe taşır."""
+
+    def setUp(self):
+        import tempfile
+
+        from .models import Iletisim
+
+        gecerli = ["yurtdisi:d-light", "aktor:var"] + [f"aktor:dolgu-{i}" for i in range(100)]
+        self.dosya = tempfile.NamedTemporaryFile("w", suffix=".json", delete=False)
+        json.dump(gecerli, self.dosya)
+        self.dosya.close()
+        Iletisim.objects.create(kayit="yurtdisi:afrika/d-light", eposta="info@dlight.com")
+        Iletisim.objects.create(kayit="aktor:var", eposta="a@b.com")
+        KayitNotu.objects.create(kayit="yurtdisi:afrika/d-light", metin="not", yazar="a@b.com")
+        KayitNotu.objects.create(kayit="aktor:silinmis", metin="not", yazar="a@b.com")
+
+    def calistir(self, *ek):
+        from django.core.management import call_command
+
+        cikti = io.StringIO()
+        call_command("sahipsiz_kayitlar", "--dosya", self.dosya.name, *ek, stdout=cikti)
+        return cikti.getvalue()
+
+    def test_rapor_dokunmaz(self):
+        from .models import Iletisim
+
+        cikti = self.calistir()
+        self.assertIn("yurtdisi:afrika/d-light → yurtdisi:d-light", cikti)
+        self.assertIn("aktor:silinmis  (eşleşme yok)", cikti)
+        self.assertTrue(Iletisim.objects.filter(kayit="yurtdisi:afrika/d-light").exists())
+
+    def test_duzelt_tasir(self):
+        from .models import Iletisim
+
+        self.calistir("--duzelt")
+        self.assertEqual(Iletisim.objects.get(kayit="yurtdisi:d-light").eposta, "info@dlight.com")
+        self.assertFalse(Iletisim.objects.filter(kayit="yurtdisi:afrika/d-light").exists())
+        self.assertTrue(KayitNotu.objects.filter(kayit="yurtdisi:d-light").exists())
+        self.assertTrue(KayitNotu.objects.filter(kayit="aktor:silinmis").exists())  # eşleşmeyen yerinde kalır
+
+
+class IletisimUyariTesti(TestCase):
+    def uyari(self, kayit, eposta, elle=False):
+        from .iletisim import uyarilar
+        from .models import Iletisim
+
+        return uyarilar(Iletisim(kayit=kayit, eposta=eposta, elle=elle))
+
+    def test_uyarilar(self):
+        self.assertEqual(self.uyari("aktor:x", "info@firma.com.tr"), [])
+        self.assertIn("ücretsiz", self.uyari("aktor:x", "firma@gmail.com")[0])
+        self.assertIn("basın", self.uyari("yurtdisi:x", "press@tesla.com")[0])
+        self.assertIn("basın", self.uyari("yurtdisi:x", "Media.Relations@nexteraenergy.com")[0])
+        self.assertIn("kişiye", self.uyari("aktor:x", "ali.veli@firma.com")[0])
+        self.assertEqual(self.uyari("akademisyen:x", "ali.veli@uni.edu.tr"), [])  # akademisyende olağan
+        self.assertEqual(self.uyari("aktor:x", "firma@gmail.com", elle=True), [])  # ekip onayladı
+        self.assertEqual(len(self.uyari("aktor:x", "info@a.com, press@a.com")), 1)

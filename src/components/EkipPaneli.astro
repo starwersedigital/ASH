@@ -18,6 +18,8 @@ interface Props {
 }
 const { sayi, filtre = true } = Astro.props;
 const SORUMLU_SECENEKLERI = { ben: "Bana atananlar", yok: "Sorumlusu yok", diger: "Başkasına atanan" };
+// data-facet-iletisim değerleri (scripts/ekip-panel.ts yazar); "şüpheli" e-postası olanlarla birlikte gelir
+const ILETISIM_SECENEKLERI = { eposta: "E-postası var", yok: "E-postası yok", supheli: "Şüpheli adres" };
 ---
 
 {
@@ -32,6 +34,13 @@ const SORUMLU_SECENEKLERI = { ben: "Bana atananlar", yok: "Sorumlusu yok", diger
       />
       {/* Etiket çipleri kullanılan etiketlerden tarayıcıda üretilir (scripts/ekip-panel.ts) */}
       <FiltreCipleri etiket="Etikete göre" baslik="Etiket" parametre="etiket" tumuSayi={sayi} secenekler={[]} />
+      <FiltreCipleri
+        etiket="İletişim bilgisine göre"
+        baslik="İletişim"
+        parametre="iletisim"
+        tumuSayi={sayi}
+        secenekler={Object.entries(ILETISIM_SECENEKLERI).map(([deger, ad]) => ({ deger, ad, sayi: 0 }))}
+      />
       <DahaFazlaFiltre>
         <FiltreCipleri
           etiket="Sorumluya göre"

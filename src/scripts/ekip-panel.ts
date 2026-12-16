@@ -32,12 +32,15 @@ import {
   type Durum,
 } from "./ekip";
 import { EkipVerisi, LISTE_ADLARI, type AkisOgesi } from "./ekip-veri";
+import { iletisimBilgileri, type IletisimBilgisi } from "./api";
 import { searchKey } from "../lib/text";
 
 const ogeler = [...document.querySelectorAll<HTMLElement>("[data-ekip-kayit]")];
 const filtre = document.querySelector<HTMLElement>("[data-ekip-filtre]");
 const pencere = document.querySelector<HTMLDialogElement>("[data-ekip-pencere]");
 let v: EkipVerisi;
+/** Kayıtların e-posta/telefonu (iletişim süzmesi ve CSV için; ekip-iletisim.ts ile aynı nesne) */
+let iletisim: Record<string, IletisimBilgisi> = {};
 let acikKayit: string | null = null;
 
 const hata = (e: unknown) => alert(`İşlem başarısız: ${e instanceof Error ? e.message : e}`);
@@ -53,6 +56,8 @@ function facetleriYaz(oge: HTMLElement) {
   // "7 gün içinde" bugünü de kapsar
   oge.dataset.facetHatirlatma = h === "bugun" ? "bugun hafta" : (h ?? "");
   oge.dataset.facetEtiket = v.etiketler(kayit).join(" ");
+  const ilt = iletisim[kayit];
+  oge.dataset.facetIletisim = ilt?.eposta ? `eposta${ilt.uyari?.length ? " supheli" : ""}` : "yok";
   // Ekip etiketleri aramada da bulunsun ("cop31" yazınca o etiketliler): sayfadaki arama metnine eklenir
   oge.dataset.searchTemel ??= oge.dataset.search ?? "";
   oge.dataset.search = searchKey(oge.dataset.searchTemel, v.etiketler(kayit), DURUMLAR[v.durum(kayit)]);
@@ -325,7 +330,7 @@ function olaylariBagla() {
 
 // --- CSV ---------------------------------------------------------------------
 
-/** Süzmeden sonra görünen kayıtları notlarıyla birlikte indirir. */
+/** Süzmeden sonra görünen kayıtları iletişim bilgisi ve notlarıyla birlikte indirir (Excel açar). */
 function csvOlarakIndir() {
   const gorunenler = ogeler.filter((o) => !o.hidden && !o.closest("[hidden]"));
   const satirlar = gorunenler.map((o) => {
@@ -346,6 +351,9 @@ function csvOlarakIndir() {
       v.etiketler(kayit).join(", "),
       v.bagliFirmalar(kayit).map((f) => `${f.ad} (${LISTE_ADLARI[f.liste]})`).join(", "),
       t ? `${t.guncelleyen ?? ""} ${tarih(t.guncellendi)}`.trim() : "",
+      iletisim[kayit]?.eposta ?? "",
+      iletisim[kayit]?.telefon ?? "",
+      (iletisim[kayit]?.uyari ?? []).join(" | "),
       notlar.join(" | "),
       o.dataset.ekipYol ? new URL(o.dataset.ekipYol, location.origin).href : "",
       kayit,
@@ -354,7 +362,7 @@ function csvOlarakIndir() {
   const sayfa = location.pathname.split("/").filter(Boolean).pop() ?? "liste";
   csvIndir(
     `takip-${sayfa}-${new Date().toISOString().slice(0, 10)}.csv`,
-    ["Ad", "Grup", "Şehir", "Durum", "Sorumlu", "Sonraki tarih", "Sonraki adım", "Etiketler", "Excel eşleşmesi", "Son güncelleme", "Notlar", "Adres", "Kimlik"],
+    ["Ad", "Grup", "Şehir", "Durum", "Sorumlu", "Sonraki tarih", "Sonraki adım", "Etiketler", "Excel eşleşmesi", "Son güncelleme", "E-posta", "Telefon", "İletişim uyarısı", "Notlar", "Adres", "Kimlik"],
     satirlar,
   );
 }
@@ -369,8 +377,11 @@ async function baslat() {
   } catch (e) {
     return hata(e);
   }
+  // İletişim bilgisi gelmezse (ör. ağ hatası) takip yine çalışır; süzmede hepsi "yok" görünür
+  iletisim = await iletisimBilgileri().catch(() => ({}));
   if (filtre) filtre.hidden = false;
   ciz();
+  document.addEventListener("iletisim:degisti", (e) => ciz((e as CustomEvent<string>).detail));
   olaylariBagla();
   // Hatırlatmalar gün dönünce değişsin
   setInterval(() => ciz(), 10 * 60 * 1000);

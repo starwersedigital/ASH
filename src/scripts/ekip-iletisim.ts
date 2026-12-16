@@ -41,6 +41,12 @@ function doldur(kutu: HTMLElement) {
     yok.textContent = "Kayıtlı iletişim bilgisi yok.";
     satirlar.push(yok);
   }
+  for (const u of b?.uyari ?? []) {
+    const d = document.createElement("div");
+    d.className = "uyari";
+    d.textContent = `⚠ ${u}`;
+    satirlar.push(d);
+  }
   if (b?.kaynak) {
     const k = document.createElement("a");
     k.href = b.kaynak;
@@ -61,6 +67,8 @@ function doldur(kutu: HTMLElement) {
     try {
       veri[kayit] = await iletisimGuncelle(kayit, eposta, telefon);
       document.querySelectorAll<HTMLElement>(`[data-iletisim="${CSS.escape(kayit)}"]`).forEach(doldur);
+      // Liste panelindeki "İletişim" süzmesi ve CSV güncellensin (ekip-panel.ts dinler)
+      document.dispatchEvent(new CustomEvent("iletisim:degisti", { detail: kayit }));
     } catch (e) {
       alert(`Kaydedilemedi: ${e instanceof Error ? e.message : e}`);
     }
