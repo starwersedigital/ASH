@@ -49,6 +49,27 @@ export const ROLLER = [
 ] as const;
 type RolId = (typeof ROLLER)[number]["id"];
 
+/**
+  Yurt dışı tablosunun sütunları: Türkiye'deki rol gruplarıyla aynı ayrım (girişim, KOBİ & şirket,
+  teknopark & kuluçka, araştırma), kamu/destek/yatırımcı birlikte, kişiler (akademisyen ve diğer kişiler) ayrı.
+*/
+export const DIS_ROLLER = [
+  { id: "girisim", ad: "Girişim" },
+  { id: "sanayi", ad: "KOBİ & şirket" },
+  { id: "kulucka", ad: "Teknopark & kuluçka" },
+  { id: "arastirma", ad: "Araştırma" },
+  { id: "kamu", ad: "Kamu, destek & yatırım" },
+  { id: "kisi", ad: "Kişi" },
+  { id: "diger", ad: "Platform & topluluk" },
+] as const;
+type DisRol = (typeof DIS_ROLLER)[number]["id"];
+function disRol(k: { data: { tur: string; kategori: string } }): DisRol {
+  if (k.data.tur === "kisi" || k.data.kategori === "akademisyen") return "kisi";
+  if (["kamu", "destek", "yatirim"].includes(k.data.kategori)) return "kamu";
+  const rol = ROLLER.find((r) => (r.kategoriler as readonly string[]).includes(k.data.kategori))?.id;
+  return rol === "girisim" || rol === "sanayi" || rol === "kulucka" || rol === "arastirma" ? rol : "diger";
+}
+
 export interface Bulgu {
   tur: "firsat" | "acik" | "risk" | "guclu";
   baslik: string;
@@ -313,7 +334,7 @@ export async function analizEt() {
   const kitaMatrisi = Object.fromEntries(KITALAR.map((k) => [k, bos()])) as Record<string, Record<string, number>>;
   for (const k of yurtdisi) {
     listeye(`k:${k.data.kita}:toplam`, disNo(k));
-    listeye(`k:${k.data.kita}:${k.data.tur}`, disNo(k));
+    listeye(`k:${k.data.kita}:${disRol(k)}`, disNo(k));
     listeye(`u:${k.data.ulke}`, disNo(k));
     for (const alan of k.data.alanlar) {
       kitaMatrisi[k.data.kita][alan]++;
@@ -322,13 +343,12 @@ export async function analizEt() {
   }
   const kitaOzetleri = KITALAR.map((k) => {
     const burada = yurtdisi.filter((x) => x.data.kita === k);
+    const say = (rol: DisRol) => burada.filter((x) => disRol(x) === rol).length;
     return {
       id: k,
       ad: KITA_ADLARI[k],
       toplam: burada.length,
-      girisim: burada.filter((x) => x.data.tur === "girisim").length,
-      kurulus: burada.filter((x) => x.data.tur === "kurulus").length,
-      kisi: burada.filter((x) => x.data.tur === "kisi").length,
+      ...(Object.fromEntries(DIS_ROLLER.map((r) => [r.id, say(r.id)])) as Record<DisRol, number>),
       ulke: new Set(burada.map((x) => x.data.ulke)).size,
     };
   });

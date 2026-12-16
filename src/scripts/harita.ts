@@ -57,6 +57,17 @@ function kur(root: HTMLElement) {
     etiketiKonumla();
     geriDugmesi();
     listeyiGuncelle();
+    secimiYayinla();
+  }
+
+  /**
+    Haritadaki kıta/kategori ve ülke seçimini sayfaya duyurur ("harita:secim"); sayfa isterse altındaki
+    listeyi buna göre süzer (yurt dışı: kıta → liste o kıta, ülke → liste o ülke). Haritanın kendi
+    listesinden ve süzgecinden bağımsızdır.
+  */
+  function secimiYayinla() {
+    const ulke = ulkeOdak ? ulkeOdak.slice(ulkeOdak.indexOf(":") + 1) : "";
+    root.dispatchEvent(new CustomEvent("harita:secim", { bubbles: true, detail: { kategori: seciliKategori, ulke } }));
   }
 
   /*
@@ -92,6 +103,7 @@ function kur(root: HTMLElement) {
     etiketiKonumla();
     geriDugmesi();
     listeyiGuncelle();
+    secimiYayinla();
   }
 
   function ulkedenCik(yeniden = true) {

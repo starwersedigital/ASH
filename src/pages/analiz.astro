@@ -4,7 +4,7 @@
   sitedeki kayıtlardan hesaplanır (yeni kayıt eklendikçe kendiliğinden güncellenir). Yalnızca Türkçe.
 */
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { analizEt, KITA_ADLARI, ROLLER, SEHIRLER } from "../lib/analiz";
+import { analizEt, DIS_ROLLER, KITA_ADLARI, ROLLER, SEHIRLER } from "../lib/analiz";
 import { KITALAR } from "../lib/bolgeler";
 
 const v = await analizEt();
@@ -177,15 +177,13 @@ const istemciVerisi = JSON.stringify({ v: v.varliklar, l: v.listeler, b: bulgula
         </p>
         <div class="yd-ust">
           <table>
-            <thead><tr><th></th><th>Kayıt</th><th>Girişim</th><th>Kuruluş</th><th>Kişi</th><th>Ülke</th></tr></thead>
+            <thead><tr><th></th><th>Kayıt</th>{DIS_ROLLER.map((r) => <th>{r.ad}</th>)}<th>Ülke</th></tr></thead>
             <tbody>
               {v.kitaOzetleri.map((k) => (
                 <tr>
                   <th>{k.ad}</th>
                   <td {...L(`k:${k.id}:toplam`, `${k.ad} · Tüm kayıtlar`)}>{k.toplam}</td>
-                  <td {...L(`k:${k.id}:girisim`, `${k.ad} · Girişimler`)}>{k.girisim}</td>
-                  <td {...L(`k:${k.id}:kurulus`, `${k.ad} · Kuruluşlar`)}>{k.kurulus}</td>
-                  <td {...L(`k:${k.id}:kisi`, `${k.ad} · Kişiler`)}>{k.kisi}</td>
+                  {DIS_ROLLER.map((r) => <td {...L(`k:${k.id}:${r.id}`, `${k.ad} · ${r.ad}`)}>{k[r.id] || "·"}</td>)}
                   <td>{k.ulke}</td>
                 </tr>
               ))}

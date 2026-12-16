@@ -3,6 +3,7 @@
   Yurt dışı: dünyadaki önemli kişiler, kuruluşlar ve girişimler (src/content/yurtdisi/<kıta>/).
   Kıta ve tür çipleriyle süzülür; her satırda ülke yazar.
 */
+import DahaFazlaFiltre from "../../components/DahaFazlaFiltre.astro";
 import FiltreCipleri from "../../components/FiltreCipleri.astro";
 import PageHeader from "../../components/PageHeader.astro";
 import Harita from "../../components/harita/Harita.astro";
@@ -25,12 +26,13 @@ const kayitlar = await getYurtDisi();
 // Kayıtlar Türkiye'dekiyle aynı kategorilere ayrılır (girişim, KOBİ, şirket, akademisyen, kamu…)
 const kategoriler = (await getKategoriler(dil)).filter((k) => kayitlar.some((x) => x.data.kategori === k.id));
 const kategoriAdi = new Map(kategoriler.map((k) => [k.id, k.data.ad]));
-const ulkeSayisi = new Set(kayitlar.map((k) => k.data.ulke)).size;
+const ulkeler = [...new Set(kayitlar.map((k) => k.data.ulke))].sort((a, b) => a.localeCompare(b, "tr"));
+const ulkeSayisi = ulkeler.length;
 ---
 
 <BaseLayout title={y.baslik} description={y.ozet}>
   <PageHeader baslik={y.baslik} ust={`${kayitlar.length} ${t.birim.kayit(kayitlar.length)} · ${ulkeSayisi} ${y.ulke}`} lede={y.ozet} />
-  {/* Kıtalar dilim, ülkeler alt dilim; listenin süzgecinden bağımsız (kendi kökü var) */}
+  {/* Kıtalar dilim, ülkeler alt dilim. Haritada kıta ya da ülke seçilince alttaki liste de ona süzülür (aşağıdaki betik) */}
   <Harita bolge="yurtdisi" />
   <div data-filter-root class="liste-koku">
     <SearchBox etiket={y.ara} placeholder={y.araOrnek} />
@@ -50,6 +52,16 @@ const ulkeSayisi = new Set(kayitlar.map((k) => k.data.ulke)).size;
       tumuSayi={kayitlar.length}
       secenekler={kategoriler.map((k) => ({ deger: k.id, ad: k.data.ad, renk: `--c-${k.id}`, sayi: kayitlar.filter((x) => x.data.kategori === k.id).length }))}
     />
+    <DahaFazlaFiltre>
+      <FiltreCipleri
+        etiket={dil === "tr" ? "Ülke" : "Country"}
+        baslik={dil === "tr" ? "Ülke" : "Country"}
+        parametre="ulke"
+        bagli="kita"
+        tumuSayi={kayitlar.length}
+        secenekler={ulkeler.map((u) => ({ deger: u.replaceAll(" ", "_"), ad: u, sayi: kayitlar.filter((x) => x.data.ulke === u).length }))}
+      />
+    </DahaFazlaFiltre>
 
     <ListeAnalizi
       baslik={dil === "tr" ? "Genel bakış" : "Overview"}
@@ -72,6 +84,23 @@ const ulkeSayisi = new Set(kayitlar.map((k) => k.data.ulke)).size;
     <p class="empty" data-filter-empty hidden>{y.bos}</p>
   </div>
 </BaseLayout>
+
+<script>
+  // Haritada kıta seçilince liste o kıtaya, ülke dilimine girilince o ülkeye süzülür (scripts/harita.ts → "harita:secim").
+  // Çipe tıklanmış gibi yapılır: süzme, sayılar ve adres çubuğu list-filter.ts'in olağan yolundan güncellenir.
+  const kok = document.querySelector<HTMLElement>(".liste-koku");
+  const sec = (param: string, deger: string) => {
+    const cip = kok?.querySelector<HTMLElement>(`[data-filter-facet="${param}"] [data-filter-chip][data-deger="${CSS.escape(deger)}"]`);
+    if (cip && cip.getAttribute("aria-pressed") !== "true") cip.click();
+    return cip;
+  };
+  document.addEventListener("harita:secim", (e) => {
+    const { kategori, ulke } = (e as CustomEvent<{ kategori: string; ulke: string }>).detail;
+    sec("kita", kategori);
+    const cip = sec("ulke", ulke.replaceAll(" ", "_"));
+    if (ulke && cip) cip.closest("details")?.setAttribute("open", "");
+  });
+</script>
 
 <style>
   .liste-koku { margin-top: 28px; }
