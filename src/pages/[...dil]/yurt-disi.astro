@@ -96,7 +96,8 @@ const ulkeSayisi = ulkeler.length;
   };
   document.addEventListener("harita:secim", (e) => {
     const { kategori, ulke } = (e as CustomEvent<{ kategori: string; ulke: string }>).detail;
-    sec("kita", kategori);
+    // Haritadaki kıta dilimleri "kita-avrupa", listedeki kıta çipleri "avrupa"
+    sec("kita", kategori.replace(/^kita-/, ""));
     const cip = sec("ulke", ulke.replaceAll(" ", "_"));
     if (ulke && cip) cip.closest("details")?.setAttribute("open", "");
   });
