@@ -13,6 +13,10 @@ carpici: "Eylül 2023'te ArcelorMittal ve Microsoft'un iklim fonunun katıldığ
 carpiciKaynak: https://www.esgtoday.com/green-steel-startup-boston-metal-raises-262-million/
 kategori: girisim
 seviye: 3
+oneCikanIsim:
+  ad: "Tadeu Carneiro"
+  rol: "Yönetim Kurulu Başkanı ve CEO"
+  kaynak: https://www.bostonmetal.com/team/
 ---
 
 Erimiş oksit elektroliziyle kömür kullanmadan çelik üretmeyi hedefleyen MIT çıkışlı girişim.

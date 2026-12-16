@@ -14,6 +14,10 @@ etiketler:
 web: https://www.nexteraenergy.com
 carpici: "Yan kuruluşu NextEra Energy Resources, rüzgâr ve güneşten elektrik üretiminde dünyanın en büyük şirketi olarak tanımlanıyor."
 carpiciKaynak: https://en.wikipedia.org/wiki/NextEra_Energy
+oneCikanIsim:
+  ad: "John W. Ketchum"
+  rol: "Yönetim Kurulu Başkanı ve CEO"
+  kaynak: https://www.nexteraenergy.com/about-us/leadership.html
 ---
 
 Rüzgâr ve güneşten elektrik üretimi ile batarya depolamada dünyanın en büyük şirketlerinden olan ABD'li enerji grubu.

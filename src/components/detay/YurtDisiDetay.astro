@@ -30,6 +30,12 @@ const t = metinler(sayfaDili(Astro.url));
   baslikSeviyesi={baslikSeviyesi}
 >
   {d.rol && <p class="sub">{d.rol}</p>}
+  {d.oneCikanIsim && (
+    <p class="isim">
+      <b>{t.aktor.oneCikanIsim}:</b> {d.oneCikanIsim.ad} <span class="sub">· {d.oneCikanIsim.rol}</span>
+      {d.oneCikanIsim.kaynak && <a href={d.oneCikanIsim.kaynak} target="_blank" rel="noopener">{t.yurtDisi.kaynak} ↗</a>}
+    </p>
+  )}
   {kayit.body && <p class="aciklama">{kayit.body}</p>}
   {d.carpici && (
     <p class="carpici">
@@ -43,6 +49,8 @@ const t = metinler(sayfaDili(Astro.url));
 </DetayKabuk>
 
 <style>
+  .isim { margin: 6px 0; font-size: 13.5px; }
+  .isim a { margin-left: 6px; font-size: 12px; }
   .carpici { margin: 8px 0; padding: 8px 10px; border-left: 3px solid var(--warn); background: color-mix(in srgb, var(--warn) 10%, transparent); border-radius: 0 var(--r-sm) var(--r-sm) 0; font-size: 13.5px; line-height: 1.45; }
   .carpici b { color: var(--warn); }
   .carpici a { margin-left: 6px; font-size: 12px; }

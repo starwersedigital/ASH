@@ -14,6 +14,10 @@ carpici: "Eylül 2025'te Moses Lake'te ABD'nin ilk otomotiv ölçekli silisyum a
 carpiciKaynak: https://finance.yahoo.com/news/sila-opens-nation-first-automotive-094500459.html
 kategori: girisim
 seviye: 3
+oneCikanIsim:
+  ad: "Gene Berdichevsky"
+  rol: "Kurucu Ortak ve CEO"
+  kaynak: https://www.silanano.com/about-us
 ---
 
 Grafit yerine silisyum anot malzemesi Titan Silicon ile lityum iyon bataryaların enerji yoğunluğunu artıran batarya malzemesi şirketi.

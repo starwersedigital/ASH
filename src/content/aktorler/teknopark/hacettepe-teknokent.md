@@ -28,6 +28,10 @@ capaFirmalar:
   not: Teknokent ana sayfasında öne çıkarılan firmalar; kurumsal ortaklar arasında GAMA Endüstri Tesisleri.
   kaynak: https://www.hacettepeteknokent.com.tr/
 firmalar: []
+oneCikanIsim:
+  ad: "İsmail Karahan"
+  rol: "Genel Müdür (Ekim 2023'ten beri)"
+  kaynak: https://www.hacettepeteknokent.com.tr/tr/ismail_karahan-33
 ---
 
 Hacettepe Üniversitesi merkezli TGB (2003).

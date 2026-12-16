@@ -14,6 +14,10 @@ etiketler:
 web: https://www.sse.com
 carpici: "Equinor ile ortak geliştirdiği Dogger Bank, 3,6 GW kapasiteyle dünyanın en büyük açık deniz rüzgâr santrali olarak inşa ediliyor."
 carpiciKaynak: https://en.wikipedia.org/wiki/Dogger_Bank_Wind_Farm
+oneCikanIsim:
+  ad: "Martin Pibworth"
+  rol: "CEO"
+  kaynak: https://www.sse.com/about-us/leadership-and-governance/
 ---
 
 İskoçya merkezli, açık deniz rüzgârı ve elektrik şebekesine odaklanan büyük enerji şirketi.

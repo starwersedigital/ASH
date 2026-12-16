@@ -21,6 +21,9 @@ yonetim:
     ozgecmis: 2026'da yaklaşık 60 girişim, %90 üzeri doluluk.
     kaynak: https://www.ekonomist.com.tr/makale/kulucka-merkezleri-yatirim-atagina-kalkiyor-70069
 firmalar: []
+oneCikanIsim:
+  ad: "İmran Gürakan"
+  rol: "Kurucu Ortak ve CEO · Ankara TEKMER ve LEAP Investment"
 ---
 
 Türkiye'nin ilk özel sermaye destekli TEKMER'i; ana yatırımcısı LEAP Investment, 100 milyon TL'lik yatırım fonu.

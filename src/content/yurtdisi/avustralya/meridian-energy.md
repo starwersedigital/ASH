@@ -13,6 +13,10 @@ carpici: "Temmuz 2024'te 41 türbinli, 176 MW'lık Harapaki rüzgâr santralini 
 carpiciKaynak: https://www.meridianenergy.co.nz/power-stations/wind/harapaki
 kategori: sirket
 seviye: 1
+oneCikanIsim:
+  ad: "Mike Roan"
+  rol: "CEO"
+  kaynak: https://www.meridianenergy.co.nz/about-us
 ---
 
 Elektriğinin tamamını hidroelektrik ve rüzgardan üreten Yeni Zelanda enerji şirketi.

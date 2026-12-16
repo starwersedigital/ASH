@@ -13,6 +13,10 @@ carpici: "Eylül 2024'te Liebherr ile yaklaşık 360 otonom bataryalı kamyon da
 carpiciKaynak: https://www.equipmentjournal.com/construction-news/liebherr-signs-us2-8-billion-zero-emission-mining-equipment-deal/
 kategori: sirket
 seviye: 3
+oneCikanIsim:
+  ad: "Andrew Forrest"
+  rol: "Kurucu ve İcra Kurulu Başkanı"
+  kaynak: https://www.fortescue.com/en/about-fortescue/board-and-leadership-team
 ---
 
 Demir cevheri madencisi; 2030'a kadar faaliyetlerinde fosil yakıtı sıfırlama hedefi ve yeşil hidrojen yatırımlarıyla tanınıyor.

@@ -13,6 +13,10 @@ carpici: "Nisan 2025'te tanıttığı Andhra Pradesh'teki 4,2 milyar $'lık Pinn
 carpiciKaynak: https://www.pv-magazine-india.com/2025/04/21/greenko-unveils-4-2-billion-renewable-energy-plus-storage-project-in-andhra-pradesh/
 kategori: sirket
 seviye: 1
+oneCikanIsim:
+  ad: "Anil Kumar Chalamalasetty"
+  rol: "Kurucu, Grup CEO'su ve Genel Müdür"
+  kaynak: https://www.greenkogroup.com/about.php
 ---
 
 Güneş, rüzgâr ve pompaj depolamalı hidroelektriği birleştirerek sanayiye kesintisiz yenilenebilir elektrik sağlayan Hindistanlı enerji şirketi.

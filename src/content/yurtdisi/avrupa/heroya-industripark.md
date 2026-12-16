@@ -12,6 +12,10 @@ etiketler:
   - "yeşil sanayi"
 web: https://www.heroya-industripark.no/
 kaynak: https://www.heroya-industripark.no/kontakt-oss
+oneCikanIsim:
+  ad: "Sverre Gotaas"
+  rol: "CEO"
+  kaynak: https://www.heroya-industripark.no/kontakt-oss
 ---
 
 Herøya Industripark, Porsgrunn'da sanayi şirketlerine arazi kiralama, pilot ölçekli test olanakları ve bir araştırma parkı sunan büyük bir sanayi parkıdır. Parkta Hydro Aluminium ve Equinor gibi şirketlerin yanında elektrolizör üreticisi HydrogenPro gibi temiz teknoloji şirketleri de yer alır. 2026 itibarıyla CEO'su (administrerende direktør) Sverre Gotaas'tır.

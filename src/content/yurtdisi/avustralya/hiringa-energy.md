@@ -13,6 +13,10 @@ carpici: "Nisan 2024'te Wiri, Te Rapa ve Palmerston North'ta istasyonlarla Avust
 carpiciKaynak: https://www.hiringaenergy.com/post/hiringa-launches-australasia-s-first-hydrogen-refuelling-network
 kategori: girisim
 seviye: 2
+oneCikanIsim:
+  ad: "Andrew Clennett"
+  rol: "Kurucu Ortak ve CEO"
+  kaynak: https://www.hiringaenergy.com/about-us
 ---
 
 Ağır vasıta taşımacılığı için yerinde elektrolizle yeşil hidrojen üreten yakıt ikmal istasyonları kuran Yeni Zelandalı şirket.

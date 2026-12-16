@@ -12,6 +12,10 @@ kaynak: https://atakileri.com
 seviye: 1
 seviyeGerekce: "Atıktan aktif karbon, erken aşama"
 seviyeTahmini: true
+oneCikanIsim:
+  ad: "Dr. Yavuz Gökçe"
+  rol: "Yönetim Kurulu Başkanı ve CEO"
+  kaynak: https://atakileri.com/ekibimiz
 ---
 
 Endüstriyel atıkları yüksek katma değerli aktif karbona dönüştürüyor.

@@ -15,6 +15,10 @@ yonetim:
     ozgecmis: Yönetim kurulunda ATO, ASO, ATB, TOBB ETÜ ve TOBB Ankara Genç Girişimciler Kurulu temsilcileri var. Aynı ad 2019'da ODTÜ Teknokent Girişimcilik Direktörlüğü sunumunda geçiyor.
     kaynak: https://garajx.com.tr/hakkimizda/
 firmalar: []
+oneCikanIsim:
+  ad: "Başak Özcan"
+  rol: "Genel Müdür"
+  kaynak: https://garajx.com.tr/hakkimizda/
 ---
 
 5746 teşvikleri ve KOSGEB erişimi.

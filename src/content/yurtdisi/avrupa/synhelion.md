@@ -15,6 +15,10 @@ carpici: "Haziran 2024'te Almanya'nın Jülich kentinde güneş ısısıyla sent
 carpiciKaynak: https://www.theengineer.co.uk/content/news/synhelion-inaugurates-first-industrial-solar-fuel-plant
 kategori: girisim
 seviye: 2
+oneCikanIsim:
+  ad: "Gianluca Ambrosetti"
+  rol: "Kurucu Ortak ve Eş CEO"
+  kaynak: https://synhelion.com/about/team
 ---
 
 ETH Zürih'ten doğan, yoğunlaştırılmış güneş ısısıyla CO₂ ve sudan sentetik ham petrol, kerosen ve dizel üreten girişim.

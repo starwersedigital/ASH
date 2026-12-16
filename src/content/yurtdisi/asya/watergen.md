@@ -12,6 +12,10 @@ carpici: "2018'de Dünya Ekonomik Forumu Teknoloji Öncüsü seçildi ve 2019'da
 carpiciKaynak: https://en.wikipedia.org/wiki/Watergen
 kategori: girisim
 seviye: 3
+oneCikanIsim:
+  ad: "Michael Mirilashvili"
+  rol: "Başkan"
+  kaynak: https://www.watergen.com/about
 ---
 
 Havadaki nemden içme suyu üreten cihazlar geliştiren şirket; su kıtlığı yaşanan bölgelerde kullanılır.

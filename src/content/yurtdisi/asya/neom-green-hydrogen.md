@@ -13,6 +13,10 @@ carpici: "Mayıs 2023'te 23 bankayla 8,4 milyar $'lık yatırımın finansmanın
 carpiciKaynak: https://www.prnewswire.com/news-releases/neom-green-hydrogen-company-completes-financial-close-at-a-total-investment-value-of-usd-8-4-billion-in-the-worlds-largest-carbon-free-green-hydrogen-plant-301830653.html
 kategori: sirket
 seviye: 1
+oneCikanIsim:
+  ad: "Wesam Alghamdi"
+  rol: "CEO"
+  kaynak: https://nghc.com/about/leadership/
 ---
 
 Güneş ve rüzgarla çalışan dünyanın en büyük yeşil hidrojen/amonyak tesislerinden birini kuran ortak girişim.

@@ -13,6 +13,10 @@ carpici: "Microsoft ile 2022'de imzaladığı anlaşmayla Şili'nin Maipo havzas
 carpiciKaynak: https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/msc/documents/presentations/CSR/2025-Microsoft-Environmental-Sustainability-Report.pdf
 kategori: girisim
 seviye: 2
+oneCikanIsim:
+  ad: "Jairo Trad"
+  rol: "Kurucu Ortak ve CEO"
+  kaynak: https://www.kilimo.com/about
 ---
 
 Uydu ve iklim verisiyle çiftçilere sulama önerisi veren, tasarruf edilen suyu şirketlere su kredisi olarak bağlayan girişim.

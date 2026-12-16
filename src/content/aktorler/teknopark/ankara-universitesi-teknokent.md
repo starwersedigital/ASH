@@ -18,6 +18,10 @@ yonetim:
     rol: Genel Müdür Yardımcısı
     kaynak: https://ankarateknokent.com/haberler/
 firmalar: []
+oneCikanIsim:
+  ad: "M. Güray Değerli"
+  rol: "Genel Müdür"
+  kaynak: https://ankaenstitusu.com/team_mf/mustafa-guray-degerli/
 ---
 
 Ankara Üniversitesi merkezli TGB (2006).

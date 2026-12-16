@@ -13,6 +13,10 @@ web: https://www.mialgae.com/
 kaynak: https://earthshotprize.org/winners-finalists/
 kategori: girisim
 seviye: 2
+oneCikanIsim:
+  ad: "Douglas Martin"
+  rol: "Kurucu ve CEO"
+  kaynak: https://mialgae.com/people/
 ---
 
 Viski damıtımevi yan ürünlerini besin olarak kullanıp yem sektörü için omega-3 açısından zengin mikroalg üreten İskoç girişimi.

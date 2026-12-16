@@ -26,6 +26,10 @@ firmalar:
   - Toya (tarım, yenilenebilir enerji)
   - Tarımart Bilişim
   - Akura Madencilik Çevre Mühendislik
+oneCikanIsim:
+  ad: "Dr. Derya Çağlar"
+  rol: "Genel Müdür (2015'ten beri)"
+  kaynak: https://www.greentransition.bg/en/speaker/dr-derya-caglar
 ---
 
 OSTİM'in teknoloji geliştirme bölgesi.

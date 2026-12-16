@@ -14,6 +14,10 @@ carpici: "Mayıs 2024'te 55 milyon €'luk Seri A turuyla o güne kadar Avrupa'd
 carpiciKaynak: https://battery-tech.net/why-is-cylib-becoming-europes-battery-recycling-benchmark/
 kategori: girisim
 seviye: 2
+oneCikanIsim:
+  ad: "Lilian Schwich"
+  rol: "Kurucu Ortak ve Eş CEO"
+  kaynak: https://www.cylib.de/post/cylib-expands-leadership-team
 ---
 
 RWTH Aachen'den doğan, elektrikli araç bataryalarından lityum, grafit, nikel ve kobaltı su bazlı süreçle geri kazanan girişim.

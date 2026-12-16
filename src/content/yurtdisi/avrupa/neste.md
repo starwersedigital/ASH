@@ -14,6 +14,10 @@ carpici: "Nisan 2025'te Rotterdam rafinerisinde SAF üretimine başlayarak küre
 carpiciKaynak: https://bioenergyinternational.com/neste-starts-producing-saf-in-rotterdam/
 kategori: sirket
 seviye: 2
+oneCikanIsim:
+  ad: "Heikki Malinen"
+  rol: "Başkan ve CEO"
+  kaynak: https://www.neste.com/about-neste/who-we-are
 ---
 
 Atık ve artık yağlardan yenilenebilir dizel ve sürdürülebilir havacılık yakıtı (SAF) üreten dünyanın önde gelen şirketlerinden.

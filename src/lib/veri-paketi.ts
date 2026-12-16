@@ -40,6 +40,8 @@ export interface KurumSatiri {
   uzmanlik?: string;
   surdurulebilirlik?: string;
   kisiler?: string;
+  /** Öne çıkan isim, "Ad (rol)" biçiminde */
+  oneCikanIsim?: string;
   kaynak?: string;
   oneCikan: boolean;
   aciklama: string;
@@ -175,6 +177,7 @@ export async function veriPaketi(): Promise<VeriPaketi> {
         uzmanlik: d.uzmanlik,
         surdurulebilirlik: d.surdurulebilirlik,
         kisiler: d.kisiler,
+        oneCikanIsim: d.oneCikanIsim && `${d.oneCikanIsim.ad} (${d.oneCikanIsim.rol})`,
         kaynak: d.kaynak,
         oneCikan: d.oneCikan,
         aciklama: metin(aktor.body),

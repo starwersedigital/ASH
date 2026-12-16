@@ -8,6 +8,10 @@ etiketler:
   - "çevre mühendisliği"
   - "atık su"
 kaynak: https://cevmer.deu.edu.tr/hakkimizda/
+oneCikanIsim:
+  ad: "Prof. Dr. Tolga Elbir"
+  rol: "Müdür"
+  kaynak: https://cevmer.deu.edu.tr/yonetim/
 ---
 
 1991'de kurulan merkez; çevre konularında ulusal ve uluslararası teknik ve bilimsel araştırmalar yürütüyor, kamu ve sanayiye çevre analiz ve danışmanlık hizmeti veriyor.

@@ -15,6 +15,10 @@ carpici: "Haziran 2025'te Frankfurt'ta yılda 2.500 ton kapasiteli, Avrupa'nın 
 carpiciKaynak: https://www.chemeurope.com/en/news/1186442/europes-largest-e-fuel-production-plant-goes-into-operation.html
 kategori: girisim
 seviye: 3
+oneCikanIsim:
+  ad: "Tim Böltken"
+  rol: "Kurucu Ortak ve CEO"
+  kaynak: https://www.ineratec.de/de/unser-management
 ---
 
 Yeşil hidrojen ve CO₂'den modüler reaktörlerle sentetik havacılık yakıtı, e-dizel ve kimyasal hammaddeler üreten girişim.

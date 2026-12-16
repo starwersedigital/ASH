@@ -9,6 +9,10 @@ etiketler:
   - "rüzgâr enerjisi"
   - "ısıl enerji depolama"
 kaynak: https://ese.iyte.edu.tr/kisiler/
+oneCikanIsim:
+  ad: "Prof. Dr. Gülden Gökçen Akkurt"
+  rol: "Bölüm Başkanı"
+  kaynak: https://ese.iyte.edu.tr/kisiler/
 ---
 
 Jeotermal enerji sistemleri, bina enerji verimliliği, rüzgâr enerjisi, karbon yakalama ve hidrojen üretimi üzerine çalışan bölüm.

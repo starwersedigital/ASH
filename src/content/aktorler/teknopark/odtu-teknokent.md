@@ -33,6 +33,10 @@ capaFirmalar:
 firmalar:
   - Evreka (dijital atık yönetimi)
   - FarmLabs (yapay zekâ destekli tarım)
+oneCikanIsim:
+  ad: "Serdar R. Alemdar"
+  rol: "Genel Müdür · ODTÜ Rektör Danışmanı"
+  kaynak: https://tetz.org.tr/serdar-alemdar/
 ---
 
 Türkiye'nin ilk teknoparkı; 300'ü aşkın Ar-Ge firması.

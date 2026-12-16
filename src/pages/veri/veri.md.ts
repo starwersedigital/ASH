@@ -61,6 +61,7 @@ function veriMarkdown(paket: VeriPaketi, sorunlar: Sorun[]): string {
         ...alan("açıklama", k.aciklama),
         ...alan("uzmanlık", k.uzmanlik),
         ...alan("sürdürülebilirlik", k.surdurulebilirlik),
+        ...alan("öne çıkan isim", k.oneCikanIsim),
         ...alan("kişiler", k.kisiler),
         ...alan("yönetim", yoneticiler.join("; ")),
         ...alan("etiketler", k.etiketler.join(", ")),

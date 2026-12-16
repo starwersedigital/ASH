@@ -13,6 +13,10 @@ carpici: "Haziran 2026'da SPAC birleşmesiyle Nasdaq'ta işlem görmeye başlad�
 carpiciKaynak: https://cryptobriefing.com/einride-nasdaq-debut-stock-surge/
 kategori: girisim
 seviye: 3
+oneCikanIsim:
+  ad: "Roozbeh Charli"
+  rol: "CEO"
+  kaynak: https://www.einride.tech/investors
 ---
 
 Elektrikli ve otonom kamyonlarla yük taşımacılığını karbonsuzlaştırmayı hedefleyen İsveçli girişim.

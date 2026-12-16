@@ -13,6 +13,10 @@ carpici: "2017'den Kasım 2024'e kadar Kenya'da 400 binden fazla soba satarak ai
 carpiciKaynak: https://allafrica.com/stories/202411070537.html
 kategori: girisim
 seviye: 1
+oneCikanIsim:
+  ad: "Charlot Magayi"
+  rol: "Kurucu ve CEO"
+  kaynak: https://mukurustoves.org/
 ---
 
 Nairobi'nin gecekondu bölgelerinde odun ve kömüre göre çok daha az duman çıkaran uygun fiyatlı pişirme sobaları üreten kadın liderliğinde girişim.

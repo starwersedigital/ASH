@@ -11,6 +11,10 @@ kaynak: https://okotek.com.tr/
 seviye: 1
 seviyeGerekce: "Arıtma teknolojisi firması; <10 çalışan"
 seviyeTahmini: true
+oneCikanIsim:
+  ad: "Şebnem Aybige Barlas"
+  rol: "Yönetim Kurulu Başkanı"
+  kaynak: https://okotek.com.tr/ekibimiz
 ---
 
 Su ve atıksu alanında membran, iyon değiştirici, MBR ve adapte bakteri kültürleri gibi teknolojilerle arıtma optimizasyonu, atıksu geri kazanımı ve biyogaz verimi artırma hizmeti veriyor.

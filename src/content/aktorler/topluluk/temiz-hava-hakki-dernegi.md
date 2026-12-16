@@ -9,6 +9,10 @@ etiketler:
   - "kömür"
   - "İklim Ağı"
 kaynak: https://www.hedeftemizhava.org/
+oneCikanIsim:
+  ad: "Deniz Gümüşel"
+  rol: "Koordinatör"
+  kaynak: https://temizhavahakki.org/feed/
 ---
 
 Hava kirliliği ve kömürlü termik santrallerin sağlık etkileri üzerine kampanya yürüten dernek; İklim Ağı üyesi.

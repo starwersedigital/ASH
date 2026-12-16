@@ -13,6 +13,10 @@ carpici: "Ağustos 2024'te 6.145 crore ₹ (yaklaşık 730 milyon $) toplayan ha
 carpiciKaynak: https://www.chittorgarh.com/ipo/ola-electric-ipo/1765/
 kategori: sirket
 seviye: 2
+oneCikanIsim:
+  ad: "Bhavish Aggarwal"
+  rol: "Kurucu, Yönetim Kurulu Başkanı ve Genel Müdür"
+  kaynak: https://www.olaelectric.com/investor-relations/directors-profile
 ---
 
 Hindistan'ın büyük elektrikli iki tekerli üreticilerinden; yerli batarya hücresi üretimine de yatırım yapıyor.

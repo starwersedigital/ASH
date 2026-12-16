@@ -14,6 +14,10 @@ carpici: "Ağustos 2025'te Alberta'daki Deep Sky Alpha tesisiyle Kuzey Amerika'd
 carpiciKaynak: https://www.newswire.ca/news-releases/history-made-deep-sky-alpha-begins-operations-with-north-america-s-first-co2-storage-via-direct-air-capture-840847411.html
 kategori: girisim
 seviye: 2
+oneCikanIsim:
+  ad: "Alexandra Petre"
+  rol: "CEO"
+  kaynak: https://www.deepskyclimate.com/company
 ---
 
 Farklı doğrudan hava yakalama teknolojilerini tek merkezde test edip ölçekleyen ve CO₂'yi kalıcı depolayan karbon giderim projeleri geliştiricisi.

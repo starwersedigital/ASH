@@ -12,6 +12,10 @@ etiketler:
 web: https://www.livingseawalls.com.au/
 kaynak: https://earthshotprize.org/winners-finalists/
 kategori: arastirma
+oneCikanIsim:
+  ad: "Melanie Bishop"
+  rol: "Kurucu Ortak"
+  kaynak: https://www.livingseawalls.com.au/our-team
 ---
 
 Deniz duvarlarına yaşam alanı oluşturan modüler paneller ekleyerek kentsel kıyılarda biyoçeşitliliği artıran Sidney kökenli program.

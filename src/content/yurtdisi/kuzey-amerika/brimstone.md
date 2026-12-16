@@ -14,6 +14,10 @@ carpici: "Mart 2024'te yılda 120.000 ton CO₂ önleyecek ilk ticari çimento t
 carpiciKaynak: https://www.businesswire.com/news/home/20240325688385/en/Industrial-Demonstrations-Program-Selects-Brimstone-for-Transformational-%24189-Million-Federal-Investment-to-Decarbonize-Cement-Industry
 kategori: girisim
 seviye: 3
+oneCikanIsim:
+  ad: "Cody Finke"
+  rol: "CEO"
+  kaynak: https://www.brimstone.com/about
 ---
 
 Kireçtaşı yerine karbonsuz kalsiyum silikat kayalardan portland çimentosu ve yan ürün olarak alümina üreten girişim.

@@ -14,6 +14,10 @@ carpici: "Ortağı olduğu 950 MW'lık Noor Energy 1, Aralık 2023'te açıldı�
 carpiciKaynak: https://acwapower.com/en/what-we-do/projects/noor-energy-1/
 kategori: sirket
 seviye: 2
+oneCikanIsim:
+  ad: "Samir J. Serhan"
+  rol: "Grup CEO"
+  kaynak: https://www.acwapower.com/en/who-we-are/management/
 ---
 
 Orta Doğu ve Afrika'da güneş, rüzgar, tuzdan arındırma ve yeşil hidrojen projeleri geliştiren enerji şirketi.

@@ -177,6 +177,7 @@ export function aktorAramaMetni(aktor: Aktor, alanlar: Alan[]): string {
     d.etiketler,
     alanlar.map((a) => a.data.ad),
     d.kisiler,
+    d.oneCikanIsim?.ad,
     d.uzmanlik,
     d.surdurulebilirlik,
   );
@@ -447,7 +448,7 @@ export async function getYurtDisi(): Promise<YurtDisiKaydi[]> {
 
 export function yurtDisiAramaMetni(x: YurtDisiKaydi): string {
   const d = x.data;
-  return searchKey(d.ad, d.ulke, d.sehir, d.rol, x.body, ...d.etiketler);
+  return searchKey(d.ad, d.ulke, d.sehir, d.rol, d.oneCikanIsim?.ad, x.body, ...d.etiketler);
 }
 
 /** Düzenlemeler: yeniden eskiye, aynı yılda ada göre. */

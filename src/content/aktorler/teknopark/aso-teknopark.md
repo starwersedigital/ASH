@@ -19,6 +19,10 @@ yonetim:
     rol: Yönetim Kurulu Başkanı · ASO Başkanı
     kaynak: https://www.ekonomim.com/is-dunyasi/seyit-ardic-aso-teknopark-baskanligina-yeniden-secildi-haberi-736362
 firmalar: []
+oneCikanIsim:
+  ad: "Prof. Dr. Mehmet Cansız"
+  rol: "Genel Müdür (Mart 2024'ten) · ASO Genel Sekreteri"
+  kaynak: https://www.ekonomim.com/is-dunyasi/seyit-ardic-aso-teknopark-baskanligina-yeniden-secildi-haberi-736362
 ---
 
 ASO, ASO OSB'leri, ODTÜ, ODTÜ Teknokent ve TOBB ETÜ ortaklığı; 1,2 milyon m²'lik Ankara Teknoloji Üssü çalışmasını yürütüyor.

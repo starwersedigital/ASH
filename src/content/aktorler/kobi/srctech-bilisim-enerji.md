@@ -12,6 +12,10 @@ kaynak: https://www.src2tech.com
 seviye: 1
 seviyeGerekce: "Yazılım girişimi; <10 çalışan"
 seviyeTahmini: true
+oneCikanIsim:
+  ad: "Gökhan Sürücü"
+  rol: "Kurucu ve CEO"
+  kaynak: https://www.src2tech.com
 ---
 
 Hibrit yenilenebilir enerji sistemi tasarımı ve yatırım analizi için SENTOR platformunu, hidrojen, enerji depolama ve PV malzemeleri için yapay zekâ destekli ULAM malzeme modelleme platformunu geliştiriyor.

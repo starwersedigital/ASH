@@ -12,6 +12,10 @@ carpici: "Temmuz 2025'te Kenya'da 1,4 milyon güneş ürününü finanse edecek 
 carpiciKaynak: https://sunking.com/news-blog/156m-sun-king-securitisation-to-deliver-solar-for-over-a-million-kenyans/
 kategori: girisim
 seviye: 3
+oneCikanIsim:
+  ad: "T. Patrick Walsh"
+  rol: "Kurucu Ortak ve CEO"
+  kaynak: https://sunking.com/about-us
 ---
 
 Afrika ve Asya'da on milyonlarca haneye şebeke dışı güneş enerjisi ürünleri ulaştıran şirket.

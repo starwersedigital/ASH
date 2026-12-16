@@ -13,6 +13,10 @@ carpici: "Ekim 2022'de 5 milyon $'lık A serisi yatırım aldığında Endonezya
 carpiciKaynak: https://technode.global/2022/10/14/indonesias-waste4change-grabs-5m-series-a-co-led-by-ac-ventures/
 kategori: girisim
 seviye: 2
+oneCikanIsim:
+  ad: "Mohamad Bijaksana Junerosano"
+  rol: "Genel Müdür"
+  kaynak: https://waste4change.com/id/service/solid-waste-management-research
 ---
 
 Endonezya'da kaynağında ayrıştırma, toplama ve geri dönüşümü kapsayan sorumlu atık yönetimi hizmeti sunan girişim.

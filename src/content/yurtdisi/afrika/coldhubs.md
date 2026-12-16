@@ -13,6 +13,10 @@ carpici: "2024'te 58 güneş enerjili soğuk oda ve 10 frigorifik kamyonla 11.10
 carpiciKaynak: https://iifiir.org/en/news/cooling-as-a-service-in-nigeria-coldhubs-2024-impact-report
 kategori: girisim
 seviye: 2
+oneCikanIsim:
+  ad: "Nnaemeka Ikegwuonu"
+  rol: "Kurucu ve CEO"
+  kaynak: https://www.coldhubs.com/about
 ---
 
 Pazar ve çiftliklerde güneş enerjili soğuk odalar kurarak taze ürünlerin raf ömrünü 2 günden 21 güne uzatan girişim.

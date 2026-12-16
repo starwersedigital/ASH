@@ -13,6 +13,10 @@ carpici: "Enel Green Power, 2026 itibarıyla 1.400'ü aşkın santralde yaklaş�
 carpiciKaynak: https://en.wikipedia.org/wiki/Enel_Green_Power
 kategori: sirket
 seviye: 3
+oneCikanIsim:
+  ad: "Flavio Cattaneo"
+  rol: "CEO"
+  kaynak: https://www.enel.com/company/about-us/chairman-management-team
 ---
 
 Dünyanın en büyük özel yenilenebilir enerji üreticilerinden İtalyan elektrik şirketi; Enel Green Power ile birçok ülkede santral işletir.

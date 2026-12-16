@@ -13,6 +13,10 @@ carpici: "2024'te Naivasha'da Küresel Güney'in ilk doğrudan hava yakalama tes
 carpiciKaynak: https://carbonherald.com/octavia-carbon-unveils-project-hummingbird-global-souths-first-dac-plant/
 kategori: girisim
 seviye: 1
+oneCikanIsim:
+  ad: "Martin Freimüller"
+  rol: "Kurucu Ortak ve CEO"
+  kaynak: https://www.octaviacarbon.com/about
 ---
 
 Havadan CO₂ yakalayan makineler geliştirip jeotermal atık ısıyla çalıştıran ve CO₂'yi Rift Vadisi bazaltlarına depolayan Kenyalı girişim.

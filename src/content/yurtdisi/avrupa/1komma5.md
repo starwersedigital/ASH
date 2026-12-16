@@ -14,6 +14,10 @@ carpici: "Haziran 2023'te 430 milyon €'luk Seri B turuyla 1 milyar € değerl
 carpiciKaynak: https://siliconcanals.com/1komma5-secures-430m/
 kategori: girisim
 seviye: 3
+oneCikanIsim:
+  ad: "Philipp Schröder"
+  rol: "Kurucu Ortak ve CEO"
+  kaynak: https://1komma5.com/de/ueber-uns/team/
 ---
 
 Evler için çatı GES, batarya, ısı pompası ve şarj cihazını tek yazılımla yöneten hızlı büyüyen iklim girişimi.

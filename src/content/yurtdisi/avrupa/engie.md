@@ -11,6 +11,10 @@ etiketler:
   - "yenilenebilir enerji"
   - "enerji hizmetleri"
 web: https://www.engie.com
+oneCikanIsim:
+  ad: "Catherine MacGregor"
+  rol: "CEO"
+  kaynak: https://www.engie.com/en/about-engie/
 ---
 
 Yenilenebilir enerji, altyapı ve enerji hizmetlerinde faaliyet gösteren, net sıfıra yönelen çok uluslu enerji grubu.

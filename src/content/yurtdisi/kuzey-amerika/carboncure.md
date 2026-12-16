@@ -13,6 +13,10 @@ carpici: "Nisan 2021'de 20 milyon $ ödüllü NRG COSIA Carbon XPRIZE'ın 7,5 mi
 carpiciKaynak: https://betakit.com/carboncure-wins-global-carbon-xprize-competition/
 kategori: girisim
 seviye: 3
+oneCikanIsim:
+  ad: "Yuliya Kravtsov"
+  rol: "CEO"
+  kaynak: https://www.carboncure.com/leadership
 ---
 
 Yakalanan CO₂'yi taze betona enjekte ederek kalıcı olarak mineralleştiren ve çimento ihtiyacını azaltan teknoloji.

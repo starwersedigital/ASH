@@ -12,6 +12,10 @@ carpici: "Kılcal beslemeli elektrolizörüyle yüzde 95 (41,5 kWh/kg) sistem ve
 carpiciKaynak: https://www.innovationaus.com/hysatas-historic-169m-raise-to-boost-electrolyser-exports/
 kategori: girisim
 seviye: 3
+oneCikanIsim:
+  ad: "Paul Barrett"
+  rol: "Kurucu ve CEO"
+  kaynak: https://hysata.com/about-us
 ---
 
 Wollongong Üniversitesi çıkışlı, kılcal beslemeli yüksek verimli elektrolizör geliştiren girişim.

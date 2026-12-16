@@ -11,6 +11,10 @@ etiketler:
   - "sanal santral"
   - "esneklik piyasası"
 web: https://www.next-kraftwerke.com
+oneCikanIsim:
+  ad: "Marc Rühs"
+  rol: "CEO"
+  kaynak: https://www.next-kraftwerke.com/news/change-in-next-kraftwerkes-core-management
 ---
 
 Binlerce küçük yenilenebilir üretici ve tüketiciyi yazılımla tek bir sanal santralde birleştiren enerji şirketi.

@@ -12,6 +12,10 @@ carpici: "Ekim 2025'te 350 milyon $'lık Seri E turuyla değerlemesi 6 milyar $'
 carpiciKaynak: https://www.redwoodmaterials.com/news/redwood-announces-350-million-series-e-funding/
 kategori: girisim
 seviye: 3
+oneCikanIsim:
+  ad: "JB Straubel"
+  rol: "Kurucu ve CEO"
+  kaynak: https://www.redwoodmaterials.com/about
 ---
 
 Tesla'nın kurucu ortağı JB Straubel'in kurduğu, lityum iyon bataryaları geri dönüştürüp katot malzemesi üreten şirket.

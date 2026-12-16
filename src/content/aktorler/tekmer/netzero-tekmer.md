@@ -12,6 +12,10 @@ surdurulebilirlik: Ankara'daki tek sürdürülebilirlik odaklı TEKMER. True Zer
 kaynak: https://netzerotekmer.com.tr/
 oneCikan: true
 firmalar: []
+oneCikanIsim:
+  ad: "Yusuf Kansız"
+  rol: "Genel Müdür"
+  kaynak: https://netzerotekmer.com.tr/kurumsal/ekibimiz.html
 ---
 
 Ön kuluçka, 5746 sayılı Kanun kapsamında kuluçka, NetZero İVME, TEYDEB proje hazırlama ve O2Zone Akademi programlarını yürütüyor; ayrıntılar [NetZero TEKMER sayfasında](/netzero/).

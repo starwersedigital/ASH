@@ -44,6 +44,7 @@ const seviye = seviyeEtiketi(kategori.id, d.seviye, dil);
   <details>
     <summary>
       <span class="ad">{d.ad}</span>
+      {d.oneCikanIsim && <span class="isim" title={`${t.aktor.oneCikanIsim}: ${d.oneCikanIsim.rol}`}>{d.oneCikanIsim.ad}</span>}
       {seviye && <span class="seviye-rozet" title={`${seviye.olcut}: ${seviye.ad} (${seviye.aciklama})${d.seviyeTahmini ? (dil === "tr" ? " · tahmini" : " · estimated") : ""}`}>{seviye.olcut.slice(0, 1)}{seviye.seviye}</span>}
       <span class="ekip-ozet" data-ekip-ozet hidden></span>
       <span class="etiketler"><Tags etiketler={d.etiketler} /></span>
@@ -52,6 +53,7 @@ const seviye = seviyeEtiketi(kategori.id, d.seviye, dil);
       <p class="konum">{d.konum}</p>
       <div class="aciklama"><Content /></div>
       {seviye && <p class="ek"><b>{seviye.olcut}:</b> {seviye.seviye}/3 · {seviye.ad} ({seviye.aciklama}){d.seviyeGerekce && ` · ${d.seviyeGerekce}`}{d.seviyeTahmini && (dil === "tr" ? " · tahmini" : " · estimated")}</p>}
+      {d.oneCikanIsim && <p class="ek"><b>{t.aktor.oneCikanIsim}:</b> {d.oneCikanIsim.ad} · {d.oneCikanIsim.rol}</p>}
       {d.kisiler && <p class="ek"><b>{t.aktor.kisi}</b> {d.kisiler}</p>}
       {d.surdurulebilirlik && <p class="ek"><b>{t.aktor.surdurulebilirlikSatir}</b> {d.surdurulebilirlik}</p>}
       <div class="alt">
@@ -67,6 +69,7 @@ const seviye = seviyeEtiketi(kategori.id, d.seviye, dil);
 <style>
   .seviye-rozet { font: 600 10.5px var(--f-mono); padding: 0 5px; border-radius: var(--r-sm); border: 1px solid var(--line); color: var(--muted); margin-left: 6px; flex: none; }
   .aktor { border-bottom: 1px solid var(--line); }
+  .isim { color: var(--muted); font-size: 12.5px; white-space: nowrap; }
   .aktor:last-child { border-bottom: none; }
 
   summary {

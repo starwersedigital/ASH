@@ -82,3 +82,35 @@ yasar:
   ad: Yaşar Üniversitesi
   sira: 23
   kapsamlar: [izmir]
+marmara:
+  ad: Marmara Üniversitesi
+  sira: 24
+  kapsamlar: [istanbul]
+ozyegin:
+  ad: Özyeğin Üniversitesi
+  sira: 25
+  kapsamlar: [istanbul]
+gtu:
+  ad: Gebze Teknik Üniversitesi
+  sira: 26
+  kapsamlar: [turkiye]
+ktu:
+  ad: Karadeniz Teknik Üniversitesi
+  sira: 27
+  kapsamlar: [turkiye]
+erciyes:
+  ad: Erciyes Üniversitesi
+  sira: 28
+  kapsamlar: [turkiye]
+sakarya:
+  ad: Sakarya Üniversitesi
+  sira: 29
+  kapsamlar: [turkiye]
+estu:
+  ad: Eskişehir Teknik Üniversitesi
+  sira: 30
+  kapsamlar: [turkiye]
+cukurova:
+  ad: Çukurova Üniversitesi
+  sira: 31
+  kapsamlar: [turkiye]

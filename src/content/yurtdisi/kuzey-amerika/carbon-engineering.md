@@ -12,6 +12,10 @@ carpici: "Ağustos 2023'te Occidental tarafından 1,1 milyar $ nakitle satın al
 carpiciKaynak: https://betakit.com/carbon-engineering-sold-to-us-oil-and-gas-company-occidental-for-1-1-billion/
 kategori: girisim
 seviye: 3
+oneCikanIsim:
+  ad: "Toby Stedham"
+  rol: "Genel Müdür"
+  kaynak: https://www.carbonengineering.com/our-team
 ---
 
 Doğrudan havadan karbon yakalama (DAC) teknolojisi geliştiren Kanada şirketi; 2023'te Occidental tarafından satın alındı.

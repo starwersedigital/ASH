@@ -62,6 +62,13 @@ const seviye = seviyeEtiketi(kategori.id, d.seviye, dil);
     </dl>
   )}
 
+  {d.oneCikanIsim && (
+    <p class="isim">
+      <b>{t.aktor.oneCikanIsim}:</b> {d.oneCikanIsim.ad} <span class="sub">· {d.oneCikanIsim.rol}</span>
+      {!ozet && d.oneCikanIsim.kaynak && <> <ExternalLink href={d.oneCikanIsim.kaynak} /></>}
+    </p>
+  )}
+
   {ozet ? null : d.yonetim?.length ? (
     <section>
       <h4 class="cat">{t.aktor.yonetim}</h4>
@@ -121,6 +128,7 @@ const seviye = seviyeEtiketi(kategori.id, d.seviye, dil);
   .yonetim li { border-left: 2px solid var(--line); padding-left: 10px; font-size: 13.5px; }
   .yonetim b { font-weight: 600; }
   .yonetim .rol { color: var(--muted); font-size: 12.5px; display: block; }
+  .isim { margin: 8px 0; font-size: 13.5px; }
   .capa { font-size: 13.5px; margin: 6px 0 0; }
   .firmalar { margin: 8px 0 0; padding-left: 18px; font-size: 14px; }
   .devami { margin: 14px 0 0; font-size: 14px; font-weight: 600; }

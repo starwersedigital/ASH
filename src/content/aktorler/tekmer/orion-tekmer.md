@@ -16,6 +16,10 @@ yonetim:
     ozgecmis: Ekim 2026'da Albaraka Garaj ile iş birliğini imzaladı.
     kaynak: https://startupx.com.tr/albaraka-garaj-ve-thk-orion-tekmerden-stratejik-is-birligi
 firmalar: []
+oneCikanIsim:
+  ad: "İsa Uysal"
+  rol: "Genel Müdür · THK & Orion TEKMER"
+  kaynak: https://startupx.com.tr/albaraka-garaj-ve-thk-orion-tekmerden-stratejik-is-birligi
 ---
 
 MentorUp, Albaraka Garaj Ankara hızlandırıcısı, VC Akademi ve BİGG programları.

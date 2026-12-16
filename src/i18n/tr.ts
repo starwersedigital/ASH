@@ -137,6 +137,7 @@ export const tr = {
   },
 
   aktor: {
+    oneCikanIsim: "Öne çıkan isim",
     alan: "Alan",
     uzmanlik: "Uzmanlık",
     surdurulebilirlik: "Sürdürülebilirlik",

@@ -31,6 +31,10 @@ firmalar:
   - TRIPY Mobility (paylaşımlı e-bisiklet)
   - Sine Enerji (batarya kapasite testi)
   - SESASİS (HASAT enerji sistemleri projesi)
+oneCikanIsim:
+  ad: "Elif Başak Teksin"
+  rol: "Genel Müdür (Ekim 2023'ten beri)"
+  kaynak: https://www.paradergi.com.tr/girisimcilik/2024/03/12/tgbleri-guclendiren-8-kadin
 ---
 
 Gazi Üniversitesi merkezli TGB (2007).

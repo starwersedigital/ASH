@@ -13,6 +13,10 @@ carpici: "Fairphone 5, Aralık 2023'te iFixit'ten 10 üzerinden 10 onarılabilir
 carpiciKaynak: https://www.theregister.com/2023/12/07/fairphone_5_repairability/
 kategori: girisim
 seviye: 3
+oneCikanIsim:
+  ad: "Raymond van Eck"
+  rol: "CEO"
+  kaynak: https://www.fairphone.com/team
 ---
 
 Onarılabilir, uzun ömürlü ve adil kaynaklı malzemelerle üretilen akıllı telefon şirketi.

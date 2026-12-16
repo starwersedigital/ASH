@@ -13,6 +13,10 @@ carpici: "Tarım atığını yakmak yerine yakıt ve gübreye dönüştüren ta�
 carpiciKaynak: https://earthshotprize.org/winners-finalists/takachar/
 kategori: girisim
 seviye: 1
+oneCikanIsim:
+  ad: "Vidyut Mohan"
+  rol: "Kurucu Ortak ve CEO"
+  kaynak: https://takachar.com/about-us/
 ---
 
 Anız ve orman atıklarını oksijensiz kavurma (torrefaksiyon) ile tarlada biyokömür ve gübreye çeviren MIT kökenli girişim.

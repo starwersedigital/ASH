@@ -13,6 +13,10 @@ carpici: "Nisan 2024'te Reed Hastings ve Eric Schmidt'in de katıldığı 27,5 m
 carpiciKaynak: https://techpoint.africa/news/sunculture-raises-funding-expand-solar-irrigation/
 kategori: girisim
 seviye: 3
+oneCikanIsim:
+  ad: "Samir Ibrahim"
+  rol: "CEO"
+  kaynak: https://sunculture.io/leadership-team/
 ---
 
 Küçük çiftçilere kullandıkça öde modeliyle güneş enerjili sulama sistemleri sunan girişim.

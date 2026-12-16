@@ -8,6 +8,10 @@ etiketler:
   - yerel yönetim
   - kent iklim politikası
 kaynak: https://www.denizli.bel.tr
+oneCikanIsim:
+  ad: "Bülent Nuri Çavuşoğlu"
+  rol: "Belediye Başkanı"
+  kaynak: https://www.denizli.bel.tr/baskan/ozgecmisi
 ---
 
 Denizli kent ölçeğinde su, atık, ulaşım ve enerji hizmetlerinden sorumlu yerel yönetim; belediyelerin iklim uyumu ve emisyon azaltımı çalışmalarında kilit kamu aktörü.

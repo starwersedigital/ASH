@@ -12,6 +12,10 @@ carpici: "Aralık 2025'te 88 ülkede 200 GW kurulu rüzgâr türbini kapasitesin
 carpiciKaynak: https://renews.biz/107395/vestas-hits-200gw-milestone/
 kategori: sirket
 seviye: 3
+oneCikanIsim:
+  ad: "Henrik Andersen"
+  rol: "Grup Başkanı ve CEO"
+  kaynak: https://www.vestas.com/en/about/our-governance/our-management
 ---
 
 Dünyanın en büyük rüzgar türbini üreticilerinden; Türkiye'deki rüzgar santrallerinin önemli bir kısmında türbinleri bulunur.

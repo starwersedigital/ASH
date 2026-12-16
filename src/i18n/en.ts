@@ -138,6 +138,7 @@ export const en: Metinler = {
   },
 
   aktor: {
+    oneCikanIsim: "Key person",
     alan: "Field",
     uzmanlik: "Expertise",
     surdurulebilirlik: "Sustainability",

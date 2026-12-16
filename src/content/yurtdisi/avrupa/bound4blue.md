@@ -15,6 +15,10 @@ carpici: "Aralık 2025'te 44 milyon $ yatırım topladı; Maersk Tankers ve Odfj
 carpiciKaynak: https://finance.yahoo.com/news/bound4blue-raises-44m-large-scale-224151691.html
 kategori: girisim
 seviye: 2
+oneCikanIsim:
+  ad: "José M. Bermúdez"
+  rol: "Kurucu Ortak ve CEO"
+  kaynak: https://bound4blue.com/about/
 ---
 
 Gemilerin yakıt tüketimini ve emisyonunu rüzgârla azaltan, otomatik emişli eSAIL yelkenleri üreten denizcilik teknolojisi girişimi.

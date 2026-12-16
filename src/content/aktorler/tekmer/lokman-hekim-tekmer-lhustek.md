@@ -10,6 +10,10 @@ uzmanlik: Biyoteknoloji, ilaç, tıbbi cihaz, dijital sağlık, biyomalzeme, fit
 surdurulebilirlik: Sürdürülebilirlik odağı yok; doğal ürün standardizasyonu en yakın konu.
 kaynak: https://lhustek.com/
 firmalar: []
+oneCikanIsim:
+  ad: "Onur Akar"
+  rol: "Genel Müdür"
+  kaynak: https://lhustek.com/ekip/
 ---
 
 Lokman Hekim Üniversitesi ve KOSGEB iş birliği.

@@ -9,6 +9,10 @@ etiketler:
 seviye: 1
 seviyeGerekce: "Bilgi yok, erken girişim varsayımı"
 seviyeTahmini: true
+oneCikanIsim:
+  ad: "İbrahim Halil Felhan"
+  rol: "Kurucu"
+  kaynak: https://fikogya.com/
 ---
 
 Çevre teknolojileri girişimi.

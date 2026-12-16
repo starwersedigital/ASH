@@ -21,6 +21,10 @@ capaFirmalar:
   kaynak: https://w3.bilkent.edu.tr/web/kalite_guvencesi/kidr_kanitlari/2026/C/[5]C.1.1.3.Cyberpark.pdf
 firmalar:
   - Enerjisa Teknoloji ve Etki Merkezi
+oneCikanIsim:
+  ad: "Faruk İnaltekin"
+  rol: "Genel Müdür (Ekim 2016'dan beri)"
+  kaynak: https://unesco.org.tr/Pages/1882/34/Faruk%20%C4%B0NALTEK%C4%B0N/
 ---
 
 Bilkent Üniversitesi ve Bilkent Holding tarafından 2002'de kuruldu.

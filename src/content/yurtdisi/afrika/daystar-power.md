@@ -13,6 +13,10 @@ carpici: "2022'de Shell tarafından satın alındı; aynı yıl kurulu güneş k
 carpiciKaynak: https://renewablesnow.com/news/shell-wraps-up-deal-for-nigerian-solar-firm-daystar-power-808788/
 kategori: girisim
 seviye: 3
+oneCikanIsim:
+  ad: "Yischai Beinisch"
+  rol: "CEO"
+  kaynak: https://daystar-power.com/en/about
 ---
 
 Batı Afrika'da işletmelere dizel jeneratörlerin yerine güneş ve batarya tabanlı enerji hizmeti sunan şirket.

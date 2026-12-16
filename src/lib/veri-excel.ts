@@ -141,6 +141,7 @@ export async function excelKitabi(paket: VeriPaketi, sorunlar: Sorun[], kapsam: 
       { baslik: "Açıklama", genislik: 60, deger: (k) => k.aciklama },
       { baslik: "Uzmanlık", genislik: 40, deger: (k) => k.uzmanlik },
       { baslik: "Sürdürülebilirlik", genislik: 40, deger: (k) => k.surdurulebilirlik },
+      { baslik: "Öne çıkan isim", genislik: 30, deger: (k) => k.oneCikanIsim },
       { baslik: "Kişiler", genislik: 30, deger: (k) => k.kisiler },
       { baslik: "Etiketler", genislik: 36, deger: (k) => liste(k.etiketler) },
       { baslik: "Kaynak dosya", genislik: 50, ic: true, deger: (k) => k.kaynakDosya },

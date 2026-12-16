@@ -14,6 +14,10 @@ carpici: "Aralık 2022'de Chevron liderliğinde 318 milyon $'lık Seri E turu to
 carpiciKaynak: https://www.geekwire.com/2022/chevron-leads-318m-investment-round-for-carbon-capture-company-svante-as-sector-booms/
 kategori: girisim
 seviye: 3
+oneCikanIsim:
+  ad: "Claude Letourneau"
+  rol: "Başkan ve CEO"
+  kaynak: https://www.svanteinc.com/about-us
 ---
 
 Nano malzeme kaplı filtrelerle çimento, çelik ve enerji tesislerinin bacalarından ve havadan CO₂ yakalayan teknoloji şirketi.

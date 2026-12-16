@@ -13,6 +13,10 @@ carpici: "Ekim 2024 itibarıyla Afrika'da 5 milyondan fazla temiz ocak dağıtar
 carpiciKaynak: https://www.burnstoves.com/media/newsroom/burn-secures-us-15-million-investment-from-the-european-investment-bank-to-scale-electric-cooking-in-east-africa
 kategori: girisim
 seviye: 3
+oneCikanIsim:
+  ad: "Peter Scott"
+  rol: "Kurucu ve CEO"
+  kaynak: https://www.burnstoves.com/about
 ---
 
 Odun kömürü tüketimini ve iç ortam hava kirliliğini azaltan verimli ocaklar üreten şirket; karbon kredisiyle finanse edilir.

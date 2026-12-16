@@ -14,6 +14,10 @@ carpici: "Ekim 2024'te Google ile 2035'e kadar 500 MW'lık ileri nükleer reakt�
 carpiciKaynak: https://www.world-nuclear-news.org/articles/google-and-kairos-power-team-up-for-smr-deployments-in-us-first
 kategori: girisim
 seviye: 3
+oneCikanIsim:
+  ad: "Mike Laufer"
+  rol: "Kurucu Ortak ve CEO"
+  kaynak: https://www.kairospower.com/about
 ---
 
 Florür tuzu soğutmalı, çakıl yataklı küçük modüler nükleer reaktörler geliştirip Tennessee'de demo reaktörleri inşa eden enerji şirketi.

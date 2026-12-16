@@ -8,6 +8,10 @@ etiketler:
   - organize sanayi bölgesi
   - otomotiv tedarik
 kaynak: https://www.tosb.com.tr
+oneCikanIsim:
+  ad: "Dr. Mehmet Dudaroğlu"
+  rol: "Yönetim Kurulu Başkanı"
+  kaynak: https://www.tosb.com.tr/yonetim-kurulu.html
 ---
 
 Otomotiv yan sanayine ayrılmış ihtisas organize sanayi bölgesi; otomotiv tedarik firmalarının elektrikli araç dönüşümü ve enerji verimliliği çalışmalarının toplandığı küme.

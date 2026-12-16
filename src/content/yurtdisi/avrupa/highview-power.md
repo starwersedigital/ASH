@@ -14,6 +14,10 @@ carpici: "Haziran 2024'te Manchester yakınındaki 300 MWh'lik Carrington tesisi
 carpiciKaynak: https://www.energy-storage.news/highview-raises-300-million-to-start-building-300mwh-liquid-air-energy-storage-project-in-the-uk/
 kategori: girisim
 seviye: 3
+oneCikanIsim:
+  ad: "Peter Jones"
+  rol: "CEO"
+  kaynak: https://highviewpower.com/management/
 ---
 
 Fazla elektrikle havayı sıvılaştırıp depolayan ve ihtiyaç anında yeniden elektriğe çeviren uzun süreli enerji depolama şirketi.

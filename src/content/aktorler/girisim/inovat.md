@@ -11,6 +11,10 @@ etiketler:
 kaynak: https://inovatenergy.com
 seviye: 2
 seviyeGerekce: "Macaristan'a ihracat, ilk endüstriyel sistem"
+oneCikanIsim:
+  ad: "Doğa Can Bayram"
+  rol: "Kurucu Ortak"
+  kaynak: https://www.inovat.com.tr/
 ---
 
 Yenilenebilir enerjiyi uzun süreli depolayan, Türkiye'nin ilk endüstriyel hidrojen depolama + batarya hibrit sistemini geliştirdi; Macaristan'a ihracat gerçekleştirdi.

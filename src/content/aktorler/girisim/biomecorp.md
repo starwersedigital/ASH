@@ -10,6 +10,10 @@ etiketler:
 seviye: 1
 seviyeGerekce: "Biyoteknoloji Ar-Ge girişimi"
 seviyeTahmini: true
+oneCikanIsim:
+  ad: "Furkan Yılmazsoy"
+  rol: "Kurucu"
+  kaynak: https://biomecorp.com/about-us/
 ---
 
 Bağışıklığı güçlendirip antibiyotik kullanımını azaltan biyo-programlanmış beslenme çözümleri geliştiren biyoteknoloji Ar-Ge girişimi.

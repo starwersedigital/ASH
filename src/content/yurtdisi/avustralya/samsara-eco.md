@@ -14,6 +14,10 @@ carpici: "Eylül 2025'te Jerrabomberra'da yaklaşık 30 milyon A$'lık ilk ticar
 carpiciKaynak: https://www.thechemicalengineer.com/news/samsara-eco-unveils-commercial-textile-recycling-plant-using-ai-engineered-enzymes/
 kategori: girisim
 seviye: 2
+oneCikanIsim:
+  ad: "Paul Riley"
+  rol: "Kurucu"
+  kaynak: https://www.samsaraeco.com/
 ---
 
 Yapay zekâyla tasarlanan enzimlerle karışık plastik ve tekstil atıklarını ham maddelerine ayırıp sonsuz geri dönüşüm sağlayan Avustralya Ulusal Üniversitesi çıkışlı girişim.

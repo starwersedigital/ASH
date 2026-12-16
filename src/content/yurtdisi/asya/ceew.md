@@ -10,6 +10,10 @@ etiketler:
   - "politika araştırması"
   - "düşünce kuruluşu"
 web: https://www.ceew.in
+oneCikanIsim:
+  ad: "James Abraham"
+  rol: "CEO"
+  kaynak: https://www.ceew.in/james-abraham
 ---
 
 Enerji, iklim ve su politikaları üzerine veri odaklı araştırmalar yapan, Asya'nın önde gelen düşünce kuruluşlarından.

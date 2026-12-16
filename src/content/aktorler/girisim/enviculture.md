@@ -11,6 +11,10 @@ kaynak: https://firmalar.ariteknokent.com.tr/companies/enviculture-tarim-teknolo
 seviye: 1
 seviyeGerekce: "Kontrollü salınımlı gübre geliştirme"
 seviyeTahmini: true
+oneCikanIsim:
+  ad: "Fatih Özönder"
+  rol: "Genel Müdür"
+  kaynak: https://firmalar.ariteknokent.com.tr/companies/enviculture-tarim-teknolojileri-sanayi-ve-ticaret-anonim-sirketi
 ---
 
 Atık bazlı biyomalzemelerle biyobozunur kaplamalı, mikroplastik içermeyen kontrollü salınımlı gübre geliştiriyor; ürün AB'nin 2028 plastik kaplama kurallarına uyumlu.

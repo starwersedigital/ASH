@@ -20,6 +20,10 @@ yonetim:
     kaynak: https://www.ankaraka.org.tr/techankara-proje-pazari-2026-program-akisi-aciklandi
 firmalar:
   - Sputek Teknoloji (verimli PV panel, dalga enerjisi modülü, güneşli akıllı çardak)
+oneCikanIsim:
+  ad: "Berk Yavru"
+  rol: "Genel Müdür (Aralık 2019'dan beri) · İvedik GSYF icra kurulu"
+  kaynak: https://www.ivedikgsyf.com/berk-yavru/
 ---
 
 İvedik OSB ve AYBÜ ortaklığı; 2017'den beri, 150'den fazla firma.

@@ -9,6 +9,10 @@ etiketler:
   - hibe programları
   - bölgesel kalkınma
 kaynak: https://www.oran.org.tr
+oneCikanIsim:
+  ad: "Yunus Emre Şeker"
+  rol: "Genel Sekreter"
+  kaynak: https://www.oran.org.tr/tr/orta-anadolu-kalkinma-ajansi-hakkinda
 ---
 
 Kayseri, Sivas ve Yozgat'ı kapsayan kalkınma ajansı; bölge planı, yatırım destek ofisleri ve mali/teknik destek programlarıyla sanayi, tarım ve girişimcilik projelerini destekler.

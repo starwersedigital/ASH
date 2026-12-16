@@ -8,6 +8,10 @@ etiketler:
   - yerel yönetim
   - kent iklim politikası
 kaynak: https://www.adana.bel.tr
+oneCikanIsim:
+  ad: "Zeydan Karalar"
+  rol: "Belediye Başkanı"
+  kaynak: https://www.adana.bel.tr/
 ---
 
 Adana kent ölçeğinde su, atık, ulaşım ve enerji hizmetlerinden sorumlu yerel yönetim; belediyelerin iklim uyumu ve emisyon azaltımı çalışmalarında kilit kamu aktörü.

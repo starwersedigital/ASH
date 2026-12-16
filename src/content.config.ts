@@ -214,6 +214,16 @@ const yonetici = z.object({
   kaynak: z.url().optional(),
 });
 
+/**
+  Kurumun öne çıkan ismi: CEO, genel müdür, kurucu ya da direktör. Liste satırında ve detayda tek satır görünür.
+  Yalnızca resmî sayfada (ekip/yönetim/künye) ya da resmî basın bülteninde görülen kişi yazılır; kaynak o sayfadır.
+*/
+const oneCikanIsim = z.object({
+  ad: z.string(),
+  rol: z.string(),
+  kaynak: z.url().optional(),
+});
+
 /** Teknopark, TEKMER, girişim, şirket, KOBİ, araştırma merkezi, kamu, platform, topluluk, uygulama. Gövde = açıklama. */
 const aktorler = defineCollection({
   loader: recordsIn("aktorler", "**/*.md"),
@@ -234,6 +244,7 @@ const aktorler = defineCollection({
     kisiler: z.string().optional(),
     kaynak: z.url().optional(),
     oneCikan: z.boolean().default(false),
+    oneCikanIsim: oneCikanIsim.optional(),
     yonetim: z.array(yonetici).optional(),
     capaFirmalar: z
       .object({
@@ -494,6 +505,8 @@ const yurtdisi = defineCollection({
     sehir: z.string().optional(),
     /** Kişiler için görev/unvan (ör. "BM İklim Değişikliği Sekreteryası Başkanı") */
     rol: z.string().optional(),
+    /** Kuruluş ve girişimlerde öne çıkan isim (kişi kayıtlarında kullanılmaz) */
+    oneCikanIsim: oneCikanIsim.optional(),
     alanlar: z.array(idIn("alanlar")).max(3).default([]),
     etiketler: z.array(z.string()).default([]),
     web: z.url().optional(),

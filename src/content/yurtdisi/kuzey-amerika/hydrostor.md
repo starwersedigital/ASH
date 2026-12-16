@@ -14,6 +14,10 @@ carpici: "Ocak 2025'te Kaliforniya'daki 500 MW/4.000 MWh'lik Willow Rock projesi
 carpiciKaynak: https://hydrostor.ca/hydrostors-willow-rock-energy-storage-center-receives-conditional-commitment-for-up-to-1-76-billion-loan-guarantee-from-u-s-department-of-energy/
 kategori: girisim
 seviye: 3
+oneCikanIsim:
+  ad: "Curtis VanWalleghem"
+  rol: "Kurucu Ortak ve CEO"
+  kaynak: https://hydrostor.ca/our-company/
 ---
 
 Havayı sıkıştırıp yer altı mağaralarında su basıncıyla depolayan, saatlerce elektrik verebilen ileri basınçlı hava depolama tesisleri geliştiren şirket.

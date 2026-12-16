@@ -13,6 +13,10 @@ carpici: "Şubat 2024'te 145 milyon $'lık Seri C turu kapatarak toplam yatırı
 carpiciKaynak: https://mercomcapital.com/funding-ma-roundup-lithium-extraction-firm-lilac-solutions-secures/
 kategori: girisim
 seviye: 3
+oneCikanIsim:
+  ad: "Raef Sully"
+  rol: "CEO"
+  kaynak: https://lilacsolutions.com/about
 ---
 
 Tuzlu sulardan buharlaştırma havuzu olmadan iyon değişimiyle lityum çıkaran girişim.

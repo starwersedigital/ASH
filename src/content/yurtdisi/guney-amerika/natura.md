@@ -14,6 +14,10 @@ carpici: "Aralık 2014'te B Corp sertifikası alan ilk halka açık şirket oldu
 carpiciKaynak: https://www.bcorporation.net/en-us/find-a-b-corp/company/natura-cosmeticos-sa/
 kategori: sirket
 seviye: 3
+oneCikanIsim:
+  ad: "Alessandro Carlucci"
+  rol: "CEO"
+  kaynak: https://ri.natura.com.br/en/corporate-governance/board-of-directors-councils-and-committees/statutory-directors/
 ---
 
 Amazon biyoçeşitliliğine dayalı tedarik zinciri ve karbon nötr hedefleriyle tanınan Brezilyalı kozmetik grubu.

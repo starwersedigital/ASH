@@ -15,6 +15,10 @@ carpici: "2019'da Ashden Temiz Pişirme Ödülü'nü kazandı; 2022 itibarıyla 
 carpiciKaynak: https://sistema.bio/wp-content/uploads/2022_ANNUAL-REPORTv2_web-1.pdf
 kategori: girisim
 seviye: 2
+oneCikanIsim:
+  ad: "Alex Eaton"
+  rol: "Kurucu Ortak ve CEO"
+  kaynak: https://sistema.bio/who-we-are
 ---
 
 Küçük ve orta ölçekli çiftçilere hayvan gübresini biyogaz ve organik gübreye çeviren biyoçürütücüleri finansmanla sunan sosyal girişim.
