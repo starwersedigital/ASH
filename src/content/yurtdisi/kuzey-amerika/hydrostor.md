@@ -10,7 +10,7 @@ etiketler:
   - "uzun süreli depolama"
 web: https://hydrostor.ca/
 kaynak: https://www.utilitydive.com/news/hydrostor-doe-conditional-loan-guarantee-compressed-air-energy-storage/737033/
-carpici: "Ocak 2025'te Kaliforniya'daki 500 MW/4.000 MWh'lik Willow Rock projesi için ABD Enerji Bakanlığı'ndan 1,76 milyar $'a kadar şartlı kredi garantisi taahhüdü aldı."
+carpici: "Ocak 2025'te Kaliforniya'daki 500 MW'lık Willow Rock projesi için ABD Enerji Bakanlığı'ndan 1,76 milyar $'a kadar şartlı kredi garantisi taahhüdü aldı."
 carpiciKaynak: https://hydrostor.ca/hydrostors-willow-rock-energy-storage-center-receives-conditional-commitment-for-up-to-1-76-billion-loan-guarantee-from-u-s-department-of-energy/
 kategori: girisim
 seviye: 3

@@ -9,7 +9,7 @@ etiketler:
   - "Noor Ouarzazate"
   - "CSP"
 web: https://www.masen.ma/
-carpici: "Yönettiği Noor Ouarzazate kompleksi 2018'de tamamlandığında 580 MW'ı aşan kapasitesiyle dünyanın en büyük yoğunlaştırılmış güneş enerjisi (CSP) tesislerinden biri oldu."
+carpici: "Yönettiği Noor Ouarzazate kompleksi 510 MW'lık yoğunlaştırılmış güneş enerjisi (CSP) kapasitesiyle dünyanın en büyük CSP tesislerinden biridir; 72 MW'lık PV ile toplam 582 MW'a ulaşır."
 carpiciKaynak: https://en.wikipedia.org/wiki/Ouarzazate_Solar_Power_Station
 kategori: kamu
 ---

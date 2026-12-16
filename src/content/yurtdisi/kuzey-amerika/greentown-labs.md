@@ -9,8 +9,8 @@ etiketler:
   - "iklim teknolojisi kuluçka"
   - "hızlandırıcı"
 web: https://greentownlabs.com
-carpici: "2011'den bu yana desteklediği 700'ü aşkın girişim toplam 12,5 milyar $'ın üzerinde yatırım topladı ve 16 binden fazla istihdam yarattı."
-carpiciKaynak: https://greentown.org/
+carpici: "2011'den bu yana desteklediği 675'i aşkın girişim toplam 12,5 milyar $'ın üzerinde yatırım topladı ve 16 binden fazla istihdam yarattı."
+carpiciKaynak: https://www.linkedin.com/company/greentown-labs
 kategori: tekmer
 oneCikanIsim:
   ad: "Georgina Campbell Flatter"

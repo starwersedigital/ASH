@@ -9,8 +9,8 @@ etiketler:
   - "iklim iletişimi"
   - "bağımsız"
 web: https://www.climatecouncil.org.au/
-carpici: "Eylül 2013'te hükümetin kapattığı İklim Komisyonu'nun yerine, 16.000'i aşkın bağışçıdan bir haftada 1,1 milyon A$ toplayan dönemin Avustralya rekoru kitlesel fonlamayla kuruldu."
-carpiciKaynak: https://www.climatecouncil.org.au/resources/powered-by-the-people-climate-council-five-years-on/
+carpici: "Eylül 2013'te hükümetin kapattığı İklim Komisyonu'nun yerine, ilk haftada 20.000'i aşkın bağışçıdan yaklaşık 1 milyon A$ toplayan kitlesel fonlamayla kuruldu."
+carpiciKaynak: https://en.wikipedia.org/wiki/Climate_Council
 kategori: topluluk
 oneCikanIsim:
   ad: "Amanda McKenzie"

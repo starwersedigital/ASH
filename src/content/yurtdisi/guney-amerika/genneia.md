@@ -9,7 +9,7 @@ etiketler:
   - "rüzgar"
   - "güneş"
 web: https://www.genneia.com.ar
-carpici: "Nisan 2026 itibarıyla 1.765 MW rüzgâr ve güneş kapasitesiyle Arjantin'deki toplam rüzgâr ve güneş kurulu gücünün yaklaşık yüzde 23'ünü elinde tutuyordu."
+carpici: "2026 ortasındaki izahname tarihi itibarıyla 1.765 MW'ı rüzgâr ve güneşten olmak üzere 2.128 MW kurulu güce sahipti; 30 Nisan 2026'da Arjantin'deki rüzgâr ve güneş kurulu gücünün yaklaşık %23'ünü işletiyordu."
 carpiciKaynak: https://www.sec.gov/Archives/edgar/data/1745621/000162828026046688/genneia-fx1.htm
 kategori: sirket
 seviye: 1

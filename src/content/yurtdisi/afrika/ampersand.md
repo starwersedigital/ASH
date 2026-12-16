@@ -9,7 +9,7 @@ etiketler:
   - "elektrikli motosiklet"
   - "batarya değişimi"
 web: https://www.ampersand.energy/
-carpici: "2024'te toplam 21,5 milyon $ yatırım topladı ve BYD ile 2026 sonuna kadar Kenya ve Ruanda'da 40.000 elektrikli motosiklet üretmek için anlaştı."
+carpici: "2024'te toplam 21,5 milyon $ yatırım topladı; 2019'daki lansmanından bu yana filosu 1.000'i aşkın elektrikli motosiklete ulaştı."
 carpiciKaynak: https://furtherafrica.com/2024/09/03/rwandas-ampersand-secures-us21-5m-funding/
 kategori: girisim
 seviye: 2

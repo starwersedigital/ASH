@@ -9,7 +9,7 @@ etiketler:
   - "teknopark"
   - "girişim merkezi"
 web: https://astanahub.com
-carpici: "2025'te üye şirketlerinin BT hizmet ihracatı 634 milyon $'a ulaştı; bu Kazakistan'ın toplam 1 milyar $'lık BT ihracatının yaklaşık üçte ikisi."
+carpici: "2025'te Astana Hub'ın toplam geliri 1,5 milyar $'ı aştı (yıllık %20 artış); Kazakistan'ın BT hizmet ihracatı ise %30'dan fazla artarak 1 milyar $'a ulaştı."
 carpiciKaynak: https://timesca.com/kazakhstans-it-exports-grew-by-almost-a-third-in-2025/
 kategori: teknopark
 ---

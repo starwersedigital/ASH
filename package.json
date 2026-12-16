@@ -14,7 +14,8 @@
     "astro": "astro",
     "paket": "npm run build && rm -f altun-yukleme.zip && cd dist && zip -qr ../altun-yukleme.zip . -x '*.DS_Store' -x 'veri/*' && echo 'altun-yukleme.zip hazır (iç veri çıktıları dist/veri/ pakete girmez)'",
     "yayinla": "sh scripts/yayinla.sh",
-    "baglanti-denetimi": "python3 -I scripts/baglanti-denetimi.py"
+    "baglanti-denetimi": "python3 -I scripts/baglanti-denetimi.py",
+    "kaynak-dogrulama": "python3 -I scripts/kaynak-dogrulama.py"
   },
   "dependencies": {
     "@fontsource-variable/archivo": "^5.3.0",

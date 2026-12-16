@@ -11,8 +11,8 @@ etiketler:
   - "küçük çiftçi"
 web: https://sistema.bio/
 kaynak: https://sistema.bio/blog/changing-farmers-stories-with-biogas-2019-ashden-clean-cooking-award/
-carpici: "2019'da Ashden Temiz Pişirme Ödülü'nü kazandı; 2022 itibarıyla 31 ülkede 45.000'i aşkın biyoçürütücü kurdu."
-carpiciKaynak: https://sistema.bio/wp-content/uploads/2022_ANNUAL-REPORTv2_web-1.pdf
+carpici: "2019'da Ashden Temiz Pişirme Ödülü'nü kazandı; Meksika merkezli şirket 31 ülkede biyoçürütücü sistemleri kuruyor."
+carpiciKaynak: https://www.zawya.com/en/press-release/companies-news/sistemabio-strengthens-commitment-to-sustainability-with-opening-of-worlds-largest-biogas-plant-manufacturing-facility-gxb2wxu2
 kategori: girisim
 seviye: 2
 oneCikanIsim:

@@ -14,7 +14,7 @@ carpiciKaynak: https://www.prnewswire.com/apac/news-releases/hithium-experiences
 kategori: girisim
 seviye: 3
 oneCikanIsim:
-  ad: "Jeff Wu (Wu Zuyu)"
+  ad: "Jeff Wu"
   rol: "Kurucu ve Yönetim Kurulu Başkanı"
   kaynak: https://www.hithium.com/about/blog.html
 ---

@@ -10,7 +10,7 @@ etiketler:
   - "jeotermal"
   - "buhar sahası geliştirme"
 web: https://www.gdc.co.ke
-carpici: "2008'de jeotermal kaynak geliştirme riskini devletin üstlenmesi için kuruldu; Kenya elektriğinin yaklaşık %45'i jeotermalden geliyor."
+carpici: "2008'de jeotermal kaynak arama ve sondaj riskini devletin üstlenmesi için özel amaçlı şirket olarak kuruldu."
 carpiciKaynak: https://en.wikipedia.org/wiki/Geothermal_Development_Company
 oneCikanIsim:
   ad: "Stephen Busieney"

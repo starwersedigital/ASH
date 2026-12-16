@@ -86,6 +86,7 @@ Kayıt sayısı kadar kayıtlar arasındaki bağlar da değerli: hangi girişim 
 | Ne | Ne sıklıkla | Nasıl |
 |---|---|---|
 | Ölü bağlantılar | Ayda bir | `npm run baglanti-denetimi` → `baglanti-raporu.md` |
+| Uydurma bilgi denetimi | Her büyük veri eklemesinden sonra | `npm run kaynak-dogrulama` → `kaynak-raporu.md`: öne çıkan isim ve çarpıcı sayılar kendi kaynak sayfasında aranır; bulunamayanlar elle ya da tarayıcıyla kontrol edilir |
 | Kopan ekip verisi | Her yayında (kendiliğinden) | `sahipsiz_kayitlar` |
 | İletişim bilgisi | Yeni kayıt eklendikten sonra | Eksik kayıtlar için arama, ardından `manage.py iletisim_yukle` |
 | Yönetim bilgisi | Altı ayda bir | Teknopark ve şirketlerin yönetim sayfaları yeniden kontrol edilir |

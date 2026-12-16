@@ -10,8 +10,8 @@ etiketler:
   - "uzun süreli depolama"
 web: https://highviewpower.com/
 kaynak: https://en.wikipedia.org/wiki/Highview_Power
-carpici: "Haziran 2024'te Manchester yakınındaki 300 MWh'lik Carrington tesisi için UKIB ve Centrica'dan 300 milyon £ topladı."
-carpiciKaynak: https://www.energy-storage.news/highview-raises-300-million-to-start-building-300mwh-liquid-air-energy-storage-project-in-the-uk/
+carpici: "Haziran 2024'te Manchester yakınındaki 300 MWh'lik Carrington tesisi için UKIB ve Centrica liderliğinde 300 milyon £ topladı."
+carpiciKaynak: https://en.wikipedia.org/wiki/Highview_Power
 kategori: girisim
 seviye: 3
 oneCikanIsim:

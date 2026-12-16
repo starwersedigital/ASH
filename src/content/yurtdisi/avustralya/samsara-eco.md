@@ -10,8 +10,8 @@ etiketler:
   - "naylon"
   - "ANU"
 web: https://www.samsaraeco.com/
-carpici: "Eylül 2025'te Jerrabomberra'da yaklaşık 30 milyon A$'lık ilk ticari ölçekli enzimatik geri dönüşüm tesisini açarak lululemon gibi markalar için geri dönüştürülmüş naylon 6,6 üretmeye başladı."
-carpiciKaynak: https://www.thechemicalengineer.com/news/samsara-eco-unveils-commercial-textile-recycling-plant-using-ai-engineered-enzymes/
+carpici: "Eylül 2025'te Jerrabomberra'da ilk ölçek büyütme enzimatik geri dönüşüm tesisini açarak geri dönüştürülmüş naylon 6,6 ve polyester üretmeye başladı; malzemeler lululemon gibi markaların ürünlerinde kullanılacak."
+carpiciKaynak: https://apparelresources.com/business-news/policy/samsara-eco-opens-first-plant-scale-enzymatic-recycling-australia/
 kategori: girisim
 seviye: 2
 oneCikanIsim:

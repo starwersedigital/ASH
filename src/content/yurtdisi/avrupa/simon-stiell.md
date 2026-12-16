@@ -10,7 +10,7 @@ etiketler:
   - "UNFCCC"
   - "COP"
 kaynak: https://en.wikipedia.org/wiki/Simon_Stiell
-carpici: "Yönettiği COP28'de Aralık 2023'te 198 taraf, 28 yıllık iklim zirveleri tarihinde ilk kez fosil yakıtlardan uzaklaşma çağrısı içeren 'BAE Mutabakatı'nı kabul etti."
+carpici: "Yönettiği COP28'de Aralık 2023'te taraflar, iklim zirveleri tarihinde ilk kez fosil yakıtlardan uzaklaşma çağrısı içeren karar metnini ('BAE Mutabakatı') kabul etti."
 carpiciKaynak: https://news.un.org/en/story/2023/12/1144742
 kategori: kamu
 ---
