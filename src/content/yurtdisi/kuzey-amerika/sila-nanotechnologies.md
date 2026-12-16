@@ -8,6 +8,7 @@ alanlar: [enerji-depolama, biyoteknoloji-malzeme]
 etiketler:
   - "silisyum anot"
   - "batarya malzemesi"
+  - "unicorn"
 web: https://www.silanano.com/
 kaynak: https://en.wikipedia.org/wiki/Sila_Nanotechnologies
 carpici: "Eylül 2025'te Moses Lake'te ABD'nin ilk otomotiv ölçekli silisyum anot fabrikasını yıllık 2–5 GWh kapasiteyle faaliyete geçirdi."

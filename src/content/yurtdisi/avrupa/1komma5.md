@@ -9,6 +9,7 @@ etiketler:
   - "çatı GES"
   - "ısı pompası"
   - "enerji yönetimi"
+  - "unicorn"
 web: https://1komma5.com/
 carpici: "Haziran 2023'te 430 milyon €'luk Seri B turuyla 1 milyar € değerlemeye ulaşıp Almanya'nın en yeni unicorn'u oldu."
 carpiciKaynak: https://siliconcanals.com/1komma5-secures-430m/

@@ -9,6 +9,7 @@ etiketler:
   - "füzyon"
   - "stellarator"
   - "Max Planck spin-off"
+  - "unicorn"
 web: https://www.proximafusion.com/
 kaynak: https://en.wikipedia.org/wiki/Proxima_Fusion
 carpici: "Haziran 2025'te 130 milyon €'luk Seri A turuyla Avrupa'nın en büyük özel füzyon yatırımını aldı."

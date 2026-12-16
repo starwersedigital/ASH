@@ -8,6 +8,7 @@ alanlar: [atik-dongusel]
 etiketler:
   - "yenilenmiş elektronik"
   - "döngüsel ekonomi"
+  - "unicorn"
 web: https://www.backmarket.com
 carpici: "Ocak 2022'de 510 milyon $'lık turla 5,7 milyar $ değerlemeye ulaştı."
 carpiciKaynak: https://techcrunch.com/2022/01/11/back-market-reaches-5-7b-valuation-for-its-refurbished-device-marketplace/

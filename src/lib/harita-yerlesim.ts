@@ -51,7 +51,7 @@ export interface HalkaAyari {
 }
 const HALKA: HalkaAyari = { ilk: 78, son: 318, adim: 24 };
 /** Bütün şehirlerin birlikte gösterildiği yoğun harita (Türkiye): sık halkalar, küçük düğümler. */
-export const YOGUN_HALKA: HalkaAyari = { ilk: 66, son: 324, adim: 12, aralik: 15 };
+export const YOGUN_HALKA: HalkaAyari = { ilk: 66, son: 324, adim: 11, aralik: 13 };
 const DILIM_DOLULUK = 0.86; // dilimin kenarlarında boşluk kalsın
 
 const yuvarla = (n: number) => Math.round(n * 10) / 10;

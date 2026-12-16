@@ -7,6 +7,7 @@ sehir: "Carson City, Nevada"
 alanlar: [atik-dongusel, enerji-depolama]
 etiketler:
   - "batarya geri dönüşümü"
+  - "unicorn"
 web: https://www.redwoodmaterials.com/
 carpici: "Ekim 2025'te 350 milyon $'lık Seri E turuyla değerlemesi 6 milyar $'ı aştı."
 carpiciKaynak: https://www.redwoodmaterials.com/news/redwood-announces-350-million-series-e-funding/

@@ -8,6 +8,7 @@ alanlar: [e-mobilite, enerji-depolama]
 etiketler:
   - "elektrikli skuter"
   - "hücre üretimi"
+  - "unicorn"
 web: https://www.olaelectric.com
 carpici: "Ağustos 2024'te 6.145 crore ₹ (yaklaşık 730 milyon $) toplayan halka arzla borsaya açıldı; bir hafta içinde hisse ihraç fiyatının %75 üzerine çıktı."
 carpiciKaynak: https://www.chittorgarh.com/ipo/ola-electric-ipo/1765/

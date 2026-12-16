@@ -8,6 +8,7 @@ alanlar: [yenilenebilir-enerji, bilisim]
 etiketler:
   - "enerji tedarik"
   - "Kraken"
+  - "unicorn"
 web: https://octopus.energy/
 carpici: "2024 sonunda 7,3 milyon haneye ulaşarak British Gas'ı geride bıraktı ve İngiltere'nin en büyük enerji tedarikçisi oldu."
 carpiciKaynak: https://octopus.energy/press/octopus-skyrockets-to-the-uks-largest-energy-supplier-serving-1-in-4-households/
