@@ -3,8 +3,8 @@
 // Kapalıyken tek satır: ad ve etiketler (daha çok kurum aynı anda görünsün). Tıklayınca açıklama, konum,
 // kişiler, alanlar, kaynak, kurum sayfası bağlantısı ve (ekip üyesinde) takip paneli açılır.
 // [data-ekip-ozet]: ekip üyesinde durum noktası ve ekip etiketleri tek satırda (scripts/ekip-panel.ts).
-import { render } from "astro:content";
-import { aktorAlanlari, aktorAramaMetni, aktorYolu, birincilAlanId, kategoriBasligi, takipKimligi, type Aktor, type Kategori } from "../../lib/content";
+import { aktorAlanlari, aktorAramaMetni, aktorYolu, birincilAlanId, getYatirimlar, kategoriBasligi, takipKimligi, type Aktor, type Kategori } from "../../lib/content";
+import { ilkCumle } from "../../lib/text";
 import AlanBaglantilari from "../AlanBaglantilari.astro";
 import ExternalLink from "../ExternalLink.astro";
 import Tags from "../Tags.astro";
@@ -21,7 +21,12 @@ const { aktor, kategori } = Astro.props;
 const d = aktor.data;
 const dil = sayfaDili(Astro.url);
 const t = metinler(dil);
-const { Content } = await render(aktor);
+// Satırda tek cümle açıklama; tam açıklama kurum sayfasında
+const aciklama = ilkCumle(aktor.body);
+// Kurumun aldığı yatırımlar (yatırım kayıtlarında aktorler alanıyla bağlı); en yenisi satırda özetlenir
+const yatirimlar = (await getYatirimlar(dil))
+  .filter((y) => y.data.aktorler.includes(aktor.id))
+  .sort((a, b) => String(b.data.tarih ?? "").localeCompare(String(a.data.tarih ?? "")));
 const alanlar = await aktorAlanlari(aktor, dil);
 const sayfaYolu = aktorYolu(kategori, aktor, dil);
 const seviye = seviyeEtiketi(kategori.id, d.seviye, dil);
@@ -51,7 +56,14 @@ const seviye = seviyeEtiketi(kategori.id, d.seviye, dil);
     </summary>
     <div class="icerik">
       <p class="konum">{d.konum}</p>
-      <div class="aciklama"><Content /></div>
+      <p class="aciklama">{aciklama}</p>
+      {yatirimlar[0] && (
+        <p class="ek">
+          <b>{dil === "tr" ? "Yatırım:" : "Investment:"}</b> {yatirimlar[0].data.tutar}
+          {yatirimlar[0].data.tarih && ` · ${String(yatirimlar[0].data.tarih).slice(0, 7)}`} · {yatirimlar[0].data.yatirimci}
+          {yatirimlar.length > 1 && (dil === "tr" ? ` (+${yatirimlar.length - 1} kayıt)` : ` (+${yatirimlar.length - 1} more)`)}
+        </p>
+      )}
       {seviye && <p class="ek"><b>{seviye.olcut}:</b> {seviye.seviye}/3 · {seviye.ad} ({seviye.aciklama}){d.seviyeGerekce && ` · ${d.seviyeGerekce}`}{d.seviyeTahmini && (dil === "tr" ? " · tahmini" : " · estimated")}</p>}
       {d.oneCikanIsim && <p class="ek"><b>{t.aktor.oneCikanIsim}:</b> {d.oneCikanIsim.ad} · {d.oneCikanIsim.rol}</p>}
       {d.kisiler && <p class="ek"><b>{t.aktor.kisi}</b> {d.kisiler}</p>}

@@ -1,6 +1,7 @@
 ---
 // Yurt dışı listesinin satırı: ad · tür · ülke (Türkiye kayıtlarındaki il yerine).
 import { yurtDisiAramaMetni, type YurtDisiKaydi } from "../../lib/content";
+import { ilkCumle } from "../../lib/text";
 import { metinler } from "../../i18n";
 import { sayfaDili } from "../../lib/yol";
 import ExternalLink from "../ExternalLink.astro";
@@ -37,7 +38,7 @@ const seviye = seviyeEtiketi(d.kategori, d.seviye, dil);
     <b>{d.ad}</b>{d.rol && <span class="sub"> · {d.rol}</span>}
     {d.oneCikanIsim && <div class="isim">{metinler(dil).aktor.oneCikanIsim}: <b>{d.oneCikanIsim.ad}</b> · {d.oneCikanIsim.rol}</div>}
     <div class="sub">
-      {kayit.body}
+      {ilkCumle(kayit.body)}
       {d.carpici && <span class="carpici"> ★ {d.carpici}</span>}
       {d.web && <a href={d.web} target="_blank" rel="noopener">{t.web} ↗</a>}
       {d.kaynak && <ExternalLink href={d.kaynak} />}
