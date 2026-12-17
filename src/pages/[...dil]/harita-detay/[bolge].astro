@@ -1,0 +1,37 @@
+---
+/*
+  Haritanın detay panelleri (bir bölge için hepsi). Harita sayfasına gömülmez; harita bu sayfayı
+  ilk seçimde ya da tarayıcı boşta kalınca bir kez indirir ve <template id="detay:<id>">'leri
+  kullanır (scripts/harita.ts → detaySablonu). Böylece harita sayfası binlerce panel taşımaz.
+  Arama motorlarına kapalıdır; tek başına görüntülenmek için değildir.
+*/
+import { dilYollari } from "../../../lib/dil";
+import { HARITA_GORUNUMLERI } from "../../../lib/bolgeler";
+import { haritaDugumleri, yurtDisiHaritasi } from "../../../components/harita/kaynaklar";
+import { sayfaDili } from "../../../lib/yol";
+
+export function getStaticPaths() {
+  return dilYollari().flatMap(({ params }) =>
+    [...HARITA_GORUNUMLERI, "yurtdisi" as const].map((bolge) => ({ params: { ...params, bolge }, props: {} })),
+  );
+}
+
+const { bolge } = Astro.params as { bolge: (typeof HARITA_GORUNUMLERI)[number] | "yurtdisi" };
+const dil = sayfaDili(Astro.url);
+const dugumler = bolge === "yurtdisi" ? (await yurtDisiHaritasi(dil)).dugumler : await haritaDugumleri(dil, bolge);
+---
+
+<!doctype html>
+<html lang={dil}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+  </head>
+  <body>
+    {dugumler.map(({ id, detay: { Bilesen, props } }) => (
+      <template id={`detay:${id}`}>
+        <Bilesen {...props} baslikSeviyesi="h2" />
+      </template>
+    ))}
+  </body>
+</html>

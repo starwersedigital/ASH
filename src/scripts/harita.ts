@@ -1,7 +1,8 @@
 /*
   Haritanın tarayıcı tarafı: kategori çipleri, arama, düğüm seçimi.
   Detaylar sunucuda <template id="detay:<id>"> olarak hazır; burada yalnızca
-  panele kopyalanır. Kategori, arama ve seçim adres çubuğunda tutulur
+  panele kopyalanır. Şablonların çoğu sayfada değil, ayrı bir sayfadadır (data-detay-adresi);
+  tarayıcı boşta kalınca indirilir, ilk seçimde çözümlenir (detaySablonu). Kategori, arama ve seçim adres çubuğunda tutulur
   (?kategori=…&ara=…&secim=…).
 
   Kategori çipleri FiltreCipleri bileşenidir (tek seçimli: "Tümü" ya da bir kategori).
@@ -169,6 +170,7 @@ function kur(root: HTMLElement) {
   // Yalnızca fare: dokunmatikte "üzerine gelme" yok, vurgu dokunuştan sonra takılı kalırdı
   const svg = root.querySelector("svg")!;
   let vurguluDilim: string | null = null;
+  let vurguIstegi = 0;
   svg.addEventListener("pointerover", (e) => {
     if (e.pointerType !== "mouse" || odakDilim) return;
     const hedef = (e.target as Element).closest<SVGGElement>(".dilim, .node");
@@ -178,9 +180,17 @@ function kur(root: HTMLElement) {
       : hedef.classList.contains("node")
         ? ((kategoride ? hedef.dataset.dilimKategori : hedef.dataset.dilimGenel) ?? null)
         : (hedef.dataset.dilim ?? null);
-    if (dilim !== vurguluDilim) vurgula((vurguluDilim = dilim));
+    // Fare hızla gezerken her olayda değil, karede bir kez vurgula (her vurgu bütün noktaların stilini yeniler)
+    if (dilim !== vurguluDilim) {
+      vurguluDilim = dilim;
+      cancelAnimationFrame(vurguIstegi);
+      vurguIstegi = requestAnimationFrame(() => vurgula(vurguluDilim));
+    }
   });
-  svg.addEventListener("pointerleave", () => vurgula((vurguluDilim = odakDilim)));
+  svg.addEventListener("pointerleave", () => {
+    cancelAnimationFrame(vurguIstegi);
+    vurgula((vurguluDilim = odakDilim));
+  });
 
   /*
     Dilim odağı: bir dilime (alanına ya da etiketine) tıklanınca yalnızca o dilim ve noktaları kalır,
@@ -191,21 +201,56 @@ function kur(root: HTMLElement) {
   const odakCik = root.querySelector<HTMLButtonElement>("[data-odak-cik]");
   let odakDilim: string | null = null;
   let kutuSimdi = [...ilkKutu];
-  let animasyon = 0;
 
+  /*
+    Yakınlaşma: viewBox'ı her karede değiştirmek bütün SVG'yi her karede yeniden yerleştirir (binlerce
+    düğümde takılır). Bunun yerine SVG öğesinin tamamı CSS transform ile (GPU katmanı olarak) hedefe
+    kaydırılıp büyütülür; geçiş bitince gerçek viewBox bir kez yazılır ve transform sıfırlanır.
+  */
+  let gecisBitir: (() => void) | null = null;
   function kutuyaGit(hedef: number[]) {
-    cancelAnimationFrame(animasyon);
+    gecisBitir?.(); // süren geçiş varsa hemen sonuna atla
     const bas = [...kutuSimdi];
-    const t0 = performance.now();
     const sure = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 450;
-    const adim = (t: number) => {
-      const p = sure ? Math.min(1, (t - t0) / sure) : 1;
-      const e = 1 - (1 - p) ** 3;
-      kutuSimdi = bas.map((v, i) => v + (hedef[i] - v) * e);
-      svg.setAttribute("viewBox", kutuSimdi.map((v) => v.toFixed(1)).join(" "));
-      if (p < 1) animasyon = requestAnimationFrame(adim);
+    const yaz = () => {
+      svg.style.transition = "none";
+      svg.style.transform = "";
+      svg.setAttribute("viewBox", hedef.map((v) => v.toFixed(1)).join(" "));
+      kutuSimdi = [...hedef];
+      gecisBitir = null;
     };
-    animasyon = requestAnimationFrame(adim);
+    const genislik = svg.getBoundingClientRect().width;
+    if (!sure || !genislik) return yaz();
+    /** viewBox `kaynak` ile çizilen SVG'yi viewBox `hedefKutu` gibi gösteren transform */
+    const donustur = (kaynak: number[], hedefKutu: number[]) => {
+      const k = genislik / kaynak[2]!; // ekran pikseli / SVG birimi
+      const olcek = kaynak[2]! / hedefKutu[2]!;
+      return `translate(${olcek * k * (kaynak[0]! - hedefKutu[0]!)}px, ${olcek * k * (kaynak[1]! - hedefKutu[1]!)}px) scale(${olcek})`;
+    };
+    svg.style.transformOrigin = "0 0";
+    svg.style.willChange = "transform";
+    const gecis = `transform ${sure}ms cubic-bezier(.33, 1, .68, 1)`;
+    let bitince = yaz;
+    if (hedef[2]! <= bas[2]!) {
+      // Yakınlaşma: eski viewBox'la büyüt, bitince yeni viewBox
+      svg.style.transition = gecis;
+      svg.style.transform = donustur(bas, hedef);
+    } else {
+      // Uzaklaşma: yeni (geniş) viewBox hemen yazılır, eski görünümden başlayıp küçülür; kenarlar boş kalmaz
+      yaz();
+      svg.style.transform = donustur(hedef, bas);
+      void svg.getBoundingClientRect(); // başlangıç durumunu uygula
+      svg.style.transition = gecis;
+      svg.style.transform = "";
+      bitince = () => (svg.style.transition = "none");
+    }
+    const zamanlayici = setTimeout(() => gecisBitir?.(), sure + 30);
+    gecisBitir = () => {
+      clearTimeout(zamanlayici);
+      svg.style.willChange = "";
+      gecisBitir = null;
+      bitince();
+    };
   }
 
   function odakla(dilim: string | null) {
@@ -385,25 +430,64 @@ function kur(root: HTMLElement) {
       for (const k of liste!.querySelectorAll(".hl-kart")) k.remove();
       for (const b of liste!.querySelectorAll("[data-hl-id] > button")) b.setAttribute("aria-expanded", "false");
       if (acik) return;
-      const sablon = document.getElementById(`detay:${li.dataset.hlId}`);
-      if (!(sablon instanceof HTMLTemplateElement)) return;
-      const kart = document.createElement("div");
-      kart.className = "hl-kart";
-      kart.append(sablon.content.cloneNode(true));
-      durumlariGuncelle(kart);
-      li.append(kart);
+      const id = li.dataset.hlId!;
       dugme.setAttribute("aria-expanded", "true");
-      sec(li.dataset.hlId!);
+      sec(id);
+      void detaySablonu(id).then((sablon) => {
+        if (!sablon || dugme.getAttribute("aria-expanded") !== "true" || li.querySelector(".hl-kart")) return;
+        const kart = document.createElement("div");
+        kart.className = "hl-kart";
+        kart.append(document.importNode(sablon.content, true));
+        durumlariGuncelle(kart);
+        li.append(kart);
+      });
     });
   }
 
-  function sec(id: string, { kaydir = false, adres = true } = {}) {
-    const sablon = document.getElementById(`detay:${id}`);
-    const node = nodes.find((n) => n.dataset.id === id);
-    if (!(sablon instanceof HTMLTemplateElement) || !node) return false;
+  /*
+    Detay şablonu: sayfada gömülüyse hemen, değilse harita-detay sayfasından. O sayfa bir kez indirilir
+    (metin önceden, boşta), ilk ihtiyaçta bir kez çözümlenir. İndirme başarısız olursa sonraki seçimde yeniden denenir.
+  */
+  let detayMetni: Promise<string> | null = null;
+  let detayBelgesi: Promise<Document | null> | null = null;
+  const detayIndir = () =>
+    (detayMetni ??= fetch(root.dataset.detayAdresi ?? "").then((r) => (r.ok ? r.text() : Promise.reject(new Error(String(r.status))))));
+  async function detaySablonu(id: string): Promise<HTMLTemplateElement | null> {
+    const yerel = document.getElementById(`detay:${id}`);
+    if (yerel instanceof HTMLTemplateElement) return yerel;
+    if (!root.dataset.detayAdresi) return null;
+    detayBelgesi ??= detayIndir()
+      .then((h) => new DOMParser().parseFromString(h, "text/html"))
+      .catch(() => {
+        detayMetni = detayBelgesi = null;
+        return null;
+      });
+    const s = (await detayBelgesi)?.getElementById(`detay:${id}`);
+    return s instanceof HTMLTemplateElement ? s : null;
+  }
 
-    panel.replaceChildren(sablon.content.cloneNode(true));
+  let secimSirasi = 0;
+  function paneliDoldur(sablon: HTMLTemplateElement) {
+    panel.replaceChildren(document.importNode(sablon.content, true));
     durumlariGuncelle(panel);
+  }
+
+  function sec(id: string, { kaydir = false, adres = true } = {}) {
+    const node = nodes.find((n) => n.dataset.id === id);
+    if (!node) return false;
+
+    // Gömülü şablon varsa beklemeden; yoksa indirilince (arada başka seçim yapıldıysa eskisi yazılmaz)
+    const sira = ++secimSirasi;
+    const yerel = document.getElementById(`detay:${id}`);
+    if (yerel instanceof HTMLTemplateElement) paneliDoldur(yerel);
+    else {
+      panel.setAttribute("aria-busy", "true");
+      void detaySablonu(id).then((sablon) => {
+        if (sira !== secimSirasi) return;
+        panel.removeAttribute("aria-busy");
+        if (sablon) paneliDoldur(sablon);
+      });
+    }
     for (const n of nodes) n.classList.toggle("sel", n === node);
     seciliDugum = node;
     etiketiKonumla();
@@ -429,6 +513,9 @@ function kur(root: HTMLElement) {
   if (!(istenen && sec(istenen, { adres: false })) && root.dataset.varsayilan) {
     sec(root.dataset.varsayilan, { adres: false });
   }
+  // Detay sayfasını tarayıcı boşta kalınca önceden indir (çözümleme ilk seçime kadar bekler)
+  const bosta = window.requestIdleCallback ?? ((f: () => void) => setTimeout(f, 1500));
+  bosta(() => void detayIndir().catch(() => (detayMetni = null)));
   // İlk durum çizildikten sonra geçişleri aç; sonraki görünüm değişimleri kayarak olur
   requestAnimationFrame(() => requestAnimationFrame(() => (root.dataset.hazir = "")));
 }

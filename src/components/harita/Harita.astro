@@ -155,6 +155,17 @@ const sayi = (kategori: string) => dugumler.filter((n) => n.kategori === kategor
 const varsayilan = (dugumler.find((n) => n.oneCikan) ?? dugumler[0])?.id;
 const { merkez } = yerlesim;
 
+/*
+  Detay panelleri sayfaya gömülmez (Türkiye'de 1.250+ panel sayfayı MB'larca büyütüyordu); harita
+  pages/[...dil]/harita-detay/[bolge] sayfasını ilk seçimde ya da boşta kalınca indirir.
+  Gömülü kalanlar: açılışta seçili düğüm (beklemeden görünsün) ve her detay bileşeninden bir örnek;
+  bileşenlerin CSS'i ve script'i yalnızca sayfada kullanılırsa pakete girer.
+*/
+const gomuluDetaylar = dugumler.filter(
+  (n, i) => n.id === varsayilan || dugumler.findIndex((m) => m.detay.Bilesen === n.detay.Bilesen) === i,
+);
+const detayAdresi = yol(`harita-detay/${bolge}/`, dil);
+
 /**
  * Etiketi kelime sınırından satırlara böler. Yan dilimlerin etiketi haritanın kenarına
  * doğru uzar ve ~13 karakterlik yer bulur; üst ve alttakiler ortalı olduğu için daha geniş.
@@ -283,7 +294,7 @@ const gorunumler: GorunumCizimi[] = [
 const SATIR_ARALIGI = 16;
 ---
 
-<div class="harita" data-yogun={yogun ? "" : undefined} data-kademeli={kademeli ? "" : undefined} data-tum-yazi={yurtdisi ? (dil === "tr" ? "Tüm dünya" : "Whole world") : bolge === "tumu" || bolge === "turkiye" ? (dil === "tr" ? "Tüm Türkiye" : "All Türkiye") : dil === "tr" ? `Tüm ${t.harita[bolge]}` : `All of ${t.harita[bolge]}`} data-harita data-gorunum="genel" data-varsayilan={varsayilan} data-merkez-x={merkez.x}>
+<div class="harita" data-yogun={yogun ? "" : undefined} data-kademeli={kademeli ? "" : undefined} data-tum-yazi={yurtdisi ? (dil === "tr" ? "Tüm dünya" : "Whole world") : bolge === "tumu" || bolge === "turkiye" ? (dil === "tr" ? "Tüm Türkiye" : "All Türkiye") : dil === "tr" ? `Tüm ${t.harita[bolge]}` : `All of ${t.harita[bolge]}`} data-harita data-gorunum="genel" data-varsayilan={varsayilan} data-detay-adresi={detayAdresi} data-merkez-x={merkez.x}>
   <div class="araclar">
     <nav class="bolge-secici" aria-label={t.harita.bolgeSecici}>
       {HARITA_GORUNUMLERI.map((b) => (
@@ -431,7 +442,7 @@ const SATIR_ARALIGI = 16;
     <button type="button" class="hl-daha" data-hl-daha hidden>{dil === "tr" ? "Tümünü göster" : "Show all"}</button>
   </section>
 
-  {dugumler.map(({ id, detay: { Bilesen, props } }) => (
+  {gomuluDetaylar.map(({ id, detay: { Bilesen, props } }) => (
     <template id={`detay:${id}`}>
       <Bilesen {...props} baslikSeviyesi="h2" />
     </template>
@@ -479,7 +490,8 @@ const SATIR_ARALIGI = 16;
 
   .kutu { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 8px; }
   svg { width: 100%; height: auto; display: block; }
-  .kutu { position: relative; cursor: zoom-in; }
+  /* overflow: yakınlaşırken SVG CSS transform ile büyür (scripts/harita.ts → kutuyaGit), kutudan taşmasın */
+  .kutu { position: relative; cursor: zoom-in; overflow: hidden; }
   .kutu :global(.node), .kutu :global(.dilim) { cursor: pointer; }
   .buyut {
     position: absolute; top: 10px; right: 10px; z-index: 2;
@@ -587,6 +599,9 @@ const SATIR_ARALIGI = 16;
   /* Geçiş yalnızca ilk çizimden sonra (data-hazir): adresle kategori görünümünde açılan sayfa kaymaz */
   .harita[data-hazir] .node { transition: transform .45s ease, opacity .2s, visibility .2s; }
   @media (prefers-reduced-motion: reduce) { .harita[data-hazir] .node { transition: none; } }
+  /* Yoğun haritalarda (Türkiye, yurt dışı: yüzlerce–binlerce nokta) noktalar tek tek canlandırılmaz:
+     aynı anda yüzlerce geçiş her karede bütün SVG'yi yeniden boyatıyordu. Dilim vurgusu kalır. */
+  .harita[data-yogun][data-hazir] .node, .harita[data-yogun] .nokta, .harita[data-yogun] .dilim-etiket { transition: none; }
   .node.dim { opacity: .14; }
 
   /* Ekip takip görünümü: düğüm rengi kategori yerine iletişim durumunu gösterir */
@@ -628,6 +643,7 @@ const SATIR_ARALIGI = 16;
     max-height: calc(100vh - 24px);
     overflow-y: auto;
   }
+  .panel[aria-busy] { opacity: .55; transition: opacity .15s; } /* detay indiriliyor */
   .panel {
     background: var(--surface);
     border: 1px solid var(--line);
