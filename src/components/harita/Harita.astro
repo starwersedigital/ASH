@@ -48,9 +48,24 @@ const MERKEZ_YAZILARI: Record<HaritaGorunumu | "yurtdisi", string> = {
   turkiye: t.harita.merkezTurkiye,
 };
 const merkezYazi = MERKEZ_YAZILARI[bolge];
-// Türkiye görünümünde bütün kayıtlar birlikte: genel görünüm sık halkalı ve küçük noktalı çizilir
-const yogun = bolge === "tumu" || dugumler.length > 450;
 const aktifKategoriler = kategoriler.filter((k) => dugumler.some((n) => n.kategori === k.id));
+const genelGirdiler: DilimGirdisi[] = aktifKategoriler.map((k) => ({
+  anahtar: k.id,
+  etiket: k.data.kisaAd,
+  dugumIdleri: dugumler.filter((n) => n.kategori === k.id).map((n) => n.id),
+}));
+/** Normal halkalara sığıyor mu? Sığmayan dilim varsa yerleşim hata fırlatır. */
+const normaleSigar = (() => {
+  try {
+    haritaYerlesimi(genelGirdiler);
+    return true;
+  } catch {
+    return false;
+  }
+})();
+// Türkiye görünümünde bütün kayıtlar birlikte; şehir haritası da bir kategorisi normal halkalara
+// sığmayacak kadar büyüdüğünde sık halkalı ve küçük noktalı çizilir
+const yogun = bolge === "tumu" || dugumler.length > 450 || !normaleSigar;
 
 // Diğer şehirler haritası: kategori görünümünün dilimleri il, üçüncü kademe alan (kategori → il → alan)
 if (bolge === "turkiye") {
@@ -67,14 +82,7 @@ if (bolge === "turkiye") {
 // Şehir haritaları (Ankara, İstanbul, İzmir): ilçe kademesi yok; kategoriye tıklayınca doğrudan alan dilimleri gelir
 // (kategori → alan). Kurumların ilçesi (kaynaklar.ts `ilce`) yine hesaplanır, ileride süzgeç için kullanılabilir.
 
-const yerlesim = haritaYerlesimi(
-  aktifKategoriler.map((k) => ({
-    anahtar: k.id,
-    etiket: k.data.kisaAd,
-    dugumIdleri: dugumler.filter((n) => n.kategori === k.id).map((n) => n.id),
-  })),
-  yogun ? YOGUN_HALKA : undefined,
-);
+const yerlesim = haritaYerlesimi(genelGirdiler, yogun ? YOGUN_HALKA : undefined);
 const dugumById = new Map(dugumler.map((n) => [n.id, n]));
 
 /** Kategori görünümünün dilimleri: altGrup'a göre, altGrup sırasıyla; altGrup'u olmayanlar kategorinin adıyla tek dilim. */

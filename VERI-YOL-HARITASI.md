@@ -5,15 +5,15 @@ Bir aşama bitince "Durum" tablosu güncellenir.
 
 ---
 
-## 1. Bugünkü durum (2026-12-16)
+## 1. Bugünkü durum (2026-12-18)
 
 | Bölge | Kayıt | Güçlü yanı | Eksik |
 |---|---|---|---|
-| Türkiye | 948 | girişim, KOBİ, teknopark, kamu; 59 yatırım kaydı | öne çıkan isim 381 kurumda; kalan kurumların resmî sitesinde yönetici adı yok |
-| Avrupa | 349 | girişim, teknopark, şirket, KOBİ; Orta-Doğu Avrupa, Balkanlar ve Baltık'ta enerji şirketleri | Kıbrıs, Malta ve Macaristan ince; buralarda girişim ve teknopark yok |
-| Kuzey Amerika | 118 | girişim; 6 kuluçka/araştırma parkı, 7 şirket, 6 KOBİ | KOBİ ve teknopark hâlâ az |
-| Asya | 130 | girişim, şirket; 8 bilim parkı | KOBİ (0) |
-| Afrika, Güney Amerika, Avustralya | 161 | girişim | kurumsal katman (teknopark, şirket) zayıf |
+| Türkiye | 988 | girişim, KOBİ, teknopark, kamu; Kocaeli, Kayseri, Adana, Tekirdağ, Gaziantep, Konya KOBİ'leri; 59 yatırım kaydı | öne çıkan isim 381 kurumda; kalan kurumların resmî sitesinde yönetici adı yok |
+| Avrupa | 374 | girişim, teknopark, şirket, KOBİ; Orta-Doğu Avrupa, Balkanlar ve Baltık'ta enerji şirketleri | Kıbrıs, Malta, Sırbistan, Gürcistan ve Azerbaycan ince |
+| Kuzey Amerika | 148 | girişim; 20 kuluçka/araştırma parkı, 17 şirket, 16 KOBİ | Meksika (6 kayıt) |
+| Asya | 162 | girişim, şirket; 17 bilim parkı, 12 KOBİ (Ürdün'den Filipinler'e) | Çin ve Orta Asya'da KOBİ |
+| Afrika, Güney Amerika, Avustralya | 189 | girişim; +13 enerji şirketi, +8 teknopark/kuluçka | Senegal, Etiyopya; KOBİ az |
 | Akademisyen | 204 | Ankara, İstanbul, İzmir ve 8 Anadolu üniversitesi | Ege, İTÜ, İYTE, Boğaziçi AVESİS'e buradan erişilemedi; yurt dışındaki Türk akademisyenler |
 
 İklim unicorn'ları: yurt dışı kayıtlarında `unicorn` etiketi (19 kayıt; değerleme kaynağı `carpiciKaynak`'ta).
@@ -106,4 +106,5 @@ Kayıt sayısı kadar kayıtlar arasındaki bağlar da değerli: hangi girişim 
 | Aşama 2: Kuzey Amerika (+19) ve Asya (+13) kurumsal katmanı | Kısmen | 2026-12-16 |
 | Aşama 3: Türkiye derinleştirme (+29 kurum, +23 akademisyen, +28 yatırım, öne çıkan isim turu) | Kısmen | 2026-12-16 |
 | İklim unicorn'ları ve büyük yatırımlar | Tamam | 2026-12-16 |
+| Dalga 4: +40 Türkiye (15 girişim, 14 KOBİ, 11 şirket), +115 yurt dışı (Avrupa 25, K. Amerika 30, Asya 32, Afrika/G. Amerika/Okyanusya 28) | Tamam | 2026-12-18 |
 | Aşama 4: İlişkiler | Bekliyor | |
