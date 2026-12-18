@@ -107,4 +107,5 @@ Kayıt sayısı kadar kayıtlar arasındaki bağlar da değerli: hangi girişim 
 | Aşama 3: Türkiye derinleştirme (+29 kurum, +23 akademisyen, +28 yatırım, öne çıkan isim turu) | Kısmen | 2026-12-16 |
 | İklim unicorn'ları ve büyük yatırımlar | Tamam | 2026-12-16 |
 | Dalga 4: +40 Türkiye (15 girişim, 14 KOBİ, 11 şirket), +115 yurt dışı (Avrupa 25, K. Amerika 30, Asya 32, Afrika/G. Amerika/Okyanusya 28) | Tamam | 2026-12-18 |
+| Dalga 5: erken aşama girişim ve yatırım (+10 TR girişim, +46 TR yatırım kaydı, +39 yurt dışı erken aşama girişim, +18 iklim yatırımcısı) | Tamam | 2026-12-18 |
 | Aşama 4: İlişkiler | Bekliyor | |
