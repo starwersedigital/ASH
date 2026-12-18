@@ -16,7 +16,7 @@ seviye: 2
 oneCikanIsim:
   ad: "Khaled Sharbatly"
   rol: "CEO"
-  kaynak: https://www.pv-tech.org/desert-technologies-to-build-5gw-solar-cells-and-modules-plant-in-saudi-arabia/
+  kaynak: https://www.desert-technologies.com/About
 ---
 
 Güneş santrali geliştirme, EPC, işletme-bakım, panel üretimi ve enerji depolama entegrasyonu yapan Suudi temiz enerji şirketi; 30'u aşkın ülkede faaliyet gösterir.

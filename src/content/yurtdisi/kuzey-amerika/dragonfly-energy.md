@@ -17,7 +17,7 @@ carpiciKaynak: https://dragonflyenergy.com/company/about/
 oneCikanIsim:
   ad: "Denis Phares"
   rol: "Kurucu, Başkan ve CEO"
-  kaynak: https://dragonflyenergy.com/team_member/dr-denis-phares/
+  kaynak: https://dragonflyenergy.com/dragonfly-energys-ceo-dr-denis-phares-presented-on-need-for-safe-affordable-energy-storage-at-tedxreno/
 ---
 
 2012'de kurulan, Nevada'da lityum demir fosfat batarya hücresi ve paketi üreten firma. Karavan, denizcilik, kamyon ve şebekeden bağımsız güneş sistemleri için enerji depolama çözümleri sunar.

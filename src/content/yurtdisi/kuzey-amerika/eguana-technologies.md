@@ -14,7 +14,7 @@ kaynak: https://www.newsfilecorp.com/release/276303/Eguana-Announces-Third-Quart
 oneCikanIsim:
   ad: "Justin Holland"
   rol: "CEO"
-  kaynak: https://www.newsfilecorp.com/release/276303/Eguana-Announces-Third-Quarter-2025-Financial-Results
+  kaynak: https://www.eguanatech.com/news-and-media/news/eguana-appoints-new-chief-financial-officer
 ---
 
 Konut ve ticari binalar için Evolve markalı enerji depolama sistemleri tasarlayıp üreten firma. Bataryalarını şebeke işletmecilerinin dağıtık enerji yönetim yazılımlarına (DERMS) entegre ederek şebeke esnekliğine katkı sağlar.

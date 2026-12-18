@@ -12,6 +12,10 @@ etiketler:
   - "kuluçka"
 web: https://tecnopuc.pucrs.br/
 kaynak: https://tecnopuc.pucrs.br/quem-somos/
+oneCikanIsim:
+  ad: "Flávia Fiorin"
+  rol: "Direktör"
+  kaynak: https://portal.pucrs.br/noticias/institucional/pucrs-apresenta-mudancas-na-estrutura-organizacional/
 ---
 
 2003'te resmen kurulan, PUCRS üniversitesine bağlı bilim ve teknoloji parkı; bilişim, yaşam bilimleri ve yaratıcı endüstrilerin yanında enerji ve çevre de ana odak alanlarından biri. Raiar kuluçka merkeziyle temiz teknoloji girişimlerini de destekler.
