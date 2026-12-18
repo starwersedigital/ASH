@@ -2,7 +2,9 @@
 /*
   Harita sayfalarının başlığı altındaki sayı şeridi. Bütün sayılar sitedeki kayıtlardan hesaplanır;
   yeni kayıt eklendikçe kendiliğinden güncellenir. `bolge`: "tumu" bütün Türkiye, diğerleri o şehrin
-  kapsamındaki kayıtlar ("turkiye" = diğer şehirler).
+  kapsamındaki kayıtlar ("turkiye" = diğer şehirler). `ogeler` verilirse (ör. yurt dışı sayfası) sayılar
+  hesaplanmaz, verilen liste aynı şeritte gösterilir; öğenin `facet` değeri varsa tıklanınca sayfadaki
+  o liste çipi seçilir (sayfa yenilenmez).
 */
 import { getAkademisyenler, getAktorGruplari, getUniversiteler, getYatirimlar } from "../../lib/content";
 import type { HaritaGorunumu } from "../../lib/bolgeler";
@@ -10,11 +12,20 @@ import { metinler } from "../../i18n";
 import { YEREL_AYAR } from "../../lib/dil";
 import { sayfaDili, yol } from "../../lib/yol";
 
-interface Props {
-  bolge: HaritaGorunumu;
+interface Oge {
+  n: number;
+  etiket: string;
+  yol?: string;
+  /** Tıklanınca seçilecek liste çipi: data-filter-facet="param" içindeki data-deger="deger" */
+  facet?: { param: string; deger: string };
 }
 
-const { bolge } = Astro.props;
+interface Props {
+  bolge?: HaritaGorunumu;
+  ogeler?: Oge[];
+}
+
+const { bolge = "tumu", ogeler } = Astro.props;
 const dil = sayfaDili(Astro.url);
 const t = metinler(dil).sayilar;
 const [gruplar, akademisyenler, universiteler, yatirimlar] = await Promise.all([
@@ -32,7 +43,7 @@ const universiteKapsami = new Map(universiteler.map((u) => [u.id, u.data.kapsaml
 const bolgeAkademisyenleri = akademisyenler.filter((a) => kapsamda(universiteKapsami.get(a.data.universite) ?? []));
 const bolgeUniversiteSayisi = new Set(bolgeAkademisyenleri.map((a) => a.data.universite)).size;
 
-const sayilar = [
+const hesaplanan: Oge[] = ogeler ?? [
   { n: kategoride("girisim"), etiket: t.girisim, yol: "/girisimler/" },
   { n: kategoride("teknopark"), etiket: t.teknopark, yol: "/teknoparklar/" },
   { n: kategoride("tekmer"), etiket: t.tekmer, yol: "/tekmerler/" },
@@ -40,9 +51,10 @@ const sayilar = [
   { n: yatirimlar.filter((y) => kapsamda(y.data.kapsamlar)).length, etiket: t.yatirim, yol: "/yatirimlar/" },
   { n: aktorler.length, etiket: t.kurumHaritada, yol: "/kurumlar/" },
   { n: bolgeAkademisyenleri.length, etiket: t.akademisyen(bolgeUniversiteSayisi), yol: "/akademisyenler/" },
-]
+];
+const sayilar = hesaplanan
   .filter((s) => s.n > 0)
-  .map((s) => ({ deger: sayiBicimi.format(s.n), etiket: s.etiket, yol: s.yol }));
+  .map((s) => ({ deger: sayiBicimi.format(s.n), etiket: s.etiket, yol: s.yol, facet: s.facet }));
 ---
 
 <ul class="sayilar">
@@ -50,11 +62,28 @@ const sayilar = [
     const Etiket = s.yol ? "a" : "div";
     return (
       <li>
-        <Etiket href={s.yol && yol(s.yol, dil)}><b>{s.deger}</b><span>{s.etiket}</span></Etiket>
+        <Etiket href={s.yol && yol(s.yol, dil)} data-sayi-param={s.facet?.param} data-sayi-deger={s.facet?.deger}>
+          <b>{s.deger}</b><span>{s.etiket}</span>
+        </Etiket>
       </li>
     );
   })}
 </ul>
+
+<script>
+  // Aynı sayfadaki listeye bağlı sayılar: çipi seç ve listeye kaydır (bağlantı yalnızca betik çalışmazsa kullanılır)
+  for (const a of document.querySelectorAll<HTMLAnchorElement>("a[data-sayi-param]")) {
+    a.addEventListener("click", (e) => {
+      const { sayiParam, sayiDeger } = a.dataset;
+      const facet = document.querySelector<HTMLElement>(`[data-filter-facet="${CSS.escape(sayiParam!)}"]`);
+      const cip = facet?.querySelector<HTMLElement>(`[data-filter-chip][data-deger="${CSS.escape(sayiDeger!)}"]`);
+      if (!facet || !cip) return;
+      e.preventDefault();
+      if (cip.getAttribute("aria-pressed") !== "true") cip.click();
+      facet.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  }
+</script>
 
 <style>
   .sayilar {

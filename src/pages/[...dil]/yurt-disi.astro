@@ -13,6 +13,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import { KITALAR } from "../../lib/bolgeler";
 import { getKategoriler, getYurtDisi } from "../../lib/content";
 import ListeAnalizi from "../../components/ListeAnalizi.astro";
+import OneCikanSayilar from "../../components/bloklar/OneCikanSayilar.astro";
 import { dilYollari } from "../../lib/dil";
 import { sayfaDili } from "../../lib/yol";
 import { metinler } from "../../i18n";
@@ -28,11 +29,23 @@ const kategoriler = (await getKategoriler(dil)).filter((k) => kayitlar.some((x) 
 const kategoriAdi = new Map(kategoriler.map((k) => [k.id, k.data.ad]));
 const ulkeler = [...new Set(kayitlar.map((k) => k.data.ulke))].sort((a, b) => a.localeCompare(b, "tr"));
 const ulkeSayisi = ulkeler.length;
+// Başlık altındaki sayı şeridi: kategori başına kayıt sayısı, çoktan aza; tıklanınca liste o kategoriye süzülür
+const yerelAyar = dil === "tr" ? "tr" : "en";
+const kucukHarf = (s: string) => (s === s.toLocaleUpperCase(yerelAyar) ? s : s.charAt(0).toLocaleLowerCase(yerelAyar) + s.slice(1));
+const kategoriSayilari = kategoriler
+  .map((k) => ({
+    n: kayitlar.filter((x) => x.data.kategori === k.id).length,
+    etiket: kucukHarf(k.data.kisaAd),
+    yol: `/yurt-disi/?tur=${k.id}`,
+    facet: { param: "tur", deger: k.id },
+  }))
+  .sort((a, b) => b.n - a.n);
 ---
 
 <BaseLayout title={y.baslik} description={y.ozet}>
   <PageHeader baslik={y.baslik} ust={`${kayitlar.length} ${t.birim.kayit(kayitlar.length)} · ${ulkeSayisi} ${y.ulke}`} lede={y.ozet} />
   {/* Kıtalar dilim, ülkeler alt dilim. Haritada kıta ya da ülke seçilince alttaki liste de ona süzülür (aşağıdaki betik) */}
+  <OneCikanSayilar ogeler={kategoriSayilari} />
   <Harita bolge="yurtdisi" />
   <div data-filter-root class="liste-koku">
     <SearchBox etiket={y.ara} placeholder={y.araOrnek} />
